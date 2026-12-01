@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4160 1600" data-atlas="border:0;grain:1;scale:0.5">
+<!-- Três ilhas de páginas num mar de nanquim derramado das penas do Encadernador. -->
+<defs><pattern id="p" width="420" height="300" patternUnits="userSpaceOnUse"><rect width="420" height="300" fill="#e8d6b0"/><rect x="10" y="10" width="190" height="130" fill="#f2e2c0" stroke="#c9a878" stroke-width="4"/><rect x="220" y="160" width="190" height="130" fill="#f2e2c0" stroke="#c9a878" stroke-width="4"/><path d="M30 40 H170 M240 190 H380" stroke="#d6bf94" stroke-width="5"/></pattern>
+  <clipPath id="c"><path id="outline" d="M0 30 L1280 40 C1330 400 1250 800 1310 1200 L1300 1600 L0 1600 Z M1700 40 L2480 40 C2440 400 2520 800 2470 1200 L2490 1600 L1690 1600 C1740 1200 1660 800 1720 400 Z M2900 40 L4160 30 L4160 1600 L2880 1600 C2940 1200 2860 800 2910 400 Z"/></clipPath></defs>
+<g clip-path="url(#c)">
+  <rect width="4160" height="1600" fill="url(#p)"/>
+  <path d="M1280 40 C1330 400 1250 800 1310 1200 L1300 1600 M1700 40 C1660 800 1740 1200 1690 1600 M2480 40 C2440 400 2520 800 2470 1200 L2490 1600 M2900 40 C2860 800 2940 1200 2880 1600" stroke="#22324e" stroke-width="40" fill="none" stroke-opacity="0.6"/>
+</g>
+</svg>

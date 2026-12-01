@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5600 1920" data-atlas="border:0;grain:1;scale:0.35">
+<!-- Fundo do Arquivo do Mundo: estantes sem fim de lombadas sépia e pretas sob arcos de nanquim, com fios dourados de costura atravessando o ar. -->
+<rect width="5600" height="1920" fill="#3a2a20"/>
+<g stroke="#2a2230" stroke-width="10" stroke-linejoin="round">
+  <path d="M0 400 C400 200 1000 200 1400 400 C1800 200 2400 200 2800 400 C3200 200 3800 200 4200 400 C4600 200 5200 200 5600 400 V0 H0 Z" fill="#1e1612"/>
+  <g fill="#5a3a28"><rect x="100" y="500" width="1100" height="1420"/><rect x="1500" y="500" width="1100" height="1420"/><rect x="2900" y="500" width="1100" height="1420"/><rect x="4300" y="500" width="1200" height="1420"/></g>
+  <g stroke="#3a2418" stroke-width="16"><path d="M100 820 H1200 M100 1140 H1200 M100 1460 H1200 M1500 820 H2600 M1500 1140 H2600 M1500 1460 H2600 M2900 820 H4000 M2900 1140 H4000 M2900 1460 H4000 M4300 820 H5500 M4300 1140 H5500 M4300 1460 H5500"/></g>
+  <g stroke-width="6"><g fill="#c9a878"><rect x="140" y="560" width="60" height="250"/><rect x="420" y="580" width="60" height="230"/><rect x="760" y="900" width="60" height="230"/><rect x="1620" y="560" width="60" height="250"/><rect x="2100" y="1200" width="60" height="250"/><rect x="3000" y="880" width="60" height="250"/><rect x="3500" y="560" width="60" height="250"/><rect x="4500" y="1200" width="60" height="250"/><rect x="5100" y="560" width="60" height="250"/></g>
+  <g fill="#7a2f22"><rect x="210" y="580" width="70" height="230"/><rect x="560" y="1200" width="70" height="250"/><rect x="1700" y="900" width="70" height="230"/><rect x="2400" y="560" width="70" height="250"/><rect x="3200" y="1220" width="70" height="230"/><rect x="3700" y="900" width="70" height="230"/><rect x="4700" y="560" width="70" height="250"/><rect x="5300" y="900" width="70" height="230"/></g>
+  <g fill="#2a2230"><rect x="300" y="900" width="60" height="230"/><rect x="900" y="560" width="60" height="250"/><rect x="1900" y="580" width="60" height="230"/><rect x="2300" y="900" width="60" height="230"/><rect x="3400" y="1200" width="60" height="250"/><rect x="3900" y="560" width="60" height="250"/><rect x="4900" y="900" width="60" height="230"/></g></g>
+  <path d="M0 300 C1200 700 2000 200 3200 600 C4200 900 4800 300 5600 500" fill="none" stroke="#e0bf62" stroke-width="10" stroke-dasharray="40 24"/>
+  <path d="M0 1000 C900 800 1900 1200 2900 900 C3900 600 4700 1100 5600 900" fill="none" stroke="#e0bf62" stroke-width="8" stroke-dasharray="30 20"/>
+</g>
+</svg>

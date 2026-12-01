@@ -18,7 +18,7 @@ import { tw, wait, clamp, lerp } from '../core/tween';
 import { ui, say, card, tutorial, toast, fade, el, markup, btnLabels, menu } from '../ui/ui';
 import { icon } from '../ui/icons';
 import { hud } from '../ui/hud';
-import { partner, joinPartner, levelUpPartner, healParty, hasBadge } from '../core/party';
+import { partner, joinPartner, levelUpPartner, healParty, hasBadge, tomoPower } from '../core/party';
 import { PARTNERS } from '../data/partners';
 import { BADGES } from '../data/badges';
 import { QUESTS } from '../data/quests';
@@ -187,6 +187,8 @@ export class World {
       if (!test(n.cond)) continue;
       const pup = new Puppet(n.rig);
       pup.root.position.set(n.x, 0, n.z);
+      if (n.face) pup.face(n.face);
+      for (const [part, cond] of Object.entries(n.props ?? {})) pup.showProp(part, test(cond));
       this.roomGroup.add(pup.root);
       this.popIn(pup.root, 0.35);
       this.actors.set(n.id, { id: n.id, puppet: pup, rig: n.rig, talk: n.talk, x: n.x, z: n.z });
@@ -1477,6 +1479,9 @@ export class World {
     else if ('savePrompt' in s) await this.saveMenu();
     else if ('shake' in s) this.view.shake(s.shake, 0.4);
     else if ('fade' in s) await fade(s.fade === 'out', s.time ?? 0.5);
+    else if ('prop' in s && !this.props.has(s.prop) && this.actors.has(s.prop)) {
+      this.actors.get(s.prop)!.puppet.showProp(s.part, !!s.show);
+    }
     else if ('prop' in s) {
       const g = this.props.get(s.prop);
       const pp = g?.getObjectByName(s.part);
@@ -1523,12 +1528,15 @@ export class World {
       }
     } else if ('take' in s) { game.state.items[s.take] = Math.max(0, (game.state.items[s.take] ?? 0) - (s.n ?? 1)); hud.refresh(); }
     else if ('selo' in s) {
+      const before = tomoPower();
       setFlag(`selo_${s.selo}`);
+      const after = tomoPower();
       if (s.atlas) setFlag(s.atlas);
       this.giveItem(['', 'selo_bosque', 'selo_deserto', 'selo_cidade', 'selo_teatro', 'selo_arquipelago', 'selo_ferrovia', 'selo_espelhos', 'selo_arquivo'][s.selo] ?? 'selo_bosque', 1, true);
       sfx('margem_cheia');
       const at = Object.values(ATLAS_TECHNIQUES).find((t) => t.flag === s.atlas);
-      await card(`Selo do Atlas obtido! (${s.selo}/8)`, at ? `A plateia aprendeu uma nova *Técnica de Atlas*: *${at.name}*.` : undefined);
+      const ups = [after.pena > before.pena ? `a *Pena* ficou mais afiada (+${after.pena} de dano)` : '', after.carimbo > before.carimbo ? `o *Carimbo* ficou mais pesado (+${after.carimbo} por pulo)` : ''].filter(Boolean);
+      await card(`Selo do Atlas obtido! (${s.selo}/8)`, [at ? `A plateia aprendeu uma nova *Técnica de Atlas*: *${at.name}*.` : '', ups.length ? `Com o Selo, ${ups.join(' e ')}.` : ''].filter(Boolean).join(' ') || undefined);
     }
   }
 }

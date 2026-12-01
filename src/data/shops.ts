@@ -50,4 +50,10 @@ export const SHOPS: Record<string, ShopDef> = {
     badges: ['gelo_fino', 'sombra_fiel', 'prisma_bolso', 'cachecol'],
     greet: 'Tudo que brilha está à venda. O que não brilha, eu faço brilhar.', bye: 'Volte quando quiser. Eu estou sempre aqui. Ou o meu reflexo está.',
   },
+  folio: {
+    id: 'folio', name: 'Balcão do Fólio', owner: 'folio',
+    items: ['cha_odila', 'marcapagina', 'chocolate', 'bola_neve', 'cafe_trem', 'tinta_dupla'],
+    badges: ['linha_dourada', 'marcador_seda', 'lombada', 'ex_libris'],
+    greet: 'Huu-huu. Tudo o que ainda não foi reencadernado está aqui. Escolha antes que ele escolha por você.', bye: 'Huu. Volte inteiro.',
+  },
 };

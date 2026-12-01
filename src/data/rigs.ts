@@ -520,4 +520,58 @@ export const RIGS: Record<string, RigDef> = {
       { name: 'arm_r', parent: 'body', pivot: [220, 210], z: 5 },
     ],
   },
+  // ---- Capítulo 8: Arquivo do Mundo
+  odila: {
+    asset: 'characters/odila', anchor: [100, 292], clips: 'npc', height: 1.9, voice: 'odila',
+    parts: [
+      { name: 'body', pivot: [100, 240], z: 1 },
+      { name: 'presa', parent: 'body', pivot: [100, 230], z: 1.5, hidden: true },
+      { name: 'head', parent: 'body', pivot: [100, 134], z: 2 },
+      ...face('head', [100, 134], 3, ['face_neutral', 'face_happy']),
+      { name: 'mouth_talk', parent: 'head', pivot: [100, 134], z: 4, back: false, shadow: false },
+    ],
+  },
+  folio: npc('characters/folio', 200, [100, 240], [100, 146], 'folio'),
+  grampo_vivo: { asset: 'enemies/grampo_vivo', anchor: [100, 216], clips: 'chao', height: 1.3, parts: [{ name: 'body', pivot: [100, 214], z: 1 }, ...face('body', [100, 214], 2, ['face_neutral', 'face_hurt'])] },
+  cola: { asset: 'enemies/cola', anchor: [110, 176], clips: 'chao', height: 1.1, parts: [{ name: 'body', pivot: [110, 174], z: 1 }, ...face('body', [110, 174], 2, ['face_neutral', 'face_hurt'])] },
+  borracha_viva: { asset: 'enemies/borracha_viva', anchor: [110, 176], clips: 'chao', height: 1.1, parts: [{ name: 'body', pivot: [110, 174], z: 1 }, ...face('body', [110, 174], 2, ['face_neutral', 'face_hurt'])] },
+  agulha: {
+    asset: 'enemies/agulha', anchor: [110, 180], clips: 'mariposa', height: 0.9,
+    parts: [{ name: 'wing_back', pivot: [160, 96], z: 1 }, { name: 'body', pivot: [100, 170], z: 2 }, ...face('body', [100, 170], 3, ['face_neutral', 'face_hurt']), { name: 'wing_front', pivot: [158, 108], parent: 'body', z: 4 }],
+  },
+  etiqueta: {
+    asset: 'enemies/etiqueta', anchor: [110, 190], clips: 'mariposa', height: 1.0,
+    parts: [{ name: 'wing_back', pivot: [150, 60], z: 1 }, { name: 'body', pivot: [110, 170], z: 2 }, ...face('body', [110, 170], 3, ['face_neutral', 'face_hurt']), { name: 'wing_front', pivot: [70, 150], parent: 'body', z: 4 }],
+  },
+  tesourao: {
+    asset: 'enemies/tesourao', anchor: [160, 396], clips: 'guardiao', height: 2.5, voice: 'rainha',
+    parts: [
+      { name: 'body', pivot: [160, 380], z: 2 },
+      { name: 'arm_l', parent: 'body', pivot: [150, 170], z: 1 },
+      { name: 'head', parent: 'body', pivot: [160, 176], z: 3 },
+      ...face('head', [160, 176], 4, ['face_neutral', 'face_angry', 'face_hurt']),
+      { name: 'arm_r', parent: 'body', pivot: [170, 170], z: 5 },
+    ],
+  },
+  carimbo_mor: {
+    asset: 'enemies/carimbo_mor', anchor: [160, 414], clips: 'guardiao', height: 2.4, voice: 'gaspar',
+    parts: [
+      { name: 'body', pivot: [160, 400], z: 2 },
+      { name: 'arm_l', parent: 'body', pivot: [86, 262], z: 1 },
+      { name: 'head', parent: 'body', pivot: [160, 210], z: 3 },
+      ...face('head', [160, 210], 4, ['face_neutral', 'face_angry', 'face_hurt']),
+      { name: 'arm_r', parent: 'body', pivot: [234, 262], z: 5 },
+    ],
+  },
+  encadernador: {
+    asset: 'enemies/encadernador', anchor: [200, 470], clips: 'guardiao', height: 3.2, voice: 'encadernador',
+    parts: [
+      { name: 'body', pivot: [200, 460], z: 2 },
+      { name: 'arm_l', parent: 'body', pivot: [136, 206], z: 1 },
+      { name: 'armor', parent: 'body', pivot: [200, 290], z: 2.5, hidden: true },
+      { name: 'head', parent: 'body', pivot: [200, 170], z: 3 },
+      ...face('head', [200, 170], 4, ['face_neutral', 'face_angry', 'face_hurt']),
+      { name: 'arm_r', parent: 'body', pivot: [264, 206], z: 5 },
+    ],
+  },
 };

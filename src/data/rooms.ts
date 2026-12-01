@@ -7,6 +7,7 @@ import { ROOMS_TEATRO } from './rooms_teatro';
 import { ROOMS_ARQUIPELAGO } from './rooms_arquipelago';
 import { ROOMS_FERROVIA } from './rooms_ferrovia';
 import { ROOMS_ESPELHOS } from './rooms_espelhos';
+import { ROOMS_ARQUIVO } from './rooms_arquivo';
 
 export interface Rect { x0: number; x1: number; z0: number; z1: number }
 
@@ -22,7 +23,7 @@ export interface PropDef {
   blockIf?: Cond;                  // the footprint only blocks while this holds (gates)
 }
 
-export interface NpcDef { id: string; rig: string; x: number; z: number; talk: string; face?: number; cond?: Cond }
+export interface NpcDef { id: string; rig: string; x: number; z: number; talk: string; face?: number; cond?: Cond; props?: Record<string, Cond> }
 export interface EnemySpawn { id: string; party: string[]; x: number; z: number; patrol?: Vec2[]; cond?: Cond; first?: string }
 
 export type ObjDef =
@@ -344,4 +345,4 @@ export const ROOMS: Record<string, RoomDef> = {
   },
 };
 
-Object.assign(ROOMS, ROOMS_BOSQUE, ROOMS_DESERTO, ROOMS_CIDADE, ROOMS_TEATRO, ROOMS_ARQUIPELAGO, ROOMS_FERROVIA, ROOMS_ESPELHOS);
+Object.assign(ROOMS, ROOMS_BOSQUE, ROOMS_DESERTO, ROOMS_CIDADE, ROOMS_TEATRO, ROOMS_ARQUIPELAGO, ROOMS_FERROVIA, ROOMS_ESPELHOS, ROOMS_ARQUIVO);

@@ -42,4 +42,9 @@ export const BADGES: Record<string, BadgeDef> = {
   sombra_fiel: { id: 'sombra_fiel', name: 'Sombra Fiel', desc: 'Quando o Vigor do Tomo cai a 3 ou menos, ele recebe 1 de dano a menos.', cost: 1, price: 40, color: '#3a3a52' },
   prisma_bolso: { id: 'prisma_bolso', name: 'Prisma de Bolso', desc: 'Técnicas de Atlas causam +1 de dano.', cost: 2, price: 60, color: '#d6c4f0' },
   cachecol: { id: 'cachecol', name: 'Cachecol Arco-Íris', desc: 'O parceiro recupera 1 de Vigor no começo de cada rodada.', cost: 2, price: 50, color: '#f2b8c6' },
+  // Capítulo 8
+  linha_dourada: { id: 'linha_dourada', name: 'Linha Dourada', desc: 'O parceiro age mesmo quando costurado ou mascarado.', cost: 2, price: 70, color: '#e0bf62' },
+  marcador_seda: { id: 'marcador_seda', name: 'Marcador de Seda', desc: 'Ao vencer, recupera 3 de Vigor e 3 de Tinta.', cost: 1, price: 50, color: '#7a2f22' },
+  lombada: { id: 'lombada', name: 'Lombada Firme', desc: '+10 de Vigor máximo.', cost: 3, price: 90, color: '#5a3826' },
+  ex_libris: { id: 'ex_libris', name: 'Ex-Líbris', desc: 'A Margem nunca cai abaixo de 20% depois de enchida uma vez na batalha.', cost: 1, price: 45, color: '#c9a878' },
 };

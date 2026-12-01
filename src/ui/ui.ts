@@ -149,6 +149,7 @@ export const NAMES: Record<string, string> = {
   cofre: 'Cofre-Mímico', locomotiva: 'Locomotiva Viva', locomotiva_livre: 'Locomotiva Viva',
   prisma: 'Prisma', iglu: 'Vovô Iglu', gelinha: 'Gelinha', quartzo: 'Dona Quartzo', ieti: 'Iéti', ieti_fim: 'Iéti', espelho: 'Espelho Falante',
   regente: 'Regente Prismático', regente_livre: 'Regente Prismático', prisma_falso: 'Caco',
+  odila: 'Mestra Odila', f_odila: 'Mestra Odila', folio: 'Fólio', tesourao: 'Tesourão de Refile', carimbo_mor: 'Carimbo-Mor', encadernador: 'O Encadernador', encadernador_fim: 'O Encadernador',
 };
 
 // ------------------------------------------------------------------- speech

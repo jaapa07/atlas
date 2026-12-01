@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 700" data-atlas="border:7;grain:1;scale:0.8">
+<!-- Pop-up do Arquivo do Mundo: estantes sépia sem fim, um arco de nanquim e fios dourados de costura cruzando o palco. -->
+<g stroke="#2a2230" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M200 700 V260 C200 100 600 40 1000 40 C1400 40 1800 100 1800 260 V700 H1720 V270 C1720 150 1400 110 1000 110 C600 110 280 150 280 270 V700 Z" fill="#2a2230"/>
+  <g fill="#5a3a28"><rect x="300" y="300" width="300" height="400"/><rect x="1400" y="300" width="300" height="400"/></g>
+  <path d="M300 440 H600 M300 580 H600 M1400 440 H1700 M1400 580 H1700" stroke="#3a2418" stroke-width="12"/>
+  <g stroke-width="4"><rect x="320" y="320" width="30" height="110" fill="#c9a878"/><rect x="356" y="330" width="26" height="100" fill="#7a2f22"/><rect x="388" y="320" width="34" height="110" fill="#e0bf62"/><rect x="1420" y="460" width="30" height="110" fill="#7a2f22"/><rect x="1456" y="470" width="26" height="100" fill="#c9a878"/><rect x="1490" y="460" width="34" height="110" fill="#2a2230"/></g>
+  <path d="M200 160 C700 400 1300 0 1800 240" fill="none" stroke="#e0bf62" stroke-width="10" stroke-dasharray="30 20"/>
+</g>
+</svg>

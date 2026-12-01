@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 180" data-atlas="border:6;grain:1;scale:2">
+<!-- Borracha Apagadora: borracha bicolor rosa e azul que apaga o que toca, deixando farelos; rouba a Tinta da página. -->
+<g id="p:body" stroke="#2a2230" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M20 170 L40 60 H190 L200 170 Z" fill="#f2b8c6"/>
+  <path d="M120 60 H190 L200 170 H124 Z" fill="#7fa6c9"/>
+  <path d="M40 60 L60 40 H200 L190 60 Z" fill="#f6d0da"/><path d="M190 60 L200 40 L210 150 L200 170" fill="#5f86a8"/>
+  <g fill="#f6d0da" stroke-width="2"><circle cx="14" cy="176" r="4"/><circle cx="30" cy="178" r="3"/><circle cx="206" cy="178" r="4"/></g>
+</g><!--/p:body-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round"><ellipse cx="80" cy="110" rx="5" ry="7" fill="#2a2230" stroke="none"/><ellipse cx="150" cy="110" rx="5" ry="7" fill="#2a2230" stroke="none"/><path d="M68 96 L88 102 M162 96 L142 102" stroke-width="3"/><path d="M104 138 H126" stroke-width="3"/></g><!--/p:face_neutral-->
+<g id="p:face_hurt" data-border="0" stroke="#2a2230" stroke-linecap="round" stroke-width="3"><path d="M74 104 L86 116 M86 104 L74 116 M144 104 L156 116 M156 104 L144 116"/></g><!--/p:face_hurt-->
+</svg>

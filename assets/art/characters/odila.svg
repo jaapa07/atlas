@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" data-atlas="border:6;grain:1;scale:2">
+<!-- Mestra Odila: cartógrafa idosa de papel sépia, capa de mapa antigo com rosa-dos-ventos bordada, óculos de aro de compasso e uma pena atrás da orelha. Mãos amarradas com linha dourada enquanto prisioneira (parte "presa"). -->
+<g id="p:body" stroke="#2a2230" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M82 264 L80 292 L98 292 L98 264 Z M104 264 L104 292 L122 292 L120 264 Z" fill="#5a4028"/>
+  <path d="M56 160 C62 140 138 140 144 160 L160 270 L40 270 Z" fill="#c9a878"/>
+  <path d="M60 180 C90 172 110 188 140 180 M54 214 C86 206 116 222 148 214 M50 248 C84 240 120 256 152 248" fill="none" stroke="#a8875a" stroke-width="3"/>
+  <circle cx="100" cy="220" r="22" fill="#f2e2c0"/><path d="M100 198 L106 220 L100 242 L94 220 Z M78 220 L100 214 L122 220 L100 226 Z" fill="#c23b2e" stroke-width="2"/>
+  <path d="M74 150 L100 176 L126 150" fill="#f4ecd6"/>
+  <path d="M58 166 C44 184 40 206 46 222 L58 220 C56 206 60 190 68 178 Z" fill="#c9a878"/><ellipse cx="52" cy="226" rx="8" ry="8" fill="#e8c9a8"/>
+  <path d="M142 166 C156 184 160 206 154 222 L142 220 C144 206 140 190 132 178 Z" fill="#c9a878"/><ellipse cx="148" cy="226" rx="8" ry="8" fill="#e8c9a8"/>
+</g><!--/p:body-->
+<g id="p:presa" stroke="#2a2230" stroke-width="3" stroke-linejoin="round"><path d="M44 222 C70 236 130 236 156 222 M46 230 C72 244 128 244 154 230" fill="none" stroke="#e0bf62" stroke-width="5"/><path d="M100 236 L96 262 M100 236 L108 260" stroke="#e0bf62" stroke-width="3"/></g><!--/p:presa-->
+<g id="p:head" stroke="#2a2230" stroke-width="3" stroke-linejoin="round">
+  <path d="M100 46 C126 46 140 64 140 90 C140 116 122 134 100 134 C78 134 60 116 60 90 C60 64 74 46 100 46 Z" fill="#e8c9a8"/>
+  <path d="M56 96 C46 56 72 30 104 32 C136 34 156 60 146 96 C142 70 124 56 100 58 C80 60 64 72 56 96 Z" fill="#e3e3e8"/>
+  <path d="M64 50 C60 36 70 26 82 26 C78 36 80 44 86 50 Z" fill="#e3e3e8"/><circle cx="100" cy="30" r="14" fill="#e3e3e8"/>
+  <path d="M134 60 L156 22" stroke="#24315c" stroke-width="4"/><path d="M150 30 L162 14 L158 34 Z" fill="#f4ecd6"/>
+</g><!--/p:head-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round"><circle cx="84" cy="92" r="11" fill="none" stroke="#c9a043" stroke-width="2.6"/><circle cx="116" cy="92" r="11" fill="none" stroke="#c9a043" stroke-width="2.6"/><path d="M95 92 H105" stroke="#c9a043" stroke-width="2.6"/><ellipse cx="84" cy="93" rx="3.6" ry="5" fill="#2a2230" stroke="none"/><ellipse cx="116" cy="93" rx="3.6" ry="5" fill="#2a2230" stroke="none"/><path d="M90 116 C96 119 104 119 110 116" fill="none" stroke-width="2.6"/></g><!--/p:face_neutral-->
+<g id="p:face_happy" data-border="0" stroke="#2a2230" stroke-linecap="round"><circle cx="84" cy="92" r="11" fill="none" stroke="#c9a043" stroke-width="2.6"/><circle cx="116" cy="92" r="11" fill="none" stroke="#c9a043" stroke-width="2.6"/><path d="M95 92 H105" stroke="#c9a043" stroke-width="2.6"/><path d="M78 95 C81 88 87 88 90 95 M110 95 C113 88 119 88 122 95" fill="none" stroke-width="3"/><path d="M88 112 C94 122 106 122 112 112 Z" fill="#8a2f2f" stroke-width="2.4"/></g><!--/p:face_happy-->
+<g id="p:mouth_talk" data-border="0" stroke="#2a2230" stroke-width="2.4"><ellipse cx="100" cy="117" rx="6" ry="4.5" fill="#8a2f2f"/></g><!--/p:mouth_talk-->
+</svg>

@@ -228,6 +228,10 @@ const VOICES: Record<string, { f: number; wave: 'sine' | 'tri' | 'sq'; scrib: nu
   quartzo: { f: N(71), wave: 'tri', scrib: 0.3, vib: 3 },
   ieti: { f: N(43), wave: 'sq', scrib: 0.5, vib: 4 },
   regente: { f: N(55), wave: 'sine', scrib: 0.15, vib: 14 },
+  // Capítulo 8
+  odila: { f: N(63), wave: 'sine', scrib: 0.4, vib: 5 },
+  folio: { f: N(58), wave: 'tri', scrib: 0.5, vib: 3 },
+  encadernador: { f: N(36), wave: 'sq', scrib: 0.3, vib: 6 },
 };
 for (const [who, v] of Object.entries(VOICES)) {
   [0, 2, -2].forEach((semi, i) => {

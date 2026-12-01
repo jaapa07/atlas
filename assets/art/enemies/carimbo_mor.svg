@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 420" data-atlas="border:6;grain:1;scale:2">
+<!-- Carimbo-Mor: o grande carimbo de madeira do Encadernador, cabo torneado como cabeça e base de borracha que diz "APAGADO"; ao carimbar, apaga técnicas. -->
+<g id="p:arm_l" stroke="#2a2230" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><path d="M80 250 C50 260 36 290 40 320 L62 320 C62 296 72 278 92 270 Z" fill="#8a5a3b"/><rect x="24" y="318" width="54" height="28" rx="4" fill="#2a2230"/></g><!--/p:arm_l-->
+<g id="p:body" stroke="#2a2230" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="70" y="220" width="180" height="120" rx="10" fill="#a8744a"/>
+  <path d="M84 240 H236 M84 320 H236" stroke="#8a5a3b" stroke-width="5"/>
+  <rect x="60" y="340" width="200" height="50" rx="6" fill="#c23b2e"/>
+  <path d="M84 358 H236 M84 372 H200" stroke="#f4ecd6" stroke-width="4"/><path d="M80 350 L240 384 M240 350 L80 384" stroke="#f4ecd6" stroke-width="6"/>
+  <path d="M120 396 V410 M200 396 V410" stroke-width="8"/>
+</g><!--/p:body-->
+<g id="p:head" stroke="#2a2230" stroke-width="3.4" stroke-linejoin="round">
+  <path d="M136 220 C120 190 130 150 160 150 C190 150 200 190 184 220 Z" fill="#8a5a3b"/>
+  <circle cx="160" cy="112" r="46" fill="#a8744a"/><path d="M126 96 C140 80 180 80 194 96" fill="none" stroke="#c69a5c" stroke-width="6"/>
+</g><!--/p:head-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round"><ellipse cx="144" cy="114" rx="5" ry="7" fill="#2a2230" stroke="none"/><ellipse cx="176" cy="114" rx="5" ry="7" fill="#2a2230" stroke="none"/><path d="M148 136 H172" stroke-width="3"/></g><!--/p:face_neutral-->
+<g id="p:face_angry" data-border="0" stroke="#2a2230" stroke-linecap="round"><path d="M128 98 L152 108 M192 98 L168 108" stroke-width="5"/><ellipse cx="146" cy="118" rx="5" ry="6" fill="#2a2230" stroke="none"/><ellipse cx="174" cy="118" rx="5" ry="6" fill="#2a2230" stroke="none"/><path d="M146 140 C154 132 166 132 174 140" fill="none" stroke-width="3"/></g><!--/p:face_angry-->
+<g id="p:face_hurt" data-border="0" stroke="#2a2230" stroke-linecap="round" stroke-width="4"><path d="M136 106 L152 122 M152 106 L136 122 M168 106 L184 122 M184 106 L168 122"/></g><!--/p:face_hurt-->
+<g id="p:arm_r" stroke="#2a2230" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><path d="M240 250 C270 260 284 290 280 320 L258 320 C258 296 248 278 228 270 Z" fill="#8a5a3b"/><rect x="242" y="318" width="54" height="28" rx="4" fill="#2a2230"/></g><!--/p:arm_r-->
+</svg>

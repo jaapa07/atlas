@@ -10,7 +10,7 @@ export function test(cond: string | undefined): boolean {
     while (t.startsWith('!')) { neg = !neg; t = t.slice(1).trim(); }
     let v: boolean;
     const m = t.match(/^([\w:]+)\s*(>=|<=|==|>|<)\s*(\d+)$/);
-    const val = (name: string): number => name.startsWith('item:') ? (game.state.items[name.slice(5)] ?? 0) : name.startsWith('tec:') ? (game.state.techniques.includes(name.slice(4)) ? 1 : 0) : (game.state.flags[name] ?? 0);
+    const val = (name: string): number => name === 'bestiario' ? game.state.bestiary.length : name === 'selos_atlas' ? [1, 2, 3, 4, 5, 6, 7, 8].filter((i) => game.state.flags[`selo_${i}`]).length : name.startsWith('item:') ? (game.state.items[name.slice(5)] ?? 0) : name.startsWith('tec:') ? (game.state.techniques.includes(name.slice(4)) ? 1 : 0) : (game.state.flags[name] ?? 0);
     if (m) {
       const a = val(m[1]), b = Number(m[3]);
       v = m[2] === '>=' ? a >= b : m[2] === '<=' ? a <= b : m[2] === '==' ? a === b : m[2] === '>' ? a > b : a < b;

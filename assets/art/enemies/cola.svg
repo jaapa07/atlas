@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 180" data-atlas="border:6;grain:1;scale:2">
+<!-- Cola Branca: bolha de cola escolar com tampinha laranja na cabeça; gruda, escorre e respinga em quem chega perto. -->
+<g id="p:body" stroke="#2a2230" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M20 170 C10 120 40 70 110 70 C180 70 210 120 200 170 C180 160 170 176 150 168 C130 178 110 164 90 172 C70 180 50 162 20 170 Z" fill="#f4f8fb"/>
+  <path d="M50 120 C60 100 80 92 100 90" fill="none" stroke="#ffffff" stroke-width="9"/>
+  <rect x="92" y="40" width="36" height="34" rx="6" fill="#e8742c"/><path d="M100 40 L110 14 L120 40 Z" fill="#e8742c"/>
+  <path d="M60 170 C58 178 64 182 70 178 M150 168 C150 176 158 178 162 174" fill="none" stroke-width="3"/>
+</g><!--/p:body-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round"><ellipse cx="90" cy="120" rx="5" ry="7" fill="#2a2230" stroke="none"/><ellipse cx="130" cy="120" rx="5" ry="7" fill="#2a2230" stroke="none"/><path d="M98 142 C104 148 116 148 122 142" fill="none" stroke-width="2.6"/></g><!--/p:face_neutral-->
+<g id="p:face_hurt" data-border="0" stroke="#2a2230" stroke-linecap="round" stroke-width="3"><path d="M84 114 L96 126 M96 114 L84 126 M124 114 L136 126 M136 114 L124 126"/><ellipse cx="110" cy="146" rx="6" ry="5" fill="#5b2a3a"/></g><!--/p:face_hurt-->
+</svg>

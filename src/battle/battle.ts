@@ -17,7 +17,7 @@ import { hud } from '../ui/hud';
 import * as cmd from './commands';
 import * as rules from './rules';
 import type { BattleReq, BattleResult } from '../world/world';
-import { partner, setPartnerHp, hasBadge, techCost } from '../core/party';
+import { partner, setPartnerHp, hasBadge, techCost, tomoPower } from '../core/party';
 import { game as G2 } from '../core/state';
 import { PARTNERS } from '../data/partners';
 import type { PartnerMove } from '../data/partners';
@@ -134,12 +134,14 @@ export class Battle {
     // pop-up scenery for the stage
     this.popups = [];
     const pop = (o: THREE.Object3D): void => { o.visible = false; this.popups.push(o); this.root.add(o); };
-    const POPUP: Record<string, string> = { porao: 'porao', bosque: 'bosque', raiz: 'bosque', deserto: 'deserto', piramide: 'deserto', cidade: 'cidade', torre: 'cidade', teatro: 'teatro', coxias: 'teatro', espelhos: 'espelhos', salao: 'espelhos', arquipelago: 'arquipelago', gruta: 'arquipelago', ferrovia: 'ferrovia', vagao: 'ferrovia' };
+    const POPUP: Record<string, string> = { porao: 'porao', bosque: 'bosque', raiz: 'bosque', deserto: 'deserto', piramide: 'deserto', cidade: 'cidade', torre: 'cidade', teatro: 'teatro', coxias: 'teatro', espelhos: 'espelhos', salao: 'espelhos', arquivo: 'arquivo', estantes: 'arquivo', arquipelago: 'arquipelago', gruta: 'arquipelago', ferrovia: 'ferrovia', vagao: 'ferrovia' };
     const back = paperSprite(`batalha/popup_${POPUP[req.stage] ?? 'vila'}`, 'main');
     back.scale.setScalar(0.95);
     back.position.set(0, 0.05, -2.5);
     pop(back);
     const sides: Record<string, (readonly [string, number, number, number])[]> = {
+      arquivo: [['scenery/arquivo/estante', -5.8, -1.8, 0.6], ['scenery/arquivo/pilha_livros', 5.6, -1.6, 0.7], ['scenery/arquivo/mesa_costura', 4.4, -0.8, 0.5]],
+      estantes: [['scenery/arquivo/pilha_livros', -5.6, -1.4, 0.8], ['scenery/arquivo/estante', 5.6, -1.8, 0.55], ['scenery/arquivo/pilha_livros', 4.4, -2.0, 0.6]],
       espelhos: [['scenery/espelhos/pinheiro_gelo', -5.8, -1.8, 0.6], ['scenery/espelhos/casa_iglu', 5.6, -1.8, 0.5], ['scenery/espelhos/prisma_pedestal', 4.4, -0.8, 0.6]],
       salao: [['scenery/espelhos/prisma_pedestal', -5.6, -1.4, 0.7], ['scenery/espelhos/parede_gelo', 5.6, -1.8, 0.45], ['scenery/espelhos/pinheiro_gelo', 4.4, -2.0, 0.5]],
       ferrovia: [['scenery/ferrovia/relogio_estacao', -5.8, -1.8, 0.6], ['scenery/ferrovia/cristal', 5.6, -1.6, 0.8], ['scenery/ferrovia/mala', 4.4, -0.8, 0.6]],
@@ -223,6 +225,7 @@ export class Battle {
     const f: Foe = { def, p, hp: def.hp, maxHp: def.hp, home, y, grounded: 0, flipped: 0, armor: 0, armorDown: 0, tag, alive: true, slot, charged: false, measured: false, open: 0, cracked: false, blind: 0, defDown: 0, clocks: 0, high: false };
     if (def.id === 'cofre') { f.armor = 3; p.showProp('armor', true); }
     if (def.id === 'ieti') { f.armor = 2; p.showProp('armor', true); }
+    if (def.id === 'encadernador') { f.armor = 3; p.showProp('armor', true); }
     if (def.id === 'regente_reflexo') p.root.traverse((o) => { o.castShadow = false; });
     if (def.id === 'locomotiva') { const clues = ['pista_bilhete', 'pista_mala', 'pista_luva', 'pista_mapa'].filter((k) => flag(k)).length; f.phases = Math.max(1, 3 - Math.floor(clues / 2) - (clues >= 4 ? 0 : 0)); if (clues >= 4) f.phases = 1; }
     this.foes.push(f);
@@ -233,7 +236,7 @@ export class Battle {
   private refreshTag(f: Foe): void {
     const known = game.state.bestiary.includes(f.def.id) || this.examined.has(f.def.id);
     const pips = known ? `<span class="hp">${f.hp}/${f.maxHp}</span><span class="hpbar"><i style="width:${(f.hp / f.maxHp) * 100}%"></i></span>` : '<span class="hp">?</span>';
-    const st = [f.flipped ? 'Virado' : '', f.grounded && f.def.flying ? 'No chão' : '', f.armor ? `Armadura ${f.armor}` : '', f.def.id === 'guardiao_casca' ? (f.open ? 'Casca aberta!' : 'Casca 3') : '', f.charged ? 'Aceso' : '', f.measured ? 'Medindo' : '', f.cracked ? 'Vidro trincado' : '', f.blind ? 'Cego' : '', f.defDown ? `Defesa −${f.defDown}` : '', f.def.clocks ? (f.open ? 'Sem defesa!' : `Relógios ${f.clocks}/3`) : '', f.def.beat ? (f.high ? 'Plataforma alta' : 'Plataforma baixa') : '', f.face === 'riso' ? 'Riso: espinhos' : f.face === 'pranto' ? 'Pranto: lágrimas' : '', f.def.id === 'leviata' ? (this.tide === 'boss' ? 'Submerso: sem defesa' : 'Fora d\'água') : '', f.def.id === 'mata_borrao' ? 'Bebe tinta' : '', f.def.id === 'cofre' ? (f.armor ? `Trancado ${3 - f.armor}/3` : 'Porta aberta!') : '', f.phases ? `Vagões ${f.phases}` : '', f.def.id === 'ieti' ? (f.armor ? 'Casaco de neve 2' : 'Sem casaco!') : '', f.def.id === 'espelho_falante' ? 'Devolve a Pena' : ''].filter(Boolean).join(' · ');
+    const st = [f.flipped ? 'Virado' : '', f.grounded && f.def.flying ? 'No chão' : '', f.armor ? `Armadura ${f.armor}` : '', f.def.id === 'guardiao_casca' ? (f.open ? 'Casca aberta!' : 'Casca 3') : '', f.charged ? 'Aceso' : '', f.measured ? 'Medindo' : '', f.cracked ? 'Vidro trincado' : '', f.blind ? 'Cego' : '', f.defDown ? `Defesa −${f.defDown}` : '', f.def.clocks ? (f.open ? 'Sem defesa!' : `Relógios ${f.clocks}/3`) : '', f.def.beat ? (f.high ? 'Plataforma alta' : 'Plataforma baixa') : '', f.face === 'riso' ? 'Riso: espinhos' : f.face === 'pranto' ? 'Pranto: lágrimas' : '', f.def.id === 'leviata' ? (this.tide === 'boss' ? 'Submerso: sem defesa' : 'Fora d\'água') : '', f.def.id === 'mata_borrao' ? 'Bebe tinta' : '', f.def.id === 'cofre' ? (f.armor ? `Trancado ${3 - f.armor}/3` : 'Porta aberta!') : '', f.phases ? `Vagões ${f.phases}` : '', f.def.id === 'ieti' ? (f.armor ? 'Casaco de neve 2' : 'Sem casaco!') : '', f.def.id === 'espelho_falante' ? 'Devolve a Pena' : '', f.def.id === 'encadernador' ? ['', f.armor ? `Capa ${f.armor}` : 'Sem capa', 'Costura', 'Página em branco'][this.binderPhase] : ''].filter(Boolean).join(' · ');
     f.tag.innerHTML = `<span class="nm">${f.def.name}</span>${pips}${st ? `<span class="st">${st}</span>` : ''}`;
   }
 
@@ -246,11 +249,44 @@ export class Battle {
   private air(f: Foe): boolean { return (!!f.def.flying && !f.grounded) || (!!f.def.beat && f.high); }
   private prevAct = '';
   private firstBlow = false;
+  private meterFilled = false;
   private lastFoeAtk: { name: string; dmg: number } | null = null;
   private atkKind = '';
   private curAct = '';
   private masked = 0;
   private tide: 'tomo' | 'boss' | null = null;
+  private sewn: 'tecnicas' | 'itens' | null = null;
+  private blank = false;
+  private binderPhase = 1;
+
+  /** O Encadernador: capa (leather armor) → costura (sews an action each round) → página em branco (erases techniques; the audience roars). */
+  private async binderTurn(): Promise<void> {
+    const f = this.foes.find((x) => x.alive && x.def.id === 'encadernador');
+    if (!f) { this.sewn = null; this.blank = false; return; }
+    const ph = f.hp > f.maxHp * 2 / 3 ? 1 : f.hp > f.maxHp / 3 ? 2 : 3;
+    if (ph !== this.binderPhase) {
+      this.binderPhase = ph;
+      sfx('chefe_titulo'); this.view.shake(0.3, 0.5);
+      if (ph === 2) {
+        f.armor = 0; f.p.showProp('armor', false); sfx('armadura_quebra');
+        this.vfx.spawn('recortes', f.p.root.position.clone().setY(2), { scale: 2 });
+        await this.banner_('Segunda fase: *Costura*! Ele costura uma ação por rodada.', 1.1);
+      } else {
+        this.blank = true; this.sewn = null; f.p.setExpression('angry'); f.face = 'angry';
+        this.vfx.spawn('brilho', new THREE.Vector3(0, 3, 0), { scale: 5 });
+        await this.banner_('Fase final: *Página em Branco*! As técnicas sumiram… mas a plateia está com você.', 1.3);
+      }
+    }
+    if (ph === 2) {
+      this.sewn = this.sewn === 'tecnicas' ? 'itens' : 'tecnicas';
+      sfx('grampeia');
+      this.number(f, this.sewn === 'tecnicas' ? 'Costurou as Técnicas!' : 'Costurou a bolsa de Itens!', 'info');
+    }
+    if (ph === 3) { this.addMeter(22); this.cheer(); }
+    this.refreshTag(f);
+    await wait(0.3);
+  }
+
   private tidePlane: THREE.Object3D | null = null;
   private bubble = 0;
 
@@ -391,6 +427,7 @@ export class Battle {
       await this.maskSwap();
       await this.tideTurn();
       await this.mirrorShuffle();
+      await this.binderTurn();
       const act = await this.playerTurn();
       if (this.fled) { result = 'flee'; break; }
       if (!this.foes.some((f) => f.alive)) { result = 'win'; break; }
@@ -472,7 +509,8 @@ export class Battle {
 
   private addMeter(v: number): void {
     const before = this.meter;
-    this.meter = clamp(this.meter + v * (hasBadge('margem_larga') ? 1.5 : 1), 0, 100);
+    this.meter = clamp(this.meter + v * (hasBadge('margem_larga') ? 1.5 : 1), this.meterFilled && hasBadge('ex_libris') ? 20 : 0, 100);
+    if (this.meter >= 100) this.meterFilled = true;
     this.showDoodles(1 + Math.floor(this.meter / 14));
     if (before < 100 && this.meter >= 100) { sfx('margem_cheia'); this.banner_('Margem cheia! A plateia quer uma *Técnica de Atlas*!'); }
     if (v >= 10) this.cheer();
@@ -512,15 +550,15 @@ export class Battle {
 
   private async chooseAction(): Promise<Action | null> {
     const st = game.state.stats;
-    const techs = game.state.techniques.filter((t) => TECHNIQUES[t]);
+    const techs = this.blank || this.sewn === 'tecnicas' ? [] : game.state.techniques.filter((t) => TECHNIQUES[t]);
     const atlas = Object.values(ATLAS_TECHNIQUES).filter((t) => flag(t.flag));
-    const items = Object.entries(game.state.items).filter(([id, n]) => ITEMS[id] && n > 0);
+    const items = this.sewn === 'itens' ? [] : Object.entries(game.state.items).filter(([id, n]) => ITEMS[id] && n > 0);
     const ground = this.foes.filter((f) => f.alive && !this.air(f));
     const cards: { key: string; label: string; ic: string; desc: string; off: boolean }[] = [
       { key: 'carimbo', label: 'Carimbo', ic: 'carimbo', desc: this.tide === 'tomo' ? 'A maré de nanquim cobre o seu lado: *não dá para pular* até ela baixar.' : BASIC.carimbo.desc, off: ground.length === 0 || this.tide === 'tomo' },
       { key: 'pena', label: 'Pena', ic: 'pena', desc: BASIC.pena.desc, off: false },
-      { key: 'tecnicas', label: 'Técnicas', ic: 'tecnica', desc: `Golpes de tinta. Você tem *${st.tinta} Tinta*.`, off: techs.length === 0 && atlas.length === 0 },
-      { key: 'itens', label: 'Itens', ic: 'itens', desc: 'Use algo da bolsa de mapas.', off: items.length === 0 },
+      { key: 'tecnicas', label: 'Técnicas', ic: 'tecnica', desc: this.blank ? 'A página em branco *apagou* suas técnicas. Só a *Técnica de Atlas* resiste.' : this.sewn === 'tecnicas' ? 'Costurada! As técnicas voltam na próxima rodada.' : `Golpes de tinta. Você tem *${st.tinta} Tinta*.`, off: techs.length === 0 && atlas.length === 0 },
+      { key: 'itens', label: 'Itens', ic: 'itens', desc: this.sewn === 'itens' ? 'Costurada! A bolsa abre na próxima rodada.' : 'Use algo da bolsa de mapas.', off: items.length === 0 },
       { key: 'tatica', label: 'Tática', ic: 'tatica', desc: 'Defender, examinar com a Rosinha ou fugir.', off: false },
     ];
     const pick = await this.radial(cards);
@@ -657,7 +695,7 @@ export class Battle {
         this.techBonus = 0;
         break;
       }
-      case 'atlas': { this.meter = 0; const tb = this.techBonus; if (hasBadge('prisma_bolso')) this.techBonus += 1; if (a.id === 'aurora') await this.doAurora(); else if (a.id === 'clarao') await this.doClarao(); else if (a.id === 'ampulheta') await this.doAmpulheta(); else if (a.id === 'ventania') await this.doVentania(); else if (a.id === 'cortina') await this.doCortina(); else if (a.id === 'mare') await this.doMare(); else if (a.id === 'expresso') await this.doExpresso(); else await this.doChuva(); this.techBonus = tb; break; }
+      case 'atlas': { this.meter = this.meterFilled && hasBadge('ex_libris') ? 20 : 0; this.showDoodles(1 + Math.floor(this.meter / 14)); const tb = this.techBonus; if (hasBadge('prisma_bolso')) this.techBonus += 1; if (a.id === 'atlas_final') await this.doAtlasFinal(); else if (a.id === 'aurora') await this.doAurora(); else if (a.id === 'clarao') await this.doClarao(); else if (a.id === 'ampulheta') await this.doAmpulheta(); else if (a.id === 'ventania') await this.doVentania(); else if (a.id === 'cortina') await this.doCortina(); else if (a.id === 'mare') await this.doMare(); else if (a.id === 'expresso') await this.doExpresso(); else await this.doChuva(); this.techBonus = tb; break; }
       case 'item': await this.useItem(a.id, a.target); break;
       case 'relogio': {
         const f = this.foes.find((x) => x.alive && x.def.clocks)!;
@@ -713,7 +751,7 @@ export class Battle {
       await this.hop(t.root, TOMO_HOME.clone().setY(0.05), 0.5, 1.4);
       return;
     }
-    const stomp = 1 + (hasBadge('pe_de_areia') ? 1 : 0) + (hasBadge('sal_grosso') && f.flipped ? 1 : 0);
+    const stomp = 1 + tomoPower().carimbo + (hasBadge('pe_de_areia') ? 1 : 0) + (hasBadge('sal_grosso') && f.flipped ? 1 : 0);
     if (f.def.id === 'ieti' && f.armor > 0 && r1.grade === 'exato') { f.armor = 0; f.p.showProp('armor', false); sfx('armadura_quebra'); this.vfx.spawn('recortes', f.p.root.position.clone().setY(1.6), { scale: 1.4 }); this.number(f, 'O casaco de neve rachou!', 'info'); this.cheer(); this.refreshTag(f); }
     await this.damage(f, stomp, r1.grade, { flip: true });
     if (hasBadge('trilho_duplo') && r1.grade !== 'falha') { const nb = this.foes.find((x) => x !== f && x.alive && !this.air(x) && Math.abs(x.slot - f.slot) === 1); if (nb) { this.vfx.spawn('poeira', nb.p.root.position.clone().setY(0.3)); await this.damage(nb, 1, 'ok', { noMeter: true }); } }
@@ -750,7 +788,7 @@ export class Battle {
     const mid = t.root.position.clone().lerp(f.p.root.position, 0.55).add(new THREE.Vector3(0, 1, 0.4));
     this.vfx.spawn('traco', mid, { scale: 1.1 });
     await wait(0.18);
-    await this.damage(f, rules.penaDamage(r.grade) + (hasBadge('ponta_fina') ? 1 : 0), r.grade, { knock: r.grade !== 'falha' });
+    await this.damage(f, rules.penaDamage(r.grade) + (hasBadge('ponta_fina') ? 1 : 0) + tomoPower().pena, r.grade, { knock: r.grade !== 'falha' });
     t.showProp('prop_pena', false);
     t.play('ready');
     if (this.req.tutorial && f.grounded && f.alive) await this.tip('derrubou', 'Derrubou! Agora ela está no chão: o *Carimbo* alcança. Na próxima, carimba!', true);
@@ -831,6 +869,28 @@ export class Battle {
       if (f.def.beat && f.high) { f.high = false; void tw.to(f.p.root.position, { y: 0.05 }, 0.4, 'outBounce'); }
       await this.damage(f, dmg, r.grade, { noDef: true, noMeter: true, knock: true });
     }
+    this.tomo.play('ready');
+  }
+
+  /** Atlas das Dobras: every partner folds into the page — seven stamps, one per friend. */
+  private async doAtlasFinal(): Promise<void> {
+    await this.banner_('Técnica de Atlas: *Atlas das Dobras*!', 1.1);
+    this.cheer(); this.cheer();
+    this.tomo.play('draw');
+    const r = await cmd.sequencia(this.above(this.tomo.root, 2.6), 7);
+    const hits = Math.max(1, Math.min(7, r.hits ?? 1));
+    const rigs = ['ferrolho', 'fennec', 'andorinha', 'veu', 'pinca', 'turfa', 'prisma'];
+    for (let i = 0; i < hits; i++) {
+      const target = this.foes.filter((x) => x.alive).sort((a, b) => Number(b.def.boss ?? false) - Number(a.def.boss ?? false))[0];
+      if (!target) break;
+      const sp = paperSprite(`characters/${rigs[i]}`, 'body');
+      sp.scale.setScalar(0.5); this.root.add(sp);
+      sfx('investida');
+      await tw.run(0.28, (k) => sp.position.set(-6 + k * (target.p.root.position.x + 6), 2.4 - k * 1.2, target.p.root.position.z + 0.3));
+      sp.removeFromParent();
+      await this.damage(target, 3, r.grade, { noDef: true, noMeter: true });
+    }
+    if (hits === 7) { sfx('margem_cheia'); for (const f of this.foes.filter((x) => x.alive)) await this.damage(f, 4, 'exato', { noDef: true, noMeter: true }); }
     this.tomo.play('ready');
   }
 
@@ -1173,6 +1233,15 @@ export class Battle {
       return [by('clava'), by('leque'), by('po'), by('clava')][(this.turn + this.roots) % 4];
     }
     if (f.def.id === 'guilhotina3') { if (f.measured) return by('corte'); return this.turn % 2 === 1 ? by('medir') : by('leque'); }
+    if (f.def.id === 'encadernador') {
+      const minions = this.foes.filter((x) => x.alive && !x.def.boss).length;
+      if (this.binderPhase === 1) return [by('clava'), by('leque'), by('pisao')][this.turn % 3];
+      if (this.binderPhase === 2) { if (this.buddyAlive() && !this.masked && this.turn % 3 === 0) return by('mascarar'); return [by('leque'), by('po'), by('corte')][this.turn % 3]; }
+      if (minions === 0 && this.roots < 2 && this.turn % 3 === 1) return by('raizes');
+      return [by('roubar'), by('clava'), by('po')][this.turn % 3];
+    }
+    if (f.def.id === 'tesourao') { if (f.measured) return by('corte'); return this.turn % 2 === 1 ? by('medir') : by('leque'); }
+    if (f.def.id === 'carimbo_mor') return f.flipped ? by('bote') : [by('pisao'), by('roubar'), by('clava')][this.turn % 3];
     if (f.def.id === 'ieti') {
       if (!f.armor && this.turn % 3 === 0) return by('inflar');
       return [by('clava'), by('po')][this.turn % 2];
@@ -1476,7 +1545,8 @@ export class Battle {
         const g = await this.defend(0.45, 'buddy');
         await mv;
         if (g === 'exato') { sfx('defesa_perfeita'); this.numberAt(this.buddy.root, 'Escapou da máscara!', 'info'); }
-        else { this.masked = 3; this.setBuddyMasked(true); this.numberAt(this.buddy.root, 'Identidade roubada!', 'ink'); sfx('erro'); }
+        else if (hasBadge('linha_dourada')) { this.numberAt(this.buddy.root, 'A linha dourada segurou!', 'info'); sfx('defesa'); }
+        else { this.masked = 3; this.setBuddyMasked(true); this.numberAt(this.buddy.root, f.def.id === 'encadernador' ? 'Costurado!' : 'Identidade roubada!', 'ink'); sfx('erro'); }
         await tw.run(0.45, (k) => p.root.position.lerpVectors(bt, home, k), 'outQuad');
         p.play('idle');
         break;
@@ -1548,6 +1618,8 @@ export class Battle {
       if (hasBadge('eco_amigo')) { if (this.vic === 'tomo') { const s3 = G2.state.stats; if (s3.vigor < s3.vigorMax) { s3.vigor++; hud.refresh(); this.numberAt(this.tomo.root, '+1', 'heal'); } } else { const pt = partner(); if (pt && pt.hp > 0) { setPartnerHp(pt.hp + 1); this.refreshBuddy(); } } }
       if (hasBadge('relogio_parado')) { const s2 = G2.state.stats; if (s2.tinta < s2.tintaMax) { s2.tinta++; hud.refresh(); this.numberAt(this.tomo.root, '+1 Tinta', 'ink'); } }
       if (f.def.id === 'traca_rainha' && f.armor > 0) await this.armorBreak(f);
+      if (f.def.id === 'encadernador' && f.armor > 0) { f.armor--; sfx('armadura_quebra'); this.number(f, f.armor ? `A capa rasgou! (${f.armor})` : 'Capa arrancada!', 'info'); if (!f.armor) f.p.showProp('armor', false); this.refreshTag(f); }
+      if (f.def.id === 'carimbo_mor' && !f.flipped) { f.flipped = 2; void f.p.once('flip').then(() => f.alive && f.p.play('flipped')); this.number(f, 'Virou de cabo pra baixo!', 'info'); this.refreshTag(f); }
       if (f.def.id === 'cofre' && f.armor > 0) {
         f.armor--; sfx('ferrolho_trava'); this.number(f, f.armor ? `Clique! Combinação ${3 - f.armor}/3` : 'A porta abriu!', 'info');
         if (!f.armor) { f.p.showProp('armor', false); sfx('armadura_quebra'); this.cheer(); this.addMeter(10); }
@@ -1991,6 +2063,7 @@ export class Battle {
 
   private async victory(): Promise<void> {
     audio.play('vitoria', 0.2);
+    if (hasBadge('marcador_seda')) { const s0 = G2.state.stats; s0.vigor = Math.min(s0.vigorMax, s0.vigor + 3); s0.tinta = Math.min(s0.tintaMax, s0.tinta + 3); hud.refresh(); }
     this.tomo.play('victory');
     this.ros.play('spin', { restart: true, onEnd: () => this.ros.play('idle') });
     this.cheer();

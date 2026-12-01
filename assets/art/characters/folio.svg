@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" data-atlas="border:6;grain:1;scale:2">
+<!-- Fólio, o arquivista: uma coruja-livro feita de lombada de couro marrom e páginas amareladas como penas; vende o que ainda não foi reencadernado. -->
+<g id="p:body" stroke="#2a2230" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M84 262 L80 292 M116 262 L120 292" stroke="#c9a043" stroke-width="5"/><path d="M70 292 H92 M108 292 H130" stroke-width="4"/>
+  <path d="M50 190 C50 150 74 128 100 128 C126 128 150 150 150 190 C150 236 128 266 100 266 C72 266 50 236 50 190 Z" fill="#7a4a2c"/>
+  <path d="M68 160 C80 150 120 150 132 160 L136 250 C122 262 78 262 64 250 Z" fill="#f2e2c0"/>
+  <path d="M72 176 H128 M70 196 H130 M70 216 H130 M72 236 H128" stroke="#c9a878" stroke-width="3"/>
+  <path d="M100 160 V256" stroke="#a8875a" stroke-width="3"/>
+  <path d="M50 180 C30 200 30 230 44 246 L60 238 C54 222 56 204 62 192 Z M150 180 C170 200 170 230 156 246 L140 238 C146 222 144 204 138 192 Z" fill="#f2e2c0"/>
+  <path d="M38 210 H58 M38 222 H56 M162 210 H142 M162 222 H144" stroke="#c9a878" stroke-width="3"/>
+</g><!--/p:body-->
+<g id="p:head" stroke="#2a2230" stroke-width="3" stroke-linejoin="round">
+  <path d="M60 70 L52 34 L82 56 Z M140 70 L148 34 L118 56 Z" fill="#7a4a2c"/>
+  <path d="M100 50 C134 50 150 74 150 100 C150 128 128 146 100 146 C72 146 50 128 50 100 C50 74 66 50 100 50 Z" fill="#7a4a2c"/>
+  <circle cx="80" cy="100" r="20" fill="#f2e2c0"/><circle cx="120" cy="100" r="20" fill="#f2e2c0"/>
+  <path d="M94 116 L100 130 L106 116 Z" fill="#e0bf62"/>
+  <path d="M60 64 C80 56 120 56 140 64" fill="none" stroke="#e0bf62" stroke-width="5"/>
+</g><!--/p:head-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round"><circle cx="80" cy="100" r="8" fill="#2a2230" stroke="none"/><circle cx="120" cy="100" r="8" fill="#2a2230" stroke="none"/><circle cx="83" cy="97" r="2.6" fill="#fff" stroke="none"/><circle cx="123" cy="97" r="2.6" fill="#fff" stroke="none"/></g><!--/p:face_neutral-->
+<g id="p:face_happy" data-border="0" stroke="#2a2230" stroke-linecap="round"><path d="M70 102 C74 92 86 92 90 102 M110 102 C114 92 126 92 130 102" fill="none" stroke-width="3.4"/></g><!--/p:face_happy-->
+<g id="p:mouth_talk" data-border="0" stroke="#2a2230" stroke-width="2.2"><path d="M94 118 L100 136 L106 118 Z" fill="#c9a043"/></g><!--/p:mouth_talk-->
+</svg>

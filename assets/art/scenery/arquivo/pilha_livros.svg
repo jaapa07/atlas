@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 300" data-atlas="border:6;grain:1;scale:0.9">
+<!-- Pilha de livros desencadernados: volumes sem capa amarrados com linha dourada, páginas soltas escorregando. -->
+<g stroke="#2a2230" stroke-width="5" stroke-linejoin="round">
+  <rect x="40" y="230" width="240" height="56" fill="#f2e2c0"/><path d="M50 246 H270 M50 262 H270" stroke="#c9a878" stroke-width="3"/>
+  <rect x="60" y="176" width="200" height="56" fill="#e8d6b0" transform="rotate(-4 160 204)"/>
+  <rect x="50" y="124" width="220" height="56" fill="#f2e2c0" transform="rotate(3 160 152)"/>
+  <rect x="80" y="74" width="170" height="52" fill="#e8d6b0" transform="rotate(-6 165 100)"/>
+  <path d="M160 70 V290" stroke="#e0bf62" stroke-width="5"/><path d="M140 70 C150 50 170 50 180 70" fill="none" stroke="#e0bf62" stroke-width="5"/>
+  <path d="M250 260 L300 240 L304 290 L256 292 Z" fill="#f8f4ea"/><path d="M262 256 L292 248" stroke="#c9a878" stroke-width="3"/>
+</g>
+</svg>

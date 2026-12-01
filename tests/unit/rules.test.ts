@@ -42,3 +42,14 @@ describe('regras de combate', () => {
     expect(s.selos).toBe(6);
   });
 });
+
+describe('Selos afiam as ferramentas do Tomo', () => {
+  it('Pena +1 com 3 e 6 selos; Carimbo +1 com 4 e 8', async () => {
+    const { tomoPower } = await import('../../src/core/party');
+    expect(tomoPower(0)).toEqual({ pena: 0, carimbo: 0 });
+    expect(tomoPower(3)).toEqual({ pena: 1, carimbo: 0 });
+    expect(tomoPower(4)).toEqual({ pena: 1, carimbo: 1 });
+    expect(tomoPower(6)).toEqual({ pena: 2, carimbo: 1 });
+    expect(tomoPower(8)).toEqual({ pena: 2, carimbo: 2 });
+  });
+});

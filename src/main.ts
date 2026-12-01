@@ -279,6 +279,15 @@ class Game {
       audio.play('fim_prologo');
       await card('Fim do Capítulo 7', 'A Montanha dos Espelhos tem sombras de novo. Selos do Atlas: *7/8*. Último capítulo: *Arquivo do Mundo* — o Atlas da Praça vai abrir o caminho.');
       await saveSlots();
+    } else if (n === 8) {
+      game.state.chapter = 9;
+      game.state.flags.jogo_completo = 1;
+      audio.play('creditos');
+      await card('Fim — Atlas das Dobras', 'O Atlas do Mundo está inteiro, costurado com linha dourada e cheio de rabiscos. Obrigado por jogar!');
+      await this.credits();
+      await card('Depois do fim', 'O mundo continua aberto: missões, emblemas, o Bestiário… e a *Torre das 50 Páginas*, no fim do píer do Cais.');
+      audio.play(ROOMS[game.state.room]?.music ?? 'vila');
+      await saveSlots();
     }
   }
 

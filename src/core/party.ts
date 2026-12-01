@@ -16,6 +16,7 @@ export function toggleBadge(id: string): boolean {
   if (eq.includes(id)) {
     game.state.equipped = eq.filter((b) => b !== id);
     if (id === 'coracao_extra') { st.vigorMax -= 5; st.vigor = Math.min(st.vigor, st.vigorMax); }
+    if (id === 'lombada') { st.vigorMax -= 10; st.vigor = Math.min(st.vigor, st.vigorMax); }
     if (id === 'tinteiro_extra') { st.tintaMax -= 3; st.tinta = Math.min(st.tinta, st.tintaMax); }
     if (id === 'ampulheta_cheia') { st.vigorMax -= 3; st.tintaMax -= 3; st.vigor = Math.min(st.vigor, st.vigorMax); st.tinta = Math.min(st.tinta, st.tintaMax); }
     return true;
@@ -23,6 +24,7 @@ export function toggleBadge(id: string): boolean {
   if (selosUsed() + (BADGES[id]?.cost ?? 99) > st.selos) return false;
   eq.push(id);
   if (id === 'coracao_extra') { st.vigorMax += 5; st.vigor += 5; }
+  if (id === 'lombada') { st.vigorMax += 10; st.vigor += 10; }
   if (id === 'tinteiro_extra') { st.tintaMax += 3; st.tinta += 3; }
   if (id === 'ampulheta_cheia') { st.vigorMax += 3; st.tintaMax += 3; st.vigor += 3; st.tinta += 3; }
   return true;
@@ -66,3 +68,9 @@ export function healParty(): void {
 
 /** Technique cost after badges. */
 export const techCost = (c: number): number => (hasBadge('lupa_cobre') ? Math.max(1, c - 1) : c);
+
+/** Atlas Seals sharpen Tomo's tools: Pena +1 at 3 and 6 seals, Carimbo +1 per stomp at 4 and 8. */
+export function sealCount(): number { let n = 0; for (let i = 1; i <= 8; i++) if (game.state.flags[`selo_${i}`]) n++; return n; }
+export function tomoPower(seals = sealCount()): { pena: number; carimbo: number } {
+  return { pena: (seals >= 3 ? 1 : 0) + (seals >= 6 ? 1 : 0), carimbo: (seals >= 4 ? 1 : 0) + (seals >= 8 ? 1 : 0) };
+}

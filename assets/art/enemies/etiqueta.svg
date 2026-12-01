@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200" data-atlas="border:6;grain:1;scale:2">
+<!-- Etiqueta de Catálogo: ficha de biblioteca amarelada com furinho e cordão, voa e dispara cartõezinhos de catálogo. -->
+<g id="p:wing_back" stroke="#2a2230" stroke-width="3" stroke-linejoin="round"><path d="M140 60 L190 30 L180 76 Z" fill="#f2e2c0"/></g><!--/p:wing_back-->
+<g id="p:body" stroke="#2a2230" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M40 50 H170 L190 100 L170 150 H40 Z" fill="#f2e2c0"/>
+  <circle cx="168" cy="100" r="8" fill="#ffffff"/><path d="M176 100 C196 96 206 110 214 104" fill="none" stroke="#c23b2e" stroke-width="3"/>
+  <path d="M56 70 H140 M56 130 H140" stroke="#c9a878" stroke-width="3"/><path d="M56 70 V130" stroke="#c23b2e" stroke-width="3"/>
+</g><!--/p:body-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round"><ellipse cx="88" cy="98" rx="5" ry="7" fill="#2a2230" stroke="none"/><ellipse cx="120" cy="98" rx="5" ry="7" fill="#2a2230" stroke="none"/><path d="M96 116 L104 112 L112 116" fill="none" stroke-width="2.6"/></g><!--/p:face_neutral-->
+<g id="p:face_hurt" data-border="0" stroke="#2a2230" stroke-linecap="round" stroke-width="3"><path d="M82 92 L94 104 M94 92 L82 104 M114 92 L126 104 M126 92 L114 104"/></g><!--/p:face_hurt-->
+<g id="p:wing_front" stroke="#2a2230" stroke-width="3" stroke-linejoin="round"><path d="M70 150 L30 190 L84 170 Z" fill="#f2e2c0"/></g><!--/p:wing_front-->
+</svg>

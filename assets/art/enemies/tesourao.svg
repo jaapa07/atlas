@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 400" data-atlas="border:6;grain:1;scale:2">
+<!-- Tesourão de Refile: guilhotina-tesoura gigante do Arquivo, lâminas de aço como braços e cabos de couro vermelho como pernas; corta margens inteiras. -->
+<g id="p:arm_l" stroke="#2a2230" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><path d="M140 180 L20 80 L40 60 L160 160 Z" fill="#c7ccd4"/><path d="M40 70 L150 166" stroke="#ffffff" stroke-width="5"/></g><!--/p:arm_l-->
+<g id="p:body" stroke="#2a2230" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M140 220 C100 260 90 330 110 390 L140 390 C130 340 140 280 160 240 Z M180 220 C220 260 230 330 210 390 L180 390 C190 340 180 280 160 240 Z" fill="#c23b2e"/>
+  <path d="M110 390 H140 M180 390 H210" stroke-width="8"/>
+  <circle cx="160" cy="200" r="34" fill="#aab2bc"/><circle cx="160" cy="200" r="12" fill="#5a6470"/>
+</g><!--/p:body-->
+<g id="p:head" stroke="#2a2230" stroke-width="3.4" stroke-linejoin="round">
+  <path d="M120 150 C120 110 200 110 200 150 L190 176 H130 Z" fill="#c7ccd4"/>
+</g><!--/p:head-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round"><path d="M138 140 L154 146 M182 140 L166 146" stroke-width="4"/><circle cx="146" cy="152" r="4" fill="#2a2230" stroke="none"/><circle cx="174" cy="152" r="4" fill="#2a2230" stroke="none"/></g><!--/p:face_neutral-->
+<g id="p:face_angry" data-border="0" stroke="#2a2230" stroke-linecap="round"><path d="M134 134 L156 146 M186 134 L164 146" stroke-width="5"/><circle cx="148" cy="154" r="4" fill="#c23b2e" stroke="none"/><circle cx="172" cy="154" r="4" fill="#c23b2e" stroke="none"/><path d="M146 168 H174" stroke-width="3"/></g><!--/p:face_angry-->
+<g id="p:face_hurt" data-border="0" stroke="#2a2230" stroke-linecap="round" stroke-width="4"><path d="M138 142 L152 156 M152 142 L138 156 M168 142 L182 156 M182 142 L168 156"/></g><!--/p:face_hurt-->
+<g id="p:arm_r" stroke="#2a2230" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><path d="M180 180 L300 80 L280 60 L160 160 Z" fill="#c7ccd4"/><path d="M280 70 L170 166" stroke="#ffffff" stroke-width="5"/></g><!--/p:arm_r-->
+</svg>

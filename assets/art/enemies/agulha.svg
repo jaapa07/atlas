@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200" data-atlas="border:6;grain:1;scale:2">
+<!-- Agulha de Costura: agulha prateada voadora com linha dourada como rabo; mergulha e costura quem estiver embaixo. -->
+<g id="p:wing_back" stroke="#2a2230" stroke-width="3" stroke-linejoin="round"><path d="M150 90 C170 60 200 60 214 40 C206 80 180 96 160 100 Z" fill="none" stroke="#e0bf62" stroke-width="4"/></g><!--/p:wing_back-->
+<g id="p:body" stroke="#2a2230" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M10 120 L150 90 C164 88 170 104 158 110 Z" fill="#c7ccd4"/>
+  <ellipse cx="148" cy="99" rx="8" ry="4" fill="#2a2230" transform="rotate(-12 148 99)"/>
+  <path d="M30 116 L130 96" stroke="#ffffff" stroke-width="3"/>
+</g><!--/p:body-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round"><path d="M100 98 L110 104 M118 96 L126 102" stroke-width="3"/><circle cx="104" cy="106" r="3" fill="#2a2230" stroke="none"/><circle cx="122" cy="103" r="3" fill="#2a2230" stroke="none"/></g><!--/p:face_neutral-->
+<g id="p:face_hurt" data-border="0" stroke="#2a2230" stroke-linecap="round" stroke-width="3"><path d="M98 100 L108 110 M108 100 L98 110 M116 98 L126 108 M126 98 L116 108"/></g><!--/p:face_hurt-->
+<g id="p:wing_front" stroke="#2a2230" stroke-width="3" stroke-linejoin="round"><path d="M156 106 C176 130 190 150 200 180" fill="none" stroke="#e0bf62" stroke-width="4"/></g><!--/p:wing_front-->
+</svg>

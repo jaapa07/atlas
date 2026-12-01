@@ -25,6 +25,8 @@ export const ITEMS: Record<string, ItemDef> = {
   apito_lata: { id: 'apito_lata', name: 'Apito de Lata', desc: 'Um silvo agudo: todos os inimigos erram o próximo ataque e quem voa cai.', icon: 'apito', kind: 'cegar', target: 'todos', price: 20, field: false },
   chocolate: { id: 'chocolate', name: 'Chocolate Quente', desc: 'Recupera 12 de Vigor do Tomo e do parceiro. Com chantili de papel crepom.', icon: 'cha', kind: 'cura', heal: 12, target: 'self', price: 26, field: true, partner: 'also' },
   bola_neve: { id: 'bola_neve', name: 'Bola de Neve', desc: 'Alterne ← → para arremessar: até 4 de dano em todos os inimigos.', icon: 'bolinha', kind: 'ataque', dmg: 4, target: 'todos', price: 20, field: false },
+  cha_odila: { id: 'cha_odila', name: 'Chá da Mestra Odila', desc: 'Recupera todo o Vigor e toda a Tinta. Receita secreta de cartógrafa.', icon: 'cha', kind: 'misto', heal: 99, tinta: 99, target: 'self', price: 60, field: true },
+  marcapagina: { id: 'marcapagina', name: 'Marca-Página Afiado', desc: 'Mire: 8 de dano que ignora Defesa em um inimigo.', icon: 'pagina', kind: 'ataque', dmg: 8, target: 'enemy', price: 40, field: false },
   bolinha: { id: 'bolinha', name: 'Bolinha de Papel', desc: 'Arremesse com mira: 3 de dano em um inimigo, voando ou não.', icon: 'bolinha', kind: 'ataque', dmg: 3, target: 'enemy', price: 5, field: false },
 };
 
@@ -63,5 +65,8 @@ export const KEY_ITEMS: Record<string, { name: string; desc: string; icon: strin
   lente_prisma: { name: 'Lente de Prisma', desc: 'Uma lente triangular que espalha arco-íris. A Dona Quartzo a procura há anos.', icon: 'selos' },
   pagina_espelhos: { name: 'Página dos Espelhos', desc: 'A folha do Atlas com o mapa da Montanha dos Espelhos. O desenho aparece ao contrário até você virar a folha.', icon: 'pagina' },
   selo_espelhos: { name: 'Selo dos Espelhos', desc: 'O sétimo Selo do Atlas. Mostra o seu reflexo… com um segundo de atraso.', icon: 'selos' },
+  chave_arquivo: { name: 'Chave do Arquivo', desc: 'Uma chave de lombada dourada. Abre a cela onde a Mestra Odila está presa.', icon: 'selos' },
+  pagina_arquivo: { name: 'Página do Arquivo', desc: 'A última folha do Atlas: o mapa do próprio Atlas. Tem um Tomo desenhado num canto.', icon: 'pagina' },
+  selo_arquivo: { name: 'Selo do Arquivo', desc: 'O oitavo Selo. Com ele, o Atlas das Dobras está inteiro de novo.', icon: 'selos' },
   pagina_vila: { name: 'Página da Vila', desc: 'A folha arrancada do Atlas com o mapa da Vila do Compasso.', icon: 'pagina' },
 };

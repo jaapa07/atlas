@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 360" data-atlas="border:6;grain:1;scale:0.9">
+<!-- Mesa de costura do Encadernador: bancada de madeira escura com tear de livros, carretéis de linha dourada e uma agulha gigante espetada. -->
+<g stroke="#2a2230" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="30" y="180" width="460" height="40" fill="#4a2e22"/><path d="M60 220 V350 M460 220 V350" stroke="#4a2e22" stroke-width="22"/><path d="M60 220 V350 M460 220 V350" stroke-width="3"/>
+  <path d="M120 180 V60 M300 180 V60 M120 70 H300" stroke="#7a4a2c" stroke-width="14"/><path d="M120 180 V60 M300 180 V60 M120 70 H300" stroke-width="3"/>
+  <path d="M150 70 V160 M180 70 V160 M210 70 V160 M240 70 V160 M270 70 V160" stroke="#e0bf62" stroke-width="3"/>
+  <rect x="140" y="150" width="140" height="30" fill="#f2e2c0"/>
+  <g><rect x="340" y="140" width="36" height="40" fill="#c69a5c"/><path d="M340 152 H376 M340 168 H376" stroke="#e0bf62" stroke-width="6"/><rect x="390" y="146" width="30" height="34" fill="#c69a5c"/><path d="M390 156 H420 M390 170 H420" stroke="#7a2f22" stroke-width="6"/></g>
+  <path d="M440 180 L500 20" stroke="#c7ccd4" stroke-width="10"/><path d="M440 180 L500 20" stroke-width="3"/><ellipse cx="494" cy="36" rx="5" ry="10" fill="none" stroke-width="3" transform="rotate(20 494 36)"/>
+</g>
+</svg>
