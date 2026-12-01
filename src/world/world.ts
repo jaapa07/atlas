@@ -1048,7 +1048,7 @@ export class World {
     }
     for (const t of this.trees) {
       const dz = Math.max(0, pz - t.p.z - 0.9); // trees stand at the back edge: reach them from the floor in front
-      if (pz > t.p.z) consider(Math.hypot(t.p.x - px, dz), 1.5, 'tree', 'Sacudir', () => this.shakeTree(t));
+      if (pz > t.p.z) consider(Math.hypot(t.p.x - px, dz), 1.9, 'tree', 'Bater na árvore', () => this.shakeTree(t));
     }
     return best;
   }
@@ -1059,10 +1059,10 @@ export class World {
     this.player.face(t.p.x - this.pos.x);
     this.player.play('stamp_hit', { restart: true, onEnd: () => this.player.play('idle') });
     await wait(0.18);
-    sfx('folha'); sfx('caixote', { vol: 0.4 });
+    sfx('folha'); sfx('baque', { vol: 0.5 }); this.view.shake(0.08);
     const s = t.p.s ?? 1;
     const top = new THREE.Vector3(t.p.x, 2.2 * s, t.p.z + 0.3);
-    void tw.run(0.8, (k) => { t.node.rotation.z = Math.sin(k * Math.PI * 6) * 0.07 * (1 - k); });
+    void tw.run(0.9, (k) => { t.node.rotation.z = Math.sin(k * Math.PI * 7) * 0.13 * (1 - k); t.node.scale.y = Math.abs(t.node.scale.x) * (1 - Math.sin(k * Math.PI * 7) * 0.04 * (1 - k)); });
     for (let i = 0; i < 5; i++) this.vfx.spawn('folha', top.clone().add(new THREE.Vector3((Math.random() - 0.5) * 1.6 * s, Math.random() * 0.8, 0)));
     await wait(0.45);
     const st = game.state;
@@ -1122,6 +1122,9 @@ export class World {
     sfx('carimbo');
     const front = new THREE.Vector3(this.pos.x + this.player.facing * 0.55, this.pos.y + 0.05, this.pos.z + 0.1);
     this.vfx.spawn('poeira', front, { scale: 0.8 });
+    // a stamp next to a tree hits it too
+    const tree = this.trees.find((t) => this.pos.z > t.p.z && Math.hypot(t.p.x - front.x, Math.max(0, front.z - t.p.z - 0.9)) < 2.3);
+    if (tree) { void this.guard(this.shakeTree(tree)); return; }
     // plates
     for (const o of this.objs) {
       const d = o.def;

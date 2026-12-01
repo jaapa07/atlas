@@ -16,7 +16,7 @@ describe('integridade do conteúdo do prólogo', () => {
     }
   });
   it('a Vila tem 4 telas (mais as 3 do castelo opcional) e o Porão 3, todas ligadas', () => {
-    expect(Object.values(ROOMS).filter((r) => r.region === 'vila' && !r.id.startsWith('castelo_'))).toHaveLength(4);
+    expect(Object.values(ROOMS).filter((r) => r.region === 'vila' && !r.id.startsWith('castelo_') && !r.id.startsWith('casa_'))).toHaveLength(4);
     expect(Object.values(ROOMS).filter((r) => r.id.startsWith('castelo_'))).toHaveLength(3);
     expect(ROOMS.largo.exits.some((e) => e.to === 'castelo_patio')).toBe(true);
     expect(Object.values(ROOMS).filter((r) => r.region === 'porao')).toHaveLength(3);

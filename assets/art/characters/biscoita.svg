@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" data-atlas="border:6;grain:1;scale:2">
+<!-- Dona Biscoita, mãe do Pipoca: cachorra de papel caramelo-claro com orelhas compridas cor de chocolate, lenço de bolinhas na cabeça, vestido verde-água, avental branco com bolso em coração e uma bandeja de biscoitos. -->
+<g id="p:body" stroke="#2a2230" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M76 250 L74 288 L92 290 L94 250 Z M106 250 L106 290 L124 288 L124 250 Z" fill="#7a5a3c"/>
+  <path d="M70 288 C70 280 94 280 96 288 Z M104 288 C106 280 130 280 130 288 Z" fill="#c23b2e"/>
+  <path d="M64 140 C50 170 44 222 40 256 L160 256 C156 222 150 170 136 140 C124 128 76 128 64 140 Z" fill="#6fb3a6"/>
+  <path d="M74 150 C72 190 70 220 68 250 L132 250 C130 220 128 190 126 150 Z" fill="#fbf6e8"/>
+  <path d="M74 150 C84 160 116 160 126 150" fill="none" stroke-width="3"/>
+  <path d="M100 210 C92 200 82 208 90 218 L100 228 L110 218 C118 208 108 200 100 210 Z" fill="#e88aa0" stroke-width="2.4"/>
+  <ellipse cx="54" cy="200" rx="11" ry="10" fill="#e8c48e"/>
+  <path d="M128 178 C140 170 172 168 186 176 L184 186 C168 182 142 184 130 190 Z" fill="#c9a043"/>
+  <g fill="#c98a4a" stroke-width="2"><circle cx="146" cy="172" r="7"/><circle cx="162" cy="170" r="7"/><circle cx="176" cy="172" r="6"/></g>
+  <g fill="#5a3a24" stroke="none"><circle cx="145" cy="171" r="1.6"/><circle cx="162" cy="169" r="1.6"/><circle cx="177" cy="171" r="1.4"/></g>
+  <ellipse cx="136" cy="186" rx="11" ry="10" fill="#e8c48e"/>
+</g><!--/p:body-->
+<g id="p:head" stroke="#2a2230" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M60 64 C40 70 34 116 44 140 C52 150 64 142 66 126 C68 108 70 84 72 70 Z" fill="#8a5a3b"/>
+  <path d="M140 64 C160 70 166 116 156 140 C148 150 136 142 134 126 C132 108 130 84 128 70 Z" fill="#8a5a3b"/>
+  <path d="M100 48 C134 48 146 72 146 96 C146 124 126 140 100 140 C74 140 54 124 54 96 C54 72 66 48 100 48 Z" fill="#e8c48e"/>
+  <ellipse cx="100" cy="114" rx="24" ry="17" fill="#f4ecd6"/>
+  <ellipse cx="100" cy="104" rx="8" ry="5.5" fill="#2a2230"/>
+  <path d="M58 70 C62 40 138 40 142 70 C126 62 74 62 58 70 Z" fill="#c23b2e"/>
+  <g fill="#f4ecd6" stroke="none"><circle cx="76" cy="56" r="3.5"/><circle cx="96" cy="50" r="3.5"/><circle cx="116" cy="52" r="3.5"/><circle cx="130" cy="60" r="3"/><circle cx="86" cy="64" r="3"/><circle cx="108" cy="62" r="3"/></g>
+  <path d="M140 66 L156 58 L152 76 Z" fill="#c23b2e"/>
+</g><!--/p:head-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round"><ellipse cx="84" cy="90" rx="5" ry="6.5" fill="#2a2230" stroke="none"/><ellipse cx="116" cy="90" rx="5" ry="6.5" fill="#2a2230" stroke="none"/><circle cx="86" cy="88" r="1.8" fill="#fff" stroke="none"/><circle cx="118" cy="88" r="1.8" fill="#fff" stroke="none"/><path d="M92 120 C96 124 104 124 108 120" fill="none" stroke-width="2.6"/><g fill="#f2a0a8" stroke="none" opacity="0.7"><ellipse cx="72" cy="104" rx="7" ry="4"/><ellipse cx="128" cy="104" rx="7" ry="4"/></g></g><!--/p:face_neutral-->
+<g id="p:face_happy" data-border="0" stroke="#2a2230" stroke-linecap="round"><path d="M77 92 C80 84 88 84 91 92 M109 92 C112 84 120 84 123 92" fill="none" stroke-width="3"/><path d="M90 118 C94 130 106 130 110 118 Z" fill="#8a2f2f" stroke-width="2.4"/><g fill="#f2a0a8" stroke="none" opacity="0.8"><ellipse cx="72" cy="104" rx="7" ry="4"/><ellipse cx="128" cy="104" rx="7" ry="4"/></g></g><!--/p:face_happy-->
+<g id="p:mouth_talk" data-border="0" stroke="#2a2230" stroke-width="2.4"><ellipse cx="100" cy="122" rx="6" ry="5" fill="#8a2f2f"/></g><!--/p:mouth_talk-->
+</svg>

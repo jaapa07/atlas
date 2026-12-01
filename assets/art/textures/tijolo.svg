@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" data-atlas="border:0;grain:1;scale:2;tile:1">
+<!-- Tijolos (repetível) da lareira: vermelho-terra com rejunte claro. -->
+<rect width="256" height="256" fill="#e6d6bc"/>
+<g fill="#b4553e" stroke="#7d3426" stroke-width="2">
+  <rect x="3" y="3" width="122" height="58"/><rect x="131" y="3" width="122" height="58"/>
+  <rect x="-61" y="67" width="122" height="58"/><rect x="67" y="67" width="122" height="58"/><rect x="195" y="67" width="122" height="58"/>
+  <rect x="3" y="131" width="122" height="58"/><rect x="131" y="131" width="122" height="58"/>
+  <rect x="-61" y="195" width="122" height="58"/><rect x="67" y="195" width="122" height="58"/><rect x="195" y="195" width="122" height="58"/>
+</g>
+<g fill="#c96a50"><rect x="10" y="10" width="40" height="10"/><rect x="140" y="140" width="40" height="10"/><rect x="76" y="74" width="30" height="8"/></g>
+</svg>

@@ -429,6 +429,182 @@ function towerRoom(): THREE.Group {
 }
 
 
+// ------------------------------------------------------------------ house interiors
+
+/** Shell of a village house: back and side walls (`wall` texture), a wainscot and ceiling beams. Room is 16 wide. */
+function houseShell(wall: string, wainscot: string, tint = '#ffffff'): THREE.Group {
+  const g = new THREE.Group();
+  const Z = -3.3, W = 17;
+  g.add(stoneBox(W, 5.4, 0.4, 0, 2.7, Z - 0.2, wall, 1.6, tint));
+  for (const sx of [-1, 1]) g.add(stoneBox(0.4, 5.4, 9.5, sx * (W / 2 + 0.2), 2.7, 1.4, wall, 1.6, tint));
+  g.add(stoneBox(W, 1.1, 0.12, 0, 0.55, Z + 0.06, wainscot, 1.2));
+  g.add(stoneBox(W, 0.14, 0.16, 0, 1.15, Z + 0.1, 'madeira', 1));
+  const beam = toon('#ffffff', tiled('madeira', 6, 0.3));
+  for (const z of [-2.6, -0.4]) g.add(mesh(new THREE.BoxGeometry(W, 0.3, 0.35), beam, 0, 5.2, z));
+  return g;
+}
+
+/** Square window with wooden frame, sky, sill and two curtains; front face at z=0. */
+function houseWindow(w: number, h: number, sky = '#bfe0f2', curtain = '#c9584a'): THREE.Group {
+  const g = new THREE.Group();
+  const view = new THREE.Mesh(new THREE.PlaneGeometry(w, h), glow(sky)); view.position.set(0, 0, -0.06); g.add(view);
+  const hill = new THREE.Mesh(new THREE.CircleGeometry(w * 0.7, 20, 0, Math.PI), glow('#8cb85e')); hill.position.set(0, -h / 2, -0.05); hill.scale.y = 0.45; g.add(hill);
+  const wood = toon('#ffffff', tiled('madeira', 0.3, 1));
+  g.add(mesh(new THREE.BoxGeometry(w + 0.3, 0.15, 0.2), wood, 0, h / 2 + 0.07, 0));
+  g.add(mesh(new THREE.BoxGeometry(w + 0.5, 0.15, 0.35), wood, 0, -h / 2 - 0.07, 0.08));
+  for (const sx of [-1, 1]) g.add(mesh(new THREE.BoxGeometry(0.15, h, 0.2), wood, sx * (w / 2 + 0.07), 0, 0));
+  g.add(mesh(new THREE.BoxGeometry(0.08, h, 0.08), wood, 0, 0, 0, 0.015));
+  g.add(mesh(new THREE.BoxGeometry(w, 0.08, 0.08), wood, 0, 0, 0, 0.015));
+  const cloth = toon(curtain, undefined, { side: THREE.DoubleSide });
+  for (const sx of [-1, 1]) {
+    const c = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.32, h + 0.3), cloth);
+    c.position.set(sx * (w / 2 + 0.05), 0, 0.14); g.add(inked(c, 0.02));
+  }
+  g.add(mesh(new THREE.CylinderGeometry(0.03, 0.03, w + 0.9, 6), toon('#c9a043'), 0, h / 2 + 0.25, 0.16, 0.01).rotateZ(Math.PI / 2));
+  return g;
+}
+
+function fireplace(lights: boolean): THREE.Group {
+  const g = new THREE.Group();
+  g.add(stoneBox(0.6, 2.2, 0.7, -1.15, 1.1, 0, 'tijolo', 0.9));
+  g.add(stoneBox(0.6, 2.2, 0.7, 1.15, 1.1, 0, 'tijolo', 0.9));
+  g.add(stoneBox(2.9, 0.6, 0.7, 0, 2.5, 0, 'tijolo', 0.9));
+  g.add(mesh(new THREE.BoxGeometry(3.2, 0.16, 0.9), toon('#ffffff', tiled('madeira', 2, 0.3)), 0, 2.88, 0.05));
+  const hole = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 2.2), toon('#2a1a12')); hole.position.set(0, 1.1, -0.3); g.add(hole);
+  g.add(stoneBox(3.0, 0.12, 1.1, 0, 0.06, 0.2, 'tijolo', 0.9));
+  // logs and fire
+  const log = toon('#ffffff', tiled('casca', 1, 0.5));
+  for (const [x, r] of [[-0.25, 0.4], [0.25, -0.4]] as const) { const l = mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.9, 8), log, x, 0.18, -0.05, 0.02); l.rotation.set(0, r, Math.PI / 2); g.add(l); }
+  const fire = [['#ffb24a', 0.28, 0.75, 0], ['#ff7a2a', 0.2, 0.55, -0.25], ['#ffd56a', 0.15, 0.45, 0.25]] as const;
+  for (const [c, r, h, x] of fire) { const f = new THREE.Mesh(new THREE.ConeGeometry(r, h, 8), glow(c)); f.position.set(x, 0.25 + h / 2, 0); f.name = 'flame'; g.add(f); }
+  if (lights) { const l = new THREE.PointLight('#ff9a4a', 9, 9, 1.6); l.position.set(0, 0.9, 0.9); g.add(l); }
+  // on the mantel: a clock and two cups
+  g.add(mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.12, 20), toon('#f4ecd6'), 0, 3.3, 0.05).rotateX(Math.PI / 2));
+  g.add(mesh(new THREE.BoxGeometry(0.03, 0.2, 0.02), toon('#2a2230'), 0, 3.36, 0.13, 0));
+  for (const x of [-1.1, 1.1]) g.add(mesh(new THREE.CylinderGeometry(0.1, 0.08, 0.2, 10), toon('#3f63a8'), x, 3.06, 0.05, 0.015));
+  return g;
+}
+
+function table(w: number, d: number, cloth?: string): THREE.Group {
+  const g = new THREE.Group();
+  const wood = toon('#ffffff', tiled('madeira', 1, 0.4));
+  g.add(mesh(new THREE.BoxGeometry(w, 0.12, d), wood, 0, 0.9, 0));
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) g.add(mesh(new THREE.BoxGeometry(0.1, 0.84, 0.1), wood, sx * (w / 2 - 0.12), 0.42, sz * (d / 2 - 0.12), 0.015));
+  if (cloth) { const c = mesh(new THREE.BoxGeometry(w * 0.7, 0.02, d + 0.1), toon(cloth), 0, 0.97, 0, 0.012); g.add(c); }
+  return g;
+}
+
+function chair(): THREE.Group {
+  const g = new THREE.Group();
+  const wood = toon('#ffffff', tiled('madeira', 0.5, 0.5));
+  g.add(mesh(new THREE.BoxGeometry(0.55, 0.08, 0.55), wood, 0, 0.5, 0));
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) g.add(mesh(new THREE.BoxGeometry(0.07, 0.5, 0.07), wood, sx * 0.22, 0.25, sz * 0.22, 0.012));
+  g.add(mesh(new THREE.BoxGeometry(0.55, 0.6, 0.07), wood, 0, 0.85, -0.24));
+  return g;
+}
+
+/** Shelf on legs with plates or jars. */
+function cupboard(w: number, h: number, items: 'pratos' | 'potes' | 'livros'): THREE.Group {
+  const g = new THREE.Group();
+  const wood = toon('#ffffff', tiled('madeira', 1, 1.5));
+  g.add(mesh(new THREE.BoxGeometry(w, h, 0.5), wood, 0, h / 2, -0.05));
+  const back = new THREE.Mesh(new THREE.PlaneGeometry(w - 0.2, h - 0.3), toon('#6a4226')); back.position.set(0, h / 2, 0.21); g.add(back);
+  const n = Math.round(h / 0.65);
+  for (let i = 1; i < n; i++) g.add(mesh(new THREE.BoxGeometry(w - 0.1, 0.06, 0.45), wood, 0, (h / n) * i, 0.02, 0.012));
+  const cols = ['#3f63a8', '#c23b2e', '#f0c33c', '#6fb3a6', '#f4ecd6'];
+  for (let i = 0; i < n; i++) {
+    const y = (h / n) * i + 0.1;
+    for (let k = 0; k < Math.floor(w / 0.32); k++) {
+      const x = -w / 2 + 0.25 + k * 0.32, c = toon(cols[(i * 3 + k) % cols.length]);
+      if (items === 'pratos') g.add(mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.03, 16), c, x, y + 0.16, 0.12, 0.012).rotateX(Math.PI / 2 - 0.25));
+      else if (items === 'potes') g.add(mesh(new THREE.CylinderGeometry(0.1, 0.11, 0.26, 10), c, x, y + 0.13, 0.12, 0.012));
+      else g.add(mesh(new THREE.BoxGeometry(0.1, 0.36 + ((k * 7) % 3) * 0.05, 0.3), c, x, y + 0.19, 0.08, 0.012));
+    }
+  }
+  return g;
+}
+
+function stove(): THREE.Group {
+  const g = new THREE.Group();
+  const iron = toon('#3a3f47');
+  g.add(mesh(new THREE.BoxGeometry(1.5, 1.0, 0.8), iron, 0, 0.5, 0));
+  g.add(mesh(new THREE.BoxGeometry(0.9, 0.5, 0.05), toon('#22262c'), 0, 0.45, 0.41, 0.012));
+  const glowDoor = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.18), glow('#ff9a4a')); glowDoor.position.set(0, 0.45, 0.44); glowDoor.name = 'flame'; g.add(glowDoor);
+  g.add(mesh(new THREE.CylinderGeometry(0.12, 0.12, 2.4, 10), iron, 0.5, 2.2, -0.2));
+  const pot = mesh(new THREE.CylinderGeometry(0.3, 0.26, 0.38, 14), toon('#c9784a'), -0.3, 1.2, 0.05); g.add(pot);
+  g.add(mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.05, 14), toon('#8a5a3b'), -0.3, 1.41, 0.05, 0.012));
+  for (let i = 0; i < 3; i++) { const p = new THREE.Mesh(new THREE.SphereGeometry(0.12 - i * 0.02, 8, 6), glow('#f4f8fb')); p.position.set(-0.3 + i * 0.08, 1.65 + i * 0.25, 0.05); p.name = 'flame'; g.add(p); }
+  return g;
+}
+
+function hangingLamp(lights: boolean): THREE.Group {
+  const g = new THREE.Group();
+  g.add(mesh(new THREE.CylinderGeometry(0.015, 0.015, 1.2, 4), toon('#2a2230'), 0, 0.6, 0, 0));
+  g.add(mesh(new THREE.ConeGeometry(0.45, 0.4, 16, 1, true), toon('#3f63a8', undefined, { side: THREE.DoubleSide }), 0, 0, 0, 0.02));
+  const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.12, 10, 8), glow('#fff1b8')); bulb.position.y = -0.15; bulb.name = 'flame'; g.add(bulb);
+  if (lights) { const l = new THREE.PointLight('#ffe0a0', 8, 10, 1.5); l.position.y = -0.4; g.add(l); }
+  return g;
+}
+
+/** Dona Biscoita's house (Pipoca's family): wallpaper, fireplace, kitchen corner, dining table. */
+function houseBiscoita(): THREE.Group {
+  const g = houseShell('papel_parede', 'madeira');
+  const f = fireplace(true); f.position.set(0, 0, -2.85); g.add(f);
+  const w1 = houseWindow(1.8, 1.6); w1.position.set(-4.4, 2.7, -3.05); g.add(w1);
+  const w2 = houseWindow(1.4, 1.4, '#bfe0f2', '#6fb3a6'); w2.position.set(6.6, 2.8, -3.05); g.add(w2);
+  const st = stove(); st.position.set(4.3, 0, -2.6); g.add(st);
+  const cb = cupboard(1.6, 2.6, 'pratos'); cb.position.set(6.6, 0, -2.75); g.add(cb);
+  const t = table(2.4, 1.1, '#f4ecd6'); t.position.set(-4.4, 0, -1.95); g.add(t);
+  for (const x of [-5.3, -3.5]) { const c = chair(); c.position.set(x, 0, -2.55); g.add(c); }
+  const bread = mesh(new THREE.SphereGeometry(0.22, 12, 8), toon('#d9a45a'), -4.4, 1.12, -1.95, 0.015); bread.scale.y = 0.6; g.add(bread);
+  const shelf = cupboard(1.4, 3.2, 'livros'); shelf.position.set(-7.3, 0, -2.75); g.add(shelf);
+  const lamp = hangingLamp(true); lamp.position.set(-4.4, 3.9, -1.9); g.add(lamp);
+  return g;
+}
+
+/** Seu Gaspar's cabin by the docks: planks, portholes, a ship's wheel, an aquarium and hats of newspaper. */
+function houseGaspar(): THREE.Group {
+  const g = houseShell('madeira', 'madeira', '#d9b48a');
+  const sea = '#4f86c6';
+  for (const x of [-4.5, 4.5]) {
+    const p = new THREE.Group(); p.position.set(x, 2.8, -3.05);
+    const glass = new THREE.Mesh(new THREE.CircleGeometry(0.7, 28), glow(sea)); p.add(glass);
+    const wave = new THREE.Mesh(new THREE.CircleGeometry(0.7, 28, Math.PI, Math.PI), glow('#2f5f96')); wave.position.z = 0.01; wave.scale.y = 0.5; p.add(wave);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.74, 0.12, 10, 28), toon('#c9a043')); ring.position.z = 0.05; p.add(inked(ring, 0.02));
+    g.add(p);
+  }
+  // ship's wheel on the wall
+  const wheel = new THREE.Group(); wheel.position.set(0, 3.1, -3.0);
+  const wood = toon('#ffffff', tiled('madeira', 1, 0.3));
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(0.75, 0.08, 8, 28), toon('#8a5a34')); wheel.add(inked(rim, 0.02));
+  for (let i = 0; i < 8; i++) { const sp = mesh(new THREE.CylinderGeometry(0.04, 0.04, 2.0, 6), toon('#8a5a34'), 0, 0, 0.02, 0.015); sp.rotation.z = (i / 8) * Math.PI; wheel.add(sp); }
+  wheel.add(mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.12, 12), toon('#c9a043'), 0, 0, 0.05, 0.015).rotateX(Math.PI / 2));
+  g.add(wheel);
+  // aquarium on a cabinet
+  const aq = new THREE.Group(); aq.position.set(-6.4, 0, -2.6);
+  aq.add(mesh(new THREE.BoxGeometry(1.8, 0.9, 0.8), wood, 0, 0.45, 0));
+  const water = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.9, 0.6), new THREE.MeshBasicMaterial({ color: '#7fc0e8', transparent: true, opacity: 0.55 })); water.position.y = 1.36; aq.add(water);
+  aq.add(mesh(new THREE.BoxGeometry(1.64, 0.06, 0.64), toon('#3a3f47'), 0, 1.84, 0, 0.012));
+  for (const [x, y, c] of [[-0.4, 1.3, '#f08a2a'], [0.3, 1.5, '#f0c33c'], [0.1, 1.15, '#d8443a']] as const) {
+    const fish = new THREE.Mesh(new THREE.SphereGeometry(0.1, 8, 6), toon(c)); fish.scale.set(1.6, 0.9, 0.6); fish.position.set(x, y, 0.05); fish.name = 'flame'; aq.add(fish);
+  }
+  g.add(aq);
+  // hats of folded newspaper on a shelf
+  const sh = new THREE.Group(); sh.position.set(-0.2, 1.9, -2.95);
+  sh.add(mesh(new THREE.BoxGeometry(2.6, 0.08, 0.4), wood, 0, 0, 0.1));
+  for (const x of [-0.9, 0, 0.9]) { const hat = mesh(new THREE.ConeGeometry(0.32, 0.4, 4), toon('#efe9da'), x, 0.24, 0.12, 0.015); hat.rotation.y = Math.PI / 4; hat.scale.z = 0.4; sh.add(hat); }
+  g.add(sh);
+  const bed = new THREE.Group(); bed.position.set(5.6, 0, -2.3);
+  bed.add(mesh(new THREE.BoxGeometry(2.6, 0.5, 1.4), wood, 0, 0.25, 0));
+  bed.add(mesh(new THREE.BoxGeometry(2.4, 0.25, 1.3), toon('#3f63a8'), 0, 0.62, 0.02));
+  bed.add(mesh(new THREE.BoxGeometry(0.6, 0.22, 0.9), toon('#f4ecd6'), 0.85, 0.85, 0));
+  bed.add(mesh(new THREE.BoxGeometry(0.12, 1.1, 1.4), wood, 1.3, 0.55, 0));
+  g.add(bed);
+  for (const x of [2.4, -3.0]) { const b = mesh(new THREE.CylinderGeometry(0.36, 0.4, 0.95, 14), toon('#ffffff', tiled('madeira', 2, 1)), x, 0.48, -2.6); g.add(b); }
+  const lamp = hangingLamp(true); lamp.position.set(0, 3.9, -1.6); g.add(lamp);
+  return g;
+}
+
 // ------------------------------------------------------------------ baking (few draw calls on phones)
 
 const canonMats = new Map<string, THREE.Material>();
@@ -449,9 +625,9 @@ function canonical(m: THREE.Material): THREE.Material {
     return c;
   }
   if (m instanceof THREE.MeshBasicMaterial) {
-    const key = `b|${m.color.getHexString()}|${m.side}`;
+    const key = `b|${m.color.getHexString()}|${m.side}|${m.transparent ? m.opacity : 1}`;
     let c = canonMats.get(key);
-    if (!c) { c = new THREE.MeshBasicMaterial({ color: m.color, side: m.side }); canonMats.set(key, c); }
+    if (!c) { c = new THREE.MeshBasicMaterial({ color: m.color, side: m.side, transparent: m.transparent, opacity: m.opacity }); canonMats.set(key, c); }
     return c;
   }
   return m;
@@ -511,6 +687,7 @@ const BUILDERS: Record<string, () => THREE.Group> = {
   arvore: () => tree('arvore'), arvore_b: () => tree('arvore_b'), pinheiro: pine,
   castelo_fachada: () => castleFront(), castelo_colina: castleHill, arco_castelo: castleArch, trono: throne,
   salao_castelo: hall, torre_castelo: towerRoom,
+  casa_biscoita: houseBiscoita, casa_gaspar: houseGaspar,
 };
 
 const baked = new Map<string, THREE.Group>();

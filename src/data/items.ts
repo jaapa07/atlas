@@ -10,6 +10,7 @@ export interface ItemDef {
 export const ITEMS: Record<string, ItemDef> = {
   cha: { id: 'cha', name: 'Chá de Cidreira', desc: 'Recupera 5 de Vigor. Morno, como chá de bibliotecária deve ser.', icon: 'cha', kind: 'cura', heal: 5, target: 'self', price: 6, field: true },
   tinteiro: { id: 'tinteiro', name: 'Tinteiro de Bolso', desc: 'Recupera 5 de Tinta. Não sacuda.', icon: 'tinteiro', kind: 'tinta', tinta: 5, target: 'self', price: 8, field: true },
+  biscoito: { id: 'biscoito', name: 'Biscoito de Mel', desc: 'Recupera 4 de Vigor do Tomo e do parceiro. Assado pela Dona Biscoita, com formato de bússola.', icon: 'bolo', kind: 'cura', heal: 4, target: 'self', price: 9, field: true, partner: 'also' },
   borracha: { id: 'borracha', name: 'Borracha Macia', desc: 'Recupera 3 de Vigor apagando os amassados.', icon: 'borracha', kind: 'cura', heal: 3, target: 'self', price: 4, field: true },
   bolo_fuba: { id: 'bolo_fuba', name: 'Bolo de Fubá', desc: 'Recupera 8 de Vigor. Receita da Dona Brochura, com erva-doce.', icon: 'bolo', kind: 'cura', heal: 8, target: 'self', price: 12, field: true },
   tinta_dupla: { id: 'tinta_dupla', name: 'Tinteiro Duplo', desc: 'Recupera 10 de Tinta. Duas tampas, zero paciência.', icon: 'tinteiro', kind: 'tinta', tinta: 10, target: 'self', price: 15, field: true },

@@ -259,6 +259,20 @@ Medido **só** no ambiente desta sessão: Chromium headless com **renderização
   - Crônicas IV a VIII uma a uma: mesmo código, só muda o texto;
   - desempenho em celular real.
 
+## Pedido extra 4 — entrar nas casas e bater nas árvores (situação)
+- **Casas com interior 3D** (`rooms_casas.ts`, `dialogue/casas.ts`, modelos `casa_biscoita` e `casa_gaspar`):
+  - porta na casa azul da Praça → **Casa da Dona Biscoita**, moradora nova, mãe do Pipoca: lareira acesa com luz, fogão com panela, louceiro, mesa, estante e janelas com cortina; ela dá 3 *Biscoitos de Mel* (item novo: cura o Tomo e o parceiro) e mais 3 depois do cap. 4;
+  - porta na casa estreita da Rua → **Cabana do Seu Gaspar**: tábuas, escotilhas, timão, aquário com peixes, chapéus de jornal, beliche, baú e caixote.
+- **Bater nas árvores**:
+  - o comando virou "Bater na árvore", com alcance maior;
+  - o Carimbo (X) também bate se a árvore estiver perto;
+  - a árvore treme forte, com tremor de câmera e som.
+- **Verificado no navegador**:
+  - Praça → Casa da Biscoita (conversa e 3 biscoitos);
+  - árvore da Rua com o X: Folhas 9 → 11;
+  - Rua → Cabana do Gaspar;
+  - sem erros.
+
 ## Pendências e próximos passos
 1. **Jogar de ponta a ponta** os capítulos 2, 3 e 5 a 8 e a Torre no navegador (roteiros prontos para o Deserto e a Cidade; faltam os dos capítulos 5 a 8 e da Torre). As lutas foram jogadas com precisão *Assistida* porque a renderização por software (5–9 fps) não permite acertar as janelas de tempo; com comandos reais só a batalha tutorial foi vencida pelo robô.
 2. **60 fps em notebook comum**: não validado; esta sessão só tem renderização por software (SwiftShader).

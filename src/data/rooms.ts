@@ -9,6 +9,7 @@ import { ROOMS_FERROVIA } from './rooms_ferrovia';
 import { ROOMS_ESPELHOS } from './rooms_espelhos';
 import { ROOMS_ARQUIVO } from './rooms_arquivo';
 import { ROOMS_CASTELO } from './rooms_castelo';
+import { ROOMS_CASAS } from './rooms_casas';
 
 export interface Rect { x0: number; x1: number; z0: number; z1: number }
 
@@ -154,6 +155,7 @@ export const ROOMS: Record<string, RoomDef> = {
       { kind: 'leaf', id: 'praca_f1', x: -1.8, z: 3.9, n: 1 },
       { kind: 'leaf', id: 'praca_f2', x: 5.8, z: -0.5, n: 1 },
       { kind: 'door', id: 'papelaria_porta', x: -5.3, z: -1.2, w: 1.2, script: 'papelaria_porta' },
+      { kind: 'door', id: 'casa_biscoita_porta', x: 7.8, z: -1.2, w: 1.2, to: 'casa_biscoita', spawn: [0, 3.4] },
       { kind: 'inspect', id: 'quadro_pedidos', x: -2.2, z: 3.0, r: 1.3, script: 'quadro', cond: 'prologo_fim' },
     ],
     exits: [
@@ -189,6 +191,7 @@ export const ROOMS: Record<string, RoomDef> = {
     enemies: [{ id: 'rua_traca', party: ['traca'], x: 10.6, z: 1.5, patrol: [[10.6, 1.5], [10.6, 3.6]], cond: 'ponte_rua && !tutorial_batalha' }],
     objects: [
       { kind: 'door', id: 'oficina_porta', x: -4.5, z: -1.3, w: 1.4, script: 'oficina' },
+      { kind: 'door', id: 'casa_gaspar_porta', x: 0.6, z: -1.3, w: 1.0, to: 'casa_gaspar', spawn: [0, 3.4] },
       { kind: 'tear', id: 'rasgo_rua', x: 6.85, z: 1.75, w: 2.4, d: 5.4, rot: Math.PI / 2, cost: 1, fix: 'ponte', done: 'ponte_rua' },
       { kind: 'ink', id: 'rua_nanquim', x: -0.6, z: 3.8, n: 1 },
       { kind: 'leaf', id: 'rua_f1', x: -8.6, z: 4, n: 2 },
@@ -352,4 +355,4 @@ export const ROOMS: Record<string, RoomDef> = {
   },
 };
 
-Object.assign(ROOMS, ROOMS_BOSQUE, ROOMS_DESERTO, ROOMS_CIDADE, ROOMS_TEATRO, ROOMS_ARQUIPELAGO, ROOMS_FERROVIA, ROOMS_ESPELHOS, ROOMS_ARQUIVO, ROOMS_CASTELO);
+Object.assign(ROOMS, ROOMS_BOSQUE, ROOMS_DESERTO, ROOMS_CIDADE, ROOMS_TEATRO, ROOMS_ARQUIPELAGO, ROOMS_FERROVIA, ROOMS_ESPELHOS, ROOMS_ARQUIVO, ROOMS_CASTELO, ROOMS_CASAS);

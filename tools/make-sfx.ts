@@ -190,6 +190,7 @@ const VOICES: Record<string, { f: number; wave: 'sine' | 'tri' | 'sq'; scrib: nu
   tecla: { f: N(72), wave: 'tri', scrib: 0.3 },
   pipoca: { f: N(84), wave: 'sine', scrib: 0.2 },
   capivara: { f: N(52), wave: 'tri', scrib: 0.25, vib: 3 },
+  biscoita: { f: N(76), wave: 'sine', scrib: 0.3, vib: 5 },
   brochura: { f: N(64), wave: 'sine', scrib: 0.35, vib: 6 },
   rainha: { f: N(58), wave: 'sq', scrib: 0.2, vib: 14 },
   ferrolho: { f: N(52), wave: 'tri', scrib: 0.45 },
