@@ -4,11 +4,16 @@
 
 ## Milestone atual
 
-**M1 — Fundação + Prólogo**: implementado; verificado no navegador até a batalha tutorial (porão: verificação parcial).
-**M2 — Capítulo 1 (Bosque das Lanternas)**: implementado; verificado no navegador da Trilha até a Raiz Oca (detalhes abaixo). Minichefe e chefe ainda em verificação.
-**M3 — Capítulo 2 (Deserto dos Relógios)**, **M4 — Capítulo 3 (Cidade Suspensa)**: implementados; verificação jogável pendente.
-**M5 — Capítulo 4 (Teatro dos Ecos)**, **M6 — Capítulo 5 (Arquipélago de Tinta)**, **M7 — Capítulo 6 (Ferrovia de Cristal)**: implementados (conteúdo, sistemas, arte, música); `build`, validador e testes unitários passam; **verificação jogável no navegador ainda não executada**.
-Próximo: **M8 — Capítulo 7 (Montanha dos Espelhos)**, depois M9 (Arquivo do Mundo) e M10.
+Todo o conteúdo do documento está **implementado** (M1 a M10): prólogo, 8 capítulos, 7 parceiros, pós-jogo.
+A **verificação jogável no navegador** cobre o prólogo até a batalha tutorial e o Capítulo 1 inteiro (até a cena final e o monumento); os capítulos 2 a 8 foram verificados por build, validador, testes unitários e uma visita automática sala a sala (ver abaixo), **não** jogados de ponta a ponta.
+
+| Milestone | Conteúdo | Verificação |
+|---|---|---|
+| M1 Prólogo | ✅ | navegador: título → intro → Oficina → Pena → batalha tutorial; derrota/retorno |
+| M2 Bosque | ✅ | navegador: trilha, aldeia, loja, bloco/placa, ferrolho, escada, Guilhotina e Guardião (precisão *Assistida*), cena final e página no monumento |
+| M3 Deserto, M4 Cidade | ✅ | roteiros escritos, não executados |
+| M5 Teatro, M6 Arquipélago, M7 Ferrovia, M8 Montanha, M9 Arquivo | ✅ | build + validador + visita sala a sala |
+| M10 Torre, galerias, Ateliê, acessibilidade | ✅ | build + validador (torre, receitas, galeria de som) |
 
 ## M1 — requisitos e situação
 
@@ -133,28 +138,59 @@ Medido **só** no ambiente desta sessão: Chromium headless com **renderização
 | Música | ✅ Noturno das Sete e Quinze (metais com swing), Cabine Seis, Expresso sem Paradas |
 | Verificação jogável | ⏳ pendente |
 
+## M8 — Montanha dos Espelhos (situação)
+
+| Requisito | Situação |
+|---|---|
+| Região completa | ✅ 8 salas: Sopé Gelado, Aldeia dos Reflexos, Trilha das Paredes de Gelo, ramos Lago Espelhado e Caverna de Cristal, Salão de Espelhos (galeria, trono), Pico do Regente |
+| Parceiro Prisma Camaleão | ✅ verbo *Inverter*: o prisma gira a sala um quarto de volta e troca as cercas de gelo (2 usos na Trilha, 3 na Galeria, 1 na Caverna) |
+| Inimigos / minichefes / chefe | ✅ 5 espécies; Iéti de Papel (casaco só racha com Carimbo perfeito e se refaz), Espelho Falante (devolve a Pena); **Regente Prismático** troca de lugar com reflexos sem sombra (as cópias não projetam sombra no livro) |
+| Progressão e música | ✅ 3 missões, 4 emblemas, 2 consumíveis, loja da Dona Quartzo, *Aurora de Prisma*; 3 faixas (celesta e vidro) |
+
+## M9 — Arquivo do Mundo (situação)
+
+| Requisito | Situação |
+|---|---|
+| Região completa | ✅ 8 salas: Portal, Saguão (Fólio), Estantes Vivas I–III, Sala de Costura, Cela das Margens, Trono |
+| Combinação de verbos | ✅ Ferrolho + Fennec (Estantes I), Pinça + Véu (II), Pipa + Turfa (III), Prisma (Sala de Costura); troca de parceiro pela aba *Equipe* |
+| Chefe final | ✅ O Encadernador em 3 fases: Capa (armadura rasgada por defesas perfeitas), Costura (costura Técnicas ou Itens a cada rodada e o parceiro), Página em Branco (técnicas apagadas, plateia enche a Margem); Técnica de Atlas final *Atlas das Dobras* (um carimbo por parceiro) |
+| Final | ✅ Mestra Odila resgatada, página do Arquivo no monumento, créditos, pós-jogo |
+| Equilíbrio | ✅ Selos afiam Pena e Carimbo (sem isso os golpes básicos não feriam Defesa 2 nos capítulos finais) |
+
+## M10 — Conteúdo opcional e polimento (situação)
+
+| Requisito | Situação |
+|---|---|
+| Torre das 50 Páginas | ✅ 50 lutas escritas à mão, descanso a cada 5, chefe e prêmio a cada 10, progresso salvo a cada 10; pelo barco do Cais após o final |
+| Galerias | ✅ Arte (personagens e criaturas montados a partir das peças rasterizadas), Som (37 faixas), Bestiário (68 fichas: espécies, minichefes e chefes), Créditos; desbloqueios persistem entre cadernos |
+| Ateliê de Encadernação | ✅ 15 receitas na Oficina (itens e emblemas) |
+| Acessibilidade | ✅ remapeamento, gamepad e toque, precisão Normal/Ampla/Assistida (também afrouxa os holofotes), tamanho e velocidade do texto, alto contraste, reduzir tremor; sem flashes de tela cheia |
+| Créditos finais | ✅ após o chefe final |
+
 ## Pendências e próximos passos
-1. Verificação jogável no navegador: fim do Bosque (Guilhotina, Guardião, cena final), capítulos 2–6 inteiros, porão completo, salvar/recarregar no meio de um capítulo.
-2. M8 — Montanha dos Espelhos (Prisma Camaleão), M9 — Arquivo do Mundo (reencontro dos parceiros, Encadernador em 3 fases), M10 — Torre das 50 Páginas, galerias, Ateliê (15 receitas), balanceamento, acessibilidade.
-3. Teste e2e versionado no repositório (`tests/e2e/`), hoje os roteiros Playwright vivem fora do repositório.
+1. **Jogar de ponta a ponta** os capítulos 2 a 8 no navegador (roteiros prontos para o Deserto, a Cidade e o Teatro; faltam os dos capítulos 5 a 8 e da Torre).
+2. **60 fps em notebook comum**: não validado; esta sessão só tem renderização por software (SwiftShader).
+3. Balanceamento fino (números de dano e Vigor por capítulo) depende de jogo humano; hoje só há a regra de progressão dos Selos e o antifarm de Marcos.
 
 ## Cobertura das metas finais
 
 | Meta final | Feito | Meta |
 |---|---|---|
-| Regiões (capítulos) | 6 + prólogo | 8 |
-| Parceiros recrutáveis | 6 (Ferrolho, Fennec, Pipa, Véu, Pinça, Turfa) | 7 |
-| Espécies de inimigos | 33 comuns | 40 |
-| Minichefes | 12 | 16 |
-| Chefes principais | 6 + chefe do prólogo | 8 |
-| Emblemas | 32 | 40 |
-| Consumíveis | 16 | 20 |
-| Receitas | 0 | 15 |
-| Missões | 21 | 30 |
-| Técnicas de Atlas | 7 | 6+ |
-| Faixas musicais | 29 | ~35 |
-| Torre das 50 Páginas | — | 1 |
-| Galerias | — | 4 |
+| Regiões (capítulos) | 8 + prólogo | 8 |
+| Parceiros recrutáveis | 7 | 7 |
+| Espécies de inimigos | 43 | 40 |
+| Minichefes | 16 | 16 |
+| Chefes principais | 8 + chefe do prólogo | 8 |
+| Emblemas | 40 | 40 |
+| Consumíveis | 20 | 20 |
+| Receitas | 15 | 15 |
+| Missões | 30 | 30 |
+| Técnicas de Atlas | 9 | 6+ |
+| Faixas musicais | 37 | ~35 |
+| Torre das 50 Páginas | 1 | 1 |
+| Galerias | 4 | 4 |
+
+(contagens lidas dos dados do jogo por script, não estimadas)
 
 ## Ponto de retomada
 Branch `main` do `jaapa07/atlas`. Para continuar: `npm install && npm run build && npm test`, depois `npx vite preview --port 4173`.

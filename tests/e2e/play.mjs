@@ -39,17 +39,29 @@ try {
       await p.waitForTimeout(300);
     }
   };
+  /** Walks to (x, z) one axis at a time; near the target it pulses the key so low frame rates don't overshoot. */
   const walkTo = async (x, z, maxMs = 60000) => {
     const t0 = Date.now();
+    const keys = ['KeyA', 'KeyD', 'KeyW', 'KeyS'];
+    const release = async () => { for (const k of keys) await p.keyboard.up(k); };
+    const room0 = (await state()).room;
     while (Date.now() - t0 < maxMs) {
       const s = await state();
-      if (s.busy || (await ui())) { for (const k of ['KeyA', 'KeyD', 'KeyW', 'KeyS']) await p.keyboard.up(k); if (process.env.E2E_DEBUG) console.log('walkTo interrompido', JSON.stringify(s), await p.evaluate(() => [...document.querySelectorAll('.balloon, .card-screen, .tutorial, .victory-card, .menu')].map((e) => e.className).join('|'))); return s; }
+      if (s.room !== room0) { await release(); return s; }
+      if (s.busy || (await ui())) { await release(); await advance(30000); const s2 = await state(); if (s2.room !== room0) return s2; continue; }
       const dx = x - s.x, dz = z - s.z;
-      if (Math.abs(dx) < 0.35 && Math.abs(dz) < 0.35) break;
-      for (const [k, on] of [['KeyD', dx > 0.35], ['KeyA', dx < -0.35], ['KeyS', dz > 0.35], ['KeyW', dz < -0.35]]) { if (on) await p.keyboard.down(k); else await p.keyboard.up(k); }
-      await p.waitForTimeout(60);
+      if (Math.abs(dx) <= 0.3 && Math.abs(dz) <= 0.3) break;
+      const far = Math.abs(dx) > 1.2 || Math.abs(dz) > 1.2;
+      // far away: walk diagonally (slides along obstacles); close: one axis at a time in short pulses
+      const press = far
+        ? [Math.abs(dx) > 0.3 ? (dx > 0 ? 'KeyD' : 'KeyA') : null, Math.abs(dz) > 0.3 ? (dz > 0 ? 'KeyS' : 'KeyW') : null].filter(Boolean)
+        : [Math.abs(dz) > 0.3 ? (dz > 0 ? 'KeyS' : 'KeyW') : (dx > 0 ? 'KeyD' : 'KeyA')];
+      await release();
+      for (const k of press) await p.keyboard.down(k);
+      await p.waitForTimeout(far ? 200 : 60);
+      for (const k of press) await p.keyboard.up(k);
     }
-    for (const k of ['KeyA', 'KeyD', 'KeyW', 'KeyS']) await p.keyboard.up(k);
+    await release();
     if (process.env.E2E_DEBUG) console.log('walkTo fim', x, z, JSON.stringify(await state()));
     return state();
   };
