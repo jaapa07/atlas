@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 700" data-atlas="border:7;grain:1;scale:0.8">
+<!-- Pop-up do Deserto: dunas, pirâmide de ampulhetas, palmeiras e sol de cobre parado. -->
+<g stroke="#2a2230" stroke-width="7" stroke-linejoin="round">
+  <circle cx="1600" cy="180" r="120" fill="#f0c33c"/><path d="M1600 180 V90 M1600 180 L1660 214" stroke="#b86b2c" stroke-width="12"/>
+  <path d="M600 700 L1000 160 L1400 700 Z" fill="#d9a85c"/><path d="M760 700 L1000 380 L1240 700 M880 700 L1000 540 L1120 700" fill="none" stroke="#b9853f" stroke-width="8"/>
+  <path d="M0 700 C200 520 420 500 620 700 Z M1300 700 C1500 540 1800 520 2000 640 L2000 700 Z" fill="#e7b96a"/>
+  <path d="M220 700 C230 560 250 460 280 380 L300 384 C276 470 260 560 256 700 Z M1760 700 C1770 560 1790 460 1820 380 L1840 384 C1816 470 1800 560 1796 700 Z" fill="#a8783e"/>
+  <path d="M290 380 C240 340 170 340 120 380 C200 372 240 380 296 392 Z M290 380 C340 340 410 340 450 380 C380 372 340 380 290 392 Z M1830 380 C1780 340 1710 340 1660 380 C1740 372 1780 380 1836 392 Z M1830 380 C1880 340 1950 340 1990 380 C1920 372 1880 380 1830 392 Z" fill="#5f9a6a"/>
+</g>
+</svg>

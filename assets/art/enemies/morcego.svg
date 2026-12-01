@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 170" data-atlas="border:6;grain:1;scale:2">
+<!-- Morcego de Calendário: asas feitas de folhas de calendário arrancadas. Voa; derrubado, perde dias. -->
+<g id="p:wing_back" stroke="#2a2230" stroke-width="3" stroke-linejoin="round"><path d="M130 80 C150 40 200 20 236 30 C226 50 220 70 228 90 C200 84 180 96 170 110 C160 96 144 90 130 92 Z" fill="#f4ecd6"/><path d="M180 44 V60 M200 40 V58 M216 38 V54" stroke="#c23b2e" stroke-width="2"/></g><!--/p:wing_back-->
+<g id="p:body" stroke="#2a2230" stroke-width="3" stroke-linejoin="round"><ellipse cx="120" cy="100" rx="30" ry="36" fill="#5a4a6a"/><path d="M106 136 L102 150 M134 136 L138 150" stroke-width="3"/></g><!--/p:body-->
+<g id="p:wing_front" stroke="#2a2230" stroke-width="3" stroke-linejoin="round"><path d="M110 80 C90 40 40 20 4 30 C14 50 20 70 12 90 C40 84 60 96 70 110 C80 96 96 90 110 92 Z" fill="#fbf3dc"/><rect x="30" y="40" width="34" height="26" fill="#fbf3dc" stroke-width="2"/><path d="M34 46 H60" stroke="#c23b2e" stroke-width="4"/><path d="M40 58 H54" stroke-width="2"/></g><!--/p:wing_front-->
+<g id="p:head" stroke="#2a2230" stroke-width="3" stroke-linejoin="round"><path d="M100 64 L94 40 L110 56 Z M140 64 L146 40 L130 56 Z" fill="#5a4a6a"/><circle cx="120" cy="76" r="22" fill="#6b5a7d"/></g><!--/p:head-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round"><ellipse cx="112" cy="74" rx="5" ry="6" fill="#ffd23f" stroke-width="2"/><ellipse cx="128" cy="74" rx="5" ry="6" fill="#ffd23f" stroke-width="2"/><path d="M114 88 L117 93 L120 88 L123 93 L126 88" fill="none" stroke="#fbf3dc" stroke-width="2.4"/></g><!--/p:face_neutral-->
+<g id="p:face_hurt" data-border="0" stroke="#ffd23f" stroke-linecap="round" stroke-width="3"><path d="M107 69 L117 79 M117 69 L107 79 M123 69 L133 79 M133 69 L123 79"/></g><!--/p:face_hurt-->
+</svg>

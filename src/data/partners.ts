@@ -35,6 +35,28 @@ export const PARTNERS: Record<string, PartnerDef> = {
       traca: 'Traça Grampeadora. Voa alto. Pena derruba.', borrao: 'Borrão Espinhoso. Nada de pisar nele.', clipe: 'Clipe Saltitante. Carimbo vira ele.',
     },
   },
+  fennec: {
+    id: 'fennec', name: 'Areia Fennec', rig: 'fennec', region: 2,
+    verb: 'Revelar', verbDesc: 'Fennec lê rastros e inscrições escondidas na areia: perto de uma marca, ela revela pontes, portas e baús que ninguém via.',
+    hp: [12, 16, 20],
+    moves: [
+      { id: 'mordida', name: 'Mordida Ligeira', desc: 'Salto e mordida. Aperte no impacto para dar 2 de dano. Alcança quem voa baixo.', cost: 0, command: 'momento', kind: 'ataque', target: 'enemy', minLevel: 1, hitsFlying: true },
+      { id: 'rastros', name: 'Leitura de Rastros', desc: 'Segure e solte na faixa: o inimigo perde 1 de Defesa até o fim da luta.', cost: 2, command: 'segurar', kind: 'tecnica', target: 'enemy', minLevel: 1, hitsFlying: true },
+      { id: 'areia', name: 'Areia nos Olhos', desc: 'Alterne ← → para levantar poeira: todos os inimigos erram o próximo ataque.', cost: 3, command: 'alternar', kind: 'suporte', target: 'todos', minLevel: 1, hitsFlying: true },
+      { id: 'faro', name: 'Faro Aguçado', desc: 'Siga os carimbos: Fennec fareja um tinteiro perdido e devolve até 4 de Tinta.', cost: 0, command: 'sequencia', kind: 'suporte', target: 'tomo', minLevel: 2, hitsFlying: false },
+    ],
+    levelPart: { 2: 'acc_lv2', 3: 'acc_lv3' },
+    examine: {
+      ampulheta: 'Ampulheta Rabugenta. Quando *vira de ponta-cabeça*, recupera areia: vigor. Bate rápido antes.',
+      cacto: 'Cacto de papelão. *Espinho* até na sombra. Nada de carimbo, a não ser que você tenha sola grossa.',
+      escaravelho: 'Escaravelho-Relógio, *Defesa 2*. Carimba pra virar ele, ou deixa eu ler os rastros dele.',
+      cobra_fita: 'Cobra de Fita Métrica. Dá *bote de longe*, mede você antes. Não fica parado.',
+      morcego: 'Morcego de Calendário. Arranca páginas: se acertar, rouba *Tinta*. Derruba com a Pena.',
+      cuco: 'O Cuco Desregulado grita a hora errada. Quando ele *adianta o relógio*, o próximo golpe vale dobrado.',
+      guilhotina2: 'O régua de novo! Agora com *medida dupla*: o Corte Reto dele tira 5.',
+      colosso: 'O Colosso tem *Defesa 4*. Os três relógios do palco: use *Acertar Relógio* na Tática. Com os três certos, ele fica sem defesa.',
+    },
+  },
 };
 
 /** Partner state saved per partner. */

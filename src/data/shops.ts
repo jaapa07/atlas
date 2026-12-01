@@ -14,4 +14,10 @@ export const SHOPS: Record<string, ShopDef> = {
     badges: ['tinteiro_extra', 'coracao_extra', 'primeiro_traco', 'papel_encerado'],
     greet: 'Papelaria reaberta! Lápis, tinta, chá e coragem a preço de custo.', bye: 'Não deixe as traças lerem sua lista de compras.',
   },
+  dromo: {
+    id: 'dromo', name: 'Caravana do Dromo', owner: 'dromo',
+    items: ['cha_mate', 'tinta_dupla', 'bolo_fuba', 'remendo', 'vaga_luz', 'confete'],
+    badges: ['ampulheta_cheia', 'lupa_cobre', 'dobra_dupla', 'casca_grossa'],
+    greet: 'Freguês! Mercadoria que atravessou três desertos e um mau humor.', bye: 'Volte antes que o tempo ande. Ou depois. Tanto faz, aqui ele não anda.',
+  },
 };

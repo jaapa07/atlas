@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4160 1600" data-atlas="border:0;grain:1;scale:0.5">
+<!-- Piso da Pirâmide: blocos de arenito escuro com faixa de mosaico turquesa e cobre. -->
+<defs><pattern id="b" width="320" height="200" patternUnits="userSpaceOnUse"><rect width="320" height="200" fill="#b98a52"/><rect x="160" y="100" width="160" height="100" fill="#ad7f48"/><rect width="160" height="100" fill="#ad7f48"/><path d="M0 0 H320 M0 100 H320 M160 0 V200" stroke="#7a5428" stroke-width="7"/></pattern>
+  <clipPath id="c"><path id="outline" d="M0 0 L4160 0 L4160 1600 L0 1600 Z"/></clipPath></defs>
+<g clip-path="url(#c)">
+  <rect width="4160" height="1600" fill="url(#b)"/>
+  <rect x="0" y="700" width="4160" height="200" fill="#2a9d9a"/>
+  <path d="M0 700 H4160 M0 900 H4160" stroke="#2a2230" stroke-width="14"/>
+  <g fill="#b86b2c" stroke="#2a2230" stroke-width="8"><path d="M200 800 L260 740 L320 800 L260 860 Z"/><path d="M800 800 L860 740 L920 800 L860 860 Z"/><path d="M1400 800 L1460 740 L1520 800 L1460 860 Z"/><path d="M2000 800 L2060 740 L2120 800 L2060 860 Z"/><path d="M2600 800 L2660 740 L2720 800 L2660 860 Z"/><path d="M3200 800 L3260 740 L3320 800 L3260 860 Z"/><path d="M3800 800 L3860 740 L3920 800 L3860 860 Z"/></g>
+</g>
+</svg>

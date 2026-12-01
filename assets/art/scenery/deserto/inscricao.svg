@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" data-atlas="border:0;grain:1;scale:1.25">
+<!-- Inscrição oculta (deita no chão): só uma marca discreta na areia até a Fennec ler; revelada, brilha em turquesa. -->
+<g id="p:hidden" fill="none" stroke="#c3914a" stroke-width="5" stroke-linecap="round" opacity="0.7"><path d="M70 110 C90 90 130 90 150 110 M110 70 V150"/></g><!--/p:hidden-->
+<g id="p:shown" fill="none" stroke-linecap="round"><circle cx="110" cy="110" r="96" fill="#2a9d9a" fill-opacity="0.18" stroke="#2a9d9a" stroke-width="8"/><circle cx="110" cy="110" r="70" stroke="#2a9d9a" stroke-width="5" stroke-dasharray="14 10"/><path d="M110 50 V110 L150 130" stroke="#e7f6f4" stroke-width="10"/><path d="M110 50 V110 L150 130" stroke="#2a9d9a" stroke-width="5"/></g><!--/p:shown-->
+</svg>

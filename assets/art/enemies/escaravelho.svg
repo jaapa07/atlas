@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 180" data-atlas="border:6;grain:1;scale:2">
+<!-- Escaravelho-Relógio: besouro de cobre com mostrador de relógio no casco. Defesa 2; virado, fica exposto. -->
+<defs><radialGradient id="cu" cx="0.4" cy="0.35" r="0.7"><stop offset="0" stop-color="#e59a5a"/><stop offset="1" stop-color="#8a4e1e"/></radialGradient></defs>
+<g id="p:body" stroke="#2a2230" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M60 150 L44 172 M100 156 L98 178 M140 156 L146 178 M176 146 L196 166" stroke-width="3.4"/>
+  <path d="M40 110 C40 60 80 34 126 34 C172 34 206 62 206 108 C206 140 178 158 126 158 C74 158 40 140 40 110 Z" fill="url(#cu)"/>
+  <circle cx="126" cy="96" r="40" fill="#f4ecd6"/>
+  <g stroke-width="2.4"><path d="M126 60 V68 M162 96 H154 M126 132 V124 M90 96 H98"/></g>
+  <path d="M126 96 L126 72 M126 96 L144 104" stroke-width="3.4"/><circle cx="126" cy="96" r="4" fill="#2a2230"/>
+  <path d="M84 48 C96 40 110 36 120 36" fill="none" stroke="#f3c38a" stroke-width="4"/>
+</g><!--/p:body-->
+<g id="p:head" stroke="#2a2230" stroke-width="3.2" stroke-linejoin="round">
+  <path d="M34 94 C20 86 16 70 22 60 M30 104 C14 104 6 92 8 80" fill="none" stroke-width="3"/>
+  <ellipse cx="38" cy="116" rx="26" ry="24" fill="#6b3a16"/>
+</g><!--/p:head-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round"><ellipse cx="30" cy="112" rx="6" ry="7" fill="#ffd23f" stroke-width="2"/><circle cx="29" cy="114" r="2.6" fill="#2a2230" stroke="none"/><ellipse cx="46" cy="112" rx="5" ry="6" fill="#ffd23f" stroke-width="2"/><circle cx="45" cy="114" r="2.4" fill="#2a2230" stroke="none"/><path d="M30 128 H46" stroke="#f3c38a" stroke-width="2.6"/></g><!--/p:face_neutral-->
+<g id="p:face_hurt" data-border="0" stroke="#ffd23f" stroke-linecap="round" stroke-width="2.6"><path d="M24 106 L34 116 M34 106 L24 116 M42 106 L52 116 M52 106 L42 116"/></g><!--/p:face_hurt-->
+</svg>

@@ -28,5 +28,9 @@ export const KEY_ITEMS: Record<string, { name: string; desc: string; icon: strin
   jornal_dourado: { name: 'Jornal Dourado', desc: 'Uma folha de jornal impressa com tinta dourada. Daria um chapéu e tanto.', icon: 'pagina' },
   pagina_bosque: { name: 'Página do Bosque', desc: 'A folha do Atlas com o mapa do Bosque das Lanternas, ainda com um grampo.', icon: 'pagina' },
   selo_bosque: { name: 'Selo do Bosque', desc: 'O primeiro dos oito Selos do Atlas. Morno como uma lanterna.', icon: 'selos' },
+  engrenagem: { name: 'Engrenagem de Cobre', desc: 'Uma engrenagem pequena e brilhante. Exatamente do tamanho que falta num relógio de bolso.', icon: 'selos' },
+  carta_odila: { name: 'Carta da Mestra Odila', desc: 'Uma carta selada com o carimbo de compasso da sua mestra.', icon: 'envelope' },
+  pagina_deserto: { name: 'Página do Deserto', desc: 'A folha do Atlas com o mapa do Deserto dos Relógios, ainda quente de sol.', icon: 'pagina' },
+  selo_deserto: { name: 'Selo do Deserto', desc: 'O segundo Selo do Atlas. Faz tique-taque quando você encosta o ouvido.', icon: 'selos' },
   pagina_vila: { name: 'Página da Vila', desc: 'A folha arrancada do Atlas com o mapa da Vila do Compasso.', icon: 'pagina' },
 };

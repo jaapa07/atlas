@@ -1,5 +1,5 @@
 /** Enemy species: stats, readable weaknesses, attacks and Rosinha's examine card. */
-export type AttackKind = 'mergulho' | 'bote' | 'respingo' | 'leque' | 'invocar' | 'cetro' | 'acender' | 'dois_tempos' | 'clarao' | 'rolar' | 'medir' | 'corte' | 'po' | 'pisao' | 'clava' | 'folhas' | 'raizes';
+export type AttackKind = 'mergulho' | 'bote' | 'respingo' | 'leque' | 'invocar' | 'cetro' | 'acender' | 'dois_tempos' | 'clarao' | 'rolar' | 'medir' | 'corte' | 'po' | 'pisao' | 'clava' | 'folhas' | 'raizes' | 'virar' | 'roubar' | 'adiantar';
 export interface AttackDef { id: string; name: string; kind: AttackKind; dmg: number; hits?: number; weight: number }
 export interface EnemyDef {
   id: string; name: string; rig: string;
@@ -13,6 +13,8 @@ export interface EnemyDef {
   boss?: boolean;
   scale?: number;
   tier?: number;       // chapter tier for anti-grind (prologue = 1)
+  minion?: string;     // what 'raizes'/'invocar' summons
+  clocks?: boolean;    // stage clocks must be aligned (Tática → Acertar Relógio) to remove its defense
 }
 
 export const ENEMIES: Record<string, EnemyDef> = {
@@ -102,7 +104,7 @@ export const ENEMIES: Record<string, EnemyDef> = {
     examine: 'Ela voa e o *vidro* dá Defesa 1. Uma pincelada de *Pena* derruba e trinca o vidro: aí a defesa some.',
   },
   guardiao_casca: {
-    id: 'guardiao_casca', name: 'Guardião de Casca', rig: 'guardiao', hp: 24, atk: 2, def: 3, tier: 2, boss: true, stage: 'bosque',
+    id: 'guardiao_casca', name: 'Guardião de Casca', rig: 'guardiao', hp: 24, atk: 2, def: 3, tier: 2, boss: true, stage: 'bosque', minion: 'galho',
     marcos: 70, folhas: 45, drops: [],
     attacks: [
       { id: 'clava', name: 'Clava de Raiz', kind: 'clava', dmg: 3, weight: 2 },
@@ -112,5 +114,68 @@ export const ENEMIES: Record<string, EnemyDef> = {
     ],
     card: 'O velho guardião das lanternas, um toco-cavaleiro de casca grossa. Tem um Selo do Atlas grampeado no peito.',
     examine: 'A *casca* dá Defesa 3! Só abre depois de uma *defesa perfeita*: aí, ataca com tudo enquanto está aberta.',
+  },
+
+  // ------------------------------------------------------------ Capítulo 2 — Deserto dos Relógios
+  ampulheta: {
+    id: 'ampulheta', name: 'Ampulheta Rabugenta', rig: 'ampulheta', hp: 6, atk: 2, def: 0, tier: 3,
+    marcos: 9, folhas: 5, drops: [['cha_mate', 0.15]],
+    attacks: [{ id: 'bote', name: 'Tombo de Vidro', kind: 'bote', dmg: 2, weight: 2 }, { id: 'virar', name: 'Virar de Ponta-Cabeça', kind: 'virar', dmg: 0, weight: 1 }],
+    card: 'Ampulheta de cobre de mau humor. Quando a areia acaba, ela se vira e começa tudo de novo.',
+    examine: 'Quando ela *vira*, recupera Vigor. Acaba com ela rápido!',
+  },
+  cacto: {
+    id: 'cacto', name: 'Cacto de Papelão', rig: 'cacto', hp: 6, atk: 2, def: 0, spiky: true, tier: 3,
+    marcos: 9, folhas: 5, drops: [['borracha', 0.2]],
+    attacks: [{ id: 'bote', name: 'Abraço Espinhento', kind: 'bote', dmg: 2, weight: 1 }],
+    card: 'Cacto de papelão ondulado com flor de crepom. Gosta de abraços. Ninguém gosta dos abraços dele.',
+    examine: 'Espinhos! *Carimbo* só com a Sola Grossa. Use Pena ou técnicas.',
+  },
+  escaravelho: {
+    id: 'escaravelho', name: 'Escaravelho-Relógio', rig: 'escaravelho', hp: 6, atk: 2, def: 2, flippable: true, tier: 3,
+    marcos: 10, folhas: 6, drops: [['tinteiro', 0.15]],
+    attacks: [{ id: 'rolar', name: 'Rolar Pontual', kind: 'rolar', dmg: 2, weight: 1 }],
+    card: 'Besouro de cobre com um relógio no casco. Chega sempre na hora — na hora de rolar em cima de você.',
+    examine: '*Defesa 2*. Carimbo vira ele de barriga pra cima.',
+  },
+  cobra_fita: {
+    id: 'cobra_fita', name: 'Cobra de Fita Métrica', rig: 'cobra_fita', hp: 5, atk: 2, def: 0, tier: 3,
+    marcos: 9, folhas: 5, drops: [['bolo_fuba', 0.12]],
+    attacks: [{ id: 'dois_tempos', name: 'Medir e Morder', kind: 'dois_tempos', dmg: 1, hits: 2, weight: 1 }],
+    card: 'Fita métrica que enrolou tanto que virou cobra. Mede antes de morder: duas vezes.',
+    examine: 'Ela ataca em *dois tempos*: mede e morde. Defende os dois.',
+  },
+  morcego: {
+    id: 'morcego', name: 'Morcego de Calendário', rig: 'morcego', hp: 4, atk: 2, def: 0, flying: true, tier: 3,
+    marcos: 9, folhas: 5, drops: [['tinteiro', 0.2]],
+    attacks: [{ id: 'roubar', name: 'Arrancar Folhinha', kind: 'roubar', dmg: 1, weight: 1 }, { id: 'mergulho', name: 'Rasante de Domingo', kind: 'mergulho', dmg: 2, weight: 1 }],
+    card: 'Morcego feito de folhas de calendário arrancadas. Cada vez que acerta, leva um dia — e um pouco de Tinta.',
+    examine: 'Se ele acertar o *Arrancar Folhinha*, rouba *2 de Tinta*. Pena derruba.',
+  },
+  cuco: {
+    id: 'cuco', name: 'Cuco Desregulado', rig: 'cuco', hp: 16, atk: 2, def: 1, tier: 3, miniboss: true,
+    marcos: 34, folhas: 24, drops: [['tinta_dupla', 1]],
+    attacks: [{ id: 'po', name: 'Grito da Hora Errada', kind: 'po', dmg: 2, weight: 1 }, { id: 'clava', name: 'Pêndulo de Pinha', kind: 'clava', dmg: 3, weight: 1 }, { id: 'adiantar', name: 'Adiantar o Relógio', kind: 'adiantar', dmg: 0, weight: 1 }],
+    card: 'Relógio-cuco do oásis que enlouqueceu quando o tempo parou. O passarinho grita qualquer hora.',
+    examine: 'Quando ele *adianta o relógio*, o próximo golpe dói em dobro. Defesa certinha!',
+  },
+  guilhotina2: {
+    id: 'guilhotina2', name: 'Mestre Guilhotina', rig: 'guilhotina', hp: 20, atk: 3, def: 1, tier: 3, miniboss: true,
+    marcos: 40, folhas: 30, drops: [['bolo_fuba', 1]],
+    attacks: [{ id: 'medir', name: 'Medida Dupla', kind: 'medir', dmg: 0, weight: 1 }, { id: 'corte', name: 'Corte Reto', kind: 'corte', dmg: 5, weight: 0 }, { id: 'bote', name: 'Passo de Compasso', kind: 'bote', dmg: 2, weight: 1 }],
+    card: 'De volta, mais afiado. Ainda corta tudo o que sai da margem, agora com medida dupla.',
+    examine: 'Mediu? *Corte Reto de 5*. Só a defesa perfeita segura!',
+  },
+  colosso: {
+    id: 'colosso', name: 'Colosso de Areia', rig: 'colosso', hp: 30, atk: 3, def: 4, tier: 3, boss: true, stage: 'deserto', minion: 'cacto', clocks: true,
+    marcos: 90, folhas: 60, drops: [],
+    attacks: [
+      { id: 'clava', name: 'Punho de Arenito', kind: 'clava', dmg: 4, weight: 2 },
+      { id: 'pisao', name: 'Tremor de Duna', kind: 'pisao', dmg: 2, weight: 1 },
+      { id: 'po', name: 'Tempestade de Areia', kind: 'po', dmg: 2, weight: 1 },
+      { id: 'raizes', name: 'Erguer Cactos', kind: 'raizes', dmg: 0, weight: 0 },
+    ],
+    card: 'Gigante de arenito que vigia o oásis. Com o Selo cravado no peito, parou o próprio tempo para não ter que acordar.',
+    examine: '*Defesa 4!* Na *Tática*, use *Acertar Relógio* três vezes: com os três relógios certos ele fica sem defesa por dois turnos.',
   },
 };

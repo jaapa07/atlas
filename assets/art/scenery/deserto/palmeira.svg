@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 560" data-atlas="border:6;grain:1;scale:1.25">
+<!-- Palmeira de papel: tronco em anéis de kraft e folhas recortadas em franja. -->
+<g stroke="#2a2230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M150 550 C156 440 170 320 196 200 L222 204 C200 320 188 440 186 550 Z" fill="#a8783e"/>
+  <path d="M156 520 H184 M160 470 H190 M166 420 H194 M172 370 H200 M178 320 H206 M186 270 H212 M192 230 H218" stroke="#7a5428" stroke-width="3"/>
+  <g fill="#5f9a6a">
+    <path d="M206 200 C160 150 90 150 30 196 C80 184 130 186 206 210 Z"/>
+    <path d="M206 200 C250 150 310 150 336 200 C290 186 250 190 210 210 Z"/>
+    <path d="M206 196 C180 120 120 90 70 96 C120 120 160 150 204 206 Z"/>
+    <path d="M210 196 C230 120 290 90 330 110 C280 124 250 150 214 206 Z"/>
+    <path d="M208 196 C206 130 220 70 250 40 C240 100 232 150 214 204 Z"/>
+  </g>
+  <path d="M60 192 L50 206 M90 184 L82 200 M120 182 L114 198 M280 182 L288 196 M310 190 L320 204 M110 110 L100 124 M300 116 L310 130" stroke-width="3"/>
+  <circle cx="200" cy="214" r="10" fill="#7a4f33"/><circle cx="218" cy="218" r="10" fill="#7a4f33"/>
+</g>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 220" data-atlas="border:6;grain:1;scale:2">
+<!-- Ampulheta Rabugenta: ampulheta de cobre que se vira para recuperar a areia (cura). -->
+<g id="p:body" stroke="#2a2230" stroke-width="3.2" stroke-linejoin="round">
+  <rect x="24" y="12" width="112" height="18" rx="5" fill="#b86b2c"/><rect x="24" y="190" width="112" height="18" rx="5" fill="#b86b2c"/>
+  <path d="M34 30 L34 190 M126 30 L126 190" stroke="#8a4e1e" stroke-width="8"/>
+  <path d="M42 30 C42 80 76 96 76 110 C76 124 42 140 42 190 L118 190 C118 140 84 124 84 110 C84 96 118 80 118 30 Z" fill="#dff0f2" fill-opacity="0.85"/>
+  <path d="M52 50 C60 76 74 90 78 104 L82 104 C86 90 100 76 108 50 Z" fill="#e7b96a"/>
+  <path d="M80 112 L80 150" stroke="#e7b96a" stroke-width="3"/>
+  <path d="M50 190 C56 166 70 156 80 152 C90 156 104 166 110 190 Z" fill="#e7b96a"/>
+  <path d="M100 40 L104 70" stroke="#ffffff" stroke-width="3"/>
+</g><!--/p:body-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round">
+  <ellipse cx="68" cy="66" rx="5" ry="6" fill="#2a2230" stroke="none"/><ellipse cx="92" cy="66" rx="5" ry="6" fill="#2a2230" stroke="none"/>
+  <path d="M58 54 L74 58 M102 54 L86 58" stroke-width="3"/><path d="M72 82 C76 78 84 78 88 82" fill="none" stroke-width="2.6"/>
+</g><!--/p:face_neutral-->
+<g id="p:face_hurt" data-border="0" stroke="#2a2230" stroke-linecap="round" stroke-width="3"><path d="M62 60 L74 72 M74 60 L62 72 M86 60 L98 72 M98 60 L86 72"/><ellipse cx="80" cy="84" rx="5" ry="4" fill="#5b2a3a"/></g><!--/p:face_hurt-->
+</svg>

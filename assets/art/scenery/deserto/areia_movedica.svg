@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" data-atlas="border:0;grain:1;scale:1">
+<!-- Areia movediça (deita no chão): redemoinho de areia escura que engole o caminho. -->
+<path d="M30 200 C30 90 160 20 320 20 C480 20 610 90 610 200 C610 310 480 380 320 380 C160 380 30 310 30 200 Z" fill="#b9853f" stroke="#2a2230" stroke-width="6"/>
+<g fill="none" stroke="#8a5a2a" stroke-width="10" stroke-linecap="round"><path d="M320 200 C360 170 410 190 400 230 C390 280 300 290 260 250 C210 200 250 120 330 110 C430 100 500 170 490 240"/><path d="M320 200 C300 210 290 230 300 240"/></g>
+<g fill="#d9a85c"><circle cx="140" cy="160" r="8"/><circle cx="500" cy="300" r="7"/><circle cx="460" cy="90" r="6"/></g>
+</svg>

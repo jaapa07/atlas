@@ -17,7 +17,9 @@ import { hud } from '../ui/hud';
 import * as cmd from './commands';
 import * as rules from './rules';
 import type { BattleReq, BattleResult } from '../world/world';
-import { partner, setPartnerHp, hasBadge } from '../core/party';
+import { partner, setPartnerHp, hasBadge, techCost } from '../core/party';
+import { game as G2 } from '../core/state';
+import { PARTNERS } from '../data/partners';
 import type { PartnerMove } from '../data/partners';
 
 interface Foe {
@@ -26,6 +28,7 @@ interface Foe {
   grounded: number; flipped: number; armor: number; armorDown: number;
   tag: HTMLElement; alive: boolean; slot: number;
   charged: boolean; measured: boolean; open: number; cracked: boolean;
+  blind: number; defDown: number; clocks: number;
 }
 
 type Action =
@@ -34,7 +37,7 @@ type Action =
   | { kind: 'tecnica'; id: string; target: Foe | null }
   | { kind: 'atlas'; id: string }
   | { kind: 'item'; id: string; target: Foe | null }
-  | { kind: 'defender' } | { kind: 'fugir' } | { kind: 'examinar'; target: Foe };
+  | { kind: 'defender' } | { kind: 'fugir' } | { kind: 'examinar'; target: Foe } | { kind: 'relogio' };
 
 const TOMO_HOME = new THREE.Vector3(-3.7, 0, 0.9);
 const SLOTS = [new THREE.Vector3(1.5, 0, 0.9), new THREE.Vector3(3.4, 0, 0.2), new THREE.Vector3(5.2, 0, 1.0)];
@@ -127,11 +130,12 @@ export class Battle {
     // pop-up scenery for the stage
     this.popups = [];
     const pop = (o: THREE.Object3D): void => { o.visible = false; this.popups.push(o); this.root.add(o); };
-    const back = paperSprite(req.stage === 'porao' ? 'batalha/popup_porao' : req.stage === 'bosque' || req.stage === 'raiz' ? 'batalha/popup_bosque' : 'batalha/popup_vila', 'main');
+    const back = paperSprite(req.stage === 'porao' ? 'batalha/popup_porao' : req.stage === 'bosque' || req.stage === 'raiz' ? 'batalha/popup_bosque' : req.stage === 'deserto' ? 'batalha/popup_deserto' : 'batalha/popup_vila', 'main');
     back.scale.setScalar(0.95);
     back.position.set(0, 0.05, -2.5);
     pop(back);
     const sides: Record<string, (readonly [string, number, number, number])[]> = {
+      deserto: [['scenery/deserto/palmeira', -5.8, -1.8, 0.6], ['scenery/deserto/coluna', 5.6, -1.6, 0.6], ['scenery/deserto/relogio_sol', 4.4, -0.8, 0.6]],
       porao: [['scenery/porao/vela', -5.4, -1.4, 0.9], ['scenery/porao/livros', 5.5, -1.6, 0.8], ['scenery/porao/vela', 4.6, -2.0, 0.8]],
       vila: [['scenery/vila/arvore', -5.6, -1.6, 0.75], ['scenery/vila/poste', 5.9, -1.6, 0.8], ['scenery/vila/arbusto', 4.6, -1.0, 0.8]],
       bosque: [['scenery/bosque/arvore_musgo', -5.8, -1.8, 0.6], ['scenery/bosque/samambaia', 5.4, -1.2, 0.9], ['scenery/bosque/toco', 4.4, -2.0, 0.7]],
@@ -202,7 +206,7 @@ export class Battle {
     this.root.add(p.root);
     const tag = el('div', 'foe-tag');
     this.layer.appendChild(tag);
-    const f: Foe = { def, p, hp: def.hp, maxHp: def.hp, home, y, grounded: 0, flipped: 0, armor: 0, armorDown: 0, tag, alive: true, slot, charged: false, measured: false, open: 0, cracked: false };
+    const f: Foe = { def, p, hp: def.hp, maxHp: def.hp, home, y, grounded: 0, flipped: 0, armor: 0, armorDown: 0, tag, alive: true, slot, charged: false, measured: false, open: 0, cracked: false, blind: 0, defDown: 0, clocks: 0 };
     this.foes.push(f);
     this.refreshTag(f);
     return f;
@@ -211,7 +215,7 @@ export class Battle {
   private refreshTag(f: Foe): void {
     const known = game.state.bestiary.includes(f.def.id) || this.examined.has(f.def.id);
     const pips = known ? `<span class="hp">${f.hp}/${f.maxHp}</span><span class="hpbar"><i style="width:${(f.hp / f.maxHp) * 100}%"></i></span>` : '<span class="hp">?</span>';
-    const st = [f.flipped ? 'Virado' : '', f.grounded && f.def.flying ? 'No chão' : '', f.armor ? `Armadura ${f.armor}` : '', f.def.id === 'guardiao_casca' ? (f.open ? 'Casca aberta!' : 'Casca 3') : '', f.charged ? 'Aceso' : '', f.measured ? 'Medindo' : '', f.cracked ? 'Vidro trincado' : ''].filter(Boolean).join(' · ');
+    const st = [f.flipped ? 'Virado' : '', f.grounded && f.def.flying ? 'No chão' : '', f.armor ? `Armadura ${f.armor}` : '', f.def.id === 'guardiao_casca' ? (f.open ? 'Casca aberta!' : 'Casca 3') : '', f.charged ? 'Aceso' : '', f.measured ? 'Medindo' : '', f.cracked ? 'Vidro trincado' : '', f.blind ? 'Cego' : '', f.defDown ? `Defesa −${f.defDown}` : '', f.def.clocks ? (f.open ? 'Sem defesa!' : `Relógios ${f.clocks}/3`) : ''].filter(Boolean).join(' · ');
     f.tag.innerHTML = `<span class="nm">${f.def.name}</span>${pips}${st ? `<span class="st">${st}</span>` : ''}`;
   }
 
@@ -420,7 +424,7 @@ export class Battle {
     if (key === 'pena') { const t = await this.target(this.foes.filter((f) => f.alive), 'pena'); return t ? { kind: 'pena', target: t } : null; }
     if (key === 'tecnicas') {
       const list: MenuItem<string>[] = [
-        ...techs.map((id) => { const t = TECHNIQUES[id]; return { label: t.name, value: id, icon: t.icon, right: `${t.cost} ${icon('tinta')}`, desc: t.desc, disabled: st.tinta < t.cost }; }),
+        ...techs.map((id) => { const t = TECHNIQUES[id]; return { label: t.name, value: id, icon: t.icon, right: `${techCost(t.cost)} ${icon('tinta')}`, desc: t.desc, disabled: st.tinta < techCost(t.cost) }; }),
         ...atlas.map((t) => ({ label: t.name, value: `atlas:${t.id}`, icon: 'selos', right: 'Margem', desc: t.desc, disabled: this.meter < 100 })),
       ];
       const id = await menu(list, { title: 'Técnicas', cls: 'menu-battle' });
@@ -439,11 +443,13 @@ export class Battle {
       return { kind: 'item', id, target: null };
     }
     const tac: MenuItem<string>[] = [
+      ...(this.foes.some((f) => f.alive && f.def.clocks && !f.open) ? [{ label: 'Acertar Relógio', value: 'relogio', icon: 'bussola', desc: 'Mire no ponteiro de um dos relógios do palco. Com os três certos, o Colosso perde a defesa por dois turnos.' }] : []),
       { label: 'Defender', value: 'defender', icon: 'defender', desc: 'Reduz em 1 todo dano até o seu próximo turno.' },
       { label: 'Examinar', value: 'examinar', icon: 'examinar', desc: 'A Rosinha lê a ficha de um inimigo. *Não gasta o turno.*', disabled: !flag('rosinha') },
       { label: 'Fugir', value: 'fugir', icon: 'fugir', desc: 'Alterne ← → para correr da página.', disabled: !!this.req.noFlee },
     ];
     const tv = await menu(tac, { title: 'Tática', cls: 'menu-battle' });
+    if (tv === 'relogio') return { kind: 'relogio' };
     if (tv === 'defender') return { kind: 'defender' };
     if (tv === 'fugir') return { kind: 'fugir' };
     if (tv === 'examinar') { const tg = await this.target(this.foes.filter((f) => f.alive), 'examinar'); return tg ? { kind: 'examinar', target: tg } : null; }
@@ -535,15 +541,36 @@ export class Battle {
       case 'pena': await this.doPena(a.target); break;
       case 'tecnica': {
         const t = TECHNIQUES[a.id];
-        st.tinta -= t.cost; hud.refresh();
+        st.tinta -= techCost(t.cost); hud.refresh();
         await this.banner_(t.name, 0.6);
         if (a.id === 'rascunho') await this.doRascunho(a.target!);
         else if (a.id === 'sanfona') await this.doSanfona();
         else if (a.id === 'rumo') await this.doRumo(a.target!);
         break;
       }
-      case 'atlas': { this.meter = 0; if (a.id === 'clarao') await this.doClarao(); else await this.doChuva(); break; }
+      case 'atlas': { this.meter = 0; if (a.id === 'clarao') await this.doClarao(); else if (a.id === 'ampulheta') await this.doAmpulheta(); else await this.doChuva(); break; }
       case 'item': await this.useItem(a.id, a.target); break;
+      case 'relogio': {
+        const f = this.foes.find((x) => x.alive && x.def.clocks)!;
+        this.tomo.showProp('prop_pena', true);
+        this.tomo.play('draw');
+        const r = await cmd.mira(() => ({ x: ui.root.clientWidth * (0.3 + f.clocks * 0.2), y: ui.root.clientHeight * 0.3 }), 3.2);
+        this.tomo.showProp('prop_pena', false);
+        this.tomo.play('ready');
+        if (r.grade === 'falha') { sfx('erro'); await this.banner_('O ponteiro escorregou…', 0.7); break; }
+        f.clocks++;
+        sfx('ferrolho_trava');
+        this.vfx.spawn('brilho', new THREE.Vector3(-3 + f.clocks * 2.5, 3, -2.2), { scale: 1.3 });
+        await this.banner_(`Relógio acertado! (${f.clocks}/3)`, 0.7);
+        if (f.clocks >= 3) {
+          f.clocks = 0; f.open = 2;
+          sfx('armadura_quebra'); this.cheer(); this.addMeter(12);
+          f.p.setExpression('hurt');
+          await this.banner_('O tempo voltou a andar: o Colosso está *sem defesa*!', 1.0);
+        }
+        this.refreshTag(f);
+        break;
+      }
       case 'defender': { this.defending = true; this.tomo.play('defend'); sfx('defesa'); this.vfx.spawn('escudo', this.tomo.root.position.clone().add(new THREE.Vector3(0.4, 1, 0.3))); await this.banner_('Em guarda!', 0.7); break; }
       case 'fugir': {
         this.tomo.face(-1); this.tomo.play('run');
@@ -577,7 +604,8 @@ export class Battle {
       await this.hop(t.root, TOMO_HOME.clone().setY(0.05), 0.5, 1.4);
       return;
     }
-    await this.damage(f, 1, r1.grade, { flip: true });
+    const stomp = 1 + (hasBadge('pe_de_areia') ? 1 : 0);
+    await this.damage(f, stomp, r1.grade, { flip: true });
     if (r1.grade !== 'falha' && f.alive) {
       t.play('stamp_air');
       const up = this.hop(t.root, top.clone(), 0.42, 1.0);
@@ -585,7 +613,7 @@ export class Battle {
       await up;
       t.play('stamp_hit', { restart: true });
       sfx('carimbo', { rate: 1.15 });
-      await this.damage(f, 1, r2.grade, { flip: true });
+      await this.damage(f, stomp, r2.grade, { flip: true });
       if (hasBadge('dobra_dupla') && r1.grade === 'exato' && r2.grade === 'exato' && f.alive) {
         t.play('stamp_air');
         const up2 = this.hop(t.root, top.clone(), 0.38, 1.0);
@@ -679,6 +707,23 @@ export class Battle {
     this.tomo.play('ready'); this.ros.play('idle');
   }
 
+  private async doAmpulheta(): Promise<void> {
+    await this.banner_('Técnica de Atlas: *Ampulheta Invertida*!', 0.9);
+    this.cheer();
+    this.tomo.play('draw');
+    const r = await cmd.segurar(this.above(this.tomo.root, 2.6), 'Vire a ampulheta na hora certa!');
+    const heal = r.grade === 'exato' ? 6 : r.grade === 'ok' ? 4 : 2;
+    sfx('chuva');
+    this.vfx.spawn('brilho', new THREE.Vector3(0, 3, 0), { scale: 4 });
+    const st = G2.state.stats; st.vigor = Math.min(st.vigorMax, st.vigor + heal); hud.refresh();
+    this.numberAt(this.tomo.root, `+${heal}`, 'heal');
+    const pt = partner();
+    if (pt && this.buddy) { setPartnerHp(pt.hp + heal); this.refreshBuddy(); this.numberAt(this.buddy.root, `+${heal}`, 'heal'); }
+    if (r.grade !== 'falha') for (const f of this.foes.filter((x) => x.alive)) { f.blind = 1; this.refreshTag(f); this.number(f, 'Tempo parado!', 'info'); }
+    await wait(0.6);
+    this.tomo.play('ready');
+  }
+
   private async doClarao(): Promise<void> {
     await this.banner_('Técnica de Atlas: *Clarão das Lanternas*!', 0.9);
     this.cheer();
@@ -764,7 +809,7 @@ export class Battle {
   private async damage(f: Foe, base: number, grade: cmd.Grade, o: { noDef?: boolean; flip?: boolean; knock?: boolean; noMeter?: boolean }): Promise<void> {
     if (!f.alive) return;
     const at = f.p.root.position.clone().add(new THREE.Vector3(0, f.def.boss ? 1.8 : 0.9, 0.4));
-    const baseDef = f.open > 0 ? 0 : f.cracked ? Math.max(0, f.def.def - 1) : f.def.def;
+    const baseDef = f.open > 0 ? 0 : Math.max(0, (f.cracked ? f.def.def - 1 : f.def.def) - f.defDown);
     const dmg = rules.damageToFoe(base, baseDef, f.armor, { pierce: o.noDef, flipped: !!f.flipped });
     if (grade === 'exato') { this.vfx.spawn('exato', at.clone().add(new THREE.Vector3(0, 0.8, 0))); this.vfx.spawn('dourados', at); sfx('exato'); if (!o.noMeter) this.addMeter(rules.meterGain.exato); }
     else if (grade === 'ok') { if (!o.noMeter) this.addMeter(rules.meterGain.ok); }
@@ -836,14 +881,14 @@ export class Battle {
       if (this.req.tutorial) await this.tip('defesa', 'Lá vem ela! Quando o golpe for *encostar* em você, aperte {a}. No tempo exato, você não sofre dano e ainda devolve!', true);
       await this.attack(f, atk);
       if (game.state.stats.vigor <= 0) return true;
-      const enraged = (f.def.id === 'traca_rainha' && this.furia) || (f.def.id === 'guardiao_casca' && f.hp <= 6);
+      const enraged = (f.def.id === 'traca_rainha' && this.furia) || (f.def.id === 'guardiao_casca' && f.hp <= 6) || (f.def.id === 'colosso' && f.hp <= 8);
       if (enraged && f.alive) { await wait(0.3); await this.attack(f, this.pickAttack(f)); if (game.state.stats.vigor <= 0) return true; }
     }
     if (this.dazzled > 0) this.dazzled--;
     // armor regrows / bark closes
-    for (const f of this.foes.filter((x) => x.alive && x.def.boss)) {
+    for (const f of this.foes.filter((x) => x.alive && (x.def.boss || x.def.miniboss))) {
       if (f.armorDown > 0) { f.armorDown--; if (!f.armorDown && !this.furia && f.hp <= 10 && f.def.id === 'traca_rainha') await this.armorUp(f); }
-      if (f.open > 0) { f.open--; if (!f.open) { f.p.showProp('armor', true); sfx('armadura'); this.number(f, 'A casca fechou', 'info'); this.refreshTag(f); } }
+      if (f.open > 0) { f.open--; if (!f.open) { f.p.showProp('armor', true); sfx('armadura'); this.number(f, f.def.clocks ? 'O tempo parou de novo' : 'A casca fechou', 'info'); f.p.setExpression('angry'); this.refreshTag(f); } }
     }
     return false;
   }
@@ -864,7 +909,15 @@ export class Battle {
       const pool = [by('clava'), by('pisao'), by('clava'), by('folhas')];
       return pool[(this.turn + this.roots) % pool.length];
     }
-    if (f.def.id === 'guilhotina') { if (f.measured) return by('corte'); return this.turn % 2 === 1 ? by('medir') : by('bote'); }
+    if (f.def.id === 'colosso') {
+      const minions = this.foes.filter((x) => x.alive && !x.def.boss).length;
+      if (f.hp <= 18 && this.roots < 2 && minions === 0 && this.turn % 3 === 0) return by('raizes');
+      const pool = [by('clava'), by('po'), by('clava'), by('pisao')];
+      return pool[(this.turn + this.roots) % pool.length];
+    }
+    if (f.def.id === 'guilhotina' || f.def.id === 'guilhotina2') { if (f.measured) return by('corte'); return this.turn % 2 === 1 ? by('medir') : by('bote'); }
+    if (f.def.id === 'cuco') return f.charged ? by('clava') : [by('po'), by('adiantar'), by('clava')][this.turn % 3];
+    if (f.def.id === 'ampulheta') return f.hp <= 3 && this.turn % 3 !== 0 ? by('virar') : by('bote');
     if (f.def.id === 'vagalume' && !f.charged && !f.grounded) return by('acender');
     if (f.def.flying && f.grounded) return { id: 'cabecada', name: 'Cabeçada Desajeitada', kind: 'bote', dmg: 1, weight: 1 };
     const pool = atks.filter((a) => a.weight > 0 && !(f.def.id === 'vagalume' && a.kind === 'acender'));
@@ -893,6 +946,16 @@ export class Battle {
     if (f.def.boss || f.def.miniboss) { this.vfx.spawn('brilho', p.root.position.clone().add(new THREE.Vector3(0, 2, 0.4)), { scale: 1.4 }); sfx('flash'); }
     let dmgBase = a.dmg;
     if (f.charged && a.dmg > 0) { dmgBase *= 2; f.charged = false; p.showProp('glow', false); }
+    if (f.blind > 0 && a.dmg > 0) {
+      f.blind--;
+      p.play('windup', { restart: true });
+      await wait(0.5);
+      sfx('erro');
+      this.number(f, 'Errou! (areia nos olhos)', 'miss');
+      p.play('idle');
+      this.refreshTag(f);
+      return;
+    }
     const back = async (): Promise<void> => { await tw.run(0.4, (k) => p.root.position.lerpVectors(p.root.position.clone(), home, k), 'outQuad'); };
     switch (a.kind) {
       case 'mergulho': {
@@ -1057,10 +1120,51 @@ export class Battle {
         await tw.run(0.45, (k) => p.root.position.lerpVectors(target, home, k), 'inOutQuad');
         break;
       }
+      case 'virar': {
+        p.play('hurt', { restart: true });
+        sfx('dobra');
+        await tw.run(0.5, (k) => { p.root.rotation.z = Math.PI * k; });
+        p.root.rotation.z = 0;
+        const heal = 3;
+        f.hp = Math.min(f.maxHp, f.hp + heal);
+        this.vfx.spawn('brilho', p.root.position.clone().add(new THREE.Vector3(0, 1, 0.3)));
+        this.number(f, `+${heal}`, 'heal');
+        this.refreshTag(f);
+        p.play('idle');
+        break;
+      }
+      case 'adiantar': {
+        p.play('rage');
+        sfx('flash');
+        f.charged = true;
+        this.number(f, 'Adiantou o relógio!', 'info');
+        await wait(0.8);
+        p.play('idle');
+        break;
+      }
+      case 'roubar': {
+        await p.once('windup');
+        const target = vAt.clone().add(new THREE.Vector3(0.8, 0.9, 0));
+        p.play('dive', { restart: true });
+        const mv = tw.run(0.4, (k) => p.root.position.lerpVectors(home, target, k), 'inQuad');
+        const g = await this.defend(0.4);
+        await mv;
+        await this.resolveHit(f, dmgBase, g, true);
+        if (g !== 'exato' && G2.state.stats.tinta > 0) {
+          const st = G2.state.stats;
+          const took = Math.min(2, st.tinta);
+          st.tinta -= took; hud.refresh();
+          this.numberAt(this.tomo.root, `−${took} Tinta`, 'ink');
+          sfx('respingo');
+        }
+        p.play('idle');
+        await tw.run(0.45, (k) => p.root.position.lerpVectors(target, home, k), 'outQuad');
+        break;
+      }
       case 'invocar': case 'raizes': {
         await p.once('summon');
         sfx(a.kind === 'raizes' ? 'casulo' : 'rainha_grito');
-        const kind = a.kind === 'raizes' ? 'galho' : 'traca';
+        const kind = a.kind === 'raizes' ? (f.def.minion ?? 'galho') : 'traca';
         const n = a.kind === 'raizes' ? 2 : 1;
         if (a.kind === 'raizes') this.roots++;
         for (let i = 0; i < n; i++) {
@@ -1097,6 +1201,7 @@ export class Battle {
       this.vfx.spawn('escudo', at); this.vfx.spawn('trinca', at); sfx('defesa_perfeita');
       this.addMeter(rules.meterGain.defesaPerfeita);
       this.numberAt(vr, 'Defesa perfeita!', 'info');
+      if (hasBadge('relogio_parado')) { const s2 = G2.state.stats; if (s2.tinta < s2.tintaMax) { s2.tinta++; hud.refresh(); this.numberAt(this.tomo.root, '+1 Tinta', 'ink'); } }
       if (f.def.id === 'traca_rainha' && f.armor > 0) await this.armorBreak(f);
       else if (f.def.id === 'guardiao_casca' && !f.open) await this.barkOpen(f);
       else if (melee && f.alive) { await wait(0.1); await this.damage(f, 1, 'ok', { noDef: true, noMeter: true }); }
@@ -1145,9 +1250,12 @@ export class Battle {
     const ground = this.foes.filter((f) => f.alive && (!f.def.flying || f.grounded));
     for (;;) {
       b.play('ready');
+      const others = G2.state.partners.filter((id) => id !== pt.def.id);
       const cards = moves.map((m) => ({ label: m.name, ic: m.kind === 'ataque' ? 'carimbo' : m.kind === 'suporte' ? 'vigor' : 'tecnica', desc: `${markup(m.desc)}${m.cost ? ` · *${m.cost} Tinta*` : ''}`, off: st.tinta < m.cost || (m.target === 'enemy' && !m.hitsFlying && ground.length === 0) }));
+      if (others.length) cards.push({ label: 'Trocar', ic: 'equipe', desc: 'Chama outro parceiro para o palco. *Gasta o turno do parceiro.*', off: false });
       const pick = await this.radial(cards, b.root);
       if (pick === null) continue;
+      if (pick >= moves.length) { await this.swapPartner(); return; }
       const m = moves[pick];
       let target: Foe | null = null;
       if (m.target === 'enemy') { target = await this.target(m.hitsFlying ? this.foes.filter((f) => f.alive) : ground, m.id); if (!target) continue; }
@@ -1161,7 +1269,45 @@ export class Battle {
     const b = this.buddy!;
     const home = b.root.position.clone();
     await this.banner_(m.name, 0.6);
-    if (m.id === 'chifrada' && target) {
+    if ((m.id === 'mordida') && target) {
+      await b.once('windup');
+      b.play('charge');
+      const to = target.p.root.position.clone().add(new THREE.Vector3(-0.9, 0, 0.1));
+      const mv = this.hop(b.root, to, 0.45, 1.2);
+      const r = await cmd.momento(this.above(target.p.root, 1.8), 0.45);
+      await mv;
+      b.play('hit', { restart: true });
+      sfx('acerto');
+      await this.damage(target, r.grade === 'falha' ? 1 : 2, r.grade, {});
+    } else if (m.id === 'rastros' && target) {
+      b.play('read');
+      const r = await cmd.segurar(this.above(b.root, 2.2), 'Leia os rastros!');
+      if (r.grade !== 'falha') {
+        target.defDown++;
+        sfx('rumo');
+        this.vfx.spawn('brilho', target.p.root.position.clone().setY(1.2), { scale: 1.2 });
+        this.number(target, 'Defesa −1!', 'info');
+        if (r.grade === 'exato') this.addMeter(rules.meterGain.exato);
+        this.refreshTag(target);
+      } else { sfx('erro'); this.number(target, 'Rastro perdido', 'miss'); }
+      await wait(0.5);
+    } else if (m.id === 'areia') {
+      b.play('charge');
+      const r = await cmd.alternar(this.above(b.root, 2.2), 1.8, 'Alterne ← → para levantar areia!');
+      this.vfx.spawn('fumaca', new THREE.Vector3(3, 1, 0.5), { scale: 2.4 });
+      sfx('arremesso');
+      if (r.grade !== 'falha') for (const f of this.foes.filter((x) => x.alive)) { f.blind = 1; this.refreshTag(f); this.number(f, 'Cego!', 'info'); }
+      else this.numberAt(b.root, 'Pouca areia…', 'miss');
+      await wait(0.5);
+    } else if (m.id === 'faro') {
+      b.play('read');
+      const r = await cmd.sequencia(this.above(b.root, 2.2), 3);
+      const got = Math.max(1, Math.min(4, (r.hits ?? 0) + (r.grade === 'exato' ? 1 : 0)));
+      const st = G2.state.stats; st.tinta = Math.min(st.tintaMax, st.tinta + got); hud.refresh();
+      sfx('nanquim');
+      this.numberAt(this.tomo.root, `+${got} Tinta`, 'ink');
+      await wait(0.5);
+    } else if (m.id === 'chifrada' && target) {
       await b.once('windup');
       b.play('charge');
       const to = target.p.root.position.clone().add(new THREE.Vector3(-1.0, 0, 0.1));
@@ -1176,7 +1322,7 @@ export class Battle {
       const r = await cmd.sequencia(this.above(b.root, 2.2), 3);
       const dmg = Math.max(1, Math.min(3, r.hits ?? 1));
       for (const f of this.foes.filter((x) => x.alive)) {
-        if (f.def.flying && !f.grounded) { this.number(f, 'Voando!', 'miss'); continue; }
+          if (f.def.flying && !f.grounded) { this.number(f, 'Voando!', 'miss'); continue; }
         const to = f.p.root.position.clone().add(new THREE.Vector3(-0.8, 0, 0.1));
         await tw.run(0.25, (k) => b.root.position.lerpVectors(b.root.position.clone(), to, k));
         sfx('investida');
@@ -1204,6 +1350,30 @@ export class Battle {
       return void (await this.returnHome(b, home));
     }
     await this.returnHome(b, home);
+  }
+
+  private async swapPartner(): Promise<void> {
+    const pt = partner();
+    const others = G2.state.partners.filter((id) => id !== pt?.def.id);
+    const id = others.length === 1 ? others[0] : await menu(others.map((o) => ({ label: PARTNERS[o].name, value: o, icon: 'equipe' })), { title: 'Trocar parceiro', cls: 'menu-battle' });
+    if (!id) return;
+    const old = this.buddy!;
+    sfx('pagina');
+    await tw.run(0.3, (k) => { old.root.rotation.x = -Math.PI / 2 * k; });
+    old.dispose();
+    G2.state.activePartner = id;
+    const np = partner()!;
+    const b = new Puppet(np.def.rig);
+    for (const [lv, part] of Object.entries(np.def.levelPart ?? {})) b.showProp(part, np.level >= Number(lv));
+    b.root.position.set(-5.5, 0.05, 0.3);
+    b.face(1, true);
+    this.root.add(b.root);
+    this.buddy = b;
+    b.root.rotation.x = -Math.PI / 2;
+    await tw.run(0.4, (k) => { b.root.rotation.x = -Math.PI / 2 * (1 - k); }, 'outBack');
+    if (np.hp <= 0) b.play('sleep'); else b.play('ready');
+    this.refreshBuddy();
+    await this.banner_(`${np.def.name} entrou no palco!`, 0.7);
   }
 
   private async returnHome(b: Puppet, home: THREE.Vector3): Promise<void> {
@@ -1263,7 +1433,7 @@ export class Battle {
     this.examined.add(f.def.id);
     if (!game.state.bestiary.includes(f.def.id)) game.state.bestiary.push(f.def.id);
     this.refreshTag(f);
-    const subtitle: Record<string, string> = { traca_rainha: 'Soberana do Porão', guardiao_casca: 'Guardião das Lanternas', guilhotina: 'Agente do Encadernador', mariposa_lampiao: 'Ladra de Luz' };
+    const subtitle: Record<string, string> = { traca_rainha: 'Soberana do Porão', guardiao_casca: 'Guardião das Lanternas', guilhotina: 'Agente do Encadernador', guilhotina2: 'Medida Dupla', mariposa_lampiao: 'Ladra de Luz', cuco: 'A Hora Errada', colosso: 'Vigia do Oásis Parado' };
     const title = el('div', 'boss-title', `<div class="bt-paper"><span>${f.def.name}</span><small>${subtitle[f.def.id] ?? ''}</small></div>`);
     this.layer.appendChild(title);
     sfx('chefe_titulo');

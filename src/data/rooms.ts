@@ -1,6 +1,7 @@
 /** Rooms are hand-placed data: authored pieces, walkable areas, NPCs, enemies, objects and exits. */
 import type { Cond, Vec2 } from './script';
 import { ROOMS_BOSQUE } from './rooms_bosque';
+import { ROOMS_DESERTO } from './rooms_deserto';
 
 export interface Rect { x0: number; x1: number; z0: number; z1: number }
 
@@ -34,14 +35,15 @@ export type ObjDef =
   | { kind: 'block'; id: string; x: number; z: number }                                   // pushed by the partner
   | { kind: 'weight'; id: string; x: number; z: number; done: string; script?: string }    // plate held down by a block
   | { kind: 'latch'; id: string; x: number; z: number; done: string; script?: string }     // mechanism a partner charge triggers
+  | { kind: 'glyph'; id: string; x: number; z: number; done: string; script?: string }      // hidden inscription a reader partner reveals
   | { kind: 'pickup'; id: string; x: number; z: number; y?: number; item: string; sprite: string; cond?: Cond };
 
 export interface Platform extends Rect { h: number }
 export interface Exit extends Rect { to: string; spawn: Vec2; face?: number; cond?: Cond; locked?: string }
 
 export interface RoomDef {
-  id: string; name: string; region: 'vila' | 'porao' | 'bosque';
-  music: string; stage: 'vila' | 'porao' | 'bosque' | 'raiz';
+  id: string; name: string; region: 'vila' | 'porao' | 'bosque' | 'deserto';
+  music: string; stage: 'vila' | 'porao' | 'bosque' | 'raiz' | 'deserto';
   ground: string; backdrop: { id: string; z: number; w: number; y: number };
   sea?: boolean;
   walk: Rect[];
@@ -93,10 +95,13 @@ export const ROOMS: Record<string, RoomDef> = {
       { kind: 'leaf', id: 'cais_f2', x: -11.6, z: 3.8, n: 1 },
       { kind: 'inspect', id: 'cais_placa', x: 10.6, z: 4.1, r: 1.1, script: 'placa_cais' },
     ],
-    exits: [{ x0: 12.4, x1: 14, z0: -1, z1: 4.5, to: 'praca', spawn: [-11.3, 2], face: 1 }],
+    exits: [
+      { x0: 12.4, x1: 14, z0: -1, z1: 4.5, to: 'praca', spawn: [-11.3, 2], face: 1 },
+      { x0: 7.3, x1: 9.7, z0: -5.6, z1: -4.9, to: 'dunas', spawn: [-8.5, 1.6], face: 1, cond: 'cap1_fim', locked: 'deserto_fechado' },
+    ],
     onEnter: { script: 'intro', cond: '!intro' },
     cam: [-5.2, 5.2],
-    hints: [{ cond: '!pena', text: 'Rua da Oficina fica depois da Praça, pra *direita*. A Pena da sua mestra deve estar lá!' }, { text: 'O mar daqui leva pro resto do mundo… quando o Atlas estiver inteiro.' }],
+    hints: [{ cond: '!pena', text: 'Rua da Oficina fica depois da Praça, pra *direita*. A Pena da sua mestra deve estar lá!' }, { cond: 'cap1_fim && !cap2_fim', text: 'O barquinho do Seu Gaspar leva ao *Deserto dos Relógios*. É só ir até a ponta do píer!' }, { text: 'O mar daqui leva pro resto do mundo… quando o Atlas estiver inteiro.' }],
   },
 
   praca: {
@@ -105,7 +110,7 @@ export const ROOMS: Record<string, RoomDef> = {
     walk: [MAIN],
     props: [
       { sprite: `${V}papelaria`, x: -7.6, z: -3.3, s: 1.35, block: [5.2, 1.6], pop: 0.05 },
-      { sprite: `${S}vila/monumento`, id: 'monumento', x: 0.2, z: -2.6, s: 1.1, block: [4, 1.6], pop: 0.15, parts: ['base', 'pages_torn', 'page_vila', 'page_bosque'], partIf: { page_vila: 'prologo_fim', page_bosque: 'cap1_fim' } },
+      { sprite: `${S}vila/monumento`, id: 'monumento', x: 0.2, z: -2.6, s: 1.1, block: [4, 1.6], pop: 0.15, parts: ['base', 'pages_torn', 'page_vila', 'page_bosque', 'page_deserto'], partIf: { page_vila: 'prologo_fim', page_bosque: 'cap1_fim', page_deserto: 'cap2_fim' } },
       { sprite: `${V}casa_a`, x: 7.8, z: -3.4, s: 1.35, block: [4.2, 1.6], pop: 0.25 },
       { sprite: `${V}arvore`, x: -12.6, z: -2.2, s: 1.3, sway: 'folha', pop: 0.3 },
       { sprite: `${V}arvore`, x: 12.8, z: -2.1, s: 1.25, sway: 'folha', pop: 0.35, flip: true },
@@ -123,6 +128,7 @@ export const ROOMS: Record<string, RoomDef> = {
       { id: 'tecla', rig: 'tecla', x: -6.4, z: -0.4, talk: 'tecla' },
       { id: 'pipoca', rig: 'pipoca', x: 6.6, z: 2.4, talk: 'pipoca' },
       { id: 'lume', rig: 'lume', x: 3.2, z: 0.4, talk: 'lume', cond: 'cap1_fim' },
+      { id: 'tique', rig: 'tique', x: 9.6, z: 3.2, talk: 'tique', cond: 'cap2_fim' },
     ],
     enemies: [],
     objects: [
@@ -325,4 +331,4 @@ export const ROOMS: Record<string, RoomDef> = {
   },
 };
 
-Object.assign(ROOMS, ROOMS_BOSQUE);
+Object.assign(ROOMS, ROOMS_BOSQUE, ROOMS_DESERTO);

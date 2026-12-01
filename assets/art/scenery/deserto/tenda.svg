@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 400" data-atlas="border:6;grain:1;scale:1.25">
+<!-- Tenda listrada turquesa e cobre, com tapete na entrada e lanterna de lata. -->
+<defs><pattern id="st" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#f4ecd6"/><rect width="20" height="40" fill="#2a9d9a"/></pattern></defs>
+<g stroke="#2a2230" stroke-width="4" stroke-linejoin="round">
+  <path d="M20 390 L220 40 L420 390 Z" fill="url(#st)"/>
+  <path d="M220 40 L220 18" stroke-width="5"/><path d="M220 18 L252 28 L220 38 Z" fill="#c23b2e"/>
+  <path d="M170 390 C176 300 200 250 220 240 C240 250 264 300 270 390 Z" fill="#3d2a1a"/>
+  <path d="M120 396 H320 L300 384 H140 Z" fill="#c23b2e"/>
+  <path d="M60 330 L380 330" stroke="#b86b2c" stroke-width="6"/>
+  <path d="M300 250 L300 280" stroke-width="3"/><rect x="288" y="280" width="24" height="30" fill="#ffd23f"/>
+</g>
+</svg>

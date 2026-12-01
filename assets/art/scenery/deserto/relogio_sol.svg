@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" data-atlas="border:6;grain:1;scale:1.25">
+<!-- Relógio de sol de arenito com ponteiro de cobre. Partes: pedestal, ponteiro parado e ponteiro andando (sombra). -->
+<g id="p:base" stroke="#2a2230" stroke-width="4" stroke-linejoin="round">
+  <path d="M70 256 L80 150 L180 150 L190 256 Z" fill="#d9a85c"/>
+  <ellipse cx="130" cy="150" rx="110" ry="34" fill="#e7c08a"/>
+  <g stroke-width="3"><path d="M130 120 V128 M200 150 H190 M130 180 V172 M60 150 H70 M180 128 L174 134 M80 128 L86 134"/></g>
+  <path d="M100 210 H160" stroke="#b9853f" stroke-width="5"/>
+</g><!--/p:base-->
+<g id="p:stuck" stroke="#2a2230" stroke-width="4" stroke-linejoin="round"><path d="M130 150 L130 64 L172 150 Z" fill="#b86b2c"/><path d="M130 150 L70 166" stroke="#8a5a2a" stroke-width="8" opacity="0.6"/></g><!--/p:stuck-->
+<g id="p:moving" stroke="#2a2230" stroke-width="4" stroke-linejoin="round"><path d="M130 150 L130 64 L172 150 Z" fill="#e59a5a"/><path d="M130 150 L190 168" stroke="#8a5a2a" stroke-width="8" opacity="0.6"/><circle cx="130" cy="64" r="8" fill="#2a9d9a"/></g><!--/p:moving-->
+</svg>

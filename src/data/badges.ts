@@ -14,4 +14,8 @@ export const BADGES: Record<string, BadgeDef> = {
   folha_dourada: { id: 'folha_dourada', name: 'Folha Dourada', desc: '+50% de Folhas nas vitórias.', cost: 1, price: 30, color: '#cf9a24' },
   pe_leve: { id: 'pe_leve', name: 'Pé Leve', desc: 'Inimigos no mapa demoram mais para perceber você.', cost: 1, price: 20, color: '#6f8f55' },
   sola_grossa: { id: 'sola_grossa', name: 'Sola Grossa', desc: 'O Carimbo não se machuca em inimigos com espinhos.', cost: 2, price: 45, color: '#5a3726' },
+  pe_de_areia: { id: 'pe_de_areia', name: 'Pé de Areia', desc: 'O Carimbo causa +1 de dano em inimigos no chão.', cost: 2, price: 45, color: '#d9a85c' },
+  relogio_parado: { id: 'relogio_parado', name: 'Relógio Parado', desc: 'Toda defesa perfeita recupera 1 de Tinta.', cost: 2, price: 50, color: '#2a9d9a' },
+  ampulheta_cheia: { id: 'ampulheta_cheia', name: 'Ampulheta Cheia', desc: '+3 de Vigor e +3 de Tinta máximos.', cost: 2, price: 55, color: '#b86b2c' },
+  lupa_cobre: { id: 'lupa_cobre', name: 'Lupa de Cobre', desc: 'Técnicas custam 1 de Tinta a menos (mínimo 1).', cost: 3, price: 70, color: '#8a4e1e' },
 };

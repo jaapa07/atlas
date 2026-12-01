@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4160 1600" data-atlas="border:0;grain:1;scale:0.5">
+<!-- Chão do Oásis: areia com lagoa turquesa parada (o tempo parou: a água não ondula) e lajes de arenito. -->
+<defs><pattern id="sand" width="300" height="160" patternUnits="userSpaceOnUse"><rect width="300" height="160" fill="#e3b46c"/><path d="M0 60 C60 40 120 80 180 60 C220 46 260 60 300 50" fill="none" stroke="#cf9d56" stroke-width="8"/></pattern>
+  <pattern id="slab" width="240" height="160" patternUnits="userSpaceOnUse"><rect width="240" height="160" fill="#e7c08a"/><path d="M0 0 H240 M0 80 H240 M120 0 V80 M60 80 V160 M180 80 V160" stroke="#c3914a" stroke-width="7"/></pattern>
+  <clipPath id="c"><path id="outline" d="M0 0 L4160 0 L4160 1600 L0 1600 Z"/></clipPath></defs>
+<g clip-path="url(#c)">
+  <rect width="4160" height="1600" fill="url(#sand)"/>
+  <path d="M1300 140 C1800 60 2500 80 3000 180 C3300 260 3260 520 2900 600 C2400 700 1700 680 1400 560 C1100 440 1050 220 1300 140 Z" fill="#2a9d9a" stroke="#2a2230" stroke-width="16"/>
+  <path d="M1500 260 H2800 M1600 400 H2900 M1700 520 H2700" stroke="#7fd0c8" stroke-width="12" stroke-dasharray="40 30"/>
+  <rect x="0" y="900" width="4160" height="420" fill="url(#slab)"/>
+  <path d="M0 900 H4160 M0 1320 H4160" stroke="#8a5a2a" stroke-width="14"/>
+</g>
+</svg>

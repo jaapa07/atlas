@@ -247,7 +247,12 @@ class Game {
     } else if (n === 1) {
       game.state.chapter = 2;
       audio.play('fim_prologo');
-      await card('Fim do Capítulo 1', 'O Bosque das Lanternas voltou a brilhar. Selos do Atlas: *1/8*. Próximo: *Deserto dos Relógios*.');
+      await card('Fim do Capítulo 1', 'O Bosque das Lanternas voltou a brilhar. Selos do Atlas: *1/8*. Próximo: *Deserto dos Relógios* — o barco sai da ponta do píer, no Cais.');
+      await saveSlots();
+    } else if (n === 2) {
+      game.state.chapter = 3;
+      audio.play('fim_prologo');
+      await card('Fim do Capítulo 2', 'O tempo voltou a andar no Deserto dos Relógios. Selos do Atlas: *2/8*. Próximo: *Cidade Suspensa*.');
       await saveSlots();
     }
   }

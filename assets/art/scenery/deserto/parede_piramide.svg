@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5600 1920" data-atlas="border:0;grain:1;scale:0.35">
+<!-- Parede interna da Pirâmide: blocos de arenito, relevos de ampulhetas e ponteiros, tochas de cobre. -->
+<defs><pattern id="b" width="280" height="140" patternUnits="userSpaceOnUse"><rect width="280" height="140" fill="#9a6e3e"/><path d="M0 140 H280 M0 70 H280 M140 0 V70 M70 70 V140 M210 70 V140" stroke="#7a5428" stroke-width="7"/></pattern>
+  <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffcf7a" stop-opacity="0.5"/><stop offset="1" stop-color="#ffcf7a" stop-opacity="0"/></radialGradient></defs>
+<rect width="5600" height="1920" fill="url(#b)"/>
+<g fill="none" stroke="#5e3f1e" stroke-width="16">
+  <path d="M900 600 H1300 L1100 900 Z M900 1200 H1300 L1100 900 Z"/><path d="M2800 600 V900 L3000 1000"/><circle cx="2800" cy="900" r="300"/>
+  <path d="M4300 600 H4700 L4500 900 Z M4300 1200 H4700 L4500 900 Z"/>
+</g>
+<g stroke="#2a2230" stroke-width="10"><rect x="1900" y="700" width="60" height="160" fill="#b86b2c"/><rect x="3640" y="700" width="60" height="160" fill="#b86b2c"/></g>
+<path d="M1930 700 C1900 640 1920 600 1930 570 C1950 610 1960 650 1930 700 Z M3670 700 C3640 640 3660 600 3670 570 C3690 610 3700 650 3670 700 Z" fill="#f6c75a" stroke="#2a2230" stroke-width="8"/>
+<circle cx="1930" cy="700" r="320" fill="url(#glow)"/><circle cx="3670" cy="700" r="320" fill="url(#glow)"/>
+<rect x="0" y="1700" width="5600" height="220" fill="#2a9d9a" opacity="0.5"/>
+</svg>

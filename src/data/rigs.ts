@@ -78,6 +78,58 @@ export const RIGS: Record<string, RigDef> = {
       { name: 'legs_front', pivot: [110, 168], z: 6 },
     ],
   },
+  fennec: {
+    asset: 'characters/fennec', anchor: [110, 232], clips: 'fennec', height: 1.6, voice: 'fennec',
+    parts: [
+      { name: 'tail', pivot: [150, 180], z: 0 },
+      { name: 'body', pivot: [112, 210], z: 1 },
+      { name: 'acc_lv3', parent: 'body', pivot: [160, 150], z: 1.5, hidden: true },
+      { name: 'head', parent: 'body', pivot: [110, 118], z: 2 },
+      ...face('head', [110, 118], 3, ['face_neutral', 'face_happy', 'face_worried']),
+      { name: 'mouth_talk', parent: 'head', pivot: [110, 118], z: 4, back: false, shadow: false },
+      { name: 'acc_lv2', parent: 'head', pivot: [110, 118], z: 4.5, hidden: true },
+    ],
+  },
+  clepsidra: npc('characters/clepsidra', 200, [100, 240], [102, 120], 'clepsidra'),
+  dromo: { ...npc('characters/dromo', 220, [112, 240], [176, 150], 'dromo'), anchor: [110, 292] },
+  tique: { ...npc('characters/tique', 160, [80, 182], [80, 84], 'tique'), anchor: [80, 236], height: 1.4 },
+  ampulheta: {
+    asset: 'enemies/ampulheta', anchor: [80, 210], clips: 'chao', height: 1.35,
+    parts: [{ name: 'body', pivot: [80, 208], z: 1 }, ...face('body', [80, 208], 2, ['face_neutral', 'face_hurt'])],
+  },
+  cacto: {
+    asset: 'enemies/cacto', anchor: [85, 216], clips: 'chao', height: 1.35,
+    parts: [{ name: 'body', pivot: [85, 214], z: 1 }, ...face('body', [85, 214], 2, ['face_neutral', 'face_hurt'])],
+  },
+  escaravelho: {
+    asset: 'enemies/escaravelho', anchor: [120, 172], clips: 'tatu', height: 1.0, flip: -1,
+    parts: [{ name: 'body', pivot: [120, 170], z: 1 }, { name: 'head', parent: 'body', pivot: [44, 116], z: 2 }, ...face('head', [44, 116], 3, ['face_neutral', 'face_hurt'])],
+  },
+  cobra_fita: {
+    asset: 'enemies/cobra_fita', anchor: [150, 176], clips: 'chao', height: 1.0, flip: -1,
+    parts: [{ name: 'body', pivot: [150, 174], z: 1 }, { name: 'head', parent: 'body', pivot: [60, 140], z: 2 }, ...face('head', [60, 140], 3, ['face_neutral', 'face_hurt'])],
+  },
+  morcego: {
+    asset: 'enemies/morcego', anchor: [120, 150], clips: 'voador', height: 1.0,
+    parts: [
+      { name: 'wing_back', pivot: [130, 86], z: 1 }, { name: 'body', pivot: [120, 130], z: 2 }, { name: 'wing_front', pivot: [110, 86], z: 3 },
+      { name: 'head', parent: 'body', pivot: [120, 90], z: 4 }, ...face('head', [120, 90], 5, ['face_neutral', 'face_hurt']),
+    ],
+  },
+  cuco: {
+    asset: 'enemies/cuco', anchor: [140, 318], clips: 'cuco', height: 2.4, voice: 'tique',
+    parts: [{ name: 'body', pivot: [140, 300], z: 1 }, { name: 'bird', parent: 'body', pivot: [124, 84], z: 2 }, ...face('bird', [124, 84], 3, ['face_neutral', 'face_angry', 'face_hurt'])],
+  },
+  colosso: {
+    asset: 'enemies/colosso', anchor: [210, 412], clips: 'guardiao', height: 2.8, voice: 'gaspar',
+    parts: [
+      { name: 'body', pivot: [210, 400], z: 2 },
+      { name: 'arm_l', parent: 'body', pivot: [116, 186], z: 1 },
+      { name: 'head', parent: 'body', pivot: [210, 160], z: 4 },
+      ...face('head', [210, 160], 5, ['face_neutral', 'face_angry', 'face_hurt']),
+      { name: 'arm_r', parent: 'body', pivot: [304, 186], z: 6 },
+    ],
+  },
   faisca: npc('characters/faisca', 200, [100, 240], [100, 100], 'faisca'),
   castanho: npc('characters/castanho', 200, [100, 240], [100, 96], 'castanho'),
   lume: { ...npc('characters/lume', 160, [80, 182], [80, 84], 'lume'), anchor: [80, 232], height: 1.4 },

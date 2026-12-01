@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 180" data-atlas="border:6;grain:1;scale:2">
+<!-- Cobra de Fita Métrica: fita amarela com marcações que se enrola e dá bote de longe. -->
+<g id="p:body" stroke="#2a2230" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" fill="none">
+  <path d="M240 170 C200 170 170 160 170 140 C170 118 220 122 220 100 C220 78 160 82 130 96 C100 110 90 140 70 140" stroke="#2a2230" stroke-width="26"/>
+  <path d="M240 170 C200 170 170 160 170 140 C170 118 220 122 220 100 C220 78 160 82 130 96 C100 110 90 140 70 140" stroke="#f0c33c" stroke-width="20"/>
+  <path d="M232 162 V172 M212 160 V168 M192 156 V166 M178 136 V146 M196 120 V130 M214 106 V114 M200 88 V98 M176 86 V96 M152 90 V100 M130 98 V108 M110 112 V122 M92 128 V138" stroke-width="2.4"/>
+  <rect x="236" y="158" width="20" height="20" rx="3" fill="#c23b2e" stroke-width="3"/>
+</g><!--/p:body-->
+<g id="p:head" stroke="#2a2230" stroke-width="3.2" stroke-linejoin="round">
+  <path d="M74 120 C48 112 22 120 18 140 C22 160 48 168 74 160 Z" fill="#f0c33c"/>
+  <path d="M18 140 L4 132 M18 140 L4 148" stroke="#c23b2e" stroke-width="3"/>
+</g><!--/p:head-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round"><ellipse cx="48" cy="132" rx="5" ry="6" fill="#2a2230" stroke="none"/><circle cx="49" cy="130" r="1.6" fill="#fff" stroke="none"/><path d="M38 124 L56 128" stroke-width="3"/></g><!--/p:face_neutral-->
+<g id="p:face_hurt" data-border="0" stroke="#2a2230" stroke-linecap="round" stroke-width="3"><path d="M42 126 L54 138 M54 126 L42 138"/></g><!--/p:face_hurt-->
+</svg>

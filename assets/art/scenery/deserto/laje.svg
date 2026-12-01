@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" data-atlas="border:0;grain:1;scale:1">
+<!-- Lajes de arenito com glifos turquesa, reveladas pela leitura da Fennec (deitam sobre a areia movediça). -->
+<g stroke="#2a2230" stroke-width="6" stroke-linejoin="round">
+  <rect x="40" y="40" width="170" height="150" rx="10" fill="#e7c08a"/><rect x="235" y="40" width="170" height="150" rx="10" fill="#e7c08a"/><rect x="430" y="40" width="170" height="150" rx="10" fill="#e7c08a"/>
+  <rect x="40" y="210" width="170" height="150" rx="10" fill="#e7c08a"/><rect x="235" y="210" width="170" height="150" rx="10" fill="#e7c08a"/><rect x="430" y="210" width="170" height="150" rx="10" fill="#e7c08a"/>
+</g>
+<g fill="none" stroke="#2a9d9a" stroke-width="7" stroke-linecap="round"><circle cx="125" cy="115" r="30"/><path d="M125 95 V115 L140 125"/><path d="M290 90 L350 140 M350 90 L290 140"/><path d="M480 115 H560 M520 75 V155"/><path d="M90 285 H160 M320 250 L320 320 M480 260 L560 320"/></g>
+</svg>

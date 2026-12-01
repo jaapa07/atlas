@@ -25,7 +25,9 @@ export type Device = 'keyboard' | 'gamepad' | 'touch';
 class Input {
   keys: KeyMap = structuredClone(DEFAULT_KEYS);
   private downKeys = new Set<string>();
+  private tapped = new Set<string>();   // keys pressed since the last poll (short taps between frames still count)
   private virt = new Set<Btn>();
+  private virtTapped = new Set<Btn>();
   private padBtns = new Set<Btn>();
   private now = new Set<Btn>();
   private prev = new Set<Btn>();
@@ -41,6 +43,7 @@ class Input {
       if (this.capture) { e.preventDefault(); const c = this.capture; this.capture = null; c(e.code); return; }
       if (this.isMapped(e.code)) e.preventDefault();
       this.downKeys.add(e.code);
+      if (!e.repeat) this.tapped.add(e.code);
       this.setDevice('keyboard');
     });
     window.addEventListener('keyup', (e) => this.downKeys.delete(e.code));
@@ -56,7 +59,7 @@ class Input {
   private isMapped(code: string): boolean { return BUTTONS.some((b) => this.keys[b].includes(code)); }
 
   setVirtual(b: Btn, down: boolean): void {
-    if (down) this.virt.add(b); else this.virt.delete(b);
+    if (down) { this.virt.add(b); this.virtTapped.add(b); } else this.virt.delete(b);
     this.setDevice('touch');
   }
   setTouchStick(x: number, y: number): void { this.touchStick.x = x; this.touchStick.y = y; if (x || y) this.setDevice('touch'); }
@@ -75,8 +78,10 @@ class Input {
       if (Math.hypot(ax, ay) > 0.25) { this.stick.x = ax; this.stick.y = ay; this.setDevice('gamepad'); }
     }
     for (const b of BUTTONS) {
-      if (this.keys[b].some((k) => this.downKeys.has(k)) || this.virt.has(b) || this.padBtns.has(b)) this.now.add(b);
+      if (this.keys[b].some((k) => this.downKeys.has(k) || this.tapped.has(k)) || this.virt.has(b) || this.virtTapped.has(b) || this.padBtns.has(b)) this.now.add(b);
     }
+    this.tapped.clear();
+    this.virtTapped.clear();
     // stick → directional buttons for menus
     const sx = this.stick.x + this.touchStick.x, sy = this.stick.y + this.touchStick.y;
     if (sx < -0.6) this.now.add('left');

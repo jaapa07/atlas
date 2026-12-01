@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 460" data-atlas="border:6;grain:1;scale:1.25">
+<!-- Coluna de ruína com hieróglifos de relógio, quebrada no topo. -->
+<g stroke="#2a2230" stroke-width="4" stroke-linejoin="round">
+  <rect x="10" y="420" width="140" height="36" fill="#c3914a"/>
+  <path d="M30 420 L30 60 L54 40 L80 70 L106 44 L130 66 L130 420 Z" fill="#e7c08a"/>
+  <path d="M50 420 V90 M80 420 V100 M110 420 V90" stroke="#c3914a" stroke-width="3"/>
+  <circle cx="80" cy="180" r="22" fill="none" stroke="#2a9d9a" stroke-width="4"/><path d="M80 166 V180 L90 186" stroke="#2a9d9a" stroke-width="4"/>
+  <path d="M62 260 L98 260 L80 290 Z M62 320 L98 320 L80 290 Z" fill="none" stroke="#b86b2c" stroke-width="4"/>
+</g>
+</svg>

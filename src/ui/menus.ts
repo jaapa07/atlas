@@ -83,6 +83,7 @@ export function pauseMenu(onTitle: () => void): Promise<void> {
       busy = true;
       const id = tabs[tab].id;
       if (id === 'itens') await useFieldItem();
+      else if (id === 'equipe' && game.state.partners.length > 1) await switchPartner();
       else if (id === 'emblemas') await badgeMenu();
       else if (id === 'opcoes') { const r = await optionsMenu(true); if (r === 'titulo') { close(); onTitle(); return; } }
       render();
@@ -115,7 +116,7 @@ function partnerCard(): string {
   return `<div class="bp-card"><h3>${p.def.name}</h3><p class="sub">Parceiro · Nível ${p.level}/3 · ${icon('vigor')} ${p.hp}/${p.max}</p>
     <p><b>${p.def.verb}</b> (${btnLabels('{y}')}): ${markup(p.def.verbDesc)}</p>
     ${moves.map((m) => `<p><b>${m.name}</b> <small>${m.cost ? `${m.cost} Tinta` : 'grátis'}</small><br>${markup(m.desc)}</p>`).join('')}
-    <p class="hint">Retalhos Raros: ${game.state.items.retalho_raro ?? 0}. Use na Oficina para subir de nível.</p></div>`;
+    <p class="hint">Retalhos Raros: ${game.state.items.retalho_raro ?? 0}. Use na Oficina para subir de nível.${game.state.partners.length > 1 ? ` ${btnLabels('{a}')} trocar parceiro.` : ''}</p></div>`;
 }
 
 function renderTab(id: string): string {
@@ -157,6 +158,17 @@ function renderTab(id: string): string {
   }
   return `<div class="bp-card wide"><h3>Opções</h3><p>${btnLabels('{a}')} para abrir áudio, texto, acessibilidade e controles.</p></div>`;
 }
+
+async function switchPartner(): Promise<void> {
+  const id = await menu(game.state.partners.map((p) => ({ label: PARTNERS[p].name, value: p, icon: 'equipe', right: p === game.state.activePartner ? 'Ativo' : '', desc: PARTNERS[p].verbDesc })), { title: 'Parceiro ativo' });
+  if (!id || id === game.state.activePartner) return;
+  game.state.activePartner = id;
+  sfx('ui_ok');
+  toast(`*${PARTNERS[id].name}* agora acompanha você.`, 'equipe');
+  partnerChanged?.();
+}
+export let partnerChanged: (() => void) | null = null;
+export function onPartnerChanged(f: () => void): void { partnerChanged = f; }
 
 async function badgeMenu(): Promise<void> {
   let start = 0;

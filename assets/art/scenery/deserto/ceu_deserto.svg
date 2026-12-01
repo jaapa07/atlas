@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5600 1920" data-atlas="border:0;grain:1;scale:0.35">
+<!-- Céu do Deserto: azul-turquesa desbotado, sol de cobre parado com ponteiros, dunas e pirâmide de ampulhetas ao longe. -->
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fc4c4"/><stop offset="1" stop-color="#f2dcb0"/></linearGradient></defs>
+<rect width="5600" height="1920" fill="url(#sky)"/>
+<g transform="translate(1200 520)" stroke="#2a2230" stroke-width="12"><circle r="220" fill="#f0c33c"/><circle r="170" fill="#f6d98a"/><path d="M0 0 V-140 M0 0 L100 60" stroke="#b86b2c" stroke-width="20"/><path d="M0 -240 V-300 M240 0 H300 M0 240 V300 M-240 0 H-300" stroke="#b86b2c" stroke-width="14"/></g>
+<path d="M3600 1300 L4100 500 L4600 1300 Z" fill="#d9a85c" stroke="#8a5a2a" stroke-width="12"/>
+<path d="M3800 1300 L4100 820 L4400 1300 Z M3950 1300 L4100 1060 L4250 1300" fill="none" stroke="#b9853f" stroke-width="10"/>
+<path d="M0 1920 L0 1260 C400 1140 800 1240 1300 1180 C1800 1120 2300 1260 2800 1200 C3300 1140 3800 1260 4300 1220 C4800 1180 5200 1240 5600 1200 L5600 1920 Z" fill="#e7b96a" stroke="#b9853f" stroke-width="10"/>
+<path d="M0 1920 L0 1420 C600 1340 1200 1460 1800 1400 C2400 1340 3000 1460 3600 1410 C4200 1360 4800 1450 5600 1400 L5600 1920 Z" fill="#d9a85c" stroke="#b9853f" stroke-width="10"/>
+</svg>

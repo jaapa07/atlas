@@ -17,12 +17,14 @@ export function toggleBadge(id: string): boolean {
     game.state.equipped = eq.filter((b) => b !== id);
     if (id === 'coracao_extra') { st.vigorMax -= 5; st.vigor = Math.min(st.vigor, st.vigorMax); }
     if (id === 'tinteiro_extra') { st.tintaMax -= 3; st.tinta = Math.min(st.tinta, st.tintaMax); }
+    if (id === 'ampulheta_cheia') { st.vigorMax -= 3; st.tintaMax -= 3; st.vigor = Math.min(st.vigor, st.vigorMax); st.tinta = Math.min(st.tinta, st.tintaMax); }
     return true;
   }
   if (selosUsed() + (BADGES[id]?.cost ?? 99) > st.selos) return false;
   eq.push(id);
   if (id === 'coracao_extra') { st.vigorMax += 5; st.vigor += 5; }
   if (id === 'tinteiro_extra') { st.tintaMax += 3; st.tinta += 3; }
+  if (id === 'ampulheta_cheia') { st.vigorMax += 3; st.tintaMax += 3; st.vigor += 3; st.tinta += 3; }
   return true;
 }
 
@@ -61,3 +63,6 @@ export function healParty(): void {
   st.vigor = st.vigorMax; st.tinta = st.tintaMax;
   for (const [id, d] of Object.entries(game.state.partnerData)) d.hp = PARTNERS[id]?.hp[d.level - 1] ?? d.hp;
 }
+
+/** Technique cost after badges. */
+export const techCost = (c: number): number => (hasBadge('lupa_cobre') ? Math.max(1, c - 1) : c);

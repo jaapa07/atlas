@@ -4,8 +4,9 @@
 
 ## Milestone atual
 
-**M1 — Fundação + Prólogo completo**: implementado; verificação em andamento (ver abaixo).
-Próximo: **M2 — Capítulo 1 (Bosque das Lanternas) + sistemas de progressão**.
+**M1 — Fundação + Prólogo**: implementado e verificado no navegador até a batalha tutorial; porão em verificação.
+**M2 — Capítulo 1 (Bosque das Lanternas) + progressão**: implementado (conteúdo e sistemas); verificação jogável em andamento.
+Próximo: **M3 — Capítulo 2 (Deserto dos Relógios)**.
 
 ## M1 — requisitos e situação
 
@@ -47,6 +48,24 @@ Próximo: **M2 — Capítulo 1 (Bosque das Lanternas) + sistemas de progressão*
 ### Desempenho
 Medido **só** no ambiente desta sessão: Chromium headless com **renderização WebGL por software (SwiftShader), sem GPU**. 1280×720: ~6–7 fps; 960×540: ~8–11 fps. Esse número reflete a CPU emulando a GPU, não um notebook comum. Com essa taxa o jogo roda a ~1/3 da velocidade real, porque o passo de tempo é limitado a 50 ms por quadro, o que é intencional. **O critério de 60 fps em notebook comum ainda não foi validado** e precisa de uma máquina com GPU.
 
+## M2 — requisitos e situação
+
+| Requisito | Situação | Onde |
+|---|---|---|
+| Bosque das Lanternas completo | ✅ 8 salas: Trilha (resgate do Ferrolho), Aldeia dos Vaga-lumes (vila segura, loja, marcador), Trilha do Musgo (enigma do bloco), 2 ramos (Clareira das Samambaias, Lagoa das Vitórias-Régias), masmorra Raiz Oca (2 salas), Coração da Raiz (chefe) | `src/data/rooms_bosque.ts` |
+| Besouro Ferrolho | ✅ SVG em partes, 3 expressões, 14 clipes, 4 golpes (Chifrada, Casco Giratório, Lampião de Bolso, Tranca Total no nível 2), verbo de campo *Empurrar* (blocos e ferrolhos à distância), 3 níveis via Retalhos Raros com acessório visível | `data/partners.ts`, `world.ts: partnerAction`, `battle.ts: partnerTurn` |
+| Inimigos do capítulo | ✅ 5 espécies com mecânicas próprias (Vagalume acende e dobra o dano; Galho espinhento; Lagarta ataca em dois tempos; Coruja ofusca e encurta a defesa; Tatu de defesa 2 que vira) | `data/enemies.ts` |
+| Minichefes | ✅ Mestre Guilhotina (mede → Corte Reto de 4) e Mariposa-Lampião (Pena trinca o vidro e tira a defesa) | `battle.ts` |
+| Chefe | ✅ Guardião de Casca: casca de defesa 3 que só abre com defesa perfeita, chama raízes, fúria com dois ataques por turno | `battle.ts` |
+| Emblemas (12) | ✅ equipáveis com Selos, aba *Emblemas* no fichário, efeitos ligados ao combate e ao mapa | `data/badges.ts`, `core/party.ts` |
+| Itens (10) | ✅ 4 do prólogo + 6 novos (Bolo de Fubá, Tinteiro Duplo, Chá-Mate, Remendo, Confete, Vaga-luz) | `data/items.ts` |
+| Lojas | ✅ Mascate do Castanho (Bosque) e Papelaria da Tecla (Vila, reaberta) | `data/shops.ts`, `ui/menus.ts: shopMenu` |
+| Subir de nível | ✅ (desde o M1) escolha de +5 Vigor / +5 Tinta / +3 Selos | `battle/rules.ts` |
+| Quadro de Pedidos (4) | ✅ Envelopes da Tecla, Óculos da Bibliotecária, A Lagoa Acesa, Chapéu Novo do Gaspar | `data/quests.ts` |
+| Mudança do hub | ✅ página do Bosque no monumento, Lume visita a Praça, Papelaria reabre, Quadro na Praça, lanternas do Bosque acesas | `rooms.ts`, `dialogue/cap1.ts` |
+| Técnica de Atlas do Selo 1 | ✅ *Clarão das Lanternas* (alternância + mira; derruba voadores) | `battle.ts: doClarao` |
+| Música | ✅ +4 faixas: Bosque, Raiz Oca, Minichefe, Chefe do Bosque (14 no total) | `assets/music` |
+
 ## Pendências e próximos passos
 1. Terminar a verificação Playwright do porão (batalhas, escada, baú, enigma, portão, chefe, cena final, salvamento e recarregamento).
 2. M2: Bosque das Lanternas, Besouro Ferrolho, emblemas (12), itens (+6), lojas, quadro de pedidos (4), mudança do hub.
@@ -56,17 +75,17 @@ Medido **só** no ambiente desta sessão: Chromium headless com **renderização
 
 | Meta final | Feito | Meta |
 |---|---|---|
-| Regiões (capítulos) | 0 + prólogo | 8 |
-| Parceiros recrutáveis | 0 | 7 |
-| Espécies de inimigos | 3 (+ chefe) | 40 |
-| Minichefes | 0 | 16 |
-| Chefes principais | 1 (prólogo) | 8 |
-| Emblemas | 0 | 40 |
-| Consumíveis | 4 | 20 |
+| Regiões (capítulos) | 1 + prólogo | 8 |
+| Parceiros recrutáveis | 1 (Ferrolho) | 7 |
+| Espécies de inimigos | 8 comuns | 40 |
+| Minichefes | 2 | 16 |
+| Chefes principais | 1 + chefe do prólogo | 8 |
+| Emblemas | 12 | 40 |
+| Consumíveis | 10 | 20 |
 | Receitas | 0 | 15 |
-| Missões | 0 | 30 |
-| Técnicas de Atlas | 1 | 6 |
-| Faixas musicais | 10 | ~35 |
+| Missões | 4 | 30 |
+| Técnicas de Atlas | 2 | 6 |
+| Faixas musicais | 14 | ~35 |
 | Torre das 50 Páginas | — | 1 |
 | Galerias | — | 4 |
 

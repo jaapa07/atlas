@@ -192,6 +192,10 @@ const VOICES: Record<string, { f: number; wave: 'sine' | 'tri' | 'sq'; scrib: nu
   faisca: { f: N(70), wave: 'sine', scrib: 0.25, vib: 7 },
   castanho: { f: N(76), wave: 'tri', scrib: 0.35 },
   lume: { f: N(88), wave: 'sine', scrib: 0.15, vib: 10 },
+  fennec: { f: N(77), wave: 'tri', scrib: 0.3 },
+  clepsidra: { f: N(60), wave: 'sine', scrib: 0.3, vib: 5 },
+  dromo: { f: N(50), wave: 'tri', scrib: 0.4, vib: 4 },
+  tique: { f: N(86), wave: 'tri', scrib: 0.2 },
 };
 for (const [who, v] of Object.entries(VOICES)) {
   [0, 2, -2].forEach((semi, i) => {

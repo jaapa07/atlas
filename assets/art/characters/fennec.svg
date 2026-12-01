@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 240" data-atlas="border:6;grain:1;scale:2">
+<!-- Areia Fennec: raposa-do-deserto de papel crepom areia, orelhas enormes, lenço turquesa e lupa de cobre. -->
+<defs><linearGradient id="fur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efcf96"/><stop offset="1" stop-color="#d9a85c"/></linearGradient></defs>
+<g id="p:tail" stroke="#2a2230" stroke-width="3.2" stroke-linejoin="round">
+  <path d="M150 190 C190 186 214 160 206 128 C200 112 186 116 186 132 C184 156 168 168 146 172 Z" fill="url(#fur)"/>
+  <path d="M206 128 C200 112 186 116 186 132 C190 126 198 124 206 128 Z" fill="#f6ecd8"/>
+  <path d="M170 172 C180 166 188 156 192 144" fill="none" stroke="#c38a44" stroke-width="2.4"/>
+</g><!--/p:tail-->
+<g id="p:body" stroke="#2a2230" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M78 228 L78 206 M96 230 L98 206 M128 230 L126 206 M146 228 L146 206" stroke-width="8" stroke="#c38a44"/>
+  <path d="M78 228 L78 206 M96 230 L98 206 M128 230 L126 206 M146 228 L146 206" stroke-width="2"/>
+  <path d="M72 216 L84 216 M90 218 L104 218 M120 218 L134 218 M140 216 L152 216" stroke-width="5"/>
+  <path d="M64 150 C64 124 90 112 116 112 C144 112 164 128 164 154 C164 192 140 210 114 210 C86 210 64 190 64 150 Z" fill="url(#fur)"/>
+  <path d="M92 150 C100 170 128 170 136 150 C136 184 92 184 92 150 Z" fill="#f6ecd8"/>
+  <!-- turquoise scarf -->
+  <path d="M70 124 C90 136 140 136 160 124 L164 140 C140 152 90 152 66 140 Z" fill="#2a9d9a"/>
+  <path d="M140 140 L150 172 L136 170 L132 146 Z" fill="#2a9d9a"/>
+  <path d="M84 136 L88 144 M104 140 L106 148 M124 140 L124 148" stroke="#f6ecd8" stroke-width="2.4"/>
+  <!-- copper magnifier on a strap -->
+  <path d="M80 140 L68 182" stroke="#7a4f33" stroke-width="4"/>
+  <circle cx="64" cy="192" r="14" fill="#bfe3f2" stroke="#b86b2c" stroke-width="5"/>
+  <path d="M58 186 L62 190" stroke="#ffffff" stroke-width="3"/>
+</g><!--/p:body-->
+<g id="p:head" stroke="#2a2230" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+  <!-- huge ears -->
+  <path d="M74 70 L36 6 C30 -2 22 8 26 18 L60 92 Z" fill="url(#fur)"/><path d="M66 74 L40 22 L58 88 Z" fill="#f2b8a0"/>
+  <path d="M146 70 L184 6 C190 -2 198 8 194 18 L160 92 Z" fill="url(#fur)"/><path d="M154 74 L180 22 L162 88 Z" fill="#f2b8a0"/>
+  <path d="M60 86 C60 60 84 50 110 50 C136 50 160 60 160 86 C160 112 140 124 110 130 C80 124 60 112 60 86 Z" fill="url(#fur)"/>
+  <path d="M84 100 C92 120 128 120 136 100 C128 112 92 112 84 100 Z" fill="#f6ecd8"/>
+  <ellipse cx="110" cy="118" rx="8" ry="6" fill="#2a2230"/>
+</g><!--/p:head-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round">
+  <path d="M84 88 C88 82 96 82 100 88 Z M120 88 C124 82 132 82 136 88 Z" fill="#2a2230" stroke-width="2"/>
+  <circle cx="94" cy="85" r="1.8" fill="#fff" stroke="none"/><circle cx="130" cy="85" r="1.8" fill="#fff" stroke="none"/>
+  <path d="M82 76 L98 78 M122 78 L138 76" stroke-width="2.6"/>
+  <path d="M104 126 C108 128 112 128 116 126" fill="none" stroke-width="2.4"/>
+</g><!--/p:face_neutral-->
+<g id="p:face_happy" data-border="0" stroke="#2a2230" stroke-linecap="round">
+  <path d="M84 90 C88 82 96 82 100 90 M120 90 C124 82 132 82 136 90" fill="none" stroke-width="3"/>
+  <path d="M102 124 C106 132 114 132 118 124 Z" fill="#8a2f2f" stroke-width="2.2"/>
+  <ellipse cx="78" cy="104" rx="6" ry="3.5" fill="#e98e7a" stroke="none"/><ellipse cx="142" cy="104" rx="6" ry="3.5" fill="#e98e7a" stroke="none"/>
+</g><!--/p:face_happy-->
+<g id="p:face_worried" data-border="0" stroke="#2a2230" stroke-linecap="round">
+  <ellipse cx="92" cy="90" rx="4" ry="5" fill="#2a2230" stroke="none"/><ellipse cx="128" cy="90" rx="4" ry="5" fill="#2a2230" stroke="none"/>
+  <path d="M82 82 L98 76 M122 76 L138 82" stroke-width="2.6"/>
+  <path d="M104 130 C108 126 112 126 116 130" fill="none" stroke-width="2.4"/>
+</g><!--/p:face_worried-->
+<g id="p:mouth_talk" data-border="0" stroke="#2a2230" stroke-width="2.2"><ellipse cx="110" cy="128" rx="5" ry="4.5" fill="#8a2f2f"/></g><!--/p:mouth_talk-->
+<g id="p:acc_lv2" stroke="#2a2230" stroke-width="3" stroke-linejoin="round"><path d="M70 58 C90 40 130 40 150 58 L146 66 C126 52 94 52 74 66 Z" fill="#b86b2c"/><circle cx="110" cy="50" r="6" fill="#2a9d9a"/></g><!--/p:acc_lv2-->
+<g id="p:acc_lv3" stroke="#2a2230" stroke-width="3" stroke-linejoin="round"><path d="M150 150 L176 136 L182 150 L160 162 Z" fill="#c23b2e"/><circle cx="168" cy="150" r="5" fill="#e7c77a"/></g><!--/p:acc_lv3-->
+</svg>

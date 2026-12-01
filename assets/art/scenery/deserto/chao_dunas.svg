@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4160 1600" data-atlas="border:0;grain:1;scale:0.5">
+<!-- Chão das Dunas: papel areia granulado com ondulações de vento e pegadas. -->
+<defs><pattern id="sand" width="300" height="160" patternUnits="userSpaceOnUse"><rect width="300" height="160" fill="#e3b46c"/><path d="M0 60 C60 40 120 80 180 60 C220 46 260 60 300 50 M0 130 C80 110 160 150 240 130 C270 122 290 128 300 124" fill="none" stroke="#cf9d56" stroke-width="8"/><circle cx="40" cy="20" r="4" fill="#d9a85c"/><circle cx="220" cy="100" r="3" fill="#d9a85c"/></pattern>
+  <clipPath id="c"><path id="outline" d="M0 40 C700 0 1400 60 2100 20 C2800 -10 3500 50 4160 20 L4160 1600 L0 1600 Z"/></clipPath></defs>
+<g clip-path="url(#c)">
+  <rect width="4160" height="1600" fill="url(#sand)"/>
+  <g fill="#c98d48" opacity="0.6"><ellipse cx="600" cy="1100" rx="26" ry="14"/><ellipse cx="680" cy="1060" rx="26" ry="14"/><ellipse cx="760" cy="1110" rx="26" ry="14"/><ellipse cx="840" cy="1070" rx="26" ry="14"/><ellipse cx="920" cy="1120" rx="26" ry="14"/></g>
+  <path d="M2600 1300 L2660 1360 M2660 1300 L2600 1360" stroke="#2a9d9a" stroke-width="14"/>
+</g>
+</svg>

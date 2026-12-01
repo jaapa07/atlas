@@ -9,7 +9,7 @@ import { SCRIPTS } from '../data/scripts';
 import type { Step } from '../data/script';
 import { RIGS } from '../data/rigs';
 import { ITEMS, KEY_ITEMS } from '../data/items';
-import { TECHNIQUES } from '../data/techniques';
+import { TECHNIQUES, ATLAS_TECHNIQUES } from '../data/techniques';
 import { input } from '../core/input';
 import { audio, sfx } from '../core/audio';
 import { game, flag, setFlag } from '../core/state';
@@ -22,7 +22,7 @@ import { partner, joinPartner, levelUpPartner, healParty, hasBadge } from '../co
 import { PARTNERS } from '../data/partners';
 import { BADGES } from '../data/badges';
 import { QUESTS } from '../data/quests';
-import { shopMenu, questBoard } from '../ui/menus';
+import { shopMenu, questBoard, onPartnerChanged } from '../ui/menus';
 
 export type BattleResult = 'win' | 'lose' | 'flee';
 export interface BattleReq { party: string[]; stage: string; boss?: boolean; music?: string; tutorial?: boolean; noFlee?: boolean; firstStrike?: boolean; enemyFirst?: boolean }
@@ -93,6 +93,10 @@ export class World {
     this.penaBar = el('div', 'pena-bar', '<div class="pena-fill"></div>');
     ui.root.appendChild(this.prompt);
     ui.root.appendChild(this.penaBar);
+    onPartnerChanged(() => {
+      if (this.buddy) { const old = [...this.actors.entries()].find(([, a]) => a.puppet === this.buddy); if (old) this.actors.delete(old[0]); this.buddy.dispose(); this.buddy = null; }
+      this.spawnBuddy();
+    });
   }
 
   // =============================================================== room building
@@ -359,6 +363,18 @@ export class World {
         this.popIn(g, 0.3);
         break;
       }
+      case 'glyph': {
+        const g = new THREE.Group();
+        const hidden = paperDecal('scenery/deserto/inscricao', 'hidden', 1.6);
+        const shown = paperDecal('scenery/deserto/inscricao', 'shown', 1.6);
+        hidden.position.y = 0.02; shown.position.y = 0.025;
+        const on = flag(o.done) > 0;
+        hidden.visible = !on; shown.visible = on; rt.done = on;
+        g.add(hidden, shown);
+        g.position.set(o.x, this.groundAt(o.x, o.z), o.z);
+        this.roomGroup.add(g); rt.node = g; rt.extra = { hidden, shown };
+        break;
+      }
       case 'pickup': {
         if (done || !test(o.cond)) { rt.done = true; break; }
         const [aid, part] = o.sprite.split(':');
@@ -428,8 +444,56 @@ export class World {
   }
 
   /** Partner verb: Ferrolho charges ahead, pushing blocks and tripping latches across gaps. */
+  private partnerTarget(): string | null {
+    const p = partner();
+    if (!p || !this.buddy) return null;
+    const dir = this.player.facing;
+    if (p.def.id === 'fennec') {
+      const g = this.objs.find((o) => o.def.kind === 'glyph' && !o.done && Math.hypot(o.def.x - this.pos.x, o.def.z - this.pos.z) < 2.4);
+      return g ? g.def.id : null;
+    }
+    const latch = this.objs.find((o) => o.def.kind === 'latch' && !o.done && Math.sign(o.def.x - this.pos.x) === dir && Math.abs(o.def.x - this.pos.x) < 6.5 && Math.abs(o.def.z - this.pos.z) < 1.1);
+    if (latch) return latch.def.id;
+    const block = [...this.blocks.entries()].find(([, b]) => Math.sign(b.x - this.pos.x) === dir && Math.abs(b.x - this.pos.x) < 2.2 && Math.abs(b.z - this.pos.z) < 0.9);
+    return block ? block[0] : null;
+  }
+
+  /** Fennec reads a hidden inscription: reveals bridges, doors, chests. */
+  private async fennecRead(): Promise<boolean> {
+    const id = this.partnerTarget();
+    const o = this.objs.find((x) => x.def.id === id);
+    if (!o || !this.buddy) return false;
+    const d = o.def as Extract<ObjDef, { kind: 'glyph' }>;
+    this.busy = true; this.buddyBusy = true;
+    const bud = this.buddy;
+    const to = new THREE.Vector3(d.x - 0.7, this.groundAt(d.x, d.z), d.z + 0.2);
+    bud.play('run');
+    bud.face(to.x - bud.root.position.x);
+    const from = bud.root.position.clone();
+    await tw.run(0.4, (k) => { this.buddyPos.lerpVectors(from, to, k); bud.root.position.copy(this.buddyPos); });
+    bud.face(1);
+    bud.play('read');
+    sfx('pena_risca');
+    await wait(0.9);
+    const ex = o.extra as { hidden: THREE.Object3D; shown: THREE.Object3D };
+    ex.hidden.visible = false; ex.shown.visible = true;
+    o.done = true;
+    game.state.collected.push(`obj:${d.id}`);
+    setFlag(d.done);
+    sfx('restaura');
+    this.vfx.spawn('brilho', new THREE.Vector3(d.x, 0.6, d.z), { scale: 1.4 });
+    this.refreshProps();
+    bud.play('victory');
+    await wait(0.6);
+    if (d.script) await this.run(SCRIPTS[d.script]);
+    bud.play('idle');
+    this.buddyBusy = false; this.busy = false;
+    return true;
+  }
+
   private async partnerAction(): Promise<boolean> {
     const p = partner();
+    if (p?.def.id === 'fennec') return this.fennecRead();
     if (!p || !this.buddy || p.def.id !== 'ferrolho') return false;
     const dir = this.player.facing;
     // latch within reach in front (can be across a gap)
@@ -626,7 +690,7 @@ export class World {
     for (const a of this.actors.values()) {
       if (!a.talk) continue;
       const p = a.puppet.root.position;
-      consider(Math.hypot(p.x - px, p.z - pz), 1.5, 'talk', 'Conversar', () => this.talkTo(a));
+      consider(Math.hypot(p.x - px, p.z - pz), 1.8, 'talk', 'Conversar', () => this.talkTo(a));
     }
     for (const o of this.objs) {
       const d = o.def;
@@ -649,10 +713,7 @@ export class World {
     if (n) { label = n.label; ic = n.kind === 'talk' ? 'examinar' : n.kind === 'save' ? 'salvar' : 'seta'; }
     const p = partner();
     if (!n && p && this.buddy && !label) {
-      const dir = this.player.facing;
-      const near = this.objs.some((o) => (o.def.kind === 'latch' && !o.done && Math.sign(o.def.x - this.pos.x) === dir && Math.abs(o.def.x - this.pos.x) < 6.5 && Math.abs(o.def.z - this.pos.z) < 1.1))
-        || [...this.blocks.values()].some((b) => Math.sign(b.x - this.pos.x) === dir && Math.abs(b.x - this.pos.x) < 2.2 && Math.abs(b.z - this.pos.z) < 0.9);
-      if (near) { label = `${btnLabels('{y}')} ${p.def.name}: ${p.def.verb}`; ic = 'equipe'; }
+      if (this.partnerTarget()) { label = `${btnLabels('{y}')} ${p.def.name}: ${p.def.verb}`; ic = 'equipe'; }
     }
     const tear = this.nearTear();
     if (!n && tear && flag('pena')) { label = `Segure ${btnLabels('{b}')} · Pena (${tear.def.cost} Nanquim)`; ic = 'pena'; }
@@ -1195,9 +1256,10 @@ export class World {
     else if ('selo' in s) {
       setFlag(`selo_${s.selo}`);
       if (s.atlas) setFlag(s.atlas);
-      this.giveItem(['', 'selo_bosque'][s.selo] ?? 'selo_bosque', 1, true);
+      this.giveItem(['', 'selo_bosque', 'selo_deserto'][s.selo] ?? 'selo_bosque', 1, true);
       sfx('margem_cheia');
-      await card(`Selo do Atlas obtido! (${s.selo}/8)`, s.atlas ? 'A plateia aprendeu uma nova *Técnica de Atlas*: *Clarão das Lanternas*.' : undefined);
+      const at = Object.values(ATLAS_TECHNIQUES).find((t) => t.flag === s.atlas);
+      await card(`Selo do Atlas obtido! (${s.selo}/8)`, at ? `A plateia aprendeu uma nova *Técnica de Atlas*: *${at.name}*.` : undefined);
     }
   }
 }

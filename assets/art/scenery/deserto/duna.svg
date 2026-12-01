@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 220" data-atlas="border:6;grain:1;scale:1">
+<!-- Duna de papel areia em camadas, com ondulações de vento. -->
+<g stroke="#2a2230" stroke-width="5" stroke-linejoin="round">
+  <path d="M0 220 C60 140 160 40 280 40 C380 40 460 140 520 220 Z" fill="#e7b96a"/>
+  <path d="M60 220 C120 170 200 110 290 110 C370 110 430 170 470 220 Z" fill="#d9a85c"/>
+  <path d="M140 150 C200 130 260 132 320 150 M120 190 C190 170 280 170 360 190" fill="none" stroke="#b9853f" stroke-width="4"/>
+</g>
+</svg>

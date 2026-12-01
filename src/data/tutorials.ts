@@ -7,5 +7,6 @@ export const TUTORIALS: Record<string, { title: string; lines: string[] }> = {
   sanfona: { title: 'Técnica: Dobra Sanfona', lines: ['Custa 3 de *Tinta*. Alterne *← →* o mais rápido que puder.', 'Atinge *todos* os inimigos no chão.'] },
   parceiro: { title: 'Parceiro: Besouro Ferrolho', lines: ['Ferrolho anda com você e luta no Atlas: depois do seu turno, *ele* age, com ataque, técnica ou suporte.', 'No mapa, aperte {y} de frente para um *bloco* ou um *ferrolho de mecanismo*: ele investe e empurra ou aciona — até do outro lado de um vão.', 'Sem nada por perto, {y} ainda pede uma dica para a Rosinha.'] },
   empurrar: { title: 'Empurrar blocos', lines: ['Fique *atrás* do bloco, virado para ele, e aperte {y}.', 'O bloco desliza até bater em algo. Placas de peso seguram portões abertos.'] },
+  revelar: { title: 'Parceira: Areia Fennec', lines: ['Perto de uma *marca na areia*, aperte {y}: Fennec lê a inscrição e revela lajes, pontes e baús escondidos.', 'Na batalha, a *Leitura de Rastros* tira 1 de Defesa do inimigo até o fim da luta.', 'No fichário, na aba *Equipe*, você escolhe qual parceiro acompanha você.'] },
   rumo: { title: 'Técnica: Rumo Certeiro', lines: ['Custa 2 de *Tinta*. Mova a mira e confirme com {a} quando ela cruzar o alvo.', 'Fura a *defesa* e acerta *voadores*. No centro do alvo, +1 de dano.'] },
 };

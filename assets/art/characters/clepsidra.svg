@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" data-atlas="border:6;grain:1;scale:2">
+<!-- Dona Clepsidra: tartaruga relojoeira, casco de mostrador, lupa de relojoeiro no olho, avental de cobre. -->
+<g id="p:body" stroke="#2a2230" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M74 260 L70 290 L92 290 L94 260 Z M108 260 L108 290 L130 290 L126 260 Z" fill="#7da95e"/>
+  <path d="M46 180 C46 120 80 96 120 96 C160 96 180 130 176 186 C172 236 140 262 100 262 C64 262 46 230 46 180 Z" fill="#8a5a2a"/>
+  <circle cx="114" cy="180" r="48" fill="#f4ecd6"/>
+  <path d="M114 140 V148 M154 180 H146 M114 220 V212 M74 180 H82" stroke-width="2.6"/>
+  <path d="M114 180 L114 152 M114 180 L132 190" stroke-width="3.4"/>
+  <path d="M60 210 C70 230 90 240 110 242" fill="none" stroke="#b86b2c" stroke-width="10"/>
+  <path d="M60 210 C70 230 90 240 110 242" fill="none" stroke-width="2"/>
+  <path d="M60 150 C50 168 48 190 52 206 L64 204 C62 188 64 172 70 160 Z" fill="#7da95e"/>
+  <ellipse cx="56" cy="212" rx="9" ry="8" fill="#7da95e"/>
+</g><!--/p:body-->
+<g id="p:head" stroke="#2a2230" stroke-width="3" stroke-linejoin="round">
+  <path d="M60 96 C60 64 80 46 104 46 C128 46 146 64 144 96 C142 120 124 132 102 132 C80 132 60 120 60 96 Z" fill="#7da95e"/>
+  <path d="M70 70 C80 54 128 54 136 70" fill="none" stroke="#5f8049" stroke-width="3"/>
+  <path d="M82 40 C90 30 116 30 124 40 L120 50 C112 44 94 44 86 50 Z" fill="#b86b2c"/>
+</g><!--/p:head-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round">
+  <ellipse cx="88" cy="92" rx="4" ry="5" fill="#2a2230" stroke="none"/>
+  <circle cx="118" cy="92" r="12" fill="#bfe3f2" fill-opacity="0.6" stroke="#b86b2c" stroke-width="4"/><circle cx="118" cy="92" r="5" fill="#2a2230" stroke="none"/>
+  <path d="M92 114 C98 117 106 117 112 114" fill="none" stroke-width="2.6"/>
+</g><!--/p:face_neutral-->
+<g id="p:face_happy" data-border="0" stroke="#2a2230" stroke-linecap="round">
+  <path d="M82 94 C86 88 90 88 94 94" fill="none" stroke-width="3"/>
+  <circle cx="118" cy="92" r="12" fill="#bfe3f2" fill-opacity="0.6" stroke="#b86b2c" stroke-width="4"/><path d="M112 94 C116 88 120 88 124 94" fill="none" stroke-width="3"/>
+  <path d="M92 110 C96 120 108 120 112 110 Z" fill="#8a2f2f" stroke-width="2.2"/>
+</g><!--/p:face_happy-->
+<g id="p:mouth_talk" data-border="0" stroke="#2a2230" stroke-width="2.2"><ellipse cx="102" cy="115" rx="5" ry="4.5" fill="#8a2f2f"/></g><!--/p:mouth_talk-->
+</svg>
