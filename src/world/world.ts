@@ -691,7 +691,7 @@ export class World {
     return true;
   }
   private setVeiled(on: boolean): void {
-    for (const pup of [this.player, this.buddy]) pup?.root.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined; if (m && 'opacity' in m) { m.transparent = true; m.opacity = on ? 0.38 : 1; } });
+    for (const pup of [this.player, this.buddy]) pup?.root.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined; if (m && 'opacity' in m) { m.transparent = true; m.opacity = on ? 0.55 : 1; } });
   }
 
   private updateSpots(dt: number, ctl: boolean): void {

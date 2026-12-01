@@ -24,6 +24,13 @@ function sample(track: Key[], t: number): [number, number, number, number, numbe
   return def(track[track.length - 1]);
 }
 
+/** When a body type has no clip of that name, the closest one it does have. */
+const FALLBACK: Record<string, string[]> = {
+  dive: ['pounce', 'swing', 'windup'], pounce: ['dive', 'swing', 'windup'], swing: ['pounce', 'dive', 'windup'], stomp: ['swing', 'pounce', 'windup'],
+  summon: ['rage', 'swing', 'windup'], rage: ['swing', 'windup'], charge: ['windup'], walk: ['idle'], run: ['walk', 'idle'], talk: ['idle'],
+  grounded: ['hurt'], hurt_ground: ['hurt'], flip: ['hurt'], flipped: ['hurt'], unflip: ['idle'], ready: ['idle'], victory: ['idle'], surprise: ['hurt', 'idle'],
+};
+
 export class Puppet {
   readonly root = new THREE.Group();     // world placement
   readonly turn = new THREE.Group();     // flip-turn
@@ -82,8 +89,14 @@ export class Puppet {
   get name(): string { return this.clipName; }
 
   play(name: string, opts: { speed?: number; restart?: boolean; onEnd?: () => void } = {}): void {
-    const clip = CLIPS[this.rig.clips]?.[name];
-    if (!clip) { console.warn('clip ausente', this.rig.clips, name); return; }
+    const set = CLIPS[this.rig.clips];
+    let clip = set?.[name];
+    if (!clip) {
+      // closest authored motion for this body type (a moth has no 'stomp', a giant no 'dive'…)
+      const alt = (FALLBACK[name] ?? []).find((n) => set?.[n]);
+      if (alt) { clip = set[alt]; }
+      else { console.warn('clip ausente', this.rig.clips, name); return; }
+    }
     if (name === this.clipName && !opts.restart) { this.speed = opts.speed ?? this.speed; return; }
     this.clip = clip;
     this.clipName = name;
