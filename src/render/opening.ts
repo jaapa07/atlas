@@ -91,7 +91,8 @@ export class Opening {
     const view = this.view;
     view.scene = this.scene;
     ui.root.appendChild(this.cap);
-    const skipEl = el('div', 'opening-skip', markup('Toque ou aperte qualquer tecla para pular'));
+    const skipEl = el('button', 'opening-skip', `${markup('Pular')} <span aria-hidden="true">▸▸</span>`);
+    document.body.classList.add('in-opening');
     ui.root.appendChild(skipEl);
     const skip = (): void => { if (this.skipped) return; this.skipped = true; tw.finish(G); };
     window.addEventListener('keydown', skip);
@@ -138,6 +139,7 @@ export class Opening {
     window.removeEventListener('keydown', skip);
     window.removeEventListener('pointerdown', skip);
     this.cap.remove(); skipEl.remove();
+    document.body.classList.remove('in-opening');
     await view.pageTurn(() => {
       for (const p of this.puppets) p.dispose();
       this.puppets = []; this.trem = null;

@@ -77,7 +77,13 @@ class Game {
     this.world.onGameOver = () => this.gameOver();
     (window as unknown as { atlas: Game }).atlas = this;
     // installable app (PC and phone): offline shell + cache-as-you-play
-    if (import.meta.env.PROD && 'serviceWorker' in navigator && location.protocol.startsWith('http')) void navigator.serviceWorker.register('./sw.js').catch(() => undefined);
+    if (import.meta.env.PROD && 'serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      // a new version took over: reload once so the phone runs the fresh build (not on the very first install)
+      const had = !!navigator.serviceWorker.controller;
+      let reloaded = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !reloaded && this.mode !== 'world' && this.mode !== 'battle') { reloaded = true; location.reload(); } });
+      void navigator.serviceWorker.register('./sw.js').then((r) => r.update()).catch(() => undefined);
+    }
     if (NO_INTRO) { await this.title(); return; }
     this.mode = 'opening';
     this.opening = new Opening(this.view);
