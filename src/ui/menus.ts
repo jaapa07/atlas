@@ -289,7 +289,7 @@ export async function optionsMenu(inGame: boolean): Promise<string | null> {
       { label: 'Velocidade do texto', value: 'speed', right: o.textSpeed >= 2 ? 'Rápida' : o.textSpeed <= 0.6 ? 'Lenta' : 'Normal' },
       { label: 'Alto contraste', value: 'contrast', right: o.contrast ? 'Ligado' : 'Desligado' },
       { label: 'Reduzir tremor de câmera', value: 'shake', right: o.reduceShake ? 'Ligado' : 'Desligado' },
-      { label: 'Qualidade gráfica', value: 'quality', right: { auto: `Automática (${effectiveQuality('auto') === 'leve' ? 'leve' : 'alta'})`, alta: 'Alta', leve: 'Leve' }[o.quality], desc: '*Leve* desenha em resolução menor e sem sombras: mais fluido em celulares. As sombras mudam ao recarregar a página.' },
+      { label: 'Qualidade gráfica', value: 'quality', right: { auto: `Automática (${effectiveQuality('auto') === 'leve' ? 'leve' : 'alta'})`, alta: 'Alta', leve: 'Leve' }[o.quality], desc: '*Leve* desenha em resolução menor (até 1,5×) e sem sombras: mais fluido em celulares. As sombras mudam ao recarregar a página.' },
       ...(canFullscreen() ? [{ label: 'Tela cheia', value: 'fullscreen', right: document.fullscreenElement ? 'Ligada' : 'Desligada', desc: 'No celular, também trava a tela na horizontal.' }] : []),
       ...(navigator.serviceWorker?.controller ? [{ label: 'Baixar para jogar offline', value: 'offline', desc: 'Guarda todas as artes, músicas e sons no aparelho (cerca de 40 MB).' }] : []),
       { label: 'Remapear teclado', value: 'keys', desc: 'Escolha a tecla principal de cada ação.' },

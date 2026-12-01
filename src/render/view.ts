@@ -14,12 +14,13 @@ export class View {
   private page: THREE.Mesh;
   private shakeT = 0;
   private shakeAmp = 0;
+  private sizeKey = '';
   reduceShake = false;
 
   /** Render resolution for a quality level (shadows are decided once, at start-up). */
   setQuality(q: 'alta' | 'leve'): void {
     const dpr = window.devicePixelRatio || 1;
-    this.renderer.setPixelRatio(q === 'leve' ? Math.min(1, dpr) : Math.min(2, dpr));
+    this.renderer.setPixelRatio(q === 'leve' ? Math.min(1.5, dpr) : Math.min(2, dpr));
     window.dispatchEvent(new Event('resize'));
   }
 
@@ -80,11 +81,19 @@ export class View {
     this.overlay.add(this.page);
     this.resize();
     window.addEventListener('resize', () => this.resize());
+    window.addEventListener('orientationchange', () => setTimeout(() => this.resize(), 250));
   }
 
+  /**
+   * Match the drawing buffer and camera to the canvas' real on-screen size. Also checked every frame: phones
+   * (iOS Safari above all) fire 'resize' on rotation before the layout has its new size, which left the scene
+   * squashed and blurry.
+   */
   resize(): void {
     const c = this.renderer.domElement;
-    const w = c.parentElement?.clientWidth ?? window.innerWidth, h = c.parentElement?.clientHeight ?? window.innerHeight;
+    const w = c.clientWidth || c.parentElement?.clientWidth || window.innerWidth, h = c.clientHeight || c.parentElement?.clientHeight || window.innerHeight;
+    if (!w || !h) return;
+    this.sizeKey = `${w}x${h}@${this.renderer.getPixelRatio()}`;
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h;
     this.camera.updateProjectionMatrix();
@@ -118,6 +127,8 @@ export class View {
   }
 
   render(dt: number): void {
+    const c = this.renderer.domElement;
+    if (`${c.clientWidth}x${c.clientHeight}@${this.renderer.getPixelRatio()}` !== this.sizeKey) this.resize();
     let ox = 0, oy = 0;
     if (this.shakeT > 0) {
       this.shakeT -= dt;

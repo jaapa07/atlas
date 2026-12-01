@@ -10,7 +10,6 @@ const V = 'scenery/vila/', F = 'scenery/ferrovia/';
 const TREM = (x: number, z: number, s: number, drive?: PropDef['drive']): PropDef => ({ sprite: `${F}trem`, x, z, s, pop: 0.3, ...(drive ? { drive } : {}) });
 
 export const DRESSING: Record<string, { props: PropDef[]; objects?: ObjDef[] }> = {
-  cais: { props: [{ sprite: `${V}castelo`, x: 9, z: -24, s: 2.2, pop: 0.05 }] },
   praca: {
     props: [
       { sprite: `${V}castelo`, x: 0.4, z: -8.4, s: 1.25, pop: 0.02 },

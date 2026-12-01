@@ -204,7 +204,7 @@ export class Puppet {
     const x = this.root.position.x;
     const vx = this.lastX === null || dt <= 0 ? 0 : (x - this.lastX) / dt;
     this.lastX = x;
-    const target = THREE.MathUtils.clamp(-vx * 0.022, -0.14, 0.14);
+    const target = THREE.MathUtils.clamp(-vx * 0.012, -0.07, 0.07);
     this.leanA += (target - this.leanA) * Math.min(1, dt * 8);
     this.lean.rotation.z = this.leanA;
     this.sqV += (-170 * this.sq - 13 * this.sqV) * Math.min(dt, 0.05);
