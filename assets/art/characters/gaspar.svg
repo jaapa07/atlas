@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" data-atlas="border:6;grain:1;scale:2">
+<!-- Seu Gaspar, guardião do cais. Chapéu de jornal dobrado, barba cinza, galochas amarelas. -->
+<defs>
+  <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9cfa6"/><stop offset="1" stop-color="#d4b285"/></linearGradient>
+  <pattern id="news" width="30" height="16" patternUnits="userSpaceOnUse"><rect width="30" height="16" fill="#efe9dc"/><path d="M2 4H14M2 8H12M2 12H14M17 4H28M17 8H26M17 12H28" stroke="#8d8a83" stroke-width="1.4"/></pattern>
+  <pattern id="knit" width="10" height="8" patternUnits="userSpaceOnUse"><rect width="10" height="8" fill="#2e4170"/><path d="M0 0L5 6L10 0" fill="none" stroke="#253660" stroke-width="2"/></pattern>
+</defs>
+<g id="p:body" stroke="#2a2230" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M64 240 L62 290 L96 292 L96 240 Z M104 240 L104 292 L138 290 L136 240 Z" fill="#f0c33c"/>
+  <path d="M62 280 L96 280 M104 280 L138 280" stroke="#c99a1e" stroke-width="2.4"/>
+  <path d="M58 140 C70 128 130 128 142 140 C150 170 150 210 144 246 L56 246 C50 210 50 170 58 140 Z" fill="url(#knit)"/>
+  <path d="M56 230 L144 230" stroke="#1f2d50" stroke-width="3"/>
+  <path d="M58 142 C42 160 40 192 46 214 L62 214 C60 194 62 172 70 158 Z" fill="url(#knit)"/>
+  <ellipse cx="54" cy="220" rx="11" ry="10" fill="url(#sk)"/>
+  <path d="M142 142 C158 160 160 192 154 214 L138 214 C140 194 138 172 130 158 Z" fill="url(#knit)"/>
+  <ellipse cx="146" cy="220" rx="11" ry="10" fill="url(#sk)"/>
+  <!-- coil of rope on the shoulder -->
+  <ellipse cx="118" cy="168" rx="20" ry="14" fill="none" stroke="#b98a52" stroke-width="7"/>
+  <ellipse cx="118" cy="168" rx="20" ry="14" fill="none" stroke="#2a2230" stroke-width="1.5"/>
+</g><!--/p:body-->
+<g id="p:head" stroke="#2a2230" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M100 44 C130 44 148 64 148 92 C148 118 128 134 100 134 C72 134 52 118 52 92 C52 64 70 44 100 44 Z" fill="url(#sk)"/>
+  <!-- beard -->
+  <path d="M56 100 C60 130 78 150 100 152 C122 150 140 130 144 100 C134 112 120 116 100 116 C80 116 66 112 56 100 Z" fill="#c9c6c0"/>
+  <path d="M84 128 C86 136 90 140 94 142 M108 140 C112 136 116 132 118 126" stroke="#a19d96" stroke-width="2" fill="none"/>
+  <!-- folded newspaper hat -->
+  <path d="M42 64 L100 6 L158 64 Z" fill="url(#news)"/>
+  <path d="M38 62 L162 62 L158 76 L42 76 Z" fill="#e2dccd"/>
+  <path d="M100 6 L100 62" stroke="#a39f96" stroke-width="1.6"/>
+</g><!--/p:head-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round">
+  <path d="M74 86 L90 84 M110 84 L126 86" stroke="#d8d5ce" stroke-width="6"/>
+  <path d="M74 86 L90 84 M110 84 L126 86" stroke-width="2"/>
+  <ellipse cx="83" cy="95" rx="4" ry="5" fill="#2a2230" stroke="none"/><ellipse cx="117" cy="95" rx="4" ry="5" fill="#2a2230" stroke="none"/>
+  <ellipse cx="100" cy="106" rx="9" ry="7" fill="#e2a184" stroke-width="2.4"/>
+  <path d="M92 120 C96 122 104 122 108 120" fill="none" stroke-width="2.6"/>
+</g><!--/p:face_neutral-->
+<g id="p:face_happy" data-border="0" stroke="#2a2230" stroke-linecap="round">
+  <path d="M74 84 L90 80 M110 80 L126 84" stroke="#d8d5ce" stroke-width="6"/>
+  <path d="M76 96 C80 90 86 90 90 96 M110 96 C114 90 120 90 124 96" fill="none" stroke-width="3"/>
+  <ellipse cx="100" cy="106" rx="9" ry="7" fill="#e2a184" stroke-width="2.4"/>
+  <path d="M88 118 C94 128 106 128 112 118 Z" fill="#8a2f2f" stroke-width="2.4"/>
+</g><!--/p:face_happy-->
+<g id="p:mouth_talk" data-border="0" stroke="#2a2230" stroke-width="2.4"><ellipse cx="100" cy="122" rx="6" ry="5" fill="#8a2f2f"/></g><!--/p:mouth_talk-->
+</svg>

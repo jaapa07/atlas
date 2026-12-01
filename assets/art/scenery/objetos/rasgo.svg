@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" data-atlas="border:0;grain:1;scale:1">
+<!-- Rasgo no mundo: buraco de bordas desfiadas mostrando a página em branco quadriculada. Deita no chão. -->
+<defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><rect width="32" height="32" fill="#fbf8ee"/><path d="M32 0H0V32" fill="none" stroke="#b9c9d6" stroke-width="2"/></pattern></defs>
+<path d="M40 200 L70 120 L60 70 L130 60 L170 20 L240 44 L300 10 L370 40 L440 16 L500 56 L580 50 L590 110 L630 170 L600 230 L620 300 L560 330 L520 380 L440 360 L380 392 L310 366 L240 390 L180 356 L110 370 L80 320 L20 290 L50 240 Z" fill="#efe6d0" stroke="#2a2230" stroke-width="6" stroke-linejoin="round"/>
+<path d="M70 200 L96 136 L90 96 L146 88 L180 54 L240 74 L300 44 L366 70 L438 48 L490 82 L556 78 L562 124 L596 172 L572 226 L588 284 L540 306 L506 350 L440 332 L380 360 L314 338 L244 360 L188 330 L126 340 L102 300 L52 278 L76 238 Z" fill="url(#grid)"/>
+<path d="M70 200 L96 136 L90 96 L146 88 L180 54 L240 74 L300 44 L366 70 L438 48 L490 82 L556 78 L562 124 L596 172 L572 226 L588 284 L540 306 L506 350 L440 332 L380 360 L314 338 L244 360 L188 330 L126 340 L102 300 L52 278 L76 238 Z" fill="none" stroke="#2a2230" stroke-width="3" stroke-dasharray="10 8"/>
+<g stroke="#d8ccb2" stroke-width="5" stroke-linecap="round"><path d="M60 70 L40 54 M300 10 L304 -4 M630 170 L644 168 M520 380 L528 394 M20 290 L6 296"/></g>
+<path d="M200 200 L230 180 M380 230 L420 220 M300 290 L320 270" stroke="#c9d6e0" stroke-width="4"/>
+</svg>

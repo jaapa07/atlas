@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5600 1920" data-atlas="border:0;grain:1;scale:0.35">
+<!-- Céu da Vila: papel de mapa quadriculado, rosa-dos-ventos em marca d'água, nuvens de papel e telhados distantes. -->
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd3df"/><stop offset="1" stop-color="#efe6cc"/></linearGradient>
+  <pattern id="grid" width="120" height="120" patternUnits="userSpaceOnUse"><path d="M120 0H0V120" fill="none" stroke="#8eaabd" stroke-width="3" opacity="0.5"/></pattern>
+</defs>
+<rect width="5600" height="1920" fill="url(#sky)"/>
+<rect width="5600" height="1920" fill="url(#grid)"/>
+<!-- latitude lines -->
+<path d="M0 500 C1800 440 3800 560 5600 480 M0 900 C1800 840 3800 960 5600 880" fill="none" stroke="#7d9bb3" stroke-width="5" stroke-dasharray="30 20" opacity="0.6"/>
+<!-- watermark compass -->
+<g transform="translate(4300 520)" opacity="0.35" stroke="#5f7f99" stroke-width="8" fill="none">
+  <circle r="300"/><circle r="240"/><path d="M0 -330 L40 -40 L330 0 L40 40 L0 330 L-40 40 L-330 0 L-40 -40 Z"/>
+</g>
+<!-- paper clouds -->
+<g stroke="#2a2230" stroke-width="10" stroke-linejoin="round">
+  <path d="M300 560 C260 480 360 420 440 460 C480 380 620 380 660 460 C740 430 820 490 790 560 Z" fill="#fbf7ec"/>
+  <path d="M1700 360 C1660 290 1760 240 1830 280 C1870 200 2010 200 2050 280 C2130 250 2210 310 2180 360 Z" fill="#fbf7ec"/>
+  <path d="M3000 640 C2960 560 3060 510 3140 550 C3190 470 3340 470 3380 550 C3460 520 3550 580 3520 640 Z" fill="#fbf7ec"/>
+  <path d="M5000 300 C4970 240 5050 200 5110 230 C5150 170 5260 170 5290 230 C5350 210 5420 260 5390 300 Z" fill="#fbf7ec"/>
+</g>
+<!-- distant rooftops, two layers -->
+<path d="M0 1500 L0 1260 L160 1260 L240 1160 L320 1260 L520 1260 L520 1200 L600 1120 L680 1200 L900 1200 L900 1280 L1120 1280 L1200 1180 L1280 1280 L1500 1280 L1500 1140 L1560 1080 L1620 1140 L1620 1280 L1900 1280 L2000 1180 L2100 1280 L2400 1280 L2400 1220 L2600 1220 L2700 1120 L2800 1220 L3100 1220 L3100 1290 L3400 1290 L3480 1190 L3560 1290 L3800 1290 L3800 1180 L3880 1100 L3960 1180 L4200 1180 L4200 1270 L4500 1270 L4600 1170 L4700 1270 L5000 1270 L5000 1210 L5200 1210 L5280 1130 L5360 1210 L5600 1210 L5600 1500 Z" fill="#9db1c0" stroke="#5f7f99" stroke-width="8"/>
+<path d="M0 1920 L0 1440 L300 1440 L420 1320 L540 1440 L900 1440 L900 1380 L1100 1380 L1200 1300 L1300 1380 L1700 1380 L1800 1300 L1900 1380 L2300 1380 L2300 1460 L2700 1460 L2820 1340 L2940 1460 L3300 1460 L3300 1400 L3600 1400 L3700 1310 L3800 1400 L4300 1400 L4400 1320 L4500 1400 L4900 1400 L4900 1450 L5600 1450 L5600 1920 Z" fill="#c9b58f" stroke="#8d7a58" stroke-width="8"/>
+</svg>

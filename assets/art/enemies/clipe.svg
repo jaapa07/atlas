@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" data-atlas="border:6;grain:1;scale:2">
+<!-- Clipe Saltitante: clipe de papel enrolado como mola, com cabeça de etiqueta. Blindado (defesa 1). -->
+<defs><linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7c8592"/><stop offset="0.45" stop-color="#e8ecf1"/><stop offset="1" stop-color="#8a93a0"/></linearGradient></defs>
+<g id="p:body" stroke-linecap="round" stroke-linejoin="round" fill="none">
+  <path d="M50 190 L110 190 C122 190 122 176 110 176 L50 176 C38 176 38 162 50 162 L110 162 C122 162 122 148 110 148 L50 148 C38 148 38 134 50 134 L110 134 C122 134 122 120 110 120 L60 120" stroke="#2a2230" stroke-width="13"/>
+  <path d="M50 190 L110 190 C122 190 122 176 110 176 L50 176 C38 176 38 162 50 162 L110 162 C122 162 122 148 110 148 L50 148 C38 148 38 134 50 134 L110 134 C122 134 122 120 110 120 L60 120" stroke="url(#steel)" stroke-width="7"/>
+  <path d="M56 186 L100 186 M56 158 L100 158 M56 130 L100 130" stroke="#ffffff" stroke-width="2" opacity="0.8"/>
+</g><!--/p:body-->
+<g id="p:tag" stroke="#2a2230" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M60 120 C60 110 66 104 74 100" fill="none" stroke="#c9a85a" stroke-width="3"/>
+  <path d="M34 34 L126 34 L136 62 L126 112 L34 112 C28 112 24 108 24 102 L24 44 C24 38 28 34 34 34 Z" fill="#f2e2b8"/>
+  <circle cx="114" cy="48" r="6" fill="#f8f1de"/><circle cx="114" cy="48" r="6" fill="none" stroke="#c9a85a" stroke-width="3"/>
+  <path d="M34 96 L84 96" stroke="#c4a873" stroke-width="2" stroke-dasharray="4 4"/>
+  <!-- steel helmet rim (armor) -->
+  <path d="M22 44 C22 26 40 18 80 18 C120 18 138 26 138 44 L22 44 Z" fill="url(#steel)"/>
+</g><!--/p:tag-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round">
+  <path d="M42 62 L60 58 M100 58 L82 62" stroke-width="3.4"/>
+  <ellipse cx="52" cy="70" rx="5" ry="6" fill="#2a2230" stroke="none"/><ellipse cx="90" cy="70" rx="5" ry="6" fill="#2a2230" stroke="none"/>
+  <path d="M60 86 C66 82 76 82 82 86" fill="none" stroke-width="3"/>
+</g><!--/p:face_neutral-->
+<g id="p:face_hurt" data-border="0" stroke="#2a2230" stroke-linecap="round" stroke-width="3">
+  <path d="M46 64 L58 74 M58 64 L46 74 M84 64 L96 74 M96 64 L84 74"/>
+  <path d="M60 90 C64 84 78 84 82 90" fill="none"/>
+</g><!--/p:face_hurt-->
+</svg>

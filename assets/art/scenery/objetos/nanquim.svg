@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 160" data-atlas="border:5;grain:1;scale:1.5">
+<!-- Pote de Nanquim de campo: vidro com tinta azul-escura e rótulo de papel. -->
+<g stroke="#2a2230" stroke-width="4" stroke-linejoin="round">
+  <rect x="44" y="10" width="42" height="26" rx="4" fill="#2a2230"/>
+  <path d="M30 40 L100 40 C114 40 120 50 120 64 L120 138 C120 148 112 154 102 154 L28 154 C18 154 10 148 10 138 L10 64 C10 50 16 40 30 40 Z" fill="#d7e6ee"/>
+  <path d="M14 80 C40 70 90 90 116 78 L116 138 C116 146 110 150 102 150 L28 150 C20 150 14 146 14 138 Z" fill="#1d2a4d" stroke="none"/>
+  <rect x="26" y="96" width="78" height="40" rx="4" fill="#f4ecd6"/>
+  <path d="M40 116 C52 104 64 128 76 112 C82 106 88 110 92 114" fill="none" stroke="#1d2a4d" stroke-width="4"/>
+  <path d="M24 50 L24 72" stroke="#ffffff" stroke-width="6" opacity="0.8"/>
+</g>
+</svg>

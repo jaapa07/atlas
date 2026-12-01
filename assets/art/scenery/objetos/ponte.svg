@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" data-atlas="border:0;grain:1;scale:1">
+<!-- Ponte de tábuas redesenhada pela Pena (deita sobre o rasgo). -->
+<g stroke="#2a2230" stroke-width="6" stroke-linejoin="round">
+  <rect x="20" y="40" width="600" height="320" fill="#5a3726"/>
+  <g fill="#c49660"><rect x="40" y="56" width="560" height="56"/><rect x="40" y="128" width="560" height="56"/><rect x="40" y="200" width="560" height="56"/><rect x="40" y="272" width="560" height="56"/></g>
+  <path d="M90 84 H200 M300 156 H460 M120 228 H260 M380 300 H540" stroke="#a77b48" stroke-width="5"/>
+  <g fill="#2a2230" stroke="none"><circle cx="60" cy="84" r="6"/><circle cx="580" cy="84" r="6"/><circle cx="60" cy="156" r="6"/><circle cx="580" cy="156" r="6"/><circle cx="60" cy="228" r="6"/><circle cx="580" cy="228" r="6"/><circle cx="60" cy="300" r="6"/><circle cx="580" cy="300" r="6"/></g>
+  <path d="M20 40 H620 M20 360 H620" stroke="#24315c" stroke-width="10" stroke-dasharray="40 14"/>
+</g>
+</svg>

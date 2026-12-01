@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" data-atlas="border:6;grain:1;scale:2">
+<!-- Tecla, dona da Papelaria. Franja azul-petróleo, avental de lona com lápis no bolso. -->
+<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3bf94"/><stop offset="1" stop-color="#cfa577"/></linearGradient></defs>
+<g id="p:body" stroke="#2a2230" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M82 246 L80 288 L96 292 L98 246 Z M104 246 L104 292 L120 288 L118 246 Z" fill="#33303f"/>
+  <path d="M72 138 C80 130 120 130 128 138 L136 250 L64 250 Z" fill="#e7d9b8"/>
+  <path d="M74 156 L126 156 L132 252 L68 252 Z" fill="#6f8f55"/>
+  <path d="M74 156 L82 138 M126 156 L118 138" stroke="#4f6b3a" stroke-width="3"/>
+  <rect x="84" y="192" width="32" height="24" rx="3" fill="#5c7a45"/>
+  <path d="M90 192 L90 176 L94 172 L98 176 L98 192" fill="#f0c33c"/>
+  <path d="M100 192 L100 170 L104 166 L108 170 L108 192" fill="#d9493a"/>
+  <path d="M94 172 L94 168 M104 166 L104 162" stroke-width="2"/>
+  <path d="M72 140 C60 156 58 180 62 200 L76 200 C74 182 76 164 82 152 Z" fill="#e7d9b8"/>
+  <ellipse cx="69" cy="206" rx="9" ry="9" fill="url(#sk)"/>
+  <path d="M128 140 C140 156 142 180 138 200 L124 200 C126 182 124 164 118 152 Z" fill="#e7d9b8"/>
+  <ellipse cx="131" cy="206" rx="9" ry="9" fill="url(#sk)"/>
+</g><!--/p:body-->
+<g id="p:head" stroke="#2a2230" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M100 36 C130 36 146 58 146 84 C146 112 126 130 100 130 C74 130 54 112 54 84 C54 58 70 36 100 36 Z" fill="url(#sk)"/>
+  <path d="M48 98 C42 60 64 28 100 28 C136 28 158 60 152 98 C150 86 146 76 140 70 C128 76 108 74 96 64 C86 72 70 76 60 72 C54 80 50 88 48 98 Z" fill="#1f6b72"/>
+  <path d="M48 98 L50 112 L58 104 Z M152 98 L150 112 L142 104 Z" fill="#1f6b72"/>
+  <!-- pencil tucked behind the ear -->
+  <path d="M138 50 L160 30 L166 36 L144 56 Z" fill="#f0c33c"/>
+  <path d="M160 30 L170 24 L166 36 Z" fill="#e9c9a0"/>
+</g><!--/p:head-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round">
+  <ellipse cx="83" cy="90" rx="4.5" ry="6" fill="#2a2230" stroke="none"/><ellipse cx="117" cy="90" rx="4.5" ry="6" fill="#2a2230" stroke="none"/>
+  <circle cx="84.5" cy="87.5" r="1.6" fill="#fff" stroke="none"/><circle cx="118.5" cy="87.5" r="1.6" fill="#fff" stroke="none"/>
+  <path d="M76 78 L90 80 M110 80 L124 78" stroke-width="2.6"/>
+  <path d="M92 110 C96 113 104 113 108 110" fill="none" stroke-width="3"/>
+  <circle cx="72" cy="102" r="1.4" fill="#9b6b4b" stroke="none"/><circle cx="76" cy="105" r="1.4" fill="#9b6b4b" stroke="none"/><circle cx="128" cy="102" r="1.4" fill="#9b6b4b" stroke="none"/><circle cx="124" cy="105" r="1.4" fill="#9b6b4b" stroke="none"/>
+</g><!--/p:face_neutral-->
+<g id="p:face_happy" data-border="0" stroke="#2a2230" stroke-linecap="round">
+  <path d="M77 92 C80 85 86 85 89 92 M111 92 C114 85 120 85 123 92" fill="none" stroke-width="3"/>
+  <path d="M76 76 L90 76 M110 76 L124 76" stroke-width="2.6"/>
+  <path d="M89 106 C93 117 107 117 111 106 Z" fill="#8a2f2f" stroke-width="2.6"/>
+  <circle cx="72" cy="102" r="1.4" fill="#9b6b4b" stroke="none"/><circle cx="128" cy="102" r="1.4" fill="#9b6b4b" stroke="none"/>
+</g><!--/p:face_happy-->
+<g id="p:mouth_talk" data-border="0" stroke="#2a2230" stroke-width="2.6"><ellipse cx="100" cy="111" rx="6" ry="5" fill="#8a2f2f"/></g><!--/p:mouth_talk-->
+</svg>

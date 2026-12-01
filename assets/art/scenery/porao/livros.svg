@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 220" data-atlas="border:5;grain:1;scale:1.5">
+<!-- Pilha de livros com vela acesa no topo. -->
+<g stroke="#2a2230" stroke-width="4" stroke-linejoin="round">
+  <rect x="20" y="170" width="200" height="40" fill="#26386a"/><path d="M200 172 L200 208" stroke="#f4ecd6" stroke-width="10"/>
+  <rect x="34" y="132" width="170" height="38" fill="#c23b2e" transform="rotate(-3 120 150)"/>
+  <rect x="44" y="96" width="150" height="36" fill="#e7c77a" transform="rotate(4 120 114)"/>
+  <rect x="96" y="56" width="22" height="42" fill="#f6efe0"/>
+  <path d="M107 56 C96 40 104 26 108 16 C116 30 120 40 107 56 Z" fill="#f6c75a"/>
+  <path d="M107 50 C104 42 106 36 108 32 C110 38 112 44 107 50 Z" fill="#fff6d0" stroke="none"/>
+  <path d="M96 66 C100 72 104 74 110 70" fill="none" stroke="#d8cdb6" stroke-width="3"/>
+</g>
+</svg>

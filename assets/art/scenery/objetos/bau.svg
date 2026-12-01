@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200" data-atlas="border:6;grain:1;scale:1.5">
+<!-- Baú de mapas: caixa de cartão com cantoneiras de latão. Tampa separada para abrir. -->
+<g id="p:box" stroke="#2a2230" stroke-width="4" stroke-linejoin="round">
+  <rect x="16" y="90" width="188" height="100" fill="#8b2f3e"/>
+  <rect x="16" y="90" width="188" height="20" fill="#6b1f2c"/>
+  <path d="M16 90 L40 90 L16 114 Z M204 90 L180 90 L204 114 Z M16 190 L40 190 L16 166 Z M204 190 L180 190 L204 166 Z" fill="#e7c77a"/>
+  <rect x="96" y="104" width="28" height="34" rx="4" fill="#e7c77a"/><circle cx="110" cy="118" r="4" fill="#2a2230"/>
+</g><!--/p:box-->
+<g id="p:lid" stroke="#2a2230" stroke-width="4" stroke-linejoin="round">
+  <path d="M12 92 L12 60 C12 30 50 16 110 16 C170 16 208 30 208 60 L208 92 Z" fill="#a33a4a"/>
+  <path d="M60 20 L60 92 M160 20 L160 92" stroke="#e7c77a" stroke-width="8"/>
+  <path d="M30 60 C60 50 160 50 190 60" fill="none" stroke="#c45a68" stroke-width="4"/>
+</g><!--/p:lid-->
+</svg>

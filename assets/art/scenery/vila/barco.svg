@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 280" data-atlas="border:6;grain:1;scale:1.5">
+<!-- Barquinho de dobradura de jornal amarrado ao cais, com bandeirola. -->
+<defs><pattern id="news" width="40" height="20" patternUnits="userSpaceOnUse"><rect width="40" height="20" fill="#efe9dc"/><path d="M3 5H18M3 10H16M3 15H18M22 5H37M22 10H34M22 15H37" stroke="#9b978e" stroke-width="1.6"/></pattern></defs>
+<g stroke="#2a2230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M210 40 L210 200" stroke-width="5"/>
+  <path d="M214 46 L280 70 L214 94 Z" fill="#c23b2e"/>
+  <path d="M120 200 L210 60 L300 200 Z" fill="url(#news)"/>
+  <path d="M210 60 L210 200" stroke="#a39f96" stroke-width="2"/>
+  <path d="M10 180 L410 180 L340 266 L80 266 Z" fill="url(#news)"/>
+  <path d="M10 180 L80 266 L210 200 Z" fill="#ddd6c6"/>
+  <path d="M410 180 L340 266 L210 200 Z" fill="#ddd6c6"/>
+  <path d="M120 240 L300 240" stroke="#a39f96" stroke-width="2"/>
+</g>
+</svg>

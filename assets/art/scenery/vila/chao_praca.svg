@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4160 1600" data-atlas="border:0;grain:1;scale:0.5">
+<!-- Chão da Praça: paralelepípedos de cartolina e a rosa-dos-ventos incrustada no centro. -->
+<defs>
+  <pattern id="cob" width="200" height="140" patternUnits="userSpaceOnUse">
+    <rect width="200" height="140" fill="#cdb58a"/>
+    <rect x="8" y="8" width="84" height="56" rx="14" fill="#dcc59b"/><rect x="108" y="8" width="84" height="56" rx="14" fill="#d5bd91"/>
+    <rect x="-42" y="76" width="84" height="56" rx="14" fill="#d8c096"/><rect x="58" y="76" width="84" height="56" rx="14" fill="#e0caa0"/><rect x="158" y="76" width="84" height="56" rx="14" fill="#d8c096"/>
+    <path d="M20 20 L40 20 M120 30 L150 30" stroke="#bfa57a" stroke-width="5"/>
+  </pattern>
+  <clipPath id="c"><path id="outline" d="M0 40 L400 0 L900 30 L1600 6 L2400 30 L3200 4 L3800 26 L4160 0 L4160 1600 L0 1600 Z"/></clipPath>
+</defs>
+<g clip-path="url(#c)">
+  <rect width="4160" height="1600" fill="url(#cob)"/>
+  <!-- path border -->
+  <path d="M0 520 C1000 470 3000 470 4160 520 L4160 560 C3000 510 1000 510 0 560 Z" fill="#a98d5f"/>
+  <!-- compass inlay -->
+  <g transform="translate(2080 1060) scale(1 0.62)">
+    <circle r="430" fill="#efe3c4" stroke="#2a2230" stroke-width="14"/>
+    <circle r="360" fill="none" stroke="#26386a" stroke-width="20"/>
+    <polygon points="0,-400 50,-50 0,0" fill="#c23b2e"/><polygon points="0,-400 -50,-50 0,0" fill="#8f2a21"/>
+    <polygon points="400,0 50,50 0,0" fill="#26386a"/><polygon points="400,0 50,-50 0,0" fill="#3f63a8"/>
+    <polygon points="0,400 -50,50 0,0" fill="#26386a"/><polygon points="0,400 50,50 0,0" fill="#3f63a8"/>
+    <polygon points="-400,0 -50,-50 0,0" fill="#26386a"/><polygon points="-400,0 -50,50 0,0" fill="#3f63a8"/>
+    <circle r="60" fill="#e7c77a" stroke="#2a2230" stroke-width="10"/>
+  </g>
+  <path d="M600 1300 L640 1340 M640 1300 L600 1340" stroke="#c23b2e" stroke-width="12"/>
+</g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4160 1600" data-atlas="border:0;grain:1;scale:0.5">
+<!-- Piso do Porão: tábuas escuras, tapete de mapa puído e páginas soltas. -->
+<defs>
+  <pattern id="fl" width="480" height="140" patternUnits="userSpaceOnUse"><rect width="480" height="140" fill="#6e5238"/><rect width="480" height="70" fill="#765a3e"/><path d="M0 70 H480 M0 140 H480 M160 0 V70 M380 70 V140" stroke="#4a3524" stroke-width="7"/></pattern>
+  <pattern id="rug" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="60" height="60" fill="#8b2f3e"/><path d="M0 30 L30 0 L60 30 L30 60 Z" fill="none" stroke="#e7c77a" stroke-width="4"/></pattern>
+  <clipPath id="c"><path id="outline" d="M0 0 L4160 0 L4160 1600 L0 1600 Z"/></clipPath>
+</defs>
+<g clip-path="url(#c)">
+  <rect width="4160" height="1600" fill="url(#fl)"/>
+  <rect x="1300" y="560" width="1560" height="760" rx="30" fill="url(#rug)" stroke="#2a2230" stroke-width="14"/>
+  <rect x="1360" y="620" width="1440" height="640" rx="20" fill="none" stroke="#f4ecd6" stroke-width="10" stroke-dasharray="40 20"/>
+  <g stroke="#2a2230" stroke-width="8" fill="#f4ecd6">
+    <path d="M500 1200 L640 1170 L660 1260 L520 1290 Z"/><path d="M3400 400 L3540 420 L3520 520 L3380 500 Z"/><path d="M3700 1300 L3840 1260 L3870 1350 L3730 1390 Z"/>
+  </g>
+</g>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" data-atlas="border:6;grain:1;scale:1.25">
+<!-- Estante tombada com livros espalhados e páginas roídas. -->
+<g stroke="#2a2230" stroke-width="4" stroke-linejoin="round">
+  <path d="M20 250 L480 120 L520 200 L60 296 Z" fill="#7a4f33"/>
+  <path d="M60 252 L470 140 L494 186 L84 280 Z" fill="#4a2f20"/>
+  <path d="M170 220 L180 260 M300 186 L312 228 M410 158 L420 196" stroke="#9a6a3c" stroke-width="12"/>
+  <rect x="380" y="226" width="60" height="22" fill="#c23b2e" transform="rotate(-12 410 237)"/>
+  <rect x="440" y="244" width="70" height="24" fill="#26386a" transform="rotate(8 475 256)"/>
+  <path d="M100 280 L150 262 L160 284 L120 296 Z" fill="#f4ecd6"/>
+  <path d="M124 270 L140 266 M122 280 L146 274" stroke="#9fb6c9" stroke-width="2"/>
+  <path d="M200 120 L230 110 L240 140 L216 150 Z" fill="#f4ecd6"/>
+  <path d="M206 124 L226 118 L224 130 L212 126 Z" fill="#fbf8ee" stroke-width="2" stroke-dasharray="3 3"/>
+</g>
+</svg>

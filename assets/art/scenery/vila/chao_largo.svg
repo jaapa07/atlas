@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4160 1600" data-atlas="border:0;grain:1;scale:0.5">
+<!-- Chão do Largo da Biblioteca: mosaico de lajes claras com faixa vermelha e canteiros. -->
+<defs>
+  <pattern id="slab" width="320" height="200" patternUnits="userSpaceOnUse">
+    <rect width="320" height="200" fill="#e2d1ab"/>
+    <rect x="0" y="0" width="160" height="100" fill="#d9c69e"/><rect x="160" y="100" width="160" height="100" fill="#d9c69e"/>
+    <path d="M0 0 H320 M0 100 H320 M160 0 V200" stroke="#bfa97f" stroke-width="7"/>
+  </pattern>
+  <clipPath id="c"><path id="outline" d="M0 0 L4160 0 L4160 1600 L0 1600 Z"/></clipPath>
+</defs>
+<g clip-path="url(#c)">
+  <rect width="4160" height="1600" fill="url(#slab)"/>
+  <path d="M1500 0 L2660 0 L2900 1600 L1260 1600 Z" fill="#c23b2e" opacity="0.9"/>
+  <path d="M1580 0 L2580 0 L2800 1600 L1360 1600 Z" fill="#d84c3d"/>
+  <path d="M1500 0 L1260 1600 M2660 0 L2900 1600" stroke="#8f2a21" stroke-width="14"/>
+  <rect x="200" y="300" width="700" height="260" rx="40" fill="#6f8f55" stroke="#2a2230" stroke-width="14"/>
+  <rect x="3260" y="300" width="700" height="260" rx="40" fill="#6f8f55" stroke="#2a2230" stroke-width="14"/>
+  <g fill="#f0c33c" stroke="#2a2230" stroke-width="6"><circle cx="320" cy="400" r="26"/><circle cx="500" cy="460" r="26"/><circle cx="740" cy="390" r="26"/><circle cx="3400" cy="450" r="26"/><circle cx="3620" cy="380" r="26"/><circle cx="3820" cy="460" r="26"/></g>
+</g>
+</svg>

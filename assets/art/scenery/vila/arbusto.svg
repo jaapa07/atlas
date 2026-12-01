@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150" data-atlas="border:6;grain:1;scale:1.5">
+<!-- Arbusto de papel em três camadas. -->
+<g stroke="#2a2230" stroke-width="4" stroke-linejoin="round">
+  <path d="M14 140 C4 110 22 84 50 86 C56 50 100 40 122 66 C140 36 194 40 200 80 C232 82 240 120 222 140 Z" fill="#5f8049"/>
+  <path d="M40 140 C36 116 54 102 72 108 C80 84 112 80 126 98 C140 82 170 86 176 106 C196 106 206 126 196 140 Z" fill="#7b9c5c"/>
+  <path d="M70 120 L80 114 M130 112 L142 106 M160 126 L170 120" stroke="#4f6b3a" stroke-width="3"/>
+  <circle cx="98" cy="96" r="6" fill="#f0c33c"/><circle cx="168" cy="92" r="6" fill="#f2e7cc"/><circle cx="60" cy="118" r="5" fill="#f2e7cc"/>
+</g>
+</svg>

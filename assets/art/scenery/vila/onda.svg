@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 150" data-atlas="border:5;grain:1;scale:0.75">
+<!-- Fileira de ondas recortadas que balança na frente do mar. -->
+<path d="M0 150 L0 70 C50 20 100 20 150 70 C200 20 250 20 300 70 C350 20 400 20 450 70 C500 20 550 20 600 70 C650 20 700 20 750 70 C800 20 850 20 900 70 C950 20 1000 20 1050 70 C1100 20 1150 20 1200 70 L1200 150 Z" fill="#5b7fc4" stroke="#2a2230" stroke-width="7"/>
+<path d="M40 56 C70 40 100 40 120 56 M340 56 C370 40 400 40 420 56 M640 56 C670 40 700 40 720 56 M940 56 C970 40 1000 40 1020 56" fill="none" stroke="#f6f1e2" stroke-width="8" stroke-linecap="round"/>
+</svg>

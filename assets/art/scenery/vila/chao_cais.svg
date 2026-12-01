@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4160 1600" data-atlas="border:0;grain:1;scale:0.5">
+<!-- Chão do Cais: tábuas de papel kraft, píer avançando para o mar. A forma #outline vira papelão extrudado. -->
+<defs>
+  <pattern id="planks" width="640" height="160" patternUnits="userSpaceOnUse">
+    <rect width="640" height="160" fill="#b88a55"/>
+    <rect y="0" width="640" height="80" fill="#c49660"/>
+    <path d="M0 80 H640 M0 160 H640 M220 0 V80 M520 80 V160" stroke="#7a5432" stroke-width="8"/>
+    <path d="M30 40 H180 M300 120 H460 M380 30 H600" stroke="#a77b48" stroke-width="5"/>
+    <circle cx="232" cy="20" r="6" fill="#5a3b22"/><circle cx="232" cy="60" r="6" fill="#5a3b22"/><circle cx="508" cy="100" r="6" fill="#5a3b22"/><circle cx="508" cy="140" r="6" fill="#5a3b22"/>
+  </pattern>
+  <pattern id="pier" width="160" height="320" patternUnits="userSpaceOnUse">
+    <rect width="160" height="320" fill="#c49660"/><rect width="80" height="320" fill="#b88a55"/>
+    <path d="M80 0 V320 M160 0 V320 M0 200 H80" stroke="#7a5432" stroke-width="8"/>
+  </pattern>
+  <clipPath id="c"><path id="outline" d="M0 600 L180 570 L420 590 L700 560 L1000 584 L1300 566 L1640 590 L2000 572 L2400 588 L2800 566 L3200 580 L3200 0 L3680 0 L3680 574 L3960 560 L4160 580 L4160 1600 L0 1600 Z"/></clipPath>
+</defs>
+<g clip-path="url(#c)">
+  <rect width="4160" height="1600" fill="url(#planks)"/>
+  <rect x="3200" y="0" width="480" height="600" fill="url(#pier)"/>
+  <!-- rope coil, chalk marks, painted guide line -->
+  <path d="M120 1460 C900 1400 1800 1500 2600 1440 C3200 1400 3700 1470 4100 1430" fill="none" stroke="#f2e7cc" stroke-width="18" stroke-dasharray="80 60" opacity="0.7"/>
+  <circle cx="900" cy="900" r="70" fill="none" stroke="#d8b878" stroke-width="22"/><circle cx="900" cy="900" r="38" fill="none" stroke="#d8b878" stroke-width="18"/>
+  <path d="M2200 1000 L2260 1060 M2260 1000 L2200 1060" stroke="#c23b2e" stroke-width="14"/>
+  <path d="M0 600 L180 570 L420 590 L700 560 L1000 584 L1300 566 L1640 590 L2000 572 L2400 588 L2800 566 L3200 580 M3680 574 L3960 560 L4160 580" fill="none" stroke="#5a3b22" stroke-width="20"/>
+</g>
+</svg>

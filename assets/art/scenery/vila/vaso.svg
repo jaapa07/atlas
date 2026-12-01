@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 130" data-atlas="border:5;grain:1;scale:1.5">
+<!-- Vaso de terracota com flores de papel. -->
+<g stroke="#2a2230" stroke-width="3.4" stroke-linejoin="round">
+  <path d="M55 70 L40 30 M55 70 L56 20 M55 70 L74 34" stroke="#5f8049" stroke-width="4" fill="none"/>
+  <circle cx="40" cy="28" r="10" fill="#c23b2e"/><circle cx="56" cy="18" r="10" fill="#f0c33c"/><circle cx="74" cy="32" r="10" fill="#f2e7cc"/>
+  <circle cx="40" cy="28" r="3" fill="#2a2230"/><circle cx="56" cy="18" r="3" fill="#2a2230"/><circle cx="74" cy="32" r="3" fill="#2a2230"/>
+  <path d="M18 66 L92 66 L82 124 L28 124 Z" fill="#c8693e"/>
+  <rect x="12" y="62" width="86" height="14" fill="#b05a33"/>
+</g>
+</svg>

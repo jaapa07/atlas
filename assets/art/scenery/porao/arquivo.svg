@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 420" data-atlas="border:6;grain:1;scale:1.25">
+<!-- Arquivo de gavetas com fichas saindo. -->
+<g stroke="#2a2230" stroke-width="4" stroke-linejoin="round">
+  <rect x="14" y="14" width="232" height="396" fill="#6d7a62"/>
+  <g fill="#7e8c71"><rect x="30" y="34" width="200" height="80"/><rect x="30" y="126" width="200" height="80"/><rect x="30" y="218" width="200" height="80"/><rect x="30" y="310" width="200" height="80"/></g>
+  <g fill="#e7c77a"><rect x="104" y="64" width="52" height="14" rx="6"/><rect x="104" y="156" width="52" height="14" rx="6"/><rect x="104" y="248" width="52" height="14" rx="6"/><rect x="104" y="340" width="52" height="14" rx="6"/></g>
+  <g fill="#f4ecd6"><rect x="40" y="16" width="30" height="24"/><rect x="190" y="108" width="34" height="24" transform="rotate(10 207 120)"/><rect x="50" y="200" width="30" height="22" transform="rotate(-8 65 211)"/></g>
+  <path d="M84 50 L130 50 M84 142 L118 142" stroke="#4f5a46" stroke-width="3"/>
+</g>
+</svg>

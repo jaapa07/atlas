@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 460" data-atlas="border:6;grain:1;scale:1.5">
+<!-- Árvore de papel recortado: tronco kraft, copa em camadas de cartolina com hachura. -->
+<g stroke="#2a2230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M150 450 C156 380 154 320 146 260 L194 260 C186 320 184 380 192 450 Z" fill="#9a6a3c"/>
+  <path d="M164 440 C166 400 166 340 160 290 M178 430 C180 380 178 330 176 300" fill="none" stroke="#7a4f2c" stroke-width="2.4"/>
+  <path d="M150 290 C126 270 110 262 96 270 M190 290 C214 266 232 262 244 270" fill="none" stroke-width="8" stroke="#9a6a3c"/>
+  <path d="M150 290 C126 270 110 262 96 270 M190 290 C214 266 232 262 244 270" fill="none" stroke-width="2"/>
+  <path d="M60 250 C20 240 10 190 40 166 C30 120 70 90 110 100 C120 50 180 30 220 62 C260 46 310 76 300 124 C334 146 330 200 296 220 C300 262 250 284 210 268 C180 292 120 290 100 266 C84 272 66 266 60 250 Z" fill="#6f8f55"/>
+  <path d="M90 230 C70 210 70 180 92 166 C96 136 128 120 154 132 C170 104 214 100 232 128 C262 124 284 150 276 178 C296 198 286 230 260 236 C252 258 222 264 204 250 C186 266 150 266 136 248 C114 256 94 248 90 230 Z" fill="#82a464"/>
+  <path d="M120 200 C130 180 150 172 170 176 M190 160 C206 150 226 154 236 166 M150 230 C164 240 184 240 196 232" fill="none" stroke="#5a7745" stroke-width="3"/>
+  <path d="M74 190 L84 184 M240 210 L252 204 M180 120 L190 112 M110 150 L118 140" stroke="#5a7745" stroke-width="3"/>
+  <circle cx="130" cy="210" r="8" fill="#e2483a"/><circle cx="228" cy="196" r="8" fill="#e2483a"/><circle cx="190" cy="232" r="7" fill="#e2483a"/>
+</g>
+</svg>

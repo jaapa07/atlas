@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 680" data-atlas="border:6;grain:1;scale:1.5">
+<!-- Casa estreita revestida de papel de mapa, telhado vermelho-carimbo e janela redonda. -->
+<defs>
+  <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#efe3c4"/><path d="M24 0H0V24" fill="none" stroke="#a9bccb" stroke-width="1.6"/></pattern>
+  <pattern id="tiles" width="30" height="20" patternUnits="userSpaceOnUse"><rect width="30" height="20" fill="#c23b2e"/><path d="M0 20 L30 20 M15 0 L15 10 M0 10 L30 10 M5 10 L5 20 M25 10 L25 20" stroke="#8f2a21" stroke-width="2"/></pattern>
+</defs>
+<g stroke="#2a2230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M30 220 L200 40 L370 220 Z" fill="url(#tiles)"/>
+  <path d="M20 226 L200 32 L380 226" fill="none" stroke-width="8"/>
+  <rect x="50" y="220" width="300" height="450" fill="url(#grid)"/>
+  <!-- map doodles on the wall -->
+  <path d="M80 470 C110 440 150 480 180 450 C210 420 250 460 300 430" fill="none" stroke="#5f86a8" stroke-width="3" stroke-dasharray="10 8"/>
+  <path d="M290 600 L300 610 M300 600 L290 610" stroke="#c23b2e" stroke-width="4"/>
+  <circle cx="200" cy="300" r="46" fill="#f5e9c8"/>
+  <path d="M200 254 L200 346 M154 300 L246 300" stroke-width="3"/>
+  <circle cx="200" cy="300" r="46" fill="none" stroke="#7a4f33" stroke-width="10"/>
+  <rect x="140" y="520" width="120" height="150" fill="#7a4f33"/>
+  <path d="M200 520 L200 670" stroke="#5a3726" stroke-width="3"/>
+  <circle cx="186" cy="600" r="5" fill="#e7c77a"/><circle cx="214" cy="600" r="5" fill="#e7c77a"/>
+  <path d="M120 510 L280 510 L270 490 L130 490 Z" fill="#26386a"/>
+  <rect x="80" y="390" width="60" height="70" fill="#f5e9c8"/><rect x="260" y="390" width="60" height="70" fill="#f5e9c8"/>
+  <path d="M110 390 L110 460 M290 390 L290 460" stroke-width="3"/>
+</g>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 620" data-atlas="border:7;grain:1;scale:1.25">
+<!-- O Atlas da Praça: livro gigante aberto num pedestal. Páginas rasgadas; a página do prólogo é restaurada. -->
+<defs>
+  <pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><rect width="18" height="18" fill="#f4ecd6"/><path d="M18 0H0V18" fill="none" stroke="#a9bccb" stroke-width="1.2"/></pattern>
+  <pattern id="stone" width="70" height="35" patternUnits="userSpaceOnUse"><rect width="70" height="35" fill="#d7c6a2"/><path d="M0 35 H70 M35 0 V17 M0 17 H70" stroke="#b9a57c" stroke-width="2"/></pattern>
+</defs>
+<g id="p:base" stroke="#2a2230" stroke-width="4" stroke-linejoin="round">
+  <path d="M170 600 L490 600 L460 400 L200 400 Z" fill="url(#stone)"/>
+  <rect x="130" y="590" width="400" height="26" fill="#bfa87b"/>
+  <rect x="180" y="380" width="300" height="30" fill="#cbb68b"/>
+  <path d="M220 470 L440 470" stroke="#c23b2e" stroke-width="6"/>
+  <circle cx="330" cy="530" r="30" fill="#f4ecd6"/><path d="M330 504 L338 530 L330 556 L322 530 Z" fill="#c23b2e" stroke-width="2"/>
+  <!-- book covers -->
+  <path d="M60 390 L330 330 L600 390 L600 410 L330 352 L60 410 Z" fill="#7a2f2a"/>
+</g><!--/p:base-->
+<g id="p:pages_torn" stroke="#2a2230" stroke-width="4" stroke-linejoin="round">
+  <path d="M80 380 L80 150 C160 120 260 130 330 170 L330 360 C260 330 160 330 80 380 Z" fill="url(#grid)"/>
+  <path d="M580 380 L580 150 C500 120 400 130 330 170 L330 360 C400 330 500 330 580 380 Z" fill="url(#grid)"/>
+  <!-- torn-away holes showing the blank -->
+  <path d="M120 200 L150 186 L170 210 L200 196 L230 222 L214 260 L240 290 L196 300 L170 280 L140 300 L118 270 L130 240 Z" fill="#fbf8ee" stroke-dasharray="6 5"/>
+  <path d="M400 210 L430 190 L460 214 L500 200 L540 230 L520 270 L548 300 L500 316 L470 290 L430 310 L410 280 L420 246 Z" fill="#fbf8ee" stroke-dasharray="6 5"/>
+  <path d="M330 170 L330 360" stroke-width="3"/>
+</g><!--/p:pages_torn-->
+<g id="p:page_vila" stroke="#2a2230" stroke-width="3" stroke-linejoin="round">
+  <!-- restored left page: the village drawn as a map -->
+  <path d="M120 200 L150 186 L170 210 L200 196 L230 222 L214 260 L240 290 L196 300 L170 280 L140 300 L118 270 L130 240 Z" fill="#f4ecd6"/>
+  <path d="M128 260 C150 240 170 270 200 250 C214 240 224 250 232 244" fill="none" stroke="#5f86a8" stroke-width="4"/>
+  <rect x="150" y="214" width="18" height="16" fill="#dca457"/><rect x="176" y="222" width="16" height="14" fill="#c23b2e"/>
+  <circle cx="200" cy="276" r="7" fill="none" stroke="#c23b2e" stroke-width="3"/>
+</g><!--/p:page_vila-->
+</svg>

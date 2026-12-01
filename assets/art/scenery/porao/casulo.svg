@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 640" data-atlas="border:7;grain:1;scale:1.25">
+<!-- Casulo gigante feito de páginas roídas e grampos, pendurado por linhas. -->
+<g stroke="#2a2230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M200 0 L230 120 M320 0 L290 120 M260 0 L260 110" stroke="#f2ecdd" stroke-width="6"/>
+  <path d="M200 0 L230 120 M320 0 L290 120 M260 0 L260 110" stroke-width="1.4"/>
+  <path d="M260 110 C380 110 470 240 470 380 C470 540 380 630 260 630 C140 630 50 540 50 380 C50 240 140 110 260 110 Z" fill="#d8ccb4"/>
+  <g fill="#efe5cf">
+    <path d="M110 220 L250 180 L270 300 L130 330 Z"/><path d="M280 170 L410 230 L380 350 L270 300 Z"/>
+    <path d="M70 380 L210 340 L230 480 L100 500 Z"/><path d="M250 330 L430 380 L410 520 L250 480 Z"/><path d="M140 520 L300 500 L320 610 L190 610 Z"/>
+  </g>
+  <g fill="none" stroke="#9fb6c9" stroke-width="3"><path d="M140 250 L230 226 M146 280 L236 256 M300 220 L380 256 M100 410 L190 386 M280 380 L400 410 M280 420 L390 446"/></g>
+  <g fill="none" stroke="#a7aebb" stroke-width="7"><path d="M240 290 L240 270 L290 270 L290 290 M200 470 L200 450 L250 450 L250 470 M330 540 L330 520 L380 520 L380 540"/></g>
+  <path d="M190 200 L200 186 L214 200 M330 280 L344 268 L352 284" fill="none" stroke-dasharray="4 4"/>
+</g>
+</svg>

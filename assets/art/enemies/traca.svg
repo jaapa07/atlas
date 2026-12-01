@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200" data-atlas="border:6;grain:1;scale:2">
+<!-- Traça Grampeadora: mariposa cujo tórax é um grampeador. Asas de papel lilás com marcas de grampo. -->
+<defs>
+  <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9dde4"/><stop offset="0.55" stop-color="#9aa1ad"/><stop offset="1" stop-color="#6c7380"/></linearGradient>
+  <linearGradient id="wing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cbbfe0"/><stop offset="1" stop-color="#9c8dbf"/></linearGradient>
+</defs>
+<g id="p:wing_back" stroke="#2a2230" stroke-width="3" stroke-linejoin="round">
+  <path d="M120 96 C130 52 168 22 204 30 C214 56 196 90 170 104 C190 112 200 134 186 150 C160 150 136 130 122 108 Z" fill="#8f80b0"/>
+  <path d="M150 56 L156 60 M166 76 L172 80 M150 120 L156 124" stroke="#4b4166" stroke-width="2.4"/>
+</g><!--/p:wing_back-->
+<g id="p:body" stroke="#2a2230" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <!-- stapler: base + hinged top -->
+  <path d="M52 118 L150 118 C156 118 160 122 160 128 L160 134 L46 134 L46 124 C46 120 48 118 52 118 Z" fill="#3c3f4a"/>
+  <path d="M48 116 C48 100 60 92 76 92 L148 96 C156 96 160 102 160 110 L160 118 L48 118 Z" fill="url(#metal)"/>
+  <path d="M60 100 L146 102" stroke="#f4f6f9" stroke-width="2.4"/>
+  <circle cx="148" cy="112" r="5" fill="#6c7380"/>
+  <!-- staple teeth at the mouth end -->
+  <path d="M46 124 L40 124 L40 132 L46 132" fill="none" stroke="#c9cdd3" stroke-width="3"/>
+  <!-- tail segments -->
+  <path d="M158 118 C172 116 182 122 186 132 C176 136 166 136 158 132 Z" fill="#b1a7c7"/>
+  <path d="M168 120 L168 134 M176 122 L176 134" stroke-width="2"/>
+  <!-- legs -->
+  <path d="M70 134 L64 152 M92 134 L90 154 M116 134 L118 154 M138 134 L144 152" stroke-width="3"/>
+</g><!--/p:body-->
+<g id="p:wing_front" stroke="#2a2230" stroke-width="3" stroke-linejoin="round">
+  <path d="M98 98 C92 52 58 20 22 26 C10 50 26 84 54 100 C34 110 24 132 38 150 C64 152 88 130 100 110 Z" fill="url(#wing)"/>
+  <path d="M84 92 C70 70 52 52 30 40 M84 104 C66 114 52 126 44 142" fill="none" stroke="#7d6fa1" stroke-width="2"/>
+  <path d="M54 50 L60 54 M42 70 L48 74 M60 126 L66 130 M70 80 L76 84" stroke="#4b4166" stroke-width="2.6"/>
+  <circle cx="58" cy="94" r="9" fill="#efe7f8"/><circle cx="58" cy="94" r="4" fill="#4b4166" stroke="none"/>
+</g><!--/p:wing_front-->
+<g id="p:head" stroke="#2a2230" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M40 80 C26 60 22 40 30 22 M56 78 C58 56 66 40 80 32" fill="none" stroke-width="2.6"/>
+  <path d="M30 22 C24 20 22 12 28 10 C34 10 34 18 30 22 Z M80 32 C82 26 90 24 92 30 C92 36 84 36 80 32 Z" fill="#b1a7c7" stroke-width="2.2"/>
+  <ellipse cx="44" cy="104" rx="26" ry="24" fill="#b1a7c7"/>
+  <path d="M24 92 C30 84 40 80 50 80" fill="none" stroke="#ddd6ea" stroke-width="3"/>
+</g><!--/p:head-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round">
+  <ellipse cx="34" cy="100" rx="7" ry="8" fill="#fff6d8" stroke-width="2.4"/><circle cx="32" cy="101" r="3.4" fill="#2a2230" stroke="none"/>
+  <ellipse cx="54" cy="100" rx="7" ry="8" fill="#fff6d8" stroke-width="2.4"/><circle cx="52" cy="101" r="3.4" fill="#2a2230" stroke="none"/>
+  <path d="M26 90 L40 94 M62 90 L48 94" stroke-width="3"/>
+  <path d="M34 116 L38 112 L42 116 L46 112 L50 116" fill="none" stroke-width="2.4"/>
+</g><!--/p:face_neutral-->
+<g id="p:face_hurt" data-border="0" stroke="#2a2230" stroke-linecap="round" stroke-width="3">
+  <path d="M28 96 L38 104 M38 96 L28 104 M48 96 L58 104 M58 96 L48 104"/>
+  <ellipse cx="42" cy="116" rx="6" ry="5" fill="#5b2a3a" stroke-width="2.4"/>
+</g><!--/p:face_hurt-->
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4160 1600" data-atlas="border:0;grain:1;scale:0.5">
+<!-- Chão da Rua da Oficina: calçada de lajotas e rua de terra batida com marcas de mapa a giz. -->
+<defs>
+  <pattern id="flag" width="240" height="160" patternUnits="userSpaceOnUse">
+    <rect width="240" height="160" fill="#c9ad7c"/>
+    <path d="M0 0 H240 M0 80 H240 M120 0 V80 M0 80 V160 M180 80 V160" stroke="#a88b5b" stroke-width="7"/>
+    <path d="M30 40 L70 40 M150 120 L200 120" stroke="#b89c6b" stroke-width="5"/>
+  </pattern>
+  <clipPath id="c"><path id="outline" d="M0 20 L700 0 L1600 26 L2500 4 L3400 24 L4160 0 L4160 1600 L0 1600 Z"/></clipPath>
+</defs>
+<g clip-path="url(#c)">
+  <rect width="4160" height="1600" fill="url(#flag)"/>
+  <path d="M0 640 C1200 600 2800 660 4160 620 L4160 1260 C2800 1300 1200 1240 0 1280 Z" fill="#b48c5a"/>
+  <path d="M0 640 C1200 600 2800 660 4160 620 M0 1280 C1200 1240 2800 1300 4160 1260" fill="none" stroke="#8a6638" stroke-width="16"/>
+  <path d="M300 960 C700 900 1000 1020 1400 960 C1800 900 2200 1000 2600 950" fill="none" stroke="#f2e7cc" stroke-width="14" stroke-dasharray="50 40" opacity="0.75"/>
+  <path d="M2620 920 L2680 980 M2680 920 L2620 980" stroke="#c23b2e" stroke-width="14"/>
+  <circle cx="900" cy="760" r="18" fill="#8a6638"/><circle cx="1960" cy="1120" r="14" fill="#8a6638"/><circle cx="3600" cy="820" r="16" fill="#8a6638"/>
+</g>
+</svg>

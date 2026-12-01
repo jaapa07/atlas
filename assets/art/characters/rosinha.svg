@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" data-atlas="border:6;grain:1;scale:2">
+<!-- Rosinha: folded-paper compass rose. Facets alternate light/dark to read as creased paper. -->
+<g id="p:star" stroke="#2a2230" stroke-width="2.6" stroke-linejoin="round">
+  <!-- short diagonal points (behind) -->
+  <polygon points="80,80 122,38 96,72" fill="#e6c98d"/><polygon points="80,80 122,38 88,64" fill="#c9a666"/>
+  <polygon points="80,80 122,122 88,96" fill="#e6c98d"/><polygon points="80,80 122,122 96,88" fill="#c9a666"/>
+  <polygon points="80,80 38,122 64,88" fill="#e6c98d"/><polygon points="80,80 38,122 72,96" fill="#c9a666"/>
+  <polygon points="80,80 38,38 72,64" fill="#e6c98d"/><polygon points="80,80 38,38 64,72" fill="#c9a666"/>
+  <!-- long cardinal points -->
+  <polygon points="80,4 80,80 68,66" fill="#e2483a"/><polygon points="80,4 92,66 80,80" fill="#a92c22"/>
+  <polygon points="156,80 80,80 94,68" fill="#f2e7cc"/><polygon points="156,80 94,92 80,80" fill="#cdbf9f"/>
+  <polygon points="80,156 80,80 92,94" fill="#f2e7cc"/><polygon points="80,156 68,94 80,80" fill="#cdbf9f"/>
+  <polygon points="4,80 80,80 66,92" fill="#f2e7cc"/><polygon points="4,80 66,68 80,80" fill="#cdbf9f"/>
+  <!-- tiny N stamp -->
+  <path d="M75 30 L75 18 L85 30 L85 18" fill="none" stroke="#f8efd9" stroke-width="2.4" stroke-linecap="round"/>
+</g><!--/p:star-->
+<g id="p:disc" stroke="#2a2230" stroke-width="2.6">
+  <circle cx="80" cy="80" r="27" fill="#24315c"/>
+  <circle cx="80" cy="80" r="21" fill="#f6eed8"/>
+  <path d="M80 59 L80 63 M101 80 L97 80 M80 101 L80 97 M59 80 L63 80" stroke="#24315c" stroke-width="2"/>
+</g><!--/p:disc-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round">
+  <ellipse cx="72" cy="78" rx="3.4" ry="4.6" fill="#2a2230" stroke="none"/>
+  <ellipse cx="88" cy="78" rx="3.4" ry="4.6" fill="#2a2230" stroke="none"/>
+  <circle cx="73" cy="76.5" r="1.2" fill="#fff" stroke="none"/><circle cx="89" cy="76.5" r="1.2" fill="#fff" stroke="none"/>
+  <path d="M75 88 C78 91 82 91 85 88" fill="none" stroke-width="2.4"/>
+  <ellipse cx="66" cy="86" rx="4" ry="2.4" fill="#ef9a86" stroke="none"/><ellipse cx="94" cy="86" rx="4" ry="2.4" fill="#ef9a86" stroke="none"/>
+</g><!--/p:face_neutral-->
+<g id="p:face_happy" data-border="0" stroke="#2a2230" stroke-linecap="round">
+  <path d="M68 80 C70 74 74 74 76 80 M84 80 C86 74 90 74 92 80" fill="none" stroke-width="2.6"/>
+  <path d="M74 86 C76 93 84 93 86 86 Z" fill="#8a2f2f" stroke-width="2.2"/>
+  <ellipse cx="66" cy="86" rx="4.5" ry="2.8" fill="#ef9a86" stroke="none"/><ellipse cx="94" cy="86" rx="4.5" ry="2.8" fill="#ef9a86" stroke="none"/>
+</g><!--/p:face_happy-->
+<g id="p:face_worried" data-border="0" stroke="#2a2230" stroke-linecap="round">
+  <ellipse cx="72" cy="79" rx="3" ry="4.2" fill="#2a2230" stroke="none"/>
+  <ellipse cx="88" cy="79" rx="3" ry="4.2" fill="#2a2230" stroke="none"/>
+  <path d="M66 72 L76 69 M84 69 L94 72" stroke-width="2.2"/>
+  <path d="M75 91 C78 87 82 87 85 91" fill="none" stroke-width="2.4"/>
+</g><!--/p:face_worried-->
+<g id="p:mouth_talk" data-border="0" stroke="#2a2230" stroke-width="2.2">
+  <ellipse cx="80" cy="89" rx="4.6" ry="4" fill="#8a2f2f"/>
+</g><!--/p:mouth_talk-->
+</svg>

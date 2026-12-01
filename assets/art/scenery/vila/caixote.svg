@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 150" data-atlas="border:5;grain:1;scale:1.5">
+<!-- Caixote de papelão com fita adesiva e carimbo de seta. -->
+<g stroke="#2a2230" stroke-width="4" stroke-linejoin="round">
+  <rect x="8" y="10" width="134" height="132" fill="#c69a5c"/>
+  <rect x="8" y="64" width="134" height="22" fill="#e9d7a8"/>
+  <path d="M20 22 L52 22 M100 120 L130 120" stroke="#a07a42" stroke-width="3"/>
+  <path d="M75 30 L90 46 L80 46 L80 56 L70 56 L70 46 L60 46 Z" fill="#c23b2e" stroke="#c23b2e" stroke-width="2"/>
+  <path d="M30 104 L50 120 M50 104 L30 120" stroke="#26386a" stroke-width="4"/>
+</g>
+</svg>

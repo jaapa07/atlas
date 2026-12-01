@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 170" data-atlas="border:5;grain:1;scale:1.5">
+<!-- Barril de tinta azul com aros de cartão. -->
+<g stroke="#2a2230" stroke-width="4" stroke-linejoin="round">
+  <path d="M18 18 C40 8 90 8 112 18 C122 60 122 110 112 152 C90 162 40 162 18 152 C8 110 8 60 18 18 Z" fill="#9a6a3c"/>
+  <path d="M40 14 C36 60 36 110 40 158 M90 14 C94 60 94 110 90 158 M65 10 L65 162" stroke="#7a4f2c" stroke-width="2.4" fill="none"/>
+  <path d="M12 46 C40 56 90 56 118 46 M12 124 C40 134 90 134 118 124" fill="none" stroke="#26386a" stroke-width="9"/>
+  <ellipse cx="65" cy="18" rx="46" ry="10" fill="#1d2a4d"/>
+  <path d="M40 20 C50 16 70 16 80 20" stroke="#5b74b3" stroke-width="3" fill="none"/>
+</g>
+</svg>

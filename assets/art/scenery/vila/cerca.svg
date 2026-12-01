@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 130" data-atlas="border:5;grain:1;scale:1.5">
+<!-- Cerca de ripas de papel kraft. -->
+<g stroke="#2a2230" stroke-width="4" stroke-linejoin="round">
+  <rect x="0" y="52" width="480" height="16" fill="#b78a56"/><rect x="0" y="92" width="480" height="16" fill="#b78a56"/>
+  <g fill="#cfa46d">
+    <path d="M14 126 L14 24 L32 8 L50 24 L50 126 Z"/><path d="M84 126 L84 24 L102 8 L120 24 L120 126 Z"/><path d="M154 126 L154 24 L172 8 L190 24 L190 126 Z"/>
+    <path d="M224 126 L224 24 L242 8 L260 24 L260 126 Z"/><path d="M294 126 L294 24 L312 8 L330 24 L330 126 Z"/><path d="M364 126 L364 24 L382 8 L400 24 L400 126 Z"/><path d="M434 126 L434 24 L452 8 L470 24 L470 126 Z"/>
+  </g>
+</g>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" data-atlas="border:5;grain:1;scale:1.5">
+<!-- Página arrancada do Atlas: colecionável de história. -->
+<defs><pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#f4ecd6"/><path d="M16 0H0V16" fill="none" stroke="#a9bccb" stroke-width="1.2"/></pattern></defs>
+<g stroke="#2a2230" stroke-width="4" stroke-linejoin="round">
+  <path d="M14 14 L146 10 L150 186 L120 178 L100 192 L74 180 L48 194 L22 182 L10 190 Z" fill="url(#grid)"/>
+  <path d="M34 120 C60 90 90 140 126 100" fill="none" stroke="#5f86a8" stroke-width="5"/>
+  <circle cx="110" cy="56" r="14" fill="none" stroke="#c23b2e" stroke-width="4"/>
+  <path d="M40 50 L70 50 M40 64 L62 64" stroke="#8d7a58" stroke-width="3"/>
+</g>
+</svg>

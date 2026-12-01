@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 380" data-atlas="border:6;grain:1;scale:1.5">
+<!-- Poste de lampião azul-marinho com lanterna de papel âmbar. -->
+<g stroke="#2a2230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M36 376 L64 376 L60 350 L40 350 Z" fill="#26386a"/>
+  <rect x="44" y="110" width="12" height="242" fill="#26386a"/>
+  <path d="M50 150 C70 150 80 140 82 126" fill="none" stroke-width="4"/>
+  <path d="M24 70 L76 70 L70 112 L30 112 Z" fill="#f6c75a"/>
+  <path d="M38 74 L36 108 M62 74 L64 108" stroke="#d99c2b" stroke-width="2.4"/>
+  <path d="M18 70 L50 40 L82 70 Z" fill="#26386a"/>
+  <rect x="26" y="110" width="48" height="10" fill="#26386a"/>
+  <circle cx="50" cy="36" r="6" fill="#e7c77a"/>
+</g>
+</svg>

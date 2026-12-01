@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 220" data-atlas="border:5;grain:1;scale:1.5">
+<!-- Castiçal de latão com vela. -->
+<g stroke="#2a2230" stroke-width="4" stroke-linejoin="round">
+  <path d="M45 70 C30 50 40 26 45 10 C52 28 60 48 45 70 Z" fill="#f6c75a"/>
+  <path d="M45 62 C40 50 43 40 45 32 C48 42 50 52 45 62 Z" fill="#fff6d0" stroke="none"/>
+  <rect x="32" y="70" width="26" height="90" fill="#f6efe0"/>
+  <path d="M34 90 C30 100 34 104 36 110" fill="none" stroke="#e0d4bb" stroke-width="4"/>
+  <path d="M18 160 L72 160 L64 176 L26 176 Z" fill="#d8b04a"/>
+  <rect x="40" y="176" width="10" height="26" fill="#d8b04a"/>
+  <ellipse cx="45" cy="206" rx="30" ry="10" fill="#d8b04a"/>
+</g>
+</svg>

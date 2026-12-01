@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 560" data-atlas="border:6;grain:1;scale:1.5">
+<!-- Casa ocre com telhado de ardósia azul-marinho, porta azul e placa de carimbo vermelho. -->
+<defs>
+  <pattern id="slate" width="40" height="24" patternUnits="userSpaceOnUse"><rect width="40" height="24" fill="#2b3b66"/><path d="M0 24 C10 16 30 16 40 24 M-20 12 C-10 4 10 4 20 12 M20 12 C30 4 50 4 60 12" fill="none" stroke="#1d2a4d" stroke-width="2.4"/></pattern>
+  <pattern id="plaster" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="60" height="60" fill="#dca457"/><path d="M8 14 L20 14 M36 40 L52 40 M30 8 L34 8" stroke="#c88e43" stroke-width="2"/></pattern>
+</defs>
+<g stroke="#2a2230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="320" y="40" width="50" height="110" fill="#b2483a"/><rect x="312" y="30" width="66" height="18" fill="#8c3329"/>
+  <path d="M20 230 L240 60 L460 230 Z" fill="url(#slate)"/>
+  <path d="M10 236 L240 52 L470 236" fill="none" stroke-width="10"/>
+  <path d="M10 236 L240 52 L470 236" fill="none" stroke="#4a5e8f" stroke-width="4"/>
+  <rect x="50" y="230" width="380" height="320" fill="url(#plaster)"/>
+  <path d="M50 520 L430 520 L430 550 L50 550 Z" fill="#9a6a3c"/>
+  <!-- door -->
+  <path d="M190 550 L190 400 C190 370 210 356 240 356 C270 356 290 370 290 400 L290 550 Z" fill="#26386a"/>
+  <path d="M240 360 L240 550 M200 420 L230 420 M250 420 L280 420" stroke="#1b2850" stroke-width="3"/>
+  <circle cx="276" cy="470" r="6" fill="#e7c77a"/>
+  <rect x="180" y="540" width="120" height="16" fill="#7e5a3c"/>
+  <!-- windows with shutters -->
+  <rect x="80" y="290" width="80" height="90" fill="#f5e9c8"/><path d="M80 335 L160 335 M120 290 L120 380" stroke-width="3"/>
+  <rect x="56" y="286" width="22" height="98" fill="#26386a"/><rect x="162" y="286" width="22" height="98" fill="#26386a"/>
+  <rect x="320" y="290" width="80" height="90" fill="#f5e9c8"/><path d="M320 335 L400 335 M360 290 L360 380" stroke-width="3"/>
+  <rect x="296" y="286" width="22" height="98" fill="#26386a"/><rect x="402" y="286" width="22" height="98" fill="#26386a"/>
+  <path d="M74 392 L168 392 L162 410 L80 410 Z M314 392 L408 392 L402 410 L320 410 Z" fill="#9a6a3c"/>
+  <circle cx="96" cy="388" r="9" fill="#d9493a"/><circle cx="120" cy="386" r="9" fill="#f0c33c"/><circle cx="144" cy="388" r="9" fill="#d9493a"/>
+  <!-- stamp sign -->
+  <circle cx="240" cy="290" r="34" fill="#f4ecd6"/>
+  <circle cx="240" cy="290" r="26" fill="none" stroke="#c23b2e" stroke-width="5"/>
+  <path d="M240 270 L246 290 L240 310 L234 290 Z" fill="#c23b2e" stroke="#c23b2e" stroke-width="2"/>
+</g>
+</svg>

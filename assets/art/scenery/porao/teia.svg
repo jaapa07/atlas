@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 260" data-atlas="border:4;grain:1;scale:1.25">
+<!-- Teia feita de linha de costura, presa por alfinetes, num canto. -->
+<g fill="none" stroke="#f2ecdd" stroke-linecap="round">
+  <path d="M10 10 L250 30 M10 10 L230 230 M10 10 L30 250 M10 10 L150 250 M10 10 L250 140" stroke-width="5"/>
+  <path d="M70 16 C70 40 60 60 46 72 C60 80 66 94 66 110 M130 22 C126 60 110 90 92 112 C110 124 120 140 124 160 M200 28 C190 80 160 120 130 150 C150 170 160 190 164 220" stroke-width="4"/>
+  <path d="M10 10 L250 30 M10 10 L230 230 M10 10 L30 250 M10 10 L150 250 M10 10 L250 140" stroke="#2a2230" stroke-width="1.2"/>
+</g>
+<g stroke="#2a2230" stroke-width="3"><circle cx="250" cy="30" r="8" fill="#c23b2e"/><circle cx="230" cy="230" r="8" fill="#e7c77a"/><circle cx="30" cy="250" r="8" fill="#3f63a8"/></g>
+</svg>

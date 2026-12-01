@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 440" data-atlas="border:6;grain:1;scale:1.25">
+<!-- Portão de clipes entrelaçados (fechado) e o arco que fica quando abre. -->
+<defs><linearGradient id="steel" x1="0" x2="1"><stop offset="0" stop-color="#7c8592"/><stop offset="0.45" stop-color="#e8ecf1"/><stop offset="1" stop-color="#8a93a0"/></linearGradient></defs>
+<g id="p:arch" stroke="#2a2230" stroke-width="4" stroke-linejoin="round">
+  <path d="M10 440 L10 120 C10 50 90 10 180 10 C270 10 350 50 350 120 L350 440 L300 440 L300 130 C300 80 250 56 180 56 C110 56 60 80 60 130 L60 440 Z" fill="#7a4f33"/>
+  <path d="M30 430 L30 130 M330 430 L330 130" stroke="#5a3726" stroke-width="3"/>
+  <circle cx="180" cy="34" r="16" fill="#e7c77a"/><path d="M180 22 L186 34 L180 46 L174 34 Z" fill="#c23b2e" stroke-width="2"/>
+</g><!--/p:arch-->
+<g id="p:bars" stroke-linecap="round" fill="none">
+  <g stroke="#2a2230" stroke-width="16">
+    <path d="M90 430 L90 150 C90 120 120 120 120 150 L120 400"/><path d="M160 430 L160 120 C160 90 200 90 200 120 L200 400"/><path d="M240 430 L240 150 C240 120 270 120 270 150 L270 400"/>
+    <path d="M70 250 L290 250 M70 330 L290 330"/>
+  </g>
+  <g stroke="url(#steel)" stroke-width="9">
+    <path d="M90 430 L90 150 C90 120 120 120 120 150 L120 400"/><path d="M160 430 L160 120 C160 90 200 90 200 120 L200 400"/><path d="M240 430 L240 150 C240 120 270 120 270 150 L270 400"/>
+    <path d="M70 250 L290 250 M70 330 L290 330"/>
+  </g>
+</g><!--/p:bars-->
+</svg>

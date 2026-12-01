@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 140" data-atlas="border:5;grain:1;scale:1.5">
+<!-- Banco de praça azul. -->
+<g stroke="#2a2230" stroke-width="4" stroke-linejoin="round">
+  <rect x="20" y="20" width="230" height="20" rx="4" fill="#3f63a8"/><rect x="20" y="48" width="230" height="20" rx="4" fill="#3f63a8"/>
+  <rect x="10" y="78" width="250" height="22" rx="4" fill="#33498a"/>
+  <path d="M40 100 L34 136 M230 100 L236 136 M40 20 L40 100 M230 20 L230 100" stroke-width="7"/>
+</g>
+</svg>

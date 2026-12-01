@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" data-atlas="border:5;grain:1;scale:1.5">
+<!-- Folha (moeda): folhinha de papel dourado com nervura. -->
+<g stroke="#2a2230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M60 8 C96 24 108 64 86 96 C76 110 60 114 60 114 C60 114 44 110 34 96 C12 64 24 24 60 8 Z" fill="#e7b93c"/>
+  <path d="M60 8 C96 24 108 64 86 96 C76 110 60 114 60 114 Z" fill="#cf9a24"/>
+  <path d="M60 20 L60 112 M60 48 L80 36 M60 66 L42 54 M60 84 L80 72" fill="none" stroke-width="3"/>
+</g>
+</svg>

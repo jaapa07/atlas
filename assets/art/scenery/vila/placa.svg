@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 230" data-atlas="border:5;grain:1;scale:1.5">
+<!-- Placa de madeira com seta e ícone de bússola. -->
+<g stroke="#2a2230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="76" y="70" width="18" height="156" fill="#9a6a3c"/>
+  <path d="M10 30 L130 30 L160 62 L130 94 L10 94 Z" fill="#cfa46d"/>
+  <circle cx="54" cy="62" r="20" fill="#f4ecd6"/>
+  <path d="M54 44 L60 62 L54 80 L48 62 Z" fill="#c23b2e" stroke-width="2"/>
+  <path d="M86 62 L124 62" stroke-width="4"/>
+  <path d="M114 52 L126 62 L114 72" fill="none" stroke-width="4"/>
+</g>
+</svg>
