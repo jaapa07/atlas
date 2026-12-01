@@ -236,12 +236,13 @@ export class World {
     const s = p.s ?? 1;
     const g = new THREE.Group();
     const parts = p.parts ?? ['main'];
-    for (const name of parts) {
+    parts.forEach((name, i) => {
       const spr = paperSprite(p.sprite, name, { back: true });
       spr.name = name;
+      spr.position.z = i * 0.006; // later parts sit a hair in front: coplanar layers never fight
       spr.visible = !p.partIf?.[name] || test(p.partIf[name]);
       g.add(spr);
-    }
+    });
     g.scale.set(p.flip ? -s : s, s, s);
     g.position.set(p.x, p.y ?? 0, p.z);
     if (p.lie) g.rotation.x = -Math.PI / 2;

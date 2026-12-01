@@ -43,13 +43,14 @@ try {
     const t0 = Date.now();
     while (Date.now() - t0 < maxMs) {
       const s = await state();
-      if (s.busy || (await ui())) { for (const k of ['KeyA', 'KeyD', 'KeyW', 'KeyS']) await p.keyboard.up(k); return s; }
+      if (s.busy || (await ui())) { for (const k of ['KeyA', 'KeyD', 'KeyW', 'KeyS']) await p.keyboard.up(k); if (process.env.E2E_DEBUG) console.log('walkTo interrompido', JSON.stringify(s), await p.evaluate(() => [...document.querySelectorAll('.balloon, .card-screen, .tutorial, .victory-card, .menu')].map((e) => e.className).join('|'))); return s; }
       const dx = x - s.x, dz = z - s.z;
       if (Math.abs(dx) < 0.35 && Math.abs(dz) < 0.35) break;
       for (const [k, on] of [['KeyD', dx > 0.35], ['KeyA', dx < -0.35], ['KeyS', dz > 0.35], ['KeyW', dz < -0.35]]) { if (on) await p.keyboard.down(k); else await p.keyboard.up(k); }
       await p.waitForTimeout(60);
     }
     for (const k of ['KeyA', 'KeyD', 'KeyW', 'KeyS']) await p.keyboard.up(k);
+    if (process.env.E2E_DEBUG) console.log('walkTo fim', x, z, JSON.stringify(await state()));
     return state();
   };
   /** Plays a battle reacting to every command widget with real timing. */
@@ -84,21 +85,32 @@ try {
   s = await state();
   if (s.room === 'rua') ok('Praça → Rua'); else fail(`esperava a Rua, está em ${s.room}`);
 
-  await walkTo(-4.5, -0.3); await tap('KeyE'); await p.waitForTimeout(600); await advance(90000);
+  const flag = (f) => p.evaluate((k) => window.atlas.game.state.flags[k] ?? 0, f);
+  for (let i = 0; i < 3 && !(await flag('pena')); i++) {
+    await walkTo(-4.5, -0.3); await tap('KeyW'); await tap('KeyE'); await p.waitForTimeout(800); await advance(90000);
+  }
+  if (await flag('pena')) ok('Oficina: Pena de Cartógrafo recebida'); else {
+    fail('Oficina: sem a Pena'); await p.screenshot({ path: `${SHOTS}oficina_falhou.png` });
+    if (process.env.E2E_DEBUG) console.log(await p.evaluate(() => { const w = window.atlas.world; const x = w.pos.x, z = w.pos.z, y = w.pos.y; return JSON.stringify({ x, y, z, up: w.walkable(x, z - 0.3, y), blockers: w.blockers.filter((b) => Math.abs((b.x0 + b.x1) / 2 - x) < 3 && Math.abs((b.z0 + b.z1) / 2 - z) < 3), actors: [...w.actors.keys()], penaT: w.penaT }); }));
+  }
   await walkTo(4.6, 1.8);
   await p.keyboard.down('KeyK'); await p.waitForTimeout(6000); await p.keyboard.up('KeyK');
   await advance(30000);
+  if (await flag('ponte_rua')) ok('Pena redesenhou a ponte do rasgo'); else fail('rasgo não foi redesenhado');
   await p.screenshot({ path: `${SHOTS}ponte.png` });
   await walkTo(9.4, 1.8); await p.waitForTimeout(500);
   await advance(8000);
   const res = await fight();
   await advance(60000);
   s = await state();
-  if (res === 'fim' && s.mode === 'world') ok('batalha tutorial vencida'); else fail(`batalha: ${res}, modo ${s.mode}`);
+  if (res === 'fim' && s.mode === 'world' && (await flag('tutorial_batalha'))) ok('batalha tutorial vencida'); else fail(`batalha: ${res}, modo ${s.mode}, flag ${await flag('tutorial_batalha')}`);
   await p.screenshot({ path: `${SHOTS}depois_batalha.png` });
 
   // segue para o Largo da Biblioteca e salva no Marcador
-  await walkTo(13.2, 2); await p.waitForTimeout(2500); await advance(60000);
+  await advance(20000);
+  for (let i = 0; i < 3 && (await state()).room !== 'largo'; i++) { await walkTo(13.2, 2); await p.waitForTimeout(2500); await advance(60000); }
+  s = await state();
+  if (s.room === 'largo') ok('Rua → Largo da Biblioteca'); else { fail(`esperava o Largo, está em ${s.room} (${s.x?.toFixed(1)}, ${s.z?.toFixed(1)})`); await p.screenshot({ path: `${SHOTS}largo_falhou.png` }); }
   await walkTo(6.6, 1.2); await tap('KeyE'); await p.waitForTimeout(1200);
   await tap('Enter'); await p.waitForTimeout(1500); await advance(10000);
   const room = (await state()).room;

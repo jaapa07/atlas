@@ -30,6 +30,8 @@ class Game {
   world!: World;
   battle!: Battle;
   mode: Mode = 'loading';
+  /** Exposed for automated playtests (read-only use). */
+  readonly game = game;
   private titleScene = new THREE.Scene();
   private titleCover: THREE.Group | null = null;
   private logo: HTMLElement;

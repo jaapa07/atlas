@@ -4,6 +4,17 @@ RPG de aventura em **diorama de papel 3D**: personagens recortados, combate por 
 
 > Estado atual e o que falta: veja [`PROGRESS.md`](PROGRESS.md). Especificação completa: [`PROMPT_MESTRE.md`](PROMPT_MESTRE.md).
 
+## Conteúdo
+
+- **Prólogo + 8 capítulos**: Vila do Compasso, Bosque das Lanternas, Deserto dos Relógios, Cidade Suspensa, Teatro dos Ecos, Arquipélago de Tinta, Ferrovia de Cristal, Montanha dos Espelhos e Arquivo do Mundo.
+- **7 parceiros**, cada um com um verbo de exploração (empurrar, revelar, planar, ocultar, navegar, perfurar, inverter) e golpes próprios; no último capítulo todos voltam e as salas pedem a combinação.
+- **43 espécies**, **16 minichefes**, **9 chefes** com regras legíveis (fases, maré, reflexos com e sem sombra, máscara que gira, vagões que dependem das pistas).
+- **40 emblemas**, **20 consumíveis**, **30 missões**, **9 Técnicas de Atlas** pagas com o Medidor de Margem da plateia.
+- Pós-jogo: **Torre das 50 Páginas**, **Ateliê de Encadernação** (15 receitas) e **Galerias** (Arte, Som, Bestiário, Créditos).
+- **37 faixas** compostas nota a nota em `assets/music/src` e renderizadas com SoundFont livre.
+
+Parâmetros de URL para testes: `?ts=3` (três passos de lógica por quadro, para máquinas sem GPU) e `?noenc` (desliga encontros no mapa).
+
 ## Rodar
 
 Requisitos: Node 20+ (testado com 22).
@@ -14,7 +25,7 @@ npm run dev       # rasteriza a arte e abre o servidor de desenvolvimento
 npm run build     # rasteriza, valida o conteúdo, checa tipos e gera dist/
 npm run preview   # serve o dist/ gerado
 npm test          # testes de lógica (Vitest)
-npm run e2e       # playtest automatizado com Playwright (precisa do preview rodando em :4173)
+npm run e2e       # playtest com Playwright: sobe o preview em :4180 e joga do título ao primeiro salvamento
 ```
 
 O `dist/` é estático: funciona em qualquer servidor de arquivos.
