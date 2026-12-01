@@ -54,6 +54,9 @@ A **verificação jogável no navegador** cobre o prólogo até a batalha tutori
 | Playwright Trilha do Musgo: Ferrolho empurra o bloco duas vezes (0,2 → 2,2 → 4,2) até a placa de pressão | ✅ (posição do bloco lida do jogo) |
 | Playwright Raiz Oca: Ferrolho aciona o ferrolho através das raízes e o portão abre; Pena redesenha a escada; Tomo sobe a rampa até a plataforma (y = 1,3) | ✅ depois das correções abaixo |
 | Playwright: derrota na luta contra o Mestre Guilhotina → volta à sala salva com Vigor cheio | ✅ (a derrota aconteceu de verdade: o bot usava só a Pena, que não fere Defesa 1) |
+| `npm run e2e` (tests/e2e/play.mjs, Playwright, 960×540, `?ts=3&noenc`) | ✅ 10/10: título → intro → Praça → Rua → Oficina (Pena) → rasgo redesenhado → batalha tutorial com comandos reais → Largo → salvar no Marcador → recarregar → continuar no Largo; sem erros de página |
+| Visita automática às 41 salas dos capítulos 4–8 e da Torre (carrega um caderno em cada sala, espera, captura) | ✅ 41/41 carregaram na sala certa, sem erros de página; único aviso (clipe *walk* das criaturas voadoras do conjunto *mariposa*) corrigido; vagões com o fundo alto demais corrigidos |
+| Capítulo 1 até o fim (precisão *Assistida*) | ✅ Mestre Guilhotina e Guardião de Casca vencidos (a casca abriu com defesa perfeita), cena final, página no monumento, volta à Praça |
 | Capturas inspecionadas | título, cais, praça, rua, oficina, batalha tutorial, aldeia, loja, musgo (bloco e placa), Raiz Oca (portão aberto, escada), batalhas no bosque; folhas de contato da arte dos capítulos 4, 5 e 6 |
 
 ### Bugs encontrados pelos playtests e corrigidos

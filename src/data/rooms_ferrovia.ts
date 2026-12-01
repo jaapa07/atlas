@@ -4,7 +4,7 @@ import type { RoomDef, Rect, PropDef } from './rooms';
 const F = 'scenery/ferrovia/';
 const MAIN: Rect = { x0: -12.4, x1: 12.4, z0: -1.1, z1: 4.4 };
 const night = { id: `${F}fundo_estacao`, z: -7, w: 46, y: -1.6 };
-const car = { id: `${F}fundo_vagao`, z: -4.6, w: 44, y: -0.6 };
+const car = { id: `${F}fundo_vagao`, z: -4.6, w: 44, y: -4.2 };
 const tunnel = { id: `${F}fundo_tunel`, z: -5.6, w: 46, y: -1.0 };
 /** Inside a carriage the floor is a narrow corridor between seats. */
 const CAR: Rect = { x0: -12.4, x1: 12.4, z0: -0.4, z1: 3.6 };
