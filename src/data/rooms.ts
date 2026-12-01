@@ -2,6 +2,7 @@
 import type { Cond, Vec2 } from './script';
 import { ROOMS_BOSQUE } from './rooms_bosque';
 import { ROOMS_DESERTO } from './rooms_deserto';
+import { ROOMS_CIDADE } from './rooms_cidade';
 
 export interface Rect { x0: number; x1: number; z0: number; z1: number }
 
@@ -36,14 +37,15 @@ export type ObjDef =
   | { kind: 'weight'; id: string; x: number; z: number; done: string; script?: string }    // plate held down by a block
   | { kind: 'latch'; id: string; x: number; z: number; done: string; script?: string }     // mechanism a partner charge triggers
   | { kind: 'glyph'; id: string; x: number; z: number; done: string; script?: string }      // hidden inscription a reader partner reveals
+  | { kind: 'gap'; id: string; x0: number; x1: number; z0: number; z1: number }          // a drop between islands; a gliding partner carries Tomo over
   | { kind: 'pickup'; id: string; x: number; z: number; y?: number; item: string; sprite: string; cond?: Cond };
 
 export interface Platform extends Rect { h: number }
 export interface Exit extends Rect { to: string; spawn: Vec2; face?: number; cond?: Cond; locked?: string }
 
 export interface RoomDef {
-  id: string; name: string; region: 'vila' | 'porao' | 'bosque' | 'deserto';
-  music: string; stage: 'vila' | 'porao' | 'bosque' | 'raiz' | 'deserto';
+  id: string; name: string; region: 'vila' | 'porao' | 'bosque' | 'deserto' | 'cidade';
+  music: string; stage: 'vila' | 'porao' | 'bosque' | 'raiz' | 'deserto' | 'cidade';
   ground: string; backdrop: { id: string; z: number; w: number; y: number };
   sea?: boolean;
   walk: Rect[];
@@ -110,7 +112,7 @@ export const ROOMS: Record<string, RoomDef> = {
     walk: [MAIN],
     props: [
       { sprite: `${V}papelaria`, x: -7.6, z: -3.3, s: 1.35, block: [5.2, 1.6], pop: 0.05 },
-      { sprite: `${S}vila/monumento`, id: 'monumento', x: 0.2, z: -2.6, s: 1.1, block: [4, 1.6], pop: 0.15, parts: ['base', 'pages_torn', 'page_vila', 'page_bosque', 'page_deserto'], partIf: { page_vila: 'prologo_fim', page_bosque: 'cap1_fim', page_deserto: 'cap2_fim' } },
+      { sprite: `${S}vila/monumento`, id: 'monumento', x: 0.2, z: -2.6, s: 1.1, block: [4, 1.6], pop: 0.15, parts: ['base', 'pages_torn', 'page_vila', 'page_bosque', 'page_deserto', 'page_cidade'], partIf: { page_vila: 'prologo_fim', page_bosque: 'cap1_fim', page_deserto: 'cap2_fim', page_cidade: 'cap3_fim' } },
       { sprite: `${V}casa_a`, x: 7.8, z: -3.4, s: 1.35, block: [4.2, 1.6], pop: 0.25 },
       { sprite: `${V}arvore`, x: -12.6, z: -2.2, s: 1.3, sway: 'folha', pop: 0.3 },
       { sprite: `${V}arvore`, x: 12.8, z: -2.1, s: 1.25, sway: 'folha', pop: 0.35, flip: true },
@@ -129,6 +131,7 @@ export const ROOMS: Record<string, RoomDef> = {
       { id: 'pipoca', rig: 'pipoca', x: 6.6, z: 2.4, talk: 'pipoca' },
       { id: 'lume', rig: 'lume', x: 3.2, z: 0.4, talk: 'lume', cond: 'cap1_fim' },
       { id: 'tique', rig: 'tique', x: 9.6, z: 3.2, talk: 'tique', cond: 'cap2_fim' },
+      { id: 'bri', rig: 'bri', x: -9.4, z: 2.8, talk: 'bri', cond: 'cap3_fim' },
     ],
     enemies: [],
     objects: [
@@ -331,4 +334,4 @@ export const ROOMS: Record<string, RoomDef> = {
   },
 };
 
-Object.assign(ROOMS, ROOMS_BOSQUE, ROOMS_DESERTO);
+Object.assign(ROOMS, ROOMS_BOSQUE, ROOMS_DESERTO, ROOMS_CIDADE);

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 420" data-atlas="border:7;grain:1;scale:2">
+<!-- Maestro dos Ventos: regente feito de partituras dobradas, casaca de papel vegetal, batuta de cata-vento; o Selo preso na lapela. -->
+<defs><pattern id="staff" width="60" height="40" patternUnits="userSpaceOnUse"><rect width="60" height="40" fill="#f6f1e2"/><path d="M0 8 H60 M0 14 H60 M0 20 H60 M0 26 H60 M0 32 H60" stroke="#9fb6c9" stroke-width="1.6"/><circle cx="20" cy="17" r="4" fill="#2a2230"/><path d="M24 17 V4" stroke="#2a2230" stroke-width="2"/></pattern></defs>
+<g id="p:coat_tail" stroke="#2a2230" stroke-width="4" stroke-linejoin="round"><path d="M130 250 L90 400 L150 380 L180 260 Z M230 250 L270 400 L210 380 L180 260 Z" fill="#cfe0e8" fill-opacity="0.9"/></g><!--/p:coat_tail-->
+<g id="p:body" stroke="#2a2230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M150 360 L144 410 L170 410 L172 360 Z M190 360 L188 410 L214 410 L210 360 Z" fill="#26386a"/>
+  <path d="M120 150 C130 130 230 130 240 150 L250 280 C220 296 140 296 110 280 Z" fill="url(#staff)"/>
+  <path d="M120 150 L180 220 L240 150" fill="none" stroke-width="4"/>
+  <path d="M140 280 L150 360 L210 360 L220 280" fill="#26386a"/>
+  <circle cx="214" cy="190" r="20" fill="#f4ecd6"/><circle cx="214" cy="190" r="14" fill="none" stroke="#f0c33c" stroke-width="5"/><path d="M214 176 L218 190 L214 204 L210 190 Z" fill="#bcd3df" stroke-width="2"/>
+  <path d="M170 150 L180 166 L190 150 Z" fill="#c23b2e"/>
+</g><!--/p:body-->
+<g id="p:arm_l" stroke="#2a2230" stroke-width="4" stroke-linejoin="round"><path d="M122 160 C96 180 84 210 86 240 L104 240 C104 214 114 194 130 182 Z" fill="#cfe0e8"/><circle cx="94" cy="248" r="12" fill="#f4ecd6"/></g><!--/p:arm_l-->
+<g id="p:head" stroke="#2a2230" stroke-width="4" stroke-linejoin="round">
+  <path d="M180 40 C214 40 236 64 236 96 C236 126 212 142 180 142 C148 142 124 126 124 96 C124 64 146 40 180 40 Z" fill="#f6f1e2"/>
+  <path d="M120 70 C130 30 160 14 180 14 C200 14 230 30 240 70 C230 60 214 52 196 52 C206 62 210 72 210 80 C196 66 170 60 150 66 C140 60 128 62 120 70 Z" fill="#e9eef2"/>
+  <path d="M124 64 C112 50 108 30 118 18 M236 64 C248 50 252 30 242 18" fill="none" stroke="#bcc6cf" stroke-width="6"/>
+</g><!--/p:head-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round"><ellipse cx="162" cy="94" rx="6" ry="7" fill="#2a2230" stroke="none"/><ellipse cx="198" cy="94" rx="6" ry="7" fill="#2a2230" stroke="none"/><path d="M150 80 L170 84 M210 80 L190 84" stroke-width="3.4"/><path d="M166 118 C176 112 186 112 196 118" fill="none" stroke-width="3"/><path d="M160 108 C150 112 146 116 148 120 M200 108 C210 112 214 116 212 120" fill="none" stroke="#9aa1ad" stroke-width="3"/></g><!--/p:face_neutral-->
+<g id="p:face_angry" data-border="0" stroke="#2a2230" stroke-linecap="round"><ellipse cx="162" cy="96" rx="6" ry="5" fill="#a8231c" stroke="none"/><ellipse cx="198" cy="96" rx="6" ry="5" fill="#a8231c" stroke="none"/><path d="M148 78 L172 90 M212 78 L188 90" stroke-width="4"/><path d="M164 120 L172 114 L180 120 L188 114 L196 120" fill="none" stroke-width="3"/></g><!--/p:face_angry-->
+<g id="p:face_hurt" data-border="0" stroke="#2a2230" stroke-linecap="round" stroke-width="4"><path d="M154 86 L170 102 M170 86 L154 102 M190 86 L206 102 M206 86 L190 102"/><ellipse cx="180" cy="120" rx="8" ry="6" fill="#5b2a3a" stroke-width="3"/></g><!--/p:face_hurt-->
+<g id="p:arm_r" stroke="#2a2230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M238 160 C264 170 280 196 284 220 L266 226 C262 206 252 190 232 182 Z" fill="#cfe0e8"/><circle cx="276" cy="230" r="12" fill="#f4ecd6"/>
+  <path d="M278 226 L330 130" stroke="#26386a" stroke-width="6"/>
+  <g transform="translate(332 126)"><polygon points="0,0 0,-28 18,-12" fill="#3f63a8"/><polygon points="0,0 28,0 12,18" fill="#e2483a"/><polygon points="0,0 0,28 -18,12" fill="#f0c33c"/><polygon points="0,0 -28,0 -12,-18" fill="#6f8f55"/><circle r="6" fill="#f4ecd6"/></g>
+</g><!--/p:arm_r-->
+</svg>

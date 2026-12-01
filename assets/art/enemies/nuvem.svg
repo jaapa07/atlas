@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 170" data-atlas="border:6;grain:1;scale:2">
+<!-- Nuvem Elétrica: nuvem de papel vegetal amassado com raios de papel-alumínio. Carimbar dá choque. -->
+<g id="p:body" stroke="#2a2230" stroke-width="3.2" stroke-linejoin="round">
+  <path d="M30 110 C10 100 16 70 40 70 C40 40 80 30 96 50 C110 20 160 24 166 56 C196 54 208 84 190 100 C206 120 186 140 164 132 C150 150 110 150 100 134 C80 146 46 140 46 124 C34 126 26 120 30 110 Z" fill="#e9eef2"/>
+  <path d="M56 108 C70 96 90 96 104 104 M120 92 C136 84 156 86 168 96" fill="none" stroke="#bcc6cf" stroke-width="3"/>
+  <path d="M70 140 L60 164 L76 156 L68 176" fill="none" stroke="#f0c33c" stroke-width="5"/><path d="M150 138 L142 160 L158 152 L150 172" fill="none" stroke="#f0c33c" stroke-width="5"/>
+</g><!--/p:body-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round"><ellipse cx="96" cy="90" rx="6" ry="7" fill="#2a2230" stroke="none"/><ellipse cx="128" cy="90" rx="6" ry="7" fill="#2a2230" stroke="none"/><circle cx="98" cy="87" r="2" fill="#fff" stroke="none"/><circle cx="130" cy="87" r="2" fill="#fff" stroke="none"/><path d="M84 76 L102 82 M140 76 L122 82" stroke-width="3"/><path d="M104 112 L110 106 L116 112 L122 106" fill="none" stroke-width="2.6"/></g><!--/p:face_neutral-->
+<g id="p:face_hurt" data-border="0" stroke="#2a2230" stroke-linecap="round" stroke-width="3"><path d="M90 84 L102 96 M102 84 L90 96 M122 84 L134 96 M134 84 L122 96"/><ellipse cx="112" cy="112" rx="6" ry="5" fill="#5b2a3a"/></g><!--/p:face_hurt-->
+</svg>

@@ -41,4 +41,10 @@
   <path d="M96 326 L120 300 L144 326 Z" fill="#d9a85c"/><circle cx="160" cy="310" r="8" fill="#f0c33c"/>
   <path d="M90 334 C110 324 140 328 176 336" fill="none" stroke="#b9853f" stroke-width="3"/>
 </g><!--/p:page_deserto-->
+<g id="p:page_cidade" stroke="#2a2230" stroke-width="3" stroke-linejoin="round">
+  <!-- the sky city sketched in the right margin: islands, kites and lines -->
+  <path d="M474 334 L476 300 C510 294 548 296 576 306 L574 340 C544 330 508 330 474 334 Z" fill="#e3ecf1"/>
+  <path d="M500 320 L520 316 L516 326 Z M540 318 L560 314 L556 324 Z" fill="#f6f8fa"/>
+  <path d="M510 316 L504 300 M550 314 L556 298" stroke-width="1.6"/><path d="M504 300 L508 294 L504 288 L500 294 Z M556 298 L560 292 L556 286 L552 292 Z" fill="#f0c33c" stroke-width="1.6"/>
+</g><!--/p:page_cidade-->
 </svg>

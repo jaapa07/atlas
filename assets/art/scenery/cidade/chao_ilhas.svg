@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4160 1600" data-atlas="border:0;grain:1;scale:0.5">
+<!-- Chão das Ilhas Suspensas: duas ilhas de papel vegetal separadas por um vão de céu (só planando). -->
+<defs><pattern id="v" width="240" height="160" patternUnits="userSpaceOnUse"><rect width="240" height="160" fill="#e3ecf1"/><path d="M0 0 H240 M0 80 H240 M120 0 V80 M60 80 V160 M180 80 V160" stroke="#c4d3dd" stroke-width="6"/></pattern>
+  <clipPath id="c"><path id="outline" d="M0 0 L1900 0 L1880 400 L1920 900 L1890 1600 L0 1600 Z M2600 0 L4160 0 L4160 1600 L2620 1600 L2580 1000 L2610 500 Z"/></clipPath></defs>
+<g clip-path="url(#c)">
+  <rect width="4160" height="1600" fill="url(#v)"/>
+  <path d="M0 980 C700 940 1400 1020 1900 980 M2600 980 C3200 940 3700 1020 4160 980" fill="none" stroke="#f0c33c" stroke-width="40" stroke-dasharray="120 60"/>
+  <path d="M1900 0 L1880 400 L1920 900 L1890 1600 M2600 0 L2610 500 L2580 1000 L2620 1600" fill="none" stroke="#9fb6c9" stroke-width="30"/>
+</g>
+</svg>

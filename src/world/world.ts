@@ -448,6 +448,14 @@ export class World {
     const p = partner();
     if (!p || !this.buddy) return null;
     const dir = this.player.facing;
+    if (p.def.id === 'andorinha') {
+      const g = this.objs.find((o) => {
+        const d = o.def;
+        if (d.kind !== 'gap' || this.pos.z < d.z0 || this.pos.z > d.z1) return false;
+        return (dir > 0 && this.pos.x < d.x0 && d.x0 - this.pos.x < 1.4) || (dir < 0 && this.pos.x > d.x1 && this.pos.x - d.x1 < 1.4);
+      });
+      return g ? g.def.id : null;
+    }
     if (p.def.id === 'fennec') {
       const g = this.objs.find((o) => o.def.kind === 'glyph' && !o.done && Math.hypot(o.def.x - this.pos.x, o.def.z - this.pos.z) < 2.4);
       return g ? g.def.id : null;
@@ -491,8 +499,40 @@ export class World {
     return true;
   }
 
+  /** Pipa grabs Tomo's scarf and glides over a gap to the next island. */
+  private async glide(): Promise<boolean> {
+    const id = this.partnerTarget();
+    const o = this.objs.find((x) => x.def.id === id);
+    if (!o || !this.buddy) return false;
+    const d = o.def as Extract<ObjDef, { kind: 'gap' }>;
+    const dir = this.player.facing;
+    this.busy = true; this.buddyBusy = true;
+    const bud = this.buddy;
+    const from = this.pos.clone();
+    const to = new THREE.Vector3(dir > 0 ? d.x1 + 0.9 : d.x0 - 0.9, 0, from.z);
+    sfx('asas');
+    bud.play('glide');
+    await tw.run(0.3, (k) => { bud.root.position.lerpVectors(this.buddyPos, from.clone().add(new THREE.Vector3(0, 2.1, 0)), k); });
+    this.player.play('fall');
+    sfx('pulo');
+    await tw.run(Math.abs(to.x - from.x) / 5, (k) => {
+      this.pos.lerpVectors(from, to, k);
+      this.pos.y = Math.sin(k * Math.PI) * 1.2;
+      this.player.root.position.copy(this.pos);
+      bud.root.position.copy(this.pos.clone().add(new THREE.Vector3(0, 2.1, 0)));
+    }, 'inOutQuad');
+    this.pos.y = 0;
+    this.player.play('land', { restart: true, onEnd: () => this.player.play('idle') });
+    sfx('aterrissa');
+    this.buddyPos.copy(this.pos);
+    bud.play('idle');
+    this.buddyBusy = false; this.busy = false;
+    return true;
+  }
+
   private async partnerAction(): Promise<boolean> {
     const p = partner();
+    if (p?.def.id === 'andorinha') return this.glide();
     if (p?.def.id === 'fennec') return this.fennecRead();
     if (!p || !this.buddy || p.def.id !== 'ferrolho') return false;
     const dir = this.player.facing;
@@ -694,7 +734,7 @@ export class World {
     }
     for (const o of this.objs) {
       const d = o.def;
-      if (d.kind === 'trigger' || d.kind === 'tear' || d.kind === 'leaf' || d.kind === 'ink' || d.kind === 'plate' || d.kind === 'crate') continue;
+      if (d.kind === 'trigger' || d.kind === 'tear' || d.kind === 'leaf' || d.kind === 'ink' || d.kind === 'plate' || d.kind === 'crate' || d.kind === 'gap') continue;
       if ('y' in d && d.y !== undefined && Math.abs(this.pos.y - d.y) > 0.6) continue;
       const dist = Math.hypot(d.x - px, d.z - pz);
       if (d.kind === 'chest' && !o.done) consider(dist, 1.3, 'chest', 'Abrir', () => this.openChest(o));
@@ -1256,7 +1296,7 @@ export class World {
     else if ('selo' in s) {
       setFlag(`selo_${s.selo}`);
       if (s.atlas) setFlag(s.atlas);
-      this.giveItem(['', 'selo_bosque', 'selo_deserto'][s.selo] ?? 'selo_bosque', 1, true);
+      this.giveItem(['', 'selo_bosque', 'selo_deserto', 'selo_cidade'][s.selo] ?? 'selo_bosque', 1, true);
       sfx('margem_cheia');
       const at = Object.values(ATLAS_TECHNIQUES).find((t) => t.flag === s.atlas);
       await card(`Selo do Atlas obtido! (${s.selo}/8)`, at ? `A plateia aprendeu uma nova *Técnica de Atlas*: *${at.name}*.` : undefined);

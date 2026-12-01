@@ -14,6 +14,12 @@ export const SHOPS: Record<string, ShopDef> = {
     badges: ['tinteiro_extra', 'coracao_extra', 'primeiro_traco', 'papel_encerado'],
     greet: 'Papelaria reaberta! Lápis, tinta, chá e coragem a preço de custo.', bye: 'Não deixe as traças lerem sua lista de compras.',
   },
+  rabiola: {
+    id: 'rabiola', name: 'Pipas da Rabiola', owner: 'rabiola',
+    items: ['cha_mate', 'tinta_dupla', 'bolo_fuba', 'remendo', 'vaga_luz', 'confete', 'bolinha'],
+    badges: ['rabiola_sorte', 'sopro_firme', 'vento_de_cauda', 'olho_coruja'],
+    greet: 'Pipa nova, linha nova, coragem nova! Escolha com calma, o vento espera.', bye: 'Segure firme a linha!',
+  },
   dromo: {
     id: 'dromo', name: 'Caravana do Dromo', owner: 'dromo',
     items: ['cha_mate', 'tinta_dupla', 'bolo_fuba', 'remendo', 'vaga_luz', 'confete'],

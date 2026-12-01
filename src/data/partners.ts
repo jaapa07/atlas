@@ -57,6 +57,28 @@ export const PARTNERS: Record<string, PartnerDef> = {
       colosso: 'O Colosso tem *Defesa 4*. Os três relógios do palco: use *Acertar Relógio* na Tática. Com os três certos, ele fica sem defesa.',
     },
   },
+  andorinha: {
+    id: 'andorinha', name: 'Pipa Andorinha', rig: 'andorinha', region: 3,
+    verb: 'Planar', verbDesc: 'Na beira de um vão, Pipa agarra o cachecol do Tomo e plana até a próxima ilha.',
+    hp: [11, 15, 19],
+    moves: [
+      { id: 'bicada', name: 'Bicada em Mergulho', desc: 'Mergulho com o bico. Aperte no impacto para 2 de dano. Alcança voadores.', cost: 0, command: 'momento', kind: 'ataque', target: 'enemy', minLevel: 1, hitsFlying: true },
+      { id: 'rajada', name: 'Rajada', desc: 'Mire o redemoinho: 3 de dano e derruba voadores (2 em quem está no chão).', cost: 2, command: 'mira', kind: 'tecnica', target: 'enemy', minLevel: 1, hitsFlying: true },
+      { id: 'corrente', name: 'Corrente de Ar', desc: 'Alterne ← → para soprar: até 3 de Vigor para o Tomo e o Medidor de Margem sobe.', cost: 2, command: 'alternar', kind: 'suporte', target: 'tomo', minLevel: 1, hitsFlying: false },
+      { id: 'rasante', name: 'Voo Rasante', desc: 'Siga os carimbos: atinge todos os voadores com até 3 de dano.', cost: 3, command: 'sequencia', kind: 'tecnica', target: 'todos', minLevel: 2, hitsFlying: true },
+    ],
+    levelPart: { 2: 'acc_lv2', 3: 'acc_lv3' },
+    examine: {
+      tesoura: 'Tesourinha Voadora. Corta linha de pipa por esporte. *Rajada* derruba.',
+      nuvem: 'Nuvem Elétrica: quem pisa leva *choque*. Nada de carimbo sem sola grossa.',
+      pipa_rasgada: 'Pipa Rasgada, minha prima distante. A rabiola chicoteia *duas vezes*.',
+      catavento: 'Cata-Vento Tonto. Gira, gira e *rola* em cima de você.',
+      balao: 'Balão de Papel. Ele *se enche* de ar e recupera vigor. Estoura logo!',
+      gaivota: 'A Gaivota-Tesoura corta as linhas da cidade. Voa: derruba com Rajada ou Pena.',
+      guilhotina3: 'O régua, pela terceira vez. *Corte Reto de 6*. Agora sim, vale a defesa perfeita.',
+      maestro: 'O Maestro rege o palco: as plataformas *sobem e descem* no compasso. Lá em cima, só Pena, Rajada e técnicas de mira alcançam.',
+    },
+  },
 };
 
 /** Partner state saved per partner. */

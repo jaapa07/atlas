@@ -395,4 +395,22 @@ const cuco: ClipSet = {
   ko: O(1.0, { root: [[0, 0, 0, 0, 1, 1], [1, -90, -40, 60, 1, 1]] }),
 };
 
-export const CLIPS: Record<string, ClipSet> = { humano, npc, rosinha, traca, clipe, borrao, rainha, ferrolho, voador, chao, lagarta, tatu, guilhotina, mariposa, guardiao, fennec, cuco };
+const andorinha: ClipSet = {
+  ...voador,
+  idle: L(0.6, { root: [[0, 0, 0, -50], [0.3, 0, 0, -62], [0.6, 0, 0, -50]], ...flap(0.6, 0.55), tail: [[0, -4], [0.3, 6], [0.6, -4]] }),
+  walk: L(0.4, { root: [[0, -6, 0, -50], [0.2, -6, 0, -60], [0.4, -6, 0, -50]], ...flap(0.4, 0.4) }),
+  run: L(0.3, { root: [[0, -12, 0, -60], [0.15, -12, 0, -70], [0.3, -12, 0, -60]], ...flap(0.3, 0.3) }),
+  talk: L(0.6, { root: [[0, 0, 0, -50], [0.3, 0, 0, -58], [0.6, 0, 0, -50]], ...flap(0.6, 0.6), head: [[0, 0], [0.15, 6], [0.3, -4], [0.45, 5], [0.6, 0]] }),
+  ready: L(0.5, { root: [[0, -4, 0, -60], [0.25, -4, 0, -70], [0.5, -4, 0, -60]], ...flap(0.5, 0.5) }),
+  glide: L(0.8, { root: [[0, -8, 0, -90], [0.4, -6, 0, -100], [0.8, -8, 0, -90]], wing_back: [[0, -10, 0, 0, 1.2, 1]], wing_front: [[0, 10, 0, 0, 1.2, 1]] }),
+  hit: O(0.25, { root: [[0, -20, -20, -40, 1.1, 0.9], [0.25, 0, 0, -50, 1, 1]] }),
+  victory: L(0.6, { root: [[0, 0, 0, -50], [0.3, 360, 0, -90], [0.6, 360, 0, -50]], ...flap(0.6, 0.4) }),
+  surprise: O(0.4, { root: [[0, 0, 0, -50, 1, 1], [0.1, 0, 0, -80, 0.92, 1.1], [0.4, 0, 0, -50, 1, 1]] }),
+  read: L(0.8, { root: [[0, 20, 0, -40], [0.4, 24, 0, -44], [0.8, 20, 0, -40]] }),
+  spin: L(0.3, { root: [[0, 0, 0, -40, 1, 1], [0.15, 180, 0, -60, 1, 1], [0.3, 360, 0, -40, 1, 1]] }),
+  shut: L(0.6, { root: [[0, 0, 0, -20, 1.08, 0.86], [0.3, 0, 0, -20, 1.1, 0.84], [0.6, 0, 0, -20, 1.08, 0.86]] }),
+  sleep: L(2, { root: [[0, 84, 40, 0, 1, 1], [1, 84, 40, 0, 1.02, 0.98], [2, 84, 40, 0, 1, 1]] }),
+  nod: O(0.5, { head: [[0, 0], [0.12, 0, 0, 6], [0.25, 0, 0, -2], [0.37, 0, 0, 6], [0.5, 0]] }),
+};
+
+export const CLIPS: Record<string, ClipSet> = { humano, npc, rosinha, traca, clipe, borrao, rainha, ferrolho, voador, chao, lagarta, tatu, guilhotina, mariposa, guardiao, fennec, cuco, andorinha };

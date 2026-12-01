@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4160 1600" data-atlas="border:0;grain:1;scale:0.5">
+<!-- Chão da Praça das Pipas: lajotas de papel vegetal com uma rosa de pipas pintada. -->
+<defs><pattern id="v" width="240" height="160" patternUnits="userSpaceOnUse"><rect width="240" height="160" fill="#e3ecf1"/><path d="M0 0 H240 M0 80 H240 M120 0 V80 M60 80 V160 M180 80 V160" stroke="#c4d3dd" stroke-width="6"/></pattern>
+  <clipPath id="c"><path id="outline" d="M0 30 C1000 0 3000 0 4160 30 L4160 1600 L0 1600 Z"/></clipPath></defs>
+<g clip-path="url(#c)">
+  <rect width="4160" height="1600" fill="url(#v)"/>
+  <g transform="translate(2080 1000) scale(1 0.6)" stroke="#2a2230" stroke-width="14"><path d="M0 -380 L220 0 L0 380 L-220 0 Z" fill="#f0c33c"/><path d="M0 -380 V380 M-220 0 H220" stroke="#c99a1e"/><path d="M0 380 C60 440 -60 480 0 540" fill="none"/></g>
+</g>
+</svg>

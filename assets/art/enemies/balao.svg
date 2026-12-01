@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 240" data-atlas="border:6;grain:1;scale:2">
+<!-- Balão de Papel: balão japonês de papel sanfonado que se enche de ar (cura) e estoura de raiva. -->
+<g id="p:body" stroke="#2a2230" stroke-width="3.2" stroke-linejoin="round">
+  <path d="M85 10 C140 10 160 60 160 100 C160 150 130 180 85 180 C40 180 10 150 10 100 C10 60 30 10 85 10 Z" fill="#f2a7a7"/>
+  <path d="M30 40 C60 50 110 50 140 40 M14 80 C50 92 120 92 156 80 M14 120 C50 132 120 132 156 120 M30 158 C60 168 110 168 140 158" fill="none" stroke="#d98585" stroke-width="3"/>
+  <path d="M70 180 L76 200 L94 200 L100 180 Z" fill="#c69a5c"/>
+  <path d="M85 200 C80 214 92 222 86 236" fill="none" stroke-width="2"/>
+</g><!--/p:body-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round"><ellipse cx="66" cy="98" rx="6" ry="8" fill="#2a2230" stroke="none"/><ellipse cx="104" cy="98" rx="6" ry="8" fill="#2a2230" stroke="none"/><circle cx="68" cy="95" r="2" fill="#fff" stroke="none"/><circle cx="106" cy="95" r="2" fill="#fff" stroke="none"/><path d="M74 122 C80 118 90 118 96 122" fill="none" stroke-width="2.6"/></g><!--/p:face_neutral-->
+<g id="p:face_hurt" data-border="0" stroke="#2a2230" stroke-linecap="round" stroke-width="3"><path d="M60 92 L72 104 M72 92 L60 104 M98 92 L110 104 M110 92 L98 104"/><ellipse cx="85" cy="124" rx="6" ry="5" fill="#5b2a3a"/></g><!--/p:face_hurt-->
+</svg>

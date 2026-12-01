@@ -1,5 +1,5 @@
 /** Enemy species: stats, readable weaknesses, attacks and Rosinha's examine card. */
-export type AttackKind = 'mergulho' | 'bote' | 'respingo' | 'leque' | 'invocar' | 'cetro' | 'acender' | 'dois_tempos' | 'clarao' | 'rolar' | 'medir' | 'corte' | 'po' | 'pisao' | 'clava' | 'folhas' | 'raizes' | 'virar' | 'roubar' | 'adiantar';
+export type AttackKind = 'mergulho' | 'bote' | 'respingo' | 'leque' | 'invocar' | 'cetro' | 'acender' | 'dois_tempos' | 'clarao' | 'rolar' | 'medir' | 'corte' | 'po' | 'pisao' | 'clava' | 'folhas' | 'raizes' | 'virar' | 'roubar' | 'adiantar' | 'inflar' | 'compasso';
 export interface AttackDef { id: string; name: string; kind: AttackKind; dmg: number; hits?: number; weight: number }
 export interface EnemyDef {
   id: string; name: string; rig: string;
@@ -14,7 +14,8 @@ export interface EnemyDef {
   scale?: number;
   tier?: number;       // chapter tier for anti-grind (prologue = 1)
   minion?: string;     // what 'raizes'/'invocar' summons
-  clocks?: boolean;    // stage clocks must be aligned (Tática → Acertar Relógio) to remove its defense
+  clocks?: boolean;
+  beat?: boolean;      // stands on a platform that rises/falls each turn (high = treated as flying)    // stage clocks must be aligned (Tática → Acertar Relógio) to remove its defense
 }
 
 export const ENEMIES: Record<string, EnemyDef> = {
@@ -177,5 +178,68 @@ export const ENEMIES: Record<string, EnemyDef> = {
     ],
     card: 'Gigante de arenito que vigia o oásis. Com o Selo cravado no peito, parou o próprio tempo para não ter que acordar.',
     examine: '*Defesa 4!* Na *Tática*, use *Acertar Relógio* três vezes: com os três relógios certos ele fica sem defesa por dois turnos.',
+  },
+
+  // ------------------------------------------------------------ Capítulo 3 — Cidade Suspensa
+  tesoura: {
+    id: 'tesoura', name: 'Tesourinha Voadora', rig: 'tesoura', hp: 6, atk: 2, def: 0, flying: true, tier: 4,
+    marcos: 11, folhas: 6, drops: [['bolinha', 0.2]],
+    attacks: [{ id: 'mergulho', name: 'Corte em Voo', kind: 'mergulho', dmg: 3, weight: 1 }],
+    card: 'Tesoura escolar de pontas redondas. Não devia cortar ninguém. Corta mesmo assim.',
+    examine: 'Voa e corta com força: *3 de dano*. Derruba antes de carimbar.',
+  },
+  nuvem: {
+    id: 'nuvem', name: 'Nuvem Elétrica', rig: 'nuvem', hp: 7, atk: 2, def: 0, spiky: true, tier: 4,
+    marcos: 11, folhas: 6, drops: [['cha_mate', 0.15]],
+    attacks: [{ id: 'po', name: 'Garoa de Choque', kind: 'po', dmg: 2, weight: 1 }],
+    card: 'Nuvem de papel vegetal amassado cheia de faíscas de papel-alumínio. Pisar nela dá choque.',
+    examine: 'Choque em quem *carimba*! E a garoa pega o grupo todo.',
+  },
+  pipa_rasgada: {
+    id: 'pipa_rasgada', name: 'Pipa Rasgada', rig: 'pipa_rasgada', hp: 7, atk: 1, def: 1, flying: true, tier: 4,
+    marcos: 11, folhas: 6, drops: [['remendo', 0.25]],
+    attacks: [{ id: 'dois_tempos', name: 'Rabiola Dupla', kind: 'dois_tempos', dmg: 2, hits: 2, weight: 1 }],
+    card: 'Pipa que perdeu a linha e o juízo. Costurada às pressas, com uma rabiola que chicoteia.',
+    examine: 'Voa, *Defesa 1*, e a rabiola bate *duas vezes*.',
+  },
+  catavento: {
+    id: 'catavento', name: 'Cata-Vento Tonto', rig: 'catavento', hp: 7, atk: 2, def: 1, flippable: true, tier: 4,
+    marcos: 11, folhas: 6, drops: [['tinteiro', 0.2]],
+    attacks: [{ id: 'rolar', name: 'Roda de Vento', kind: 'rolar', dmg: 3, weight: 1 }],
+    card: 'Cata-vento num lápis que gira tanto que ficou tonto. Rola em cima de quem estiver por perto.',
+    examine: '*Defesa 1*. O Carimbo derruba ele de cabeça pra baixo.',
+  },
+  balao: {
+    id: 'balao', name: 'Balão de Papel', rig: 'balao', hp: 6, atk: 2, def: 0, flying: true, tier: 4,
+    marcos: 10, folhas: 7, drops: [['bolo_fuba', 0.15]],
+    attacks: [{ id: 'inflar', name: 'Encher de Ar', kind: 'inflar', dmg: 0, weight: 1 }, { id: 'mergulho', name: 'Trombada', kind: 'mergulho', dmg: 2, weight: 1 }],
+    card: 'Balão sanfonado de papel de seda. Quando murcha, sopra a si mesmo de novo.',
+    examine: 'Ele *se enche* e recupera vigor. Dano alto de uma vez é o melhor remédio.',
+  },
+  gaivota: {
+    id: 'gaivota', name: 'Gaivota-Tesoura', rig: 'gaivota', hp: 18, atk: 3, def: 1, flying: true, tier: 4, miniboss: true,
+    marcos: 40, folhas: 30, drops: [['tinta_dupla', 1]],
+    attacks: [{ id: 'leque', name: 'Penas Afiadas', kind: 'leque', dmg: 1, hits: 3, weight: 1 }, { id: 'mergulho', name: 'Mergulho de Tesoura', kind: 'mergulho', dmg: 3, weight: 1 }],
+    card: 'Gaivota com bico de tesoura de costura. Corta as linhas das pipas que seguram a cidade.',
+    examine: 'Voa e corta. *Penas afiadas* em leque: três defesas seguidas.',
+  },
+  guilhotina3: {
+    id: 'guilhotina3', name: 'Mestre Guilhotina', rig: 'guilhotina', hp: 26, atk: 3, def: 2, tier: 4, miniboss: true,
+    marcos: 50, folhas: 40, drops: [['bolo_fuba', 1]],
+    attacks: [{ id: 'medir', name: 'Régua Final', kind: 'medir', dmg: 0, weight: 1 }, { id: 'corte', name: 'Corte Reto', kind: 'corte', dmg: 6, weight: 0 }, { id: 'leque', name: 'Aparas', kind: 'leque', dmg: 1, hits: 3, weight: 1 }],
+    card: 'A terceira e última medida do Mestre Guilhotina. Desta vez, sem margem para erro.',
+    examine: 'Mediu? *Corte Reto de 6*. Defesa perfeita ou dor!',
+  },
+  maestro: {
+    id: 'maestro', name: 'Maestro dos Ventos', rig: 'maestro', hp: 34, atk: 3, def: 1, tier: 4, boss: true, stage: 'cidade', minion: 'balao', beat: true,
+    marcos: 110, folhas: 70, drops: [],
+    attacks: [
+      { id: 'clava', name: 'Batuta Cortante', kind: 'clava', dmg: 4, weight: 2 },
+      { id: 'po', name: 'Fortíssimo', kind: 'po', dmg: 2, weight: 1 },
+      { id: 'leque', name: 'Colcheias', kind: 'leque', dmg: 1, hits: 4, weight: 1 },
+      { id: 'raizes', name: 'Chamar Balões', kind: 'raizes', dmg: 0, weight: 0 },
+    ],
+    card: 'O regente que mantinha os ventos da cidade afinados. Com o Selo na lapela, rege só tempestades.',
+    examine: 'O palco *sobe e desce* no compasso. Quando ele estiver *alto*, só Pena, Rumo, Rajada e técnicas alcançam. *Baixo*: carimba!',
   },
 };

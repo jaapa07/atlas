@@ -32,5 +32,10 @@ export const KEY_ITEMS: Record<string, { name: string; desc: string; icon: strin
   carta_odila: { name: 'Carta da Mestra Odila', desc: 'Uma carta selada com o carimbo de compasso da sua mestra.', icon: 'envelope' },
   pagina_deserto: { name: 'Página do Deserto', desc: 'A folha do Atlas com o mapa do Deserto dos Relógios, ainda quente de sol.', icon: 'pagina' },
   selo_deserto: { name: 'Selo do Deserto', desc: 'O segundo Selo do Atlas. Faz tique-taque quando você encosta o ouvido.', icon: 'selos' },
+  linha_ouro: { name: 'Linha de Ouro', desc: 'Um carretel de linha dourada, fina e forte. Linha de pipa campeã.', icon: 'retalho' },
+  bandeirola: { name: 'Bandeirola Perdida', desc: 'Uma bandeirola triangular azul com uma estrela costurada. Tem nome bordado: "Bri".', icon: 'pagina' },
+  carta_fole: { name: 'Carta do Prefeito Fole', desc: 'Envelope de papel vegetal endereçado à Biblioteca do Compasso.', icon: 'envelope' },
+  pagina_cidade: { name: 'Página da Cidade', desc: 'A folha do Atlas com o mapa da Cidade Suspensa. Leve como uma pipa.', icon: 'pagina' },
+  selo_cidade: { name: 'Selo da Cidade', desc: 'O terceiro Selo do Atlas. Assobia quando venta.', icon: 'selos' },
   pagina_vila: { name: 'Página da Vila', desc: 'A folha arrancada do Atlas com o mapa da Vila do Compasso.', icon: 'pagina' },
 };

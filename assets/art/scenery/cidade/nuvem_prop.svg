@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" data-atlas="border:6;grain:1;scale:1.25">
+<!-- Nuvem de papel vegetal amassado (decoração). -->
+<path d="M30 160 C0 150 6 110 40 110 C40 70 90 56 112 84 C130 40 200 40 210 86 C250 70 300 90 296 120 C340 116 360 150 330 166 Z" fill="#f6f8fa" stroke="#2a2230" stroke-width="5" stroke-linejoin="round"/>
+<path d="M60 140 C90 128 120 128 150 138 M190 122 C220 112 250 114 270 126" fill="none" stroke="#cfdbe4" stroke-width="5"/>
+</svg>

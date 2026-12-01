@@ -252,7 +252,12 @@ class Game {
     } else if (n === 2) {
       game.state.chapter = 3;
       audio.play('fim_prologo');
-      await card('Fim do Capítulo 2', 'O tempo voltou a andar no Deserto dos Relógios. Selos do Atlas: *2/8*. Próximo: *Cidade Suspensa*.');
+      await card('Fim do Capítulo 2', 'O tempo voltou a andar no Deserto dos Relógios. Selos do Atlas: *2/8*. Próximo: *Cidade Suspensa* — toque a página dela no Atlas da Praça.');
+      await saveSlots();
+    } else if (n === 3) {
+      game.state.chapter = 4;
+      audio.play('fim_prologo');
+      await card('Fim do Capítulo 3', 'A Cidade Suspensa voltou a ter brisa. Selos do Atlas: *3/8*. Próximo: *Teatro dos Ecos*.');
       await saveSlots();
     }
   }

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 240" data-atlas="border:6;grain:1;scale:2">
+<!-- Cata-Vento Tonto: cata-vento de quatro pás num cabo de lápis; gira e bate duas vezes. -->
+<g id="p:body" stroke="#2a2230" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M86 236 L92 110 L104 110 L98 236 Z" fill="#f0c33c"/><path d="M86 236 L98 236 L92 226 Z" fill="#e9c9a0"/>
+  <rect x="84" y="226" width="22" height="10" fill="#e2483a"/>
+</g><!--/p:body-->
+<g id="p:head" stroke="#2a2230" stroke-width="3.2" stroke-linejoin="round">
+  <polygon points="96,90 96,20 140,62" fill="#3f63a8"/><polygon points="96,90 166,90 124,134" fill="#e2483a"/>
+  <polygon points="96,90 96,160 52,118" fill="#f0c33c"/><polygon points="96,90 26,90 68,46" fill="#6f8f55"/>
+  <circle cx="96" cy="90" r="20" fill="#f4ecd6"/>
+</g><!--/p:head-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round"><path d="M86 88 C88 84 92 84 94 88 M100 88 C102 84 106 84 108 88" fill="none" stroke-width="2.6"/><path d="M90 98 C94 100 98 100 102 98" fill="none" stroke-width="2.2"/></g><!--/p:face_neutral-->
+<g id="p:face_hurt" data-border="0" stroke="#2a2230" stroke-linecap="round" stroke-width="2.6"><path d="M84 84 L92 92 M92 84 L84 92 M100 84 L108 92 M108 84 L100 92"/></g><!--/p:face_hurt-->
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 720" data-atlas="border:6;grain:1;scale:1.25">
+<!-- Torre dos Ventos: torre fina de papel com pás de cata-vento no topo e janelas redondas. -->
+<g stroke="#2a2230" stroke-width="4" stroke-linejoin="round">
+  <path d="M90 716 L110 200 L190 200 L210 716 Z" fill="#e9eef2"/>
+  <path d="M100 500 H200 M106 360 H194" stroke="#cfdbe4" stroke-width="4"/>
+  <circle cx="150" cy="300" r="22" fill="#fff3c0"/><circle cx="150" cy="430" r="22" fill="#fff3c0"/><circle cx="150" cy="570" r="22" fill="#fff3c0"/>
+  <path d="M100 200 L150 140 L200 200 Z" fill="#3f63a8"/>
+  <g transform="translate(150 110)"><polygon points="0,0 0,-90 50,-36" fill="#f0c33c"/><polygon points="0,0 90,0 36,50" fill="#e2483a"/><polygon points="0,0 0,90 -50,36" fill="#3f63a8"/><polygon points="0,0 -90,0 -36,-50" fill="#6f8f55"/><circle r="14" fill="#f4ecd6"/></g>
+</g>
+</svg>

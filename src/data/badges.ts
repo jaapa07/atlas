@@ -17,5 +17,9 @@ export const BADGES: Record<string, BadgeDef> = {
   pe_de_areia: { id: 'pe_de_areia', name: 'Pé de Areia', desc: 'O Carimbo causa +1 de dano em inimigos no chão.', cost: 2, price: 45, color: '#d9a85c' },
   relogio_parado: { id: 'relogio_parado', name: 'Relógio Parado', desc: 'Toda defesa perfeita recupera 1 de Tinta.', cost: 2, price: 50, color: '#2a9d9a' },
   ampulheta_cheia: { id: 'ampulheta_cheia', name: 'Ampulheta Cheia', desc: '+3 de Vigor e +3 de Tinta máximos.', cost: 2, price: 55, color: '#b86b2c' },
+  vento_de_cauda: { id: 'vento_de_cauda', name: 'Vento de Cauda', desc: 'Fugir sempre dá certo.', cost: 1, price: 30, color: '#bcd3df' },
+  asa_leve: { id: 'asa_leve', name: 'Asa Leve', desc: 'O parceiro causa +1 de dano em ataques e técnicas.', cost: 2, price: 55, color: '#3f63a8' },
+  rabiola_sorte: { id: 'rabiola_sorte', name: 'Rabiola da Sorte', desc: 'Itens de batalha têm 25% de chance de não serem gastos.', cost: 2, price: 50, color: '#f0c33c' },
+  sopro_firme: { id: 'sopro_firme', name: 'Sopro Firme', desc: 'Técnicas de tinta causam +1 de dano.', cost: 3, price: 75, color: '#cfe0e8' },
   lupa_cobre: { id: 'lupa_cobre', name: 'Lupa de Cobre', desc: 'Técnicas custam 1 de Tinta a menos (mínimo 1).', cost: 3, price: 70, color: '#8a4e1e' },
 };

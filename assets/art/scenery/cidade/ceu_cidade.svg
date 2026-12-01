@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5600 1920" data-atlas="border:0;grain:1;scale:0.35">
+<!-- Céu da Cidade Suspensa: azul pálido, ilhas de papel vegetal ao longe presas por pipas, nuvens dobradas. -->
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bcd3df"/><stop offset="1" stop-color="#f6f8fa"/></linearGradient></defs>
+<rect width="5600" height="1920" fill="url(#sky)"/>
+<g stroke="#2a2230" stroke-width="10" stroke-linejoin="round">
+  <path d="M600 1100 L1200 1100 L1100 1240 L700 1240 Z" fill="#e3ecf1"/><path d="M700 1100 L800 900 M1100 1100 L1000 900" fill="none" stroke-width="5"/><path d="M800 900 L840 840 L800 780 L760 840 Z M1000 900 L1040 840 L1000 780 L960 840 Z" fill="#f0c33c"/>
+  <path d="M3800 900 L4600 900 L4500 1060 L3900 1060 Z" fill="#e3ecf1"/><path d="M3950 900 L4050 640 M4450 900 L4350 640" fill="none" stroke-width="5"/><path d="M4050 640 L4100 570 L4050 500 L4000 570 Z M4350 640 L4400 570 L4350 500 L4300 570 Z" fill="#e2483a"/>
+  <rect x="4000" y="780" width="120" height="120" fill="#f6f8fa"/><rect x="4250" y="760" width="140" height="140" fill="#f6f8fa"/>
+  <path d="M200 500 C160 420 260 380 320 420 C360 340 500 340 520 420 C600 400 660 460 630 500 Z" fill="#fbfcfd"/>
+  <path d="M2400 380 C2360 300 2460 260 2520 300 C2560 220 2700 220 2720 300 C2800 280 2860 340 2830 380 Z" fill="#fbfcfd"/>
+  <path d="M5000 700 C4970 640 5050 600 5110 630 C5150 570 5260 570 5290 630 C5350 610 5420 660 5390 700 Z" fill="#fbfcfd"/>
+</g>
+<path d="M0 1920 L0 1600 C800 1560 1600 1640 2400 1600 C3200 1560 4000 1640 5600 1590 L5600 1920 Z" fill="#fbfcfd" stroke="#cfdbe4" stroke-width="10"/>
+</svg>

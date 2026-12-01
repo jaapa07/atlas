@@ -28,7 +28,7 @@ interface Foe {
   grounded: number; flipped: number; armor: number; armorDown: number;
   tag: HTMLElement; alive: boolean; slot: number;
   charged: boolean; measured: boolean; open: number; cracked: boolean;
-  blind: number; defDown: number; clocks: number;
+  blind: number; defDown: number; clocks: number; high: boolean;
 }
 
 type Action =
@@ -71,6 +71,8 @@ export class Battle {
   private vic: 'tomo' | 'buddy' = 'tomo';
   private dazzled = 0;
   private tranca = false;
+  private partnerBonus = 0;
+  private techBonus = 0;
   private roots = 0;
 
   constructor(private view: View) {
@@ -130,11 +132,12 @@ export class Battle {
     // pop-up scenery for the stage
     this.popups = [];
     const pop = (o: THREE.Object3D): void => { o.visible = false; this.popups.push(o); this.root.add(o); };
-    const back = paperSprite(req.stage === 'porao' ? 'batalha/popup_porao' : req.stage === 'bosque' || req.stage === 'raiz' ? 'batalha/popup_bosque' : req.stage === 'deserto' ? 'batalha/popup_deserto' : 'batalha/popup_vila', 'main');
+    const back = paperSprite(req.stage === 'porao' ? 'batalha/popup_porao' : req.stage === 'bosque' || req.stage === 'raiz' ? 'batalha/popup_bosque' : req.stage === 'deserto' ? 'batalha/popup_deserto' : req.stage === 'cidade' ? 'batalha/popup_cidade' : 'batalha/popup_vila', 'main');
     back.scale.setScalar(0.95);
     back.position.set(0, 0.05, -2.5);
     pop(back);
     const sides: Record<string, (readonly [string, number, number, number])[]> = {
+      cidade: [['scenery/cidade/pipa', -5.8, -1.8, 0.7], ['scenery/cidade/nuvem_prop', 5.4, -1.6, 0.8], ['scenery/cidade/pipa', 4.6, -2.0, 0.6]],
       deserto: [['scenery/deserto/palmeira', -5.8, -1.8, 0.6], ['scenery/deserto/coluna', 5.6, -1.6, 0.6], ['scenery/deserto/relogio_sol', 4.4, -0.8, 0.6]],
       porao: [['scenery/porao/vela', -5.4, -1.4, 0.9], ['scenery/porao/livros', 5.5, -1.6, 0.8], ['scenery/porao/vela', 4.6, -2.0, 0.8]],
       vila: [['scenery/vila/arvore', -5.6, -1.6, 0.75], ['scenery/vila/poste', 5.9, -1.6, 0.8], ['scenery/vila/arbusto', 4.6, -1.0, 0.8]],
@@ -206,7 +209,7 @@ export class Battle {
     this.root.add(p.root);
     const tag = el('div', 'foe-tag');
     this.layer.appendChild(tag);
-    const f: Foe = { def, p, hp: def.hp, maxHp: def.hp, home, y, grounded: 0, flipped: 0, armor: 0, armorDown: 0, tag, alive: true, slot, charged: false, measured: false, open: 0, cracked: false, blind: 0, defDown: 0, clocks: 0 };
+    const f: Foe = { def, p, hp: def.hp, maxHp: def.hp, home, y, grounded: 0, flipped: 0, armor: 0, armorDown: 0, tag, alive: true, slot, charged: false, measured: false, open: 0, cracked: false, blind: 0, defDown: 0, clocks: 0, high: false };
     this.foes.push(f);
     this.refreshTag(f);
     return f;
@@ -215,7 +218,7 @@ export class Battle {
   private refreshTag(f: Foe): void {
     const known = game.state.bestiary.includes(f.def.id) || this.examined.has(f.def.id);
     const pips = known ? `<span class="hp">${f.hp}/${f.maxHp}</span><span class="hpbar"><i style="width:${(f.hp / f.maxHp) * 100}%"></i></span>` : '<span class="hp">?</span>';
-    const st = [f.flipped ? 'Virado' : '', f.grounded && f.def.flying ? 'No chão' : '', f.armor ? `Armadura ${f.armor}` : '', f.def.id === 'guardiao_casca' ? (f.open ? 'Casca aberta!' : 'Casca 3') : '', f.charged ? 'Aceso' : '', f.measured ? 'Medindo' : '', f.cracked ? 'Vidro trincado' : '', f.blind ? 'Cego' : '', f.defDown ? `Defesa −${f.defDown}` : '', f.def.clocks ? (f.open ? 'Sem defesa!' : `Relógios ${f.clocks}/3`) : ''].filter(Boolean).join(' · ');
+    const st = [f.flipped ? 'Virado' : '', f.grounded && f.def.flying ? 'No chão' : '', f.armor ? `Armadura ${f.armor}` : '', f.def.id === 'guardiao_casca' ? (f.open ? 'Casca aberta!' : 'Casca 3') : '', f.charged ? 'Aceso' : '', f.measured ? 'Medindo' : '', f.cracked ? 'Vidro trincado' : '', f.blind ? 'Cego' : '', f.defDown ? `Defesa −${f.defDown}` : '', f.def.clocks ? (f.open ? 'Sem defesa!' : `Relógios ${f.clocks}/3`) : '', f.def.beat ? (f.high ? 'Plataforma alta' : 'Plataforma baixa') : ''].filter(Boolean).join(' · ');
     f.tag.innerHTML = `<span class="nm">${f.def.name}</span>${pips}${st ? `<span class="st">${st}</span>` : ''}`;
   }
 
@@ -225,6 +228,7 @@ export class Battle {
     this.buddyTag.innerHTML = `${icon('equipe')} ${pt.def.name.split(' ').pop()} ${icon('vigor')} ${pt.hp}/${pt.max}`;
     this.buddyTag.classList.toggle('ko', pt.hp <= 0);
   }
+  private air(f: Foe): boolean { return (!!f.def.flying && !f.grounded) || (!!f.def.beat && f.high); }
   private buddyAlive(): boolean { const pt = partner(); return !!(pt && this.buddy && pt.hp > 0); }
   private vicRoot(): THREE.Object3D { return this.vic === 'buddy' && this.buddy ? this.buddy.root : this.tomo.root; }
 
@@ -409,7 +413,7 @@ export class Battle {
     const techs = game.state.techniques.filter((t) => TECHNIQUES[t]);
     const atlas = Object.values(ATLAS_TECHNIQUES).filter((t) => flag(t.flag));
     const items = Object.entries(game.state.items).filter(([id, n]) => ITEMS[id] && n > 0);
-    const ground = this.foes.filter((f) => f.alive && (!f.def.flying || f.grounded));
+    const ground = this.foes.filter((f) => f.alive && !this.air(f));
     const cards: { key: string; label: string; ic: string; desc: string; off: boolean }[] = [
       { key: 'carimbo', label: 'Carimbo', ic: 'carimbo', desc: BASIC.carimbo.desc, off: ground.length === 0 },
       { key: 'pena', label: 'Pena', ic: 'pena', desc: BASIC.pena.desc, off: false },
@@ -432,7 +436,7 @@ export class Battle {
       if (id.startsWith('atlas:')) return { kind: 'atlas', id: id.slice(6) };
       const t = TECHNIQUES[id];
       if (t.target === 'todos') return { kind: 'tecnica', id, target: null };
-      const valid = this.foes.filter((f) => f.alive && (t.hitsFlying || !f.def.flying || f.grounded));
+      const valid = this.foes.filter((f) => f.alive && (t.hitsFlying || !this.air(f)));
       const tg = await this.target(valid, id);
       return tg ? { kind: 'tecnica', id, target: tg } : null;
     }
@@ -543,12 +547,14 @@ export class Battle {
         const t = TECHNIQUES[a.id];
         st.tinta -= techCost(t.cost); hud.refresh();
         await this.banner_(t.name, 0.6);
+        this.techBonus = hasBadge('sopro_firme') ? 1 : 0;
         if (a.id === 'rascunho') await this.doRascunho(a.target!);
         else if (a.id === 'sanfona') await this.doSanfona();
         else if (a.id === 'rumo') await this.doRumo(a.target!);
+        this.techBonus = 0;
         break;
       }
-      case 'atlas': { this.meter = 0; if (a.id === 'clarao') await this.doClarao(); else if (a.id === 'ampulheta') await this.doAmpulheta(); else await this.doChuva(); break; }
+      case 'atlas': { this.meter = 0; if (a.id === 'clarao') await this.doClarao(); else if (a.id === 'ampulheta') await this.doAmpulheta(); else if (a.id === 'ventania') await this.doVentania(); else await this.doChuva(); break; }
       case 'item': await this.useItem(a.id, a.target); break;
       case 'relogio': {
         const f = this.foes.find((x) => x.alive && x.def.clocks)!;
@@ -575,7 +581,7 @@ export class Battle {
       case 'fugir': {
         this.tomo.face(-1); this.tomo.play('run');
         const r = await cmd.alternar(this.above(this.tomo.root, 2.2), 1.8, 'Alterne ← → para fugir!');
-        if (r.value >= 0.5) { this.fled = true; await tw.to(this.tomo.root.position, { x: -9 }, 0.5, 'inQuad'); }
+        if (r.value >= 0.5 || hasBadge('vento_de_cauda')) { this.fled = true; await tw.to(this.tomo.root.position, { x: -9 }, 0.5, 'inQuad'); }
         else { sfx('erro'); await this.banner_('Não conseguiu fugir!', 0.8); this.tomo.face(1); this.tomo.play('ready'); }
         break;
       }
@@ -671,7 +677,7 @@ export class Battle {
     sfx('sanfona');
     this.view.shake(0.18, 0.3);
     for (const f of this.foes.filter((x) => x.alive)) {
-      if (f.def.flying && !f.grounded) { this.number(f, 'Voando!', 'miss'); continue; }
+      if (this.air(f)) { this.number(f, 'No alto!', 'miss'); continue; }
       this.vfx.spawn('poeira', f.p.root.position.clone().setY(0.2), { scale: 1.2 });
       await this.damage(f, dmg, r.grade, {});
     }
@@ -705,6 +711,22 @@ export class Battle {
     const dmg = rules.chuvaDamage(r.hits ?? 0);
     for (const f of this.foes.filter((x) => x.alive)) await this.damage(f, dmg, r.grade, { noDef: true, noMeter: true });
     this.tomo.play('ready'); this.ros.play('idle');
+  }
+
+  private async doVentania(): Promise<void> {
+    await this.banner_('Técnica de Atlas: *Ventania*!', 0.9);
+    this.cheer();
+    this.tomo.play('mash');
+    const r = await cmd.alternar(this.above(this.tomo.root, 2.6), 2.2, 'Sopre! Alterne ← →');
+    const dmg = r.grade === 'exato' ? 4 : r.grade === 'ok' ? 3 : 2;
+    sfx('investida'); sfx('chuva');
+    this.view.shake(0.25, 0.4);
+    this.vfx.spawn('fumaca', new THREE.Vector3(3, 1.4, 0.4), { scale: 3 });
+    for (const f of this.foes.filter((x) => x.alive)) {
+      if (f.def.beat && f.high) { f.high = false; void tw.to(f.p.root.position, { y: 0.05 }, 0.4, 'outBounce'); }
+      await this.damage(f, dmg, r.grade, { noDef: true, noMeter: true, knock: true });
+    }
+    this.tomo.play('ready');
   }
 
   private async doAmpulheta(): Promise<void> {
@@ -743,7 +765,8 @@ export class Battle {
 
   private async useItem(id: string, f: Foe | null): Promise<void> {
     const it = ITEMS[id];
-    game.state.items[id]--;
+    if (hasBadge('rabiola_sorte') && Math.random() < 0.25) this.numberAt(this.tomo.root, 'Não gastou!', 'info');
+    else game.state.items[id]--;
     if (game.state.items[id] <= 0) delete game.state.items[id];
     const st = game.state.stats;
     await this.banner_(it.name, 0.6);
@@ -810,6 +833,7 @@ export class Battle {
     if (!f.alive) return;
     const at = f.p.root.position.clone().add(new THREE.Vector3(0, f.def.boss ? 1.8 : 0.9, 0.4));
     const baseDef = f.open > 0 ? 0 : Math.max(0, (f.cracked ? f.def.def - 1 : f.def.def) - f.defDown);
+    base += this.partnerBonus + this.techBonus;
     const dmg = rules.damageToFoe(base, baseDef, f.armor, { pierce: o.noDef, flipped: !!f.flipped });
     if (grade === 'exato') { this.vfx.spawn('exato', at.clone().add(new THREE.Vector3(0, 0.8, 0))); this.vfx.spawn('dourados', at); sfx('exato'); if (!o.noMeter) this.addMeter(rules.meterGain.exato); }
     else if (grade === 'ok') { if (!o.noMeter) this.addMeter(rules.meterGain.ok); }
@@ -881,10 +905,18 @@ export class Battle {
       if (this.req.tutorial) await this.tip('defesa', 'Lá vem ela! Quando o golpe for *encostar* em você, aperte {a}. No tempo exato, você não sofre dano e ainda devolve!', true);
       await this.attack(f, atk);
       if (game.state.stats.vigor <= 0) return true;
-      const enraged = (f.def.id === 'traca_rainha' && this.furia) || (f.def.id === 'guardiao_casca' && f.hp <= 6) || (f.def.id === 'colosso' && f.hp <= 8);
+      const enraged = (f.def.id === 'traca_rainha' && this.furia) || (f.def.id === 'guardiao_casca' && f.hp <= 6) || (f.def.id === 'colosso' && f.hp <= 8) || (f.def.id === 'maestro' && f.hp <= 10);
       if (enraged && f.alive) { await wait(0.3); await this.attack(f, this.pickAttack(f)); if (game.state.stats.vigor <= 0) return true; }
     }
     if (this.dazzled > 0) this.dazzled--;
+    for (const f of this.foes.filter((x) => x.alive && x.def.beat)) {
+      f.high = !f.high;
+      sfx('popup');
+      const y0 = f.p.root.position.y, y1 = f.high ? 1.5 : 0.05;
+      await tw.run(0.5, (k) => { f.p.root.position.y = y0 + (y1 - y0) * k; }, 'outBack');
+      this.number(f, f.high ? 'Subiu no compasso!' : 'Desceu no compasso!', 'info');
+      this.refreshTag(f);
+    }
     // armor regrows / bark closes
     for (const f of this.foes.filter((x) => x.alive && (x.def.boss || x.def.miniboss))) {
       if (f.armorDown > 0) { f.armorDown--; if (!f.armorDown && !this.furia && f.hp <= 10 && f.def.id === 'traca_rainha') await this.armorUp(f); }
@@ -916,6 +948,13 @@ export class Battle {
       return pool[(this.turn + this.roots) % pool.length];
     }
     if (f.def.id === 'guilhotina' || f.def.id === 'guilhotina2') { if (f.measured) return by('corte'); return this.turn % 2 === 1 ? by('medir') : by('bote'); }
+    if (f.def.id === 'maestro') {
+      const minions = this.foes.filter((x) => x.alive && !x.def.boss).length;
+      if (f.hp <= 20 && this.roots < 2 && minions === 0 && this.turn % 3 === 0) return by('raizes');
+      return [by('clava'), by('leque'), by('po'), by('clava')][(this.turn + this.roots) % 4];
+    }
+    if (f.def.id === 'guilhotina3') { if (f.measured) return by('corte'); return this.turn % 2 === 1 ? by('medir') : by('leque'); }
+    if (f.def.id === 'balao') return f.hp < f.maxHp - 1 && this.turn % 2 === 0 ? by('inflar') : by('mergulho');
     if (f.def.id === 'cuco') return f.charged ? by('clava') : [by('po'), by('adiantar'), by('clava')][this.turn % 3];
     if (f.def.id === 'ampulheta') return f.hp <= 3 && this.turn % 3 !== 0 ? by('virar') : by('bote');
     if (f.def.id === 'vagalume' && !f.charged && !f.grounded) return by('acender');
@@ -1133,6 +1172,16 @@ export class Battle {
         p.play('idle');
         break;
       }
+      case 'inflar': {
+        p.play('windup', { restart: true });
+        sfx('pena_enche');
+        await tw.run(0.5, (k) => { p.root.scale.setScalar(1 + Math.sin(k * Math.PI) * 0.25); });
+        f.hp = Math.min(f.maxHp, f.hp + 2);
+        this.number(f, '+2', 'heal');
+        this.refreshTag(f);
+        p.play('idle');
+        break;
+      }
       case 'adiantar': {
         p.play('rage');
         sfx('flash');
@@ -1247,7 +1296,7 @@ export class Battle {
     const b = this.buddy;
     const st = game.state.stats;
     const moves = pt.def.moves.filter((m) => m.minLevel <= pt.level);
-    const ground = this.foes.filter((f) => f.alive && (!f.def.flying || f.grounded));
+    const ground = this.foes.filter((f) => f.alive && !this.air(f));
     for (;;) {
       b.play('ready');
       const others = G2.state.partners.filter((id) => id !== pt.def.id);
@@ -1267,9 +1316,44 @@ export class Battle {
 
   private async partnerMove(m: PartnerMove, target: Foe | null): Promise<void> {
     const b = this.buddy!;
+    this.partnerBonus = hasBadge('asa_leve') ? 1 : 0;
     const home = b.root.position.clone();
     await this.banner_(m.name, 0.6);
-    if ((m.id === 'mordida') && target) {
+    if (m.id === 'bicada' && target) {
+      b.play('windup', { restart: true });
+      const to = target.p.root.position.clone().add(new THREE.Vector3(-0.9, 0.6, 0.1));
+      b.play('dive', { restart: true });
+      const mv = tw.run(0.45, (k) => b.root.position.lerpVectors(home, to, k), 'inQuad');
+      const r = await cmd.momento(this.above(target.p.root, 1.8), 0.45);
+      await mv;
+      sfx('acerto');
+      await this.damage(target, r.grade === 'falha' ? 1 : 2, r.grade, {});
+    } else if (m.id === 'rajada' && target) {
+      b.play('charge');
+      const r = await cmd.mira(this.above(target.p.root, 1.6));
+      sfx('rumo');
+      this.vfx.spawn('fumaca', target.p.root.position.clone().setY(1), { scale: 1.4 });
+      const dmg = r.grade === 'falha' ? 1 : this.air(target) ? 3 : 2;
+      await this.damage(target, dmg, r.grade, { knock: r.grade !== 'falha' });
+      if (target.def.beat && r.grade !== 'falha' && target.high) { target.high = false; void tw.to(target.p.root.position, { y: 0.05 }, 0.4, 'outBounce'); this.number(target, 'Desceu!', 'info'); this.refreshTag(target); }
+    } else if (m.id === 'corrente') {
+      b.play('charge');
+      const r = await cmd.alternar(this.above(b.root, 2.2), 1.8, 'Alterne ← → para soprar!');
+      const heal = r.grade === 'exato' ? 3 : r.grade === 'ok' ? 2 : 1;
+      const st = G2.state.stats; st.vigor = Math.min(st.vigorMax, st.vigor + heal); hud.refresh();
+      this.addMeter(r.grade === 'exato' ? 18 : 8);
+      sfx('cura'); this.numberAt(this.tomo.root, `+${heal}`, 'heal');
+      await wait(0.5);
+    } else if (m.id === 'rasante') {
+      b.play('glide');
+      const r = await cmd.sequencia(this.above(b.root, 2.2), 4);
+      const dmg = Math.max(1, Math.min(3, r.hits ?? 1));
+      for (const f of this.foes.filter((x) => x.alive)) {
+        if (!this.air(f)) { this.number(f, 'Baixo demais', 'miss'); continue; }
+        sfx('arremesso');
+        await this.damage(f, dmg, r.grade, {});
+      }
+    } else if ((m.id === 'mordida') && target) {
       await b.once('windup');
       b.play('charge');
       const to = target.p.root.position.clone().add(new THREE.Vector3(-0.9, 0, 0.1));
@@ -1322,7 +1406,7 @@ export class Battle {
       const r = await cmd.sequencia(this.above(b.root, 2.2), 3);
       const dmg = Math.max(1, Math.min(3, r.hits ?? 1));
       for (const f of this.foes.filter((x) => x.alive)) {
-          if (f.def.flying && !f.grounded) { this.number(f, 'Voando!', 'miss'); continue; }
+          if (this.air(f)) { this.number(f, 'No alto!', 'miss'); continue; }
         const to = f.p.root.position.clone().add(new THREE.Vector3(-0.8, 0, 0.1));
         await tw.run(0.25, (k) => b.root.position.lerpVectors(b.root.position.clone(), to, k));
         sfx('investida');
@@ -1377,6 +1461,7 @@ export class Battle {
   }
 
   private async returnHome(b: Puppet, home: THREE.Vector3): Promise<void> {
+    this.partnerBonus = 0;
     b.play('walk');
     await tw.run(0.4, (k) => b.root.position.lerpVectors(b.root.position.clone(), home, k));
     b.face(1);
@@ -1433,7 +1518,7 @@ export class Battle {
     this.examined.add(f.def.id);
     if (!game.state.bestiary.includes(f.def.id)) game.state.bestiary.push(f.def.id);
     this.refreshTag(f);
-    const subtitle: Record<string, string> = { traca_rainha: 'Soberana do Porão', guardiao_casca: 'Guardião das Lanternas', guilhotina: 'Agente do Encadernador', guilhotina2: 'Medida Dupla', mariposa_lampiao: 'Ladra de Luz', cuco: 'A Hora Errada', colosso: 'Vigia do Oásis Parado' };
+    const subtitle: Record<string, string> = { traca_rainha: 'Soberana do Porão', guardiao_casca: 'Guardião das Lanternas', guilhotina: 'Agente do Encadernador', guilhotina2: 'Medida Dupla', guilhotina3: 'Régua Final', gaivota: 'Cortadora de Linhas', maestro: 'Regente das Tempestades', mariposa_lampiao: 'Ladra de Luz', cuco: 'A Hora Errada', colosso: 'Vigia do Oásis Parado' };
     const title = el('div', 'boss-title', `<div class="bt-paper"><span>${f.def.name}</span><small>${subtitle[f.def.id] ?? ''}</small></div>`);
     this.layer.appendChild(title);
     sfx('chefe_titulo');

@@ -21,5 +21,6 @@ export const BASIC = {
 export const ATLAS_TECHNIQUES: Record<string, { id: string; name: string; desc: string; flag: string }> = {
   clarao: { id: 'clarao', name: 'Clarão das Lanternas', desc: 'Medidor de Margem cheio. Alterne ← → para acender as lanternas e mire o clarão: até 4 de dano em todos e derruba quem voa.', flag: 'atlas_clarao' },
   ampulheta: { id: 'ampulheta', name: 'Ampulheta Invertida', desc: 'Medidor de Margem cheio. Segure e solte na faixa para virar a ampulheta: o grupo recupera até 6 de Vigor e os inimigos perdem o próximo ataque.', flag: 'atlas_ampulheta' },
+  ventania: { id: 'ventania', name: 'Ventania', desc: 'Medidor de Margem cheio. Alterne ← → para soprar: até 4 de dano em todos e tudo que está no alto cai.', flag: 'atlas_ventania' },
   chuva: { id: 'chuva', name: 'Chuva de Recortes', desc: 'Medidor de Margem cheio. Acerte as cinco estrelas: cada uma corta 1 de todos os inimigos (+1 se acertar todas).', flag: 'atlas_chuva' },
 };
