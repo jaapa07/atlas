@@ -1,0 +1,962 @@
+/** Exploration: builds rooms from data, moves Tomo through the diorama, runs interactions and scripts. */
+import * as THREE from 'three';
+import { View } from '../render/view';
+import { Puppet } from '../render/puppet';
+import { Vfx } from '../render/vfx';
+import { paperSprite, paperGround, paperBackdrop, paperDecal, asset, PPU, part } from '../render/paper';
+import { ROOMS, type RoomDef, type ObjDef, type PropDef, type Rect } from '../data/rooms';
+import { SCRIPTS } from '../data/scripts';
+import type { Step } from '../data/script';
+import { RIGS } from '../data/rigs';
+import { ITEMS, KEY_ITEMS } from '../data/items';
+import { TECHNIQUES } from '../data/techniques';
+import { input } from '../core/input';
+import { audio, sfx } from '../core/audio';
+import { game, flag, setFlag } from '../core/state';
+import { test } from '../core/cond';
+import { tw, wait, clamp, lerp } from '../core/tween';
+import { ui, say, card, tutorial, toast, fade, el, markup, btnLabels, menu } from '../ui/ui';
+import { icon } from '../ui/icons';
+import { hud } from '../ui/hud';
+
+export type BattleResult = 'win' | 'lose' | 'flee';
+export interface BattleReq { party: string[]; stage: string; boss?: boolean; music?: string; tutorial?: boolean; noFlee?: boolean; firstStrike?: boolean; enemyFirst?: boolean }
+
+interface Actor { id: string; puppet: Puppet; rig: string; talk?: string; x: number; z: number }
+interface MapEnemy { spawn: { id: string; party: string[]; patrol?: [number, number][] }; puppet: Puppet; x: number; z: number; t: number; leg: number; stun: number; chasing: boolean }
+interface TearRt { def: Extract<ObjDef, { kind: 'tear' }>; hole: THREE.Object3D; fixMesh: THREE.Object3D | null; fixed: boolean }
+interface ObjRt { def: ObjDef; node: THREE.Object3D | null; done: boolean; extra?: Record<string, unknown> }
+
+/** Ground decal stretched to lx × lz world units (local axes). */
+function fitDecal(id: string, lx: number, lz: number): THREE.Object3D {
+  const a = asset(id);
+  const m = paperDecal(id, 'main', lx);
+  const natZ = (a.h / PPU) * (lx / (a.w / PPU));
+  m.scale.z = lz / natZ;
+  return m;
+}
+
+const RADIUS = 0.34;
+const STEP = 0.42;
+const GRAV = -24;
+const JUMP_V = 7.4;
+
+export class World {
+  readonly scene = new THREE.Scene();
+  room!: RoomDef;
+  private roomGroup = new THREE.Group();
+  readonly vfx: Vfx;
+  player!: Puppet;
+  pos = new THREE.Vector3();
+  private vy = 0;
+  private grounded = true;
+  rosinha: Puppet | null = null;
+  private rosPos = new THREE.Vector3();
+  actors = new Map<string, Actor>();
+  private enemies: MapEnemy[] = [];
+  private objs: ObjRt[] = [];
+  private tears: TearRt[] = [];
+  private props = new Map<string, THREE.Group>();
+  private blockers: Rect[] = [];
+  private sway: { node: THREE.Object3D; kind: string; ph: number; base: THREE.Vector3 }[] = [];
+  private lights: THREE.PointLight[] = [];
+  busy = false;
+  active = false;
+  private camFocus: THREE.Vector3 | null = null;
+  private camPos = new THREE.Vector3(0, 7, 14);
+  private camLook = new THREE.Vector3();
+  private prompt: HTMLElement;
+  private penaBar: HTMLElement;
+  private penaT = 0;
+  private stampCd = 0;
+  private idleT = 0;
+  private hinted = false;
+  private triggerInside = new Set<string>();
+  private plateSeq: string[] = [];
+  onBattle: (req: BattleReq) => Promise<BattleResult> = async () => 'win';
+  onChapterEnd: (n: number) => Promise<void> = async () => {};
+  onGameOver: () => Promise<void> = async () => {};
+
+  constructor(private view: View) {
+    this.vfx = new Vfx(this.scene, view.camera);
+    this.scene.add(this.roomGroup);
+    this.prompt = el('div', 'prompt');
+    this.penaBar = el('div', 'pena-bar', '<div class="pena-fill"></div>');
+    ui.root.appendChild(this.prompt);
+    ui.root.appendChild(this.penaBar);
+  }
+
+  // =============================================================== room building
+
+  load(roomId: string, spawn: [number, number], face = 1): void {
+    const room = ROOMS[roomId];
+    if (!room) throw new Error(`sala ausente ${roomId}`);
+    this.room = room;
+    game.state.room = roomId;
+    this.roomGroup.removeFromParent();
+    this.roomGroup = new THREE.Group();
+    this.scene.clear();
+    this.scene.add(this.roomGroup);
+    this.vfx.setScene(this.scene, this.view.camera);
+    this.actors.clear(); this.enemies = []; this.objs = []; this.tears = []; this.props.clear(); this.blockers = []; this.sway = []; this.lights = [];
+    this.triggerInside.clear(); this.plateSeq = []; this.idleT = 0; this.hinted = false;
+
+    // light & atmosphere
+    if (room.dark) {
+      this.scene.background = new THREE.Color('#1c140e');
+      this.scene.fog = new THREE.Fog('#1c140e', 22, 46);
+      View.light(this.scene, { warm: '#ffcf8a', ambient: 0.75, key: 1.25, dark: true });
+    } else {
+      this.scene.background = new THREE.Color('#cfe0e8');
+      this.scene.fog = new THREE.Fog('#e8e0c8', 30, 70);
+      View.light(this.scene, { warm: '#ffe6bb', ambient: 1.1, key: 2.2 });
+    }
+
+    // ground + backdrop (+ sea)
+    const ground = paperGround(room.ground);
+    this.roomGroup.add(ground);
+    const bd = paperBackdrop(room.backdrop.id, room.backdrop.w);
+    bd.position.set(0, room.backdrop.y + (bd.userData.height as number) / 2, room.backdrop.z);
+    this.roomGroup.add(bd);
+    if (room.sea) {
+      const sea = paperBackdrop('scenery/vila/mar', 90);
+      sea.rotation.x = -Math.PI / 2;
+      sea.position.set(0, -0.45, -8);
+      sea.scale.y = 3.2;
+      this.roomGroup.add(sea);
+    } else {
+      // the diorama sits on the cartographer's desk
+      const desk = paperBackdrop('batalha/mesa', 80);
+      desk.rotation.x = -Math.PI / 2;
+      desk.position.set(0, -0.6, 4);
+      desk.material = new THREE.MeshStandardMaterial({ map: part('batalha/mesa').tex, roughness: 0.85, color: room.dark ? '#8a7a68' : '#ffffff' });
+      desk.receiveShadow = true;
+      this.roomGroup.add(desk);
+    }
+
+    // props
+    for (const p of room.props) this.addProp(p);
+    for (const p of room.props) if (p.block) this.blockers.push({ x0: p.x - p.block[0] / 2, x1: p.x + p.block[0] / 2, z0: p.z - p.block[1] / 2, z1: p.z + p.block[1] / 2 });
+
+    // platforms: cardboard boxes with plank tops
+    for (const pf of room.platforms ?? []) {
+      const geo = new THREE.BoxGeometry(pf.x1 - pf.x0, pf.h, pf.z1 - pf.z0);
+      const top = part(room.ground);
+      const tex = top.tex.clone(); tex.needsUpdate = true;
+      tex.repeat.set((pf.x1 - pf.x0) / 26, (pf.z1 - pf.z0) / 10);
+      const mats = [new THREE.MeshStandardMaterial({ color: '#7a5a3c', roughness: 1 }), new THREE.MeshStandardMaterial({ color: '#7a5a3c' }),
+        new THREE.MeshStandardMaterial({ map: tex }), new THREE.MeshStandardMaterial({ color: '#5e4430' }),
+        new THREE.MeshStandardMaterial({ color: '#8d6b47' }), new THREE.MeshStandardMaterial({ color: '#5e4430' })];
+      const m = new THREE.Mesh(geo, mats);
+      m.position.set((pf.x0 + pf.x1) / 2, pf.h / 2, (pf.z0 + pf.z1) / 2);
+      m.castShadow = true; m.receiveShadow = true;
+      this.roomGroup.add(m);
+      // front edge trim in ink
+      const trim = new THREE.Mesh(new THREE.BoxGeometry(pf.x1 - pf.x0 + 0.02, 0.06, 0.06), new THREE.MeshBasicMaterial({ color: '#2a2230' }));
+      trim.position.set((pf.x0 + pf.x1) / 2, pf.h, pf.z1);
+      this.roomGroup.add(trim);
+    }
+
+    // objects
+    for (const o of room.objects) this.addObject(o);
+
+    // npcs
+    for (const n of room.npcs) {
+      if (!test(n.cond)) continue;
+      const pup = new Puppet(n.rig);
+      pup.root.position.set(n.x, 0, n.z);
+      this.roomGroup.add(pup.root);
+      this.popIn(pup.root, 0.35);
+      this.actors.set(n.id, { id: n.id, puppet: pup, rig: n.rig, talk: n.talk, x: n.x, z: n.z });
+    }
+
+    // enemies on the map
+    for (const e of room.enemies) {
+      if (!test(e.cond) || game.state.collected.includes(`inimigo:${e.id}`)) continue;
+      const lead = e.party[0];
+      const pup = new Puppet(lead);
+      pup.root.position.set(e.x, 0, e.z);
+      pup.play('walk');
+      this.roomGroup.add(pup.root);
+      this.enemies.push({ spawn: e, puppet: pup, x: e.x, z: e.z, t: Math.random() * 3, leg: 0, stun: 0, chasing: false });
+    }
+
+    // player
+    this.player = new Puppet('tomo');
+    this.pos.set(spawn[0], this.groundAt(spawn[0], spawn[1]), spawn[1]);
+    this.player.root.position.copy(this.pos);
+    this.player.face(face, true);
+    this.roomGroup.add(this.player.root);
+    this.vy = 0; this.grounded = true;
+    // rosinha
+    this.rosinha = null;
+    if (flag('rosinha')) this.spawnRosinha();
+
+    // candle lights
+    if (room.dark) {
+      for (const p of room.props.filter((q) => q.sway === 'chama')) {
+        const l = new THREE.PointLight('#ffb24a', 9, 9, 1.6);
+        l.position.set(p.x, (p.y ?? 0) + 1.6, p.z + 0.4);
+        this.roomGroup.add(l);
+        this.lights.push(l);
+      }
+    }
+    this.snapCamera();
+    hud.setRoom(room.name);
+  }
+
+  private addProp(p: PropDef): void {
+    const s = p.s ?? 1;
+    const g = new THREE.Group();
+    const parts = p.parts ?? ['main'];
+    for (const name of parts) {
+      const spr = paperSprite(p.sprite, name, { back: true });
+      spr.name = name;
+      spr.visible = !p.partIf?.[name] || test(p.partIf[name]);
+      g.add(spr);
+    }
+    g.scale.set(p.flip ? -s : s, s, s);
+    g.position.set(p.x, p.y ?? 0, p.z);
+    if (p.lie) g.rotation.x = -Math.PI / 2;
+    this.roomGroup.add(g);
+    if (p.id) this.props.set(p.id, g);
+    if (p.sway) this.sway.push({ node: g, kind: p.sway, ph: Math.random() * 6, base: g.position.clone() });
+    this.popIn(g, p.pop ?? 0.2);
+  }
+
+  /** Paper pop-up: pieces stand up from the page when a room opens. */
+  private popIn(node: THREE.Object3D, delay: number): void {
+    const rx = node.rotation.x;
+    node.rotation.x = rx - Math.PI / 2;
+    node.visible = false;
+    void tw.wait(delay * 0.9 + 0.05).then(() => {
+      node.visible = true;
+      return tw.run(0.42, (k) => { node.rotation.x = rx - (Math.PI / 2) * (1 - k); }, 'outBack');
+    });
+  }
+
+  private addObject(o: ObjDef): void {
+    const done = game.state.collected.includes(`obj:${o.id}`);
+    const rt: ObjRt = { def: o, node: null, done };
+    switch (o.kind) {
+      case 'leaf': case 'ink': {
+        if (done) break;
+        const id = o.kind === 'leaf' ? 'scenery/objetos/folha' : 'scenery/objetos/nanquim';
+        const g = paperSprite(id, 'main');
+        g.scale.setScalar(o.kind === 'leaf' ? 0.7 : 0.85);
+        g.position.set(o.x, (o.y ?? 0) + (o.kind === 'leaf' ? 0.35 : 0), o.z);
+        this.roomGroup.add(g); rt.node = g;
+        this.sway.push({ node: g, kind: 'pickup', ph: Math.random() * 6, base: g.position.clone() });
+        break;
+      }
+      case 'crate': {
+        if (done) break;
+        const g = paperSprite('scenery/vila/caixote', 'main');
+        g.scale.setScalar(0.9);
+        g.position.set(o.x, 0, o.z);
+        this.roomGroup.add(g); rt.node = g;
+        this.blockers.push({ x0: o.x - 0.45, x1: o.x + 0.45, z0: o.z - 0.4, z1: o.z + 0.4 });
+        rt.extra = { blocker: this.blockers[this.blockers.length - 1] };
+        this.popIn(g, 0.3);
+        break;
+      }
+      case 'chest': {
+        const g = new THREE.Group();
+        const box = paperSprite('scenery/objetos/bau', 'box');
+        const lid = new THREE.Group();
+        const lidSpr = paperSprite('scenery/objetos/bau', 'lid', { anchor: [110, 92] });
+        lid.add(lidSpr);
+        lid.position.set(0, (200 - 92) / PPU, -0.01);
+        g.add(box, lid);
+        if (done) lid.rotation.x = -1.2;
+        g.position.set(o.x, o.y ?? 0, o.z);
+        g.scale.setScalar(0.85);
+        this.roomGroup.add(g); rt.node = g; rt.extra = { lid };
+        this.blockers.push({ x0: o.x - 0.6, x1: o.x + 0.6, z0: o.z - 0.35, z1: o.z + 0.35 });
+        this.popIn(g, 0.4);
+        break;
+      }
+      case 'bookmark': {
+        const g = paperSprite('scenery/objetos/marcador', 'main');
+        g.position.set(o.x, 0, o.z);
+        this.roomGroup.add(g); rt.node = g;
+        this.sway.push({ node: g, kind: 'marcador', ph: 0, base: g.position.clone() });
+        this.popIn(g, 0.35);
+        break;
+      }
+      case 'plate': {
+        const g = new THREE.Group();
+        const base = paperDecal('scenery/objetos/placa_pressao', 'base', 1.15);
+        const up = paperDecal('scenery/objetos/placa_pressao', 'up', 1.15); up.name = 'up';
+        const down = paperDecal('scenery/objetos/placa_pressao', 'down', 1.15); down.name = 'down';
+        const arrow = paperDecal('scenery/objetos/placa_pressao', `arrow_${o.arrow}`, 1.15);
+        base.position.y = 0.012; up.position.y = 0.06; down.position.y = 0.025; arrow.position.y = 0.075;
+        down.visible = false;
+        g.add(base, up, down, arrow);
+        g.position.set(o.x, 0, o.z);
+        this.roomGroup.add(g); rt.node = g; rt.extra = { up, down, arrow, pressed: false };
+        if (flag(this.room.puzzle?.solved ?? '')) { up.visible = false; down.visible = true; arrow.position.y = 0.04; rt.extra.pressed = true; }
+        break;
+      }
+      case 'tear': {
+        const fixed = !!(o.done && flag(o.done));
+        const hole = fitDecal('scenery/objetos/rasgo', o.rot ? o.d : o.w, o.rot ? o.w : o.d);
+        hole.position.set(o.x, 0.015, o.z);
+        if (o.rot) hole.rotation.y = o.rot;
+        this.roomGroup.add(hole);
+        const tr: TearRt = { def: o, hole, fixMesh: null, fixed };
+        if (fixed) { hole.visible = false; tr.fixMesh = this.buildFix(o, false); }
+        this.tears.push(tr);
+        break;
+      }
+      case 'gate': case 'door': case 'inspect': case 'trigger':
+        break;
+    }
+    this.objs.push(rt);
+  }
+
+  private buildFix(o: Extract<ObjDef, { kind: 'tear' }>, animate: boolean): THREE.Object3D {
+    if (o.fix === 'ponte') {
+      const m = fitDecal('scenery/objetos/ponte', o.rot ? o.d : o.w, o.rot ? o.w : o.d);
+      m.position.set(o.x, 0.03, o.z);
+      if (o.rot) m.rotation.y = o.rot;
+      this.roomGroup.add(m);
+      if (animate) { const sx = m.scale.x; m.scale.x = 0.01; void tw.run(0.7, (k) => { m.scale.x = Math.max(0.01, k * sx); }, 'outBack'); }
+      return m;
+    }
+    const g = paperSprite('scenery/objetos/escada', 'main');
+    const r = o.ramp!;
+    const a = asset('scenery/objetos/escada');
+    const k = (r.x1 - r.x0 + 0.3) / (a.w / PPU);
+    g.scale.set(k, (r.h1 + 0.05) / (a.h / PPU), 1);
+    g.position.set((r.x0 + r.x1) / 2, 0, r.z1 - 0.05);
+    this.roomGroup.add(g);
+    if (animate) this.popIn(g, 0);
+    return g;
+  }
+
+  spawnRosinha(): void {
+    if (this.rosinha) return;
+    this.rosinha = new Puppet('rosinha');
+    this.rosinha.root.scale.setScalar(0.72);
+    this.rosPos.set(this.pos.x - 1, 1.7, this.pos.z - 0.2);
+    this.rosinha.root.position.copy(this.rosPos);
+    this.roomGroup.add(this.rosinha.root);
+    this.actors.set('rosinha', { id: 'rosinha', puppet: this.rosinha, rig: 'rosinha', x: this.rosPos.x, z: this.rosPos.z });
+  }
+
+  // =============================================================== physics helpers
+
+  private inRect(r: Rect, x: number, z: number, m = 0): boolean { return x >= r.x0 - m && x <= r.x1 + m && z >= r.z0 - m && z <= r.z1 + m; }
+
+  groundAt(x: number, z: number): number {
+    let h = 0;
+    for (const p of this.room.platforms ?? []) if (this.inRect(p, x, z)) h = Math.max(h, p.h);
+    for (const t of this.tears) {
+      const r = t.def.ramp;
+      if (t.fixed && r && this.inRect(r, x, z)) h = Math.max(h, r.h0 + (r.h1 - r.h0) * clamp((x - r.x0) / (r.x1 - r.x0), 0, 1));
+    }
+    return h;
+  }
+
+  private walkable(x: number, z: number, y: number): boolean {
+    if (!this.room.walk.some((r) => this.inRect(r, x, z, -RADIUS * 0.5))) return false;
+    for (const b of this.blockers) if (this.inRect(b, x, z, RADIUS)) return false;
+    for (const t of this.tears) {
+      if (t.fixed || t.def.fix !== 'ponte') continue;
+      const o = t.def;
+      const w = o.w, d = o.d;
+      if (x > o.x - w / 2 + 0.15 && x < o.x + w / 2 - 0.15 && z > o.z - d / 2 && z < o.z + d / 2) return false;
+    }
+    if (this.groundAt(x, z) > y + STEP) return false;
+    return true;
+  }
+
+  // =============================================================== update
+
+  update(dt: number): void {
+    const ctl = this.active && !this.busy && !ui.blocking;
+    if (ctl) this.control(dt); else { this.prompt.classList.remove('on'); this.penaBar.classList.remove('on'); }
+    this.physics(dt);
+    this.updateEnemies(dt, ctl);
+    this.updateRosinha(dt);
+    for (const a of this.actors.values()) a.puppet.update(dt);
+    for (const e of this.enemies) e.puppet.update(dt);
+    this.player.update(dt);
+    this.animateSway(dt);
+    this.updateCamera(dt);
+    this.vfx.update(dt);
+    if (ctl) { this.checkTriggers(); this.checkPickups(); this.checkExits(); }
+    game.state.playTime += dt;
+  }
+
+  private control(dt: number): void {
+    const ax = input.axis();
+    const run = input.held('run');
+    const speed = run ? 6.2 : 3.6;
+    const mv = Math.hypot(ax.x, ax.y);
+    if (this.penaT > 0) { /* drawing: locked in place */ }
+    else if (mv > 0.15) {
+      this.idleT = 0;
+      const nx = this.pos.x + ax.x * speed * dt, nz = this.pos.z + ax.y * speed * dt * 0.85;
+      if (this.walkable(nx, nz, this.pos.y)) { this.pos.x = nx; this.pos.z = nz; }
+      else if (this.walkable(nx, this.pos.z, this.pos.y)) this.pos.x = nx;
+      else if (this.walkable(this.pos.x, nz, this.pos.y)) this.pos.z = nz;
+      if (Math.abs(ax.x) > 0.2) this.player.face(ax.x);
+      if (this.grounded) this.player.play(run ? 'run' : 'walk');
+      if (this.grounded && Math.random() < dt * (run ? 4 : 1.6)) sfx(this.room.region === 'porao' ? 'passo_madeira' : 'passo', { vol: 0.35 });
+    } else if (this.grounded && !['land', 'stamp_hit', 'surprise'].includes(this.player.name)) { this.player.play('idle'); this.idleT += dt; }
+
+    if (input.pressed('a') && this.grounded && this.penaT === 0) {
+      this.vy = JUMP_V; this.grounded = false;
+      this.player.play('jump', { restart: true, onEnd: () => this.player.play('fall') });
+      sfx('pulo');
+    }
+    if (this.stampCd > 0) this.stampCd -= dt;
+    if (input.pressed('x') && this.grounded && this.stampCd <= 0) this.interactOrStamp();
+    if (input.pressed('y')) { void this.hint(); }
+    this.penaControl(dt);
+    this.updatePrompt();
+    if (this.idleT > 60 && !this.hinted) { this.hinted = true; void this.hint(); }
+  }
+
+  private physics(dt: number): void {
+    const gh = this.groundAt(this.pos.x, this.pos.z);
+    if (!this.grounded || this.pos.y > gh + 0.001) {
+      this.vy += GRAV * dt;
+      this.pos.y += this.vy * dt;
+      if (this.pos.y <= gh) {
+        this.pos.y = gh;
+        if (!this.grounded) { this.grounded = true; this.vy = 0; this.player.play('land', { restart: true, onEnd: () => this.player.play('idle') }); sfx('aterrissa', { vol: 0.6 }); this.vfx.spawn('poeira', this.pos.clone().setY(gh + 0.1), { scale: 0.6 }); }
+        this.vy = 0;
+      } else this.grounded = false;
+    } else if (this.grounded) this.pos.y = gh; // walking up ramps
+    this.player.root.position.copy(this.pos);
+  }
+
+  // ------------------------------------------------------------- interact / stamp / pena
+
+  private nearest(): { kind: string; label: string; act: () => Promise<void> } | null {
+    const px = this.pos.x, pz = this.pos.z;
+    let best: { d: number; kind: string; label: string; act: () => Promise<void> } | null = null;
+    const consider = (d: number, r: number, kind: string, label: string, act: () => Promise<void>): void => {
+      if (d < r && (!best || d < best.d)) best = { d, kind, label, act };
+    };
+    for (const a of this.actors.values()) {
+      if (!a.talk) continue;
+      const p = a.puppet.root.position;
+      consider(Math.hypot(p.x - px, p.z - pz), 1.5, 'talk', 'Conversar', () => this.talkTo(a));
+    }
+    for (const o of this.objs) {
+      const d = o.def;
+      if (d.kind === 'trigger' || d.kind === 'tear' || d.kind === 'leaf' || d.kind === 'ink' || d.kind === 'plate' || d.kind === 'crate') continue;
+      if ('y' in d && d.y !== undefined && Math.abs(this.pos.y - d.y) > 0.6) continue;
+      const dist = Math.hypot(d.x - px, d.z - pz);
+      if (d.kind === 'chest' && !o.done) consider(dist, 1.3, 'chest', 'Abrir', () => this.openChest(o));
+      if (d.kind === 'bookmark') consider(dist, 1.3, 'save', 'Salvar', () => this.bookmark());
+      if (d.kind === 'inspect' && test(d.cond)) consider(dist, d.r ?? 1.2, 'look', 'Examinar', () => this.run(SCRIPTS[d.script]));
+      if (d.kind === 'door') consider(Math.hypot((d.x - px) / Math.max(1, (d.w ?? 1)), d.z - pz), 1.2, 'door', 'Entrar', () => this.useDoor(d));
+      if (d.kind === 'gate') consider(dist, 1.6, 'door', flag(d.open) ? 'Passar' : 'Examinar', () => this.useGate(d));
+    }
+    return best;
+  }
+
+  private updatePrompt(): void {
+    const n = this.nearest();
+    let label = '';
+    let ic = '';
+    if (n) { label = n.label; ic = n.kind === 'talk' ? 'examinar' : n.kind === 'save' ? 'salvar' : 'seta'; }
+    const tear = this.nearTear();
+    if (!n && tear && flag('pena')) { label = `Segure ${btnLabels('{b}')} · Pena (${tear.def.cost} Nanquim)`; ic = 'pena'; }
+    if (label) {
+      const s = this.toScreen(this.pos.clone().setY(this.pos.y + 2.4));
+      this.prompt.innerHTML = `${icon(ic)}<span>${n ? btnLabels('{x}') + ' ' : ''}${markup(label)}</span>`;
+      this.prompt.style.left = `${s.x}px`; this.prompt.style.top = `${s.y}px`;
+      this.prompt.classList.add('on');
+    } else this.prompt.classList.remove('on');
+  }
+
+  private interactOrStamp(): void {
+    const n = this.nearest();
+    if (n) { this.player.play('idle'); void this.guard(n.act()); return; }
+    // stamp the ground
+    this.stampCd = 0.45;
+    this.player.play('stamp_hit', { restart: true, onEnd: () => this.player.play('idle') });
+    sfx('carimbo');
+    const front = new THREE.Vector3(this.pos.x + this.player.facing * 0.55, this.pos.y + 0.05, this.pos.z + 0.1);
+    this.vfx.spawn('poeira', front, { scale: 0.8 });
+    // plates
+    for (const o of this.objs) {
+      const d = o.def;
+      if (d.kind === 'plate' && Math.hypot(d.x - front.x, d.z - front.z) < 0.9) void this.pressPlate(o);
+      if (d.kind === 'crate' && !o.done && Math.hypot(d.x - front.x, d.z - front.z) < 1.1) this.breakCrate(o);
+    }
+    // enemies: first strike
+    for (const e of this.enemies) {
+      if (e.stun > 0) continue;
+      if (Math.hypot(e.x - front.x, e.z - front.z) < 1.2) { void this.guard(this.startEncounter(e, true)); break; }
+    }
+  }
+
+  private nearTear(): TearRt | null {
+    for (const t of this.tears) {
+      if (t.fixed) continue;
+      const o = t.def;
+      const dx = Math.max(0, Math.abs(this.pos.x - o.x) - o.w / 2), dz = Math.max(0, Math.abs(this.pos.z - o.z) - o.d / 2);
+      if (Math.hypot(dx, dz) < 1.3) return t;
+    }
+    return null;
+  }
+
+  private penaControl(dt: number): void {
+    const t = this.nearTear();
+    if (input.pressed('b') && t) {
+      if (!flag('pena')) { void this.guard(this.run(SCRIPTS.sem_pena)); return; }
+      if (game.state.nanquim < t.def.cost) { void this.guard(this.run(SCRIPTS.pena_sem_nanquim)); return; }
+    }
+    if (t && flag('pena') && input.held('b') && game.state.nanquim >= t.def.cost) {
+      if (this.penaT === 0) { this.player.showProp('prop_pena', true); this.player.face(t.def.x - this.pos.x); sfx('pena_risca'); }
+      this.penaT += dt;
+      this.player.play('draw');
+      if (Math.random() < dt * 8) this.vfx.spawn('respingo', new THREE.Vector3(t.def.x + (Math.random() - 0.5) * t.def.w * 0.6, 0.2, t.def.z + (Math.random() - 0.5) * t.def.d * 0.6), { scale: 0.35 });
+      const k = this.penaT / 1.3;
+      this.penaBar.classList.add('on');
+      const s = this.toScreen(this.pos.clone().setY(this.pos.y + 2.2));
+      this.penaBar.style.left = `${s.x}px`; this.penaBar.style.top = `${s.y}px`;
+      (this.penaBar.firstElementChild as HTMLElement).style.width = `${Math.min(100, k * 100)}%`;
+      if (k >= 1) { this.penaT = 0; this.penaBar.classList.remove('on'); void this.guard(this.restoreTear(t)); }
+    } else if (this.penaT > 0) {
+      this.penaT = 0; this.penaBar.classList.remove('on'); this.player.showProp('prop_pena', false); this.player.play('idle');
+    }
+  }
+
+  private async restoreTear(t: TearRt): Promise<void> {
+    this.busy = true;
+    game.state.nanquim -= t.def.cost;
+    hud.refresh();
+    sfx('restaura');
+    this.vfx.spawn('traco', new THREE.Vector3(t.def.x, 1.0, t.def.z), { scale: 1.2 });
+    const hm = (t.hole.children[0] as THREE.Mesh).material as THREE.MeshStandardMaterial;
+    await tw.run(0.5, (k) => { hm.opacity = 1 - k; });
+    t.hole.visible = false;
+    t.fixed = true;
+    t.fixMesh = this.buildFix(t.def, true);
+    this.vfx.spawn('dourados', new THREE.Vector3(t.def.x, 0.6, t.def.z));
+    if (t.def.done) setFlag(t.def.done);
+    this.player.showProp('prop_pena', false);
+    this.player.play('victory');
+    await wait(0.9);
+    this.player.play('idle');
+    await this.run(SCRIPTS[t.def.fix === 'ponte' ? 'rasgo_ponte' : 'rasgo_escada']);
+    this.busy = false;
+  }
+
+  private async pressPlate(o: ObjRt): Promise<void> {
+    const ex = o.extra as { up: THREE.Object3D; down: THREE.Object3D; arrow: THREE.Object3D; pressed: boolean };
+    const pz = this.room.puzzle;
+    if (!pz || flag(pz.solved) || ex.pressed) return;
+    ex.pressed = true; ex.up.visible = false; ex.down.visible = true; ex.arrow.position.y = 0.04;
+    sfx('placa');
+    this.plateSeq.push(o.def.id);
+    const ok = pz.order.slice(0, this.plateSeq.length).every((id, i) => id === this.plateSeq[i]);
+    if (!ok) {
+      this.busy = true;
+      await wait(0.35);
+      sfx('erro');
+      for (const q of this.objs) if (q.def.kind === 'plate') { const e2 = q.extra as typeof ex; e2.pressed = false; e2.up.visible = true; e2.down.visible = false; e2.arrow.position.y = 0.075; }
+      this.plateSeq = [];
+      if (!flag('dica_placa')) { setFlag('dica_placa'); await this.run(SCRIPTS.placa_errada); }
+      this.busy = false;
+      return;
+    }
+    if (this.plateSeq.length === pz.order.length) {
+      setFlag(pz.solved);
+      this.busy = true;
+      sfx('acerto_puzzle');
+      await this.run(SCRIPTS[pz.script]);
+      this.busy = false;
+    }
+  }
+
+  private breakCrate(o: ObjRt): void {
+    const d = o.def as Extract<ObjDef, { kind: 'crate' }>;
+    o.done = true;
+    game.state.collected.push(`obj:${d.id}`);
+    o.node?.removeFromParent();
+    this.blockers = this.blockers.filter((b) => b !== (o.extra?.blocker as Rect));
+    sfx('caixote');
+    this.vfx.spawn('recortes', new THREE.Vector3(d.x, 0.5, d.z));
+    game.state.stats.folhas += d.leaves;
+    this.vfx.spawn('folha', new THREE.Vector3(d.x, 0.8, d.z));
+    sfx('folha');
+    toast(`+${d.leaves} Folhas`, 'folhas');
+    hud.refresh();
+  }
+
+  private async openChest(o: ObjRt): Promise<void> {
+    const d = o.def as Extract<ObjDef, { kind: 'chest' }>;
+    this.busy = true;
+    o.done = true;
+    game.state.collected.push(`obj:${d.id}`);
+    const lid = o.extra!.lid as THREE.Object3D;
+    sfx('bau');
+    await tw.run(0.4, (k) => { lid.rotation.x = -1.2 * k; }, 'outBack');
+    this.vfx.spawn('brilho', new THREE.Vector3(d.x, (d.y ?? 0) + 1.2, d.z));
+    this.player.play('victory');
+    sfx('item_raro');
+    if (d.item) this.giveItem(d.item, d.n ?? 1);
+    if (d.technique) this.learn(d.technique);
+    await wait(0.9);
+    this.player.play('idle');
+    if (d.script) await this.run(SCRIPTS[d.script]);
+    this.busy = false;
+  }
+
+  private async bookmark(): Promise<void> {
+    this.busy = true;
+    sfx('marcador');
+    const st = game.state.stats;
+    st.vigor = st.vigorMax; st.tinta = st.tintaMax;
+    game.state.nanquim = Math.min(game.state.nanquimMax, game.state.nanquim + 1);
+    hud.refresh();
+    this.vfx.spawn('coracao', this.pos.clone().setY(this.pos.y + 1.8));
+    game.state.spawn = { x: this.pos.x, z: this.pos.z };
+    await this.saveMenu();
+    this.busy = false;
+  }
+
+  /** Slot picker; also used by the chapter end. */
+  saveMenu: () => Promise<void> = async () => {};
+
+  private async useDoor(d: Extract<ObjDef, { kind: 'door' }>): Promise<void> {
+    if (d.cond && !test(d.cond)) { if (d.locked) await this.run(SCRIPTS[d.locked]); return; }
+    if (d.script) await this.run(SCRIPTS[d.script]);
+    if (d.to) { sfx('porta'); await this.goTo(d.to, d.spawn ?? [0, 2], 1); }
+  }
+
+  private async useGate(d: Extract<ObjDef, { kind: 'gate' }>): Promise<void> {
+    if (!flag(d.open)) { await this.run(SCRIPTS.portao_fechado); return; }
+    sfx('porta');
+    await this.goTo(d.to, d.spawn, 1);
+  }
+
+  private async talkTo(a: Actor): Promise<void> {
+    a.puppet.face(this.pos.x - a.puppet.root.position.x);
+    this.player.face(a.puppet.root.position.x - this.pos.x);
+    await this.run(SCRIPTS[a.talk!]);
+  }
+
+  private async hint(): Promise<void> {
+    if (!this.rosinha || this.busy) return;
+    const h = this.room.hints.find((x) => test(x.cond));
+    if (!h) return;
+    this.busy = true;
+    await this.sayAs('rosinha', h.text, 'neutral');
+    this.busy = false;
+  }
+
+  giveItem(id: string, n = 1, quiet = false): void {
+    game.state.items[id] = (game.state.items[id] ?? 0) + n;
+    const name = ITEMS[id]?.name ?? KEY_ITEMS[id]?.name ?? id;
+    if (!quiet) toast(`Obteve *${name}*${n > 1 ? ` ×${n}` : ''}!`, ITEMS[id]?.icon ?? KEY_ITEMS[id]?.icon);
+    hud.refresh();
+  }
+
+  learn(id: string): void {
+    if (!game.state.techniques.includes(id)) game.state.techniques.push(id);
+    toast(`Nova técnica: *${TECHNIQUES[id]?.name ?? id}*!`, 'tecnica');
+  }
+
+  // ------------------------------------------------------------- pickups, triggers, exits
+
+  private checkPickups(): void {
+    for (const o of this.objs) {
+      const d = o.def;
+      if (o.done || (d.kind !== 'leaf' && d.kind !== 'ink')) continue;
+      if (Math.hypot(d.x - this.pos.x, d.z - this.pos.z) < 0.7 && Math.abs((d.y ?? 0) - this.pos.y) < 1) {
+        o.done = true;
+        game.state.collected.push(`obj:${d.id}`);
+        o.node?.removeFromParent();
+        if (d.kind === 'leaf') { game.state.stats.folhas += d.n; sfx('folha'); this.vfx.spawn('folha', new THREE.Vector3(d.x, (d.y ?? 0) + 0.6, d.z)); toast(`+${d.n} Folha${d.n > 1 ? 's' : ''}`, 'folhas'); }
+        else { game.state.nanquimMax = Math.max(game.state.nanquimMax, 3); game.state.nanquim = Math.min(game.state.nanquimMax, game.state.nanquim + d.n); sfx('nanquim'); this.vfx.spawn('respingo', new THREE.Vector3(d.x, 0.5, d.z), { scale: 0.5 }); toast(`+${d.n} Nanquim`, 'nanquim'); }
+        hud.refresh();
+      }
+    }
+  }
+
+  private checkTriggers(): void {
+    for (const o of this.objs) {
+      const d = o.def;
+      if (d.kind !== 'trigger') continue;
+      const inside = this.inRect(d.area, this.pos.x, this.pos.z);
+      const key = d.id;
+      if (!inside) { this.triggerInside.delete(key); continue; }
+      if (this.triggerInside.has(key)) continue;
+      this.triggerInside.add(key);
+      if (!test(d.cond)) continue;
+      if (d.once && game.state.collected.includes(`trig:${d.id}`)) continue;
+      if (d.once) game.state.collected.push(`trig:${d.id}`);
+      this.player.play('idle');
+      void this.guard(this.run(SCRIPTS[d.script]));
+      return;
+    }
+  }
+
+  private checkExits(): void {
+    const m = 0.6; // exits reach slightly into the walkable area so the collision margin never blocks them
+    for (const e of this.room.exits) {
+      if (this.pos.x >= e.x0 - m && this.pos.x <= e.x1 + m && this.pos.z >= e.z0 - m && this.pos.z <= e.z1 + m) {
+        void this.guard(this.goTo(e.to, e.spawn, e.face ?? 1));
+        return;
+      }
+    }
+  }
+
+  async goTo(room: string, spawn: [number, number], face: number): Promise<void> {
+    this.busy = true;
+    sfx('pagina');
+    await this.view.pageTurn(() => { this.load(room, spawn, face); audio.play(ROOMS[room].music); });
+    await this.onEnterRoom();
+    this.busy = false;
+  }
+
+  async onEnterRoom(): Promise<void> {
+    const oe = this.room.onEnter;
+    if (oe && test(oe.cond)) await this.run(SCRIPTS[oe.script]);
+  }
+
+  private async guard(p: Promise<unknown>): Promise<void> {
+    this.busy = true;
+    try { await p; } catch (e) { if ((e as Error).message !== 'script-abort') console.error(e); } finally { this.busy = false; }
+  }
+
+  // ------------------------------------------------------------- enemies
+
+  private updateEnemies(dt: number, ctl: boolean): void {
+    for (const e of this.enemies) {
+      e.t += dt;
+      if (e.stun > 0) { e.stun -= dt; e.puppet.root.visible = Math.floor(e.stun * 10) % 2 === 0; if (e.stun <= 0) e.puppet.root.visible = true; continue; }
+      const dx = this.pos.x - e.x, dz = this.pos.z - e.z;
+      const dist = Math.hypot(dx, dz);
+      let tx = e.x, tz = e.z, sp = 1.3;
+      if (ctl && dist < 3.6) { e.chasing = true; tx = this.pos.x; tz = this.pos.z; sp = 2.7; }
+      else if (e.spawn.patrol?.length) {
+        e.chasing = false;
+        const p = e.spawn.patrol[e.leg % e.spawn.patrol.length];
+        tx = p[0]; tz = p[1];
+        if (Math.hypot(tx - e.x, tz - e.z) < 0.2) e.leg++;
+      }
+      const ddx = tx - e.x, ddz = tz - e.z, dl = Math.hypot(ddx, ddz);
+      if (dl > 0.05 && ctl) {
+        e.x += (ddx / dl) * sp * dt; e.z += (ddz / dl) * sp * dt;
+        if (Math.abs(ddx) > 0.1) e.puppet.face(ddx);
+      }
+      e.puppet.root.position.set(e.x, 0, e.z);
+      if (ctl && dist < 0.85 && this.pos.y < 1) { void this.guard(this.startEncounter(e, false)); return; }
+    }
+  }
+
+  private async startEncounter(e: MapEnemy, firstStrike: boolean): Promise<void> {
+    this.busy = true;
+    if (firstStrike) { this.vfx.spawn('acerto', e.puppet.root.position.clone().setY(1)); sfx('acerto'); await wait(0.25); }
+    else { sfx('encontro'); e.puppet.play('walk'); await wait(0.15); }
+    const res = await this.battle({ party: e.spawn.party, firstStrike, enemyFirst: !firstStrike && e.chasing });
+    if (res === 'win') {
+      game.state.collected.push(`inimigo:${e.spawn.id}`);
+      e.puppet.dispose();
+      this.enemies = this.enemies.filter((x) => x !== e);
+    } else if (res === 'flee') {
+      e.stun = 3;
+    }
+    this.busy = false;
+  }
+
+  async battle(o: Omit<BattleReq, 'stage'>): Promise<BattleResult> {
+    this.active = false;
+    const res = await this.onBattle({ ...o, stage: this.room.stage });
+    this.active = true;
+    if (res === 'lose') { await this.onGameOver(); }
+    return res;
+  }
+
+  // ------------------------------------------------------------- follow & sway & camera
+
+  private updateRosinha(dt: number): void {
+    if (!this.rosinha || this.rosinha.root.userData.scripted) return;
+    const tx = this.pos.x - this.player.facing * 1.05, ty = this.pos.y + 1.75, tz = this.pos.z - 0.25;
+    this.rosPos.x = lerp(this.rosPos.x, tx, Math.min(1, dt * 3.2));
+    this.rosPos.y = lerp(this.rosPos.y, ty, Math.min(1, dt * 3.2));
+    this.rosPos.z = lerp(this.rosPos.z, tz, Math.min(1, dt * 3.2));
+    this.rosinha.root.position.copy(this.rosPos);
+    this.rosinha.face(this.player.facing);
+  }
+
+  private animateSway(dt: number): void {
+    const t = tw.time;
+    for (const s of this.sway) {
+      const n = s.node;
+      switch (s.kind) {
+        case 'folha': n.rotation.z = Math.sin(t * 1.1 + s.ph) * 0.02; break;
+        case 'onda': n.position.x = s.base.x + Math.sin(t * 0.8 + s.ph) * 0.35; n.position.y = s.base.y + Math.sin(t * 1.6 + s.ph) * 0.06; break;
+        case 'barco': n.rotation.z = Math.sin(t * 0.9 + s.ph) * 0.05; n.position.y = s.base.y + Math.sin(t * 1.3 + s.ph) * 0.1; break;
+        case 'chama': n.scale.y = (n.scale.x < 0 ? 1 : 1) * Math.abs(n.scale.x) * (1 + Math.sin(t * 13 + s.ph) * 0.02); break;
+        case 'pickup': n.rotation.y = t * 2 + s.ph; n.position.y = s.base.y + Math.sin(t * 3 + s.ph) * 0.08; break;
+        case 'marcador': n.rotation.z = Math.sin(t * 1.4) * 0.03; break;
+      }
+    }
+    for (const l of this.lights) l.intensity = 9 + Math.sin(t * 11 + l.position.x) * 0.8 + Math.sin(t * 23) * 0.4;
+    void dt;
+  }
+
+  private camTarget(): { pos: THREE.Vector3; look: THREE.Vector3 } {
+    const f = this.camFocus ?? this.pos;
+    const cx = clamp(f.x, this.room.cam[0], this.room.cam[1]);
+    const cz = f.z * 0.35;
+    return { pos: new THREE.Vector3(cx, 7.4 + f.y * 0.5, cz + 13.4), look: new THREE.Vector3(cx, 0.9 + f.y * 0.5, cz - 1.6) };
+  }
+
+  snapCamera(): void { const t = this.camTarget(); this.camPos.copy(t.pos); this.camLook.copy(t.look); this.applyCam(); }
+
+  private updateCamera(dt: number): void {
+    const t = this.camTarget();
+    const k = Math.min(1, dt * 4);
+    this.camPos.lerp(t.pos, k); this.camLook.lerp(t.look, k);
+    this.applyCam();
+  }
+
+  private applyCam(): void {
+    const c = this.view.camera;
+    c.fov = 34; c.updateProjectionMatrix();
+    c.position.copy(this.camPos);
+    c.lookAt(this.camLook);
+  }
+
+  toScreen(v: THREE.Vector3): { x: number; y: number } {
+    const p = v.clone().project(this.view.camera);
+    return { x: (p.x * 0.5 + 0.5) * ui.root.clientWidth, y: (-p.y * 0.5 + 0.5) * ui.root.clientHeight };
+  }
+
+  // =============================================================== scripts
+
+  actor(id: string): Puppet | null {
+    if (id === 'tomo') return this.player;
+    return this.actors.get(id)?.puppet ?? null;
+  }
+
+  private anchorFor(id: string): () => { x: number; y: number } | null {
+    return () => {
+      const p = this.actor(id);
+      if (!p) return null;
+      const rig = RIGS[p.id];
+      const v = p.root.position.clone();
+      v.y += (rig?.height ?? 1.8) * p.root.scale.y + (id === 'rosinha' ? 0.05 : 0.15);
+      return this.toScreen(v);
+    };
+  }
+
+  async sayAs(who: string, text: string, expr = 'neutral'): Promise<void> {
+    const p = this.actor(who);
+    const rigId = p?.id ?? (who === 'rainha' ? 'traca_rainha' : null);
+    if (p) { p.setExpression(expr); const prev = p.name; if (['idle'].includes(prev)) p.play('talk'); }
+    await say(who, rigId, text, expr, this.anchorFor(who), (on) => p?.talk(on));
+    if (p && p.name === 'talk') p.play('idle');
+  }
+
+  async run(steps: Step[] | undefined): Promise<void> {
+    if (!steps) return;
+    for (const s of steps) await this.step(s);
+  }
+
+  private async step(s: Step): Promise<void> {
+    if ('say' in s) {
+      const p = this.actor(s.say);
+      if (s.anim && p) p.play(s.anim);
+      await this.sayAs(s.say, s.text, s.expr ?? 'neutral');
+    } else if ('card' in s) await card(s.card, s.sub);
+    else if ('choice' in s) {
+      const i = await menu(s.choice.map((c, k) => ({ label: c, value: k })), { cls: 'menu-choice', cancel: false, anchor: this.anchorFor('tomo')() ?? undefined });
+      await this.run(s.branches[i ?? 0]);
+    } else if ('goto' in s) { this.load(s.goto, s.spawn, s.face ?? 1); audio.play(this.room.music);
+    } else if ('spawn' in s) {
+      const p = new Puppet(s.rig);
+      p.root.position.set(s.at[0], 0, s.at[1]);
+      if (s.face) p.face(s.face, true);
+      this.roomGroup.add(p.root);
+      this.actors.set(s.spawn, { id: s.spawn, puppet: p, rig: s.rig, x: s.at[0], z: s.at[1] });
+      if (s.spawn === 'rosinha') { this.rosinha = p; p.root.scale.setScalar(0.72); p.root.userData.scripted = true; p.root.position.y = 0.6; this.rosPos.copy(p.root.position); }
+      if (s.clip) p.play(s.clip, { restart: true });
+      else this.popIn(p.root, 0);
+    } else if ('battle' in s) {
+      const res = await this.battle({ party: s.battle, boss: s.boss, music: s.music, tutorial: s.tutorial, noFlee: s.noFlee });
+      if (res !== 'win') throw new Error('script-abort');
+      audio.play(this.room.music);
+    } else if ('move' in s) {
+      const p = this.actor(s.move);
+      if (!p) return;
+      const from = p.root.position.clone();
+      const to = new THREE.Vector3(s.to[0], from.y, s.to[1]);
+      const d = from.distanceTo(to);
+      const sp = s.speed ?? (s.run ? 6 : 3.4);
+      p.face(to.x - from.x);
+      p.play(s.run ? 'run' : 'walk');
+      const job = tw.run(d / sp, (k) => { p.root.position.lerpVectors(from, to, k); if (p === this.player) this.pos.copy(p.root.position); }).then(() => p.play('idle'));
+      if (s.wait !== false) await job;
+    } else if ('face' in s) {
+      const p = this.actor(s.face);
+      if (!p) return;
+      if (typeof s.dir === 'number') p.face(s.dir);
+      else { const o = this.actor(s.dir); if (o) p.face(o.root.position.x - p.root.position.x); }
+    } else if ('anim' in s) {
+      const p = this.actor(s.anim);
+      if (p) { if (s.once) await p.once(s.clip); else p.play(s.clip, { restart: true }); if (s.once) p.play('idle'); }
+    } else if ('expr' in s) this.actor(s.expr)?.setExpression(s.e);
+    else if ('wait' in s) await wait(s.wait);
+    else if ('set' in s) setFlag(s.set, s.v ?? 1);
+    else if ('give' in s) this.giveItem(s.give, s.n ?? 1, s.quiet);
+    else if ('gain' in s) {
+      if (s.gain === 'nanquim') game.state.nanquim = Math.min(game.state.nanquimMax, game.state.nanquim + s.n);
+      else if (s.gain === 'nanquimMax') game.state.nanquimMax += s.n;
+      else if (s.gain === 'folhas') game.state.stats.folhas += s.n;
+      else game.state.stats.marcos += s.n;
+      toast(`+${s.n} ${s.gain === 'nanquim' ? 'Nanquim' : s.gain}`, s.gain === 'nanquim' ? 'nanquim' : 'folhas');
+      hud.refresh();
+    } else if ('technique' in s) this.learn(s.technique);
+    else if ('music' in s) audio.play(s.music);
+    else if ('sfx' in s) sfx(s.sfx);
+    else if ('vfx' in s) {
+      const at = typeof s.at === 'string' ? (this.actor(s.at)?.root.position.clone().add(new THREE.Vector3(0, 0.6, 0)) ?? this.pos.clone()) : new THREE.Vector3(...s.at);
+      this.vfx.spawn(s.vfx, at, { scale: s.scale });
+    } else if ('cam' in s) {
+      if (s.cam === null) this.camFocus = null;
+      else if (typeof s.cam === 'string') { const p = this.actor(s.cam); this.camFocus = p ? p.root.position : null; }
+      else this.camFocus = new THREE.Vector3(s.cam[0], 0, s.cam[1]);
+      if (s.time === 0) this.snapCamera(); else if (s.time) await wait(s.time);
+    } else if ('remove' in s) {
+      const a = this.actors.get(s.remove);
+      if (a) { a.puppet.dispose(); this.actors.delete(s.remove); if (a.puppet === this.rosinha) this.rosinha = null; }
+    } else if ('if' in s) await this.run(test(s.if) ? s.then : s.else);
+    else if ('tutorial' in s) await tutorial(s.tutorial);
+    else if ('join' in s) {
+      setFlag(s.join);
+      if (s.join === 'rosinha' && this.rosinha) { this.rosinha.root.userData.scripted = false; this.rosPos.copy(this.rosinha.root.position); }
+      else if (s.join === 'rosinha') this.spawnRosinha();
+      toast('*Rosinha* agora segue você!', 'tatica');
+    } else if ('heal' in s) { const st = game.state.stats; st.vigor = st.vigorMax; st.tinta = st.tintaMax; hud.refresh(); }
+    else if ('savePrompt' in s) await this.saveMenu();
+    else if ('shake' in s) this.view.shake(s.shake, 0.4);
+    else if ('fade' in s) await fade(s.fade === 'out', s.time ?? 0.5);
+    else if ('prop' in s) {
+      const g = this.props.get(s.prop);
+      const pp = g?.getObjectByName(s.part);
+      if (pp) {
+        if (s.show) { pp.visible = true; pp.scale.set(0.01, 0.01, 1); await tw.run(0.5, (k) => pp.scale.set(k, k, 1), 'outBack'); }
+        else await tw.run(0.3, (k) => pp.scale.set(1 - k, 1 - k, 1)).then(() => { pp.visible = false; pp.scale.set(1, 1, 1); });
+      }
+    } else if ('chapterEnd' in s) await this.onChapterEnd(s.chapterEnd);
+    else if ('hideRosinha' in s) { if (s.hideRosinha && this.rosinha) { this.rosinha.dispose(); this.actors.delete('rosinha'); this.rosinha = null; } }
+    else if ('toast' in s) toast(s.toast, 'pena');
+  }
+}
+
+export { SCRIPTS };
+void el;

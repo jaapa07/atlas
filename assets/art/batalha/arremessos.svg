@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 120" data-atlas="border:5;grain:1;scale:1.5">
+<!-- O que a plateia arremessa: borracha (cura) e tachinha (dano). -->
+<g id="p:borracha" stroke="#2a2230" stroke-width="4" stroke-linejoin="round">
+  <path d="M20 70 L80 30 L130 60 L70 100 Z" fill="#f2a7a7"/><path d="M70 100 L130 60 L130 76 L70 116 Z" fill="#d98585"/><path d="M20 70 L70 100 L70 116 L20 86 Z" fill="#c26f6f"/>
+  <path d="M50 52 L100 82" stroke="#3f63a8" stroke-width="10"/>
+</g><!--/p:borracha-->
+<g id="p:tachinha" stroke="#2a2230" stroke-width="4" stroke-linejoin="round">
+  <ellipse cx="230" cy="40" rx="44" ry="20" fill="#d9493a"/><ellipse cx="230" cy="34" rx="30" ry="12" fill="#ee6a5a"/>
+  <path d="M230 58 L230 112" stroke="#9aa1ad" stroke-width="7"/><path d="M230 58 L230 112" stroke="#2a2230" stroke-width="1.5"/>
+</g><!--/p:tachinha-->
+</svg>

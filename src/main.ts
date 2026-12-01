@@ -1,0 +1,278 @@
+/** Atlas das Dobras — boot, title, main loop and mode orchestration (exploration ↔ battle). */
+import '@fontsource/kalam/400.css';
+import '@fontsource/kalam/700.css';
+import '@fontsource/nunito/400.css';
+import '@fontsource/nunito/700.css';
+import '@fontsource/nunito/800.css';
+import './style.css';
+import grainUrl from '../assets/art/paper/grain_css.svg?url';
+import * as THREE from 'three';
+import { View } from './render/view';
+import { loadManifest, paperBackdrop, part, paperSprite } from './render/paper';
+import { World, type BattleReq, type BattleResult } from './world/world';
+import { Battle } from './battle/battle';
+import { input } from './core/input';
+import { audio, sfx } from './core/audio';
+import { tw, wait } from './core/tween';
+import { game, newGame, readSlot, SLOTS, lastSlot } from './core/state';
+import { ui, el, menu, card, confirm, fade, markup } from './ui/ui';
+import { hud } from './ui/hud';
+import { pauseMenu, optionsMenu, saveSlots, slotLabel, applyOptions, initTouch } from './ui/menus';
+import { ROOMS } from './data/rooms';
+import { CREDITS } from './data/credits';
+
+type Mode = 'loading' | 'title' | 'world' | 'battle';
+
+class Game {
+  view: View;
+  world!: World;
+  battle!: Battle;
+  mode: Mode = 'loading';
+  private titleScene = new THREE.Scene();
+  private titleCover: THREE.Group | null = null;
+  private logo: HTMLElement;
+  private last = performance.now();
+  private fpsAcc = 0; private fpsN = 0; fps = 0;
+
+  constructor() {
+    document.documentElement.style.setProperty('--grain', `url(${grainUrl})`);
+    const canvas = document.getElementById('scene') as HTMLCanvasElement;
+    this.view = new View(canvas);
+    ui.init(document.getElementById('ui')!);
+    input.attach();
+    applyOptions();
+    this.logo = el('div', 'logo', this.logoHtml());
+    window.addEventListener('pointerdown', () => audio.unlock(), { once: false });
+    window.addEventListener('keydown', () => audio.unlock());
+    requestAnimationFrame((t) => this.frame(t));
+  }
+
+  private logoHtml(): string {
+    const word = (w: string, cls: string): string => `<span class="lw ${cls}">${[...w].map((c, i) => `<span class="lc" style="--r:${((i * 37) % 9) - 4}deg;--d:${i * 0.04}s">${c}</span>`).join('')}</span>`;
+    return `${word('Atlas', 'big')}${word('das', 'small')}${word('Dobras', 'big alt')}`;
+  }
+
+  async boot(): Promise<void> {
+    const bar = el('div', 'loading', '<div class="ld-title">Abrindo o Atlas…</div><div class="ld-bar"><div class="ld-fill"></div></div>');
+    ui.root.appendChild(bar);
+    const fill = bar.querySelector('.ld-fill') as HTMLElement;
+    await loadManifest((k) => { fill.style.width = `${Math.round(k * 100)}%`; });
+    bar.remove();
+    hud.init();
+    hud.show(false);
+    initTouch(ui.root);
+    this.world = new World(this.view);
+    this.battle = new Battle(this.view);
+    this.world.onBattle = (req) => this.toBattle(req);
+    this.world.saveMenu = async () => { await saveSlots(); };
+    this.world.onChapterEnd = (n) => this.chapterEnd(n);
+    this.world.onGameOver = () => this.gameOver();
+    (window as unknown as { atlas: Game }).atlas = this;
+    await this.title();
+  }
+
+  // ------------------------------------------------------------------ title
+
+  private buildTitle(): void {
+    const s = this.titleScene;
+    s.clear();
+    s.background = new THREE.Color('#24180f');
+    View.light(s, { warm: '#ffd59a', ambient: 0.8, key: 2.4, dark: true, size: 10 });
+    const lamp = new THREE.PointLight('#ffbf6a', 40, 30, 1.5);
+    lamp.position.set(-3, 6, 4);
+    s.add(lamp);
+    const desk = paperBackdrop('batalha/mesa', 36);
+    desk.rotation.x = -Math.PI / 2;
+    desk.material = new THREE.MeshStandardMaterial({ map: part('batalha/mesa').tex, roughness: 0.8 });
+    desk.receiveShadow = true;
+    s.add(desk);
+    // the closed Atlas: cover lying on the desk, with a page edge stack under it
+    const cov = part('batalha/livro', 'cover');
+    const g = new THREE.Group();
+    const geo = new THREE.BoxGeometry(7.6, 0.5, 9.4);
+    const mats = [0, 1, 2, 3, 4, 5].map((i) => i === 2 ? new THREE.MeshStandardMaterial({ map: cov.tex, roughness: 0.7 }) : new THREE.MeshStandardMaterial({ color: i === 4 || i === 5 ? '#efe4c8' : '#e7dcc0', roughness: 1 }));
+    // crop the right half of the cover texture onto the top face
+    const tex = cov.tex.clone(); tex.needsUpdate = true; tex.repeat.set(0.5, 1); tex.offset.set(0.5, 0);
+    mats[2] = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.7 });
+    const book = new THREE.Mesh(geo, mats);
+    book.position.y = 0.25;
+    book.castShadow = true; book.receiveShadow = true;
+    g.add(book);
+    g.rotation.y = -0.12;
+    g.position.set(0.6, 0, -0.4);
+    s.add(g);
+    this.titleCover = g;
+    // Rosinha resting on the cover as a hint of what's inside
+    const r = paperSprite('characters/rosinha', 'star');
+    r.rotation.x = -Math.PI / 2;
+    r.scale.setScalar(0.7);
+    r.position.set(2.2, 0.53, 2.6);
+    s.add(r);
+  }
+
+  async title(): Promise<void> {
+    this.mode = 'title';
+    this.buildTitle();
+    this.view.scene = this.titleScene;
+    this.view.camera.position.set(0, 11, 8.5);
+    this.view.camera.lookAt(0, 0, 0.6);
+    hud.show(false);
+    audio.play('titulo');
+    ui.root.appendChild(this.logo);
+    this.logo.classList.remove('out');
+    for (;;) {
+      const saves = SLOTS.map((n) => readSlot(n)).filter(Boolean);
+      const choice = await menu([
+        ...(saves.length ? [{ label: 'Continuar', value: 'continuar', icon: 'salvar' }] : []),
+        { label: 'Novo jogo', value: 'novo', icon: 'pena' },
+        { label: 'Opções', value: 'opcoes', icon: 'opcoes' },
+        { label: 'Créditos', value: 'creditos', icon: 'diario' },
+      ], { cls: 'menu-title-screen', cancel: false });
+      if (choice === 'novo') { if (await this.newGame()) return; }
+      else if (choice === 'continuar') { if (await this.continueGame()) return; }
+      else if (choice === 'opcoes') await optionsMenu(false);
+      else if (choice === 'creditos') await this.credits();
+    }
+  }
+
+  private async credits(): Promise<void> {
+    await new Promise<void>((res) => {
+      const box = el('div', 'credits', `<div class="cr-paper"><h2>Atlas das Dobras</h2>${CREDITS.map((c) => `<h3>${c.title}</h3>${c.lines.map((l) => `<p>${markup(l)}</p>`).join('')}`).join('')}<p class="hint">[${input.label('b')}] voltar</p></div>`);
+      const l = { blocking: true, el: box, update: () => { if (input.pressed('b') || input.pressed('a') || input.pressed('start')) { ui.pop(l); res(); } } };
+      box.addEventListener('click', () => { ui.pop(l); res(); });
+      ui.push(l);
+      input.consume();
+    });
+  }
+
+  private async newGame(): Promise<boolean> {
+    const free = SLOTS.find((n) => !readSlot(n));
+    let slot = free ?? 1;
+    if (!free) {
+      const n = await menu(SLOTS.map((k) => ({ label: `Caderno ${k}`, value: k, icon: 'salvar', note: slotLabel(readSlot(k)) })), { title: 'Começar em qual caderno?', cls: 'menu-slots' });
+      if (n === null) return false;
+      if (!(await confirm('Apagar este caderno e começar de novo?'))) return false;
+      slot = n;
+    }
+    game.state = newGame();
+    game.slot = slot;
+    await this.openAtlas('cais', [game.state.spawn.x, game.state.spawn.z], 1);
+    return true;
+  }
+
+  private async continueGame(): Promise<boolean> {
+    const n = await menu(SLOTS.map((k) => { const s = readSlot(k); return { label: `Caderno ${k}`, value: k, icon: 'salvar', note: slotLabel(s), disabled: !s }; }), { title: 'Continuar qual caderno?', cls: 'menu-slots', start: lastSlot() - 1 });
+    if (n === null) return false;
+    const s = readSlot(n);
+    if (!s) return false;
+    game.state = s; game.slot = n;
+    await this.openAtlas(s.room, [s.spawn.x, s.spawn.z], 1);
+    return true;
+  }
+
+  /** The title's closed book flips open into the world. */
+  private async openAtlas(room: string, spawn: [number, number], face: number): Promise<void> {
+    this.logo.classList.add('out');
+    sfx('livro_abre');
+    if (this.titleCover) {
+      const c = this.view.camera;
+      const from = c.position.clone();
+      await tw.run(0.8, (k) => { c.position.lerpVectors(from, new THREE.Vector3(0.6, 4.2, 2.2), k); c.lookAt(0.6, 0, -0.2); }, 'inOutCubic', 'ui');
+    }
+    this.logo.remove();
+    await this.view.pageTurn(() => {
+      this.world.load(room, spawn, face);
+      this.view.scene = this.world.scene;
+      this.mode = 'world';
+      hud.show(true);
+      hud.refresh();
+      audio.play(ROOMS[room].music);
+    }, 1.1);
+    this.world.active = true;
+    this.world.busy = true;
+    try { await this.world.onEnterRoom(); } finally { this.world.busy = false; }
+  }
+
+  // ------------------------------------------------------------------ battle bridge
+
+  private async toBattle(req: BattleReq): Promise<BattleResult> {
+    let run!: Promise<BattleResult>;
+    sfx('encontro_pagina');
+    await this.view.pageTurn(() => { this.mode = 'battle'; run = this.battle.run(req); }, 0.7);
+    const res = await run;
+    if (res === 'lose') return res;
+    await this.view.pageTurn(() => {
+      this.view.scene = this.world.scene;
+      this.mode = 'world';
+      this.world.snapCamera();
+      audio.play(this.world.room.music);
+    }, 0.7);
+    return res;
+  }
+
+  private async gameOver(): Promise<void> {
+    await card('O Atlas se fechou…', 'Tomo ficou amassado demais para continuar. Mas nenhum mapa termina numa dobra.');
+    const has = !!readSlot(game.slot);
+    const c = await menu([
+      { label: has ? 'Tentar de novo do último Marcador' : 'Recomeçar o prólogo', value: 'retry', icon: 'salvar' },
+      { label: 'Voltar ao título', value: 'title', icon: 'atlas' },
+    ], { cls: 'menu-gameover', cancel: false });
+    const s = has ? readSlot(game.slot)! : newGame();
+    game.state = s;
+    if (c === 'retry') {
+      await this.view.pageTurn(() => {
+        this.world.load(s.room, [s.spawn.x, s.spawn.z], 1);
+        this.view.scene = this.world.scene;
+        this.mode = 'world';
+        hud.refresh();
+        audio.play(ROOMS[s.room].music);
+      });
+      this.world.active = true;
+      await this.world.onEnterRoom();
+      throw new Error('script-abort');
+    }
+    this.world.active = false;
+    await this.view.pageTurn(() => { void 0; });
+    void this.title();
+    throw new Error('script-abort');
+  }
+
+  private async chapterEnd(n: number): Promise<void> {
+    if (n === 0) {
+      game.state.chapter = 1;
+      audio.play('fim_prologo');
+      await card('Fim do Prólogo', 'A Página da Vila voltou ao Atlas. Próximo capítulo: *Bosque das Lanternas*.');
+      await saveSlots();
+    }
+  }
+
+  // ------------------------------------------------------------------ loop
+
+  private frame(t: number): void {
+    const real = (t - this.last) / 1000;
+    const dt = Math.min(0.05, real);
+    this.last = t;
+    this.fpsAcc += real; this.fpsN++;
+    if (this.fpsAcc >= 1) { this.fps = this.fpsN / this.fpsAcc; this.fpsAcc = 0; this.fpsN = 0; }
+    input.poll();
+    tw.update(dt);
+    ui.update(dt);
+    this.view.reduceShake = game.options.reduceShake;
+    if (this.mode === 'world') {
+      this.world.update(dt);
+      if (input.pressed('start') && !ui.blocking && !this.world.busy && this.world.active) {
+        this.world.busy = true;
+        void pauseMenu(() => { this.world.active = false; this.mode = 'title'; void this.view.pageTurn(() => { void this.title(); }); }).then(() => { this.world.busy = false; });
+      }
+    } else if (this.mode === 'battle') this.battle.update(dt);
+    else if (this.mode === 'title' && this.titleCover) {
+      this.titleCover.position.y = Math.sin(t / 1400) * 0.02;
+    }
+    this.view.render(dt);
+    requestAnimationFrame((tt) => this.frame(tt));
+  }
+}
+
+const g = new Game();
+void g.boot();
+void wait; void fade;

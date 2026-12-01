@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1500" data-atlas="border:0;grain:1;scale:0.6">
+<!-- O Atlas aberto como palco: capa de couro com cantoneiras e duas páginas de papel de mapa com margens pautadas. -->
+<defs>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#f3ead2"/><path d="M40 0H0V40" fill="none" stroke="#b9c9d6" stroke-width="2"/></pattern>
+  <linearGradient id="gutter" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="0.5" stop-color="#5a4a30" stop-opacity="0.35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient>
+</defs>
+<g id="p:cover" stroke="#2a2230" stroke-width="10" stroke-linejoin="round">
+  <rect x="10" y="10" width="2380" height="1480" rx="40" fill="#7a2f2a"/>
+  <rect x="40" y="40" width="2320" height="1420" rx="30" fill="none" stroke="#e7c77a" stroke-width="8" stroke-dasharray="30 18"/>
+  <g fill="#e7c77a"><path d="M10 10 L170 10 L10 170 Z"/><path d="M2390 10 L2230 10 L2390 170 Z"/><path d="M10 1490 L170 1490 L10 1330 Z"/><path d="M2390 1490 L2230 1490 L2390 1330 Z"/></g>
+</g><!--/p:cover-->
+<g id="p:pages" stroke="#2a2230" stroke-width="8" stroke-linejoin="round">
+  <path d="M80 70 C500 40 900 50 1200 110 C1500 50 1900 40 2320 70 L2320 1430 C1900 1400 1500 1410 1200 1470 C900 1410 500 1400 80 1430 Z" fill="url(#grid)"/>
+  <!-- page edges stack -->
+  <path d="M80 1430 C500 1400 900 1410 1200 1470 C1500 1410 1900 1400 2320 1430 L2320 1450 C1900 1420 1500 1430 1200 1488 C900 1430 500 1420 80 1450 Z" fill="#e2d6b8"/>
+  <!-- margin rules: the doodles live out here -->
+  <path d="M240 90 L240 1410 M2160 90 L2160 1410" stroke="#d26a6a" stroke-width="6"/>
+  <path d="M100 250 H230 M100 520 H230 M100 790 H230 M100 1060 H230 M2170 250 H2300 M2170 520 H2300 M2170 790 H2300 M2170 1060 H2300" stroke="#c9b68f" stroke-width="4"/>
+  <rect x="1100" y="90" width="200" height="1380" fill="url(#gutter)" stroke="none"/>
+  <path d="M1200 110 L1200 1470" stroke-width="5"/>
+</g><!--/p:pages-->
+</svg>

@@ -1,0 +1,281 @@
+/** Pause binder (fichário), options with key remapping, save slots, touch controls. */
+import { input, BUTTONS, keyName, DEFAULT_KEYS, type Btn } from '../core/input';
+import { audio, sfx } from '../core/audio';
+import { game, saveOptions, readSlot, writeSlot, SLOTS, type GameState } from '../core/state';
+import { ROOMS } from '../data/rooms';
+import { ITEMS, KEY_ITEMS } from '../data/items';
+import { TECHNIQUES, ATLAS_TECHNIQUES } from '../data/techniques';
+import { ENEMIES } from '../data/enemies';
+import { test } from '../core/cond';
+import { ui, el, menu, markup, toast, type Layer, type MenuItem, confirm, btnLabels } from './ui';
+import { icon } from './icons';
+import { hud } from './hud';
+
+const fmtTime = (s: number): string => { const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60); return `${h}h${String(m).padStart(2, '0')}`; };
+
+export function slotLabel(s: GameState | null): string {
+  if (!s) return '<i>— página em branco —</i>';
+  return `${ROOMS[s.room]?.name ?? s.room} · Nível ${s.stats.nivel} · ${fmtTime(s.playTime)}`;
+}
+
+/** Choose a slot to write. Resolves true if saved. */
+export async function saveSlots(): Promise<boolean> {
+  const items: MenuItem<number>[] = SLOTS.map((n) => ({ label: `Caderno ${n}`, value: n, icon: 'salvar', note: slotLabel(readSlot(n)) }));
+  const n = await menu(items, { title: 'Salvar em qual caderno?', cls: 'menu-slots', start: game.slot - 1 });
+  if (n === null) return false;
+  if (readSlot(n) && n !== game.slot && !(await confirm('Escrever por cima deste caderno?'))) return false;
+  game.slot = n;
+  writeSlot(n, game.state);
+  sfx('salvou');
+  toast('Progresso salvo no *Marcador*!', 'salvar');
+  return true;
+}
+
+// ------------------------------------------------------------------ objectives
+
+export function objective(): string {
+  const f = game.state.flags;
+  if (!f.intro) return 'Conhecer a Vila do Compasso.';
+  if (!f.pena) return 'Buscar a *Pena de Cartógrafo* na Oficina da Mestra Odila, na Rua da Oficina.';
+  if (!f.ponte_rua) return 'Redesenhar o *rasgo* da Rua da Oficina com a Pena.';
+  if (!f.porao_liberado) return 'Falar com *Dona Brochura* no Largo da Biblioteca.';
+  if (!f.portao_aberto) return 'Atravessar o Porão da Biblioteca e abrir o *portão* dos arquivos.';
+  if (!f.chefe_prologo) return 'Enfrentar quem se esconde na *Câmara do Casulo*.';
+  if (!f.prologo_fim) return 'Devolver a *Página da Vila* ao monumento da Praça.';
+  return 'Prólogo concluído! O caminho para o *Bosque das Lanternas* abre no Capítulo 1.';
+}
+
+// ------------------------------------------------------------------ pause binder
+
+export function pauseMenu(onTitle: () => void): Promise<void> {
+  return new Promise((resolve) => {
+    const tabs = [
+      { id: 'equipe', label: 'Equipe', ic: 'equipe' },
+      { id: 'itens', label: 'Itens', ic: 'itens' },
+      { id: 'atlas', label: 'Atlas', ic: 'atlas' },
+      { id: 'diario', label: 'Diário', ic: 'diario' },
+      { id: 'opcoes', label: 'Opções', ic: 'opcoes' },
+    ];
+    let tab = 0;
+    const box = el('div', 'binder');
+    const tabBar = el('div', 'binder-tabs');
+    const page = el('div', 'binder-page');
+    const foot = el('div', 'binder-foot', `${btnLabels('{left}')}/${btnLabels('{right}')} trocar aba · ${btnLabels('{a}')} abrir · ${btnLabels('{b}')} fechar`.replace('{left}', '←').replace('{right}', '→'));
+    tabs.forEach((t, i) => {
+      const b = el('button', 'tab', `${icon(t.ic)}<span>${t.label}</span>`);
+      b.type = 'button';
+      b.addEventListener('click', () => { tab = i; render(); });
+      tabBar.appendChild(b);
+    });
+    box.append(tabBar, page, foot);
+    const render = (): void => {
+      [...tabBar.children].forEach((c, i) => c.classList.toggle('on', i === tab));
+      page.innerHTML = renderTab(tabs[tab].id);
+    };
+    let busy = false;
+    const open = async (): Promise<void> => {
+      busy = true;
+      const id = tabs[tab].id;
+      if (id === 'itens') await useFieldItem();
+      else if (id === 'opcoes') { const r = await optionsMenu(true); if (r === 'titulo') { close(); onTitle(); return; } }
+      render();
+      busy = false;
+    };
+    const close = (): void => { ui.pop(layer); audio.setDuck(1); resolve(); };
+    const layer: Layer = {
+      blocking: true, el: box,
+      update: () => {
+        if (busy) return;
+        if (input.pressed('left')) { tab = (tab - 1 + tabs.length) % tabs.length; sfx('ui_page'); render(); }
+        else if (input.pressed('right')) { tab = (tab + 1) % tabs.length; sfx('ui_page'); render(); }
+        else if (input.pressed('a')) void open();
+        else if (input.pressed('b') || input.pressed('start')) { sfx('ui_back'); close(); }
+      },
+    };
+    page.addEventListener('click', () => { if (!busy) void open(); });
+    audio.setDuck(0.5);
+    sfx('fichario');
+    ui.push(layer);
+    input.consume();
+    render();
+  });
+}
+
+function renderTab(id: string): string {
+  const s = game.state, st = s.stats;
+  if (id === 'equipe') {
+    const techs = s.techniques.map((t) => TECHNIQUES[t]).filter(Boolean);
+    const atlas = Object.values(ATLAS_TECHNIQUES).filter((t) => s.flags[t.flag]);
+    return `<div class="bp-cols"><div class="bp-card"><h3>Tomo Ruma</h3><p class="sub">Cartógrafo aprendiz · Nível ${st.nivel}</p>
+      <ul class="stats"><li>${icon('vigor')} Vigor <b>${st.vigor}/${st.vigorMax}</b></li><li>${icon('tinta')} Tinta <b>${st.tinta}/${st.tintaMax}</b></li>
+      <li>${icon('selos')} Selos <b>${st.selos}</b></li><li>${icon('marcos')} Marcos <b>${st.marcos}/100</b></li><li>${icon('folhas')} Folhas <b>${st.folhas}</b></li><li>${icon('nanquim')} Nanquim <b>${s.nanquim}/${s.nanquimMax}</b></li></ul></div>
+      <div class="bp-card"><h3>Técnicas</h3>${techs.map((t) => `<p><b>${t.name}</b> <small>${t.cost} Tinta</small><br>${markup(t.desc)}</p>`).join('') || '<p>Nenhuma ainda.</p>'}
+      ${atlas.length ? `<h3>Técnicas de Atlas</h3>${atlas.map((t) => `<p><b>${t.name}</b><br>${markup(t.desc)}</p>`).join('')}` : ''}
+      ${s.flags.rosinha ? '<h3>Rosinha</h3><p>Bússola do Atlas. Lê fichas de inimigos (<b>Examinar</b>) e dá dicas com o botão de dica.</p>' : ''}</div></div>`;
+  }
+  if (id === 'itens') {
+    const its = Object.entries(s.items).filter(([k, n]) => ITEMS[k] && n > 0);
+    const keys = Object.entries(s.items).filter(([k, n]) => KEY_ITEMS[k] && n > 0);
+    return `<div class="bp-cols"><div class="bp-card"><h3>Bolsa</h3>${its.map(([k, n]) => `<p>${icon(ITEMS[k].icon)} <b>${ITEMS[k].name}</b> ×${n}<br><small>${markup(ITEMS[k].desc)}</small></p>`).join('') || '<p>Vazia.</p>'}<p class="hint">${btnLabels('{a}')} usar um item de cura</p></div>
+      <div class="bp-card"><h3>Objetos importantes</h3>${keys.map(([k]) => `<p>${icon(KEY_ITEMS[k].icon)} <b>${KEY_ITEMS[k].name}</b><br><small>${markup(KEY_ITEMS[k].desc)}</small></p>`).join('') || '<p>Nenhum.</p>'}</div></div>`;
+  }
+  if (id === 'atlas') {
+    const order = ['cais', 'praca', 'rua', 'largo'];
+    const under = ['porao_1', 'porao_2', 'porao_3'];
+    const cell = (r: string): string => `<div class="map-room ${s.room === r ? 'here' : ''}">${ROOMS[r].name.replace('Porão — ', '')}${s.room === r ? `<span class="you">${icon('tatica')}</span>` : ''}</div>`;
+    return `<div class="bp-card wide"><h3>Vila do Compasso</h3><div class="map-row">${order.map(cell).join('<span class="map-link">—</span>')}</div>
+      <div class="map-down">│ porta da biblioteca</div><div class="map-row under">${under.map(cell).join('<span class="map-link">—</span>')}</div>
+      <p class="sub">Páginas do Atlas restauradas: <b>${s.flags.prologo_fim ? 1 : 0}</b> · Selos: <b>0/8</b></p></div>`;
+  }
+  if (id === 'diario') {
+    const best = s.bestiary.map((b) => ENEMIES[b]).filter(Boolean);
+    return `<div class="bp-cols"><div class="bp-card"><h3>Objetivo</h3><p class="goal">${markup(objective())}</p><h3>Tempo de jogo</h3><p>${fmtTime(s.playTime)}</p></div>
+      <div class="bp-card"><h3>Bestiário</h3>${best.map((e) => `<p><b>${e.name}</b> <small>Vigor ${e.hp} · Ataque ${e.atk} · Defesa ${e.def}</small><br>${markup(e.card)}</p>`).join('') || '<p>Examine inimigos com a Rosinha para preencher.</p>'}</div></div>`;
+  }
+  return `<div class="bp-card wide"><h3>Opções</h3><p>${btnLabels('{a}')} para abrir áudio, texto, acessibilidade e controles.</p></div>`;
+}
+
+async function useFieldItem(): Promise<void> {
+  const its = Object.entries(game.state.items).filter(([k, n]) => ITEMS[k]?.field && n > 0);
+  if (!its.length) { sfx('erro'); return; }
+  const id = await menu(its.map(([k, n]) => ({ label: ITEMS[k].name, value: k, icon: ITEMS[k].icon, right: `×${n}`, desc: ITEMS[k].desc })), { title: 'Usar item' });
+  if (!id) return;
+  const it = ITEMS[id], st = game.state.stats;
+  if ((it.heal && st.vigor >= st.vigorMax && !it.tinta) || (it.tinta && st.tinta >= st.tintaMax && !it.heal)) { toast('Já está no máximo.'); sfx('erro'); return; }
+  game.state.items[id]--;
+  if (it.heal) st.vigor = Math.min(st.vigorMax, st.vigor + it.heal);
+  if (it.tinta) st.tinta = Math.min(st.tintaMax, st.tinta + it.tinta);
+  sfx('cura');
+  hud.refresh();
+  toast(`Usou *${it.name}*.`, it.icon);
+}
+
+// ------------------------------------------------------------------ options
+
+const pct = (v: number): string => `${'▮'.repeat(Math.round(v * 10))}${'▯'.repeat(10 - Math.round(v * 10))}`;
+
+export async function optionsMenu(inGame: boolean): Promise<string | null> {
+  const o = game.options;
+  let start = 0;
+  for (;;) {
+    const items: MenuItem<string>[] = [
+      { label: 'Música', value: 'music', right: pct(o.music), desc: '← → ajusta.' },
+      { label: 'Efeitos', value: 'sfx', right: pct(o.sfx), desc: '← → ajusta.' },
+      { label: 'Vozes de lápis', value: 'voice', right: pct(o.voice), desc: 'Os "blips" de fala de cada personagem.' },
+      { label: 'Janela de precisão', value: 'precision', right: { normal: 'Normal', ampla: 'Ampla', assistida: 'Assistida' }[o.precision], desc: '*Ampla* alarga as janelas de tempo. *Assistida* acerta todos os comandos automaticamente.' },
+      { label: 'Tamanho do texto', value: 'text', right: { normal: 'Normal', grande: 'Grande', enorme: 'Enorme' }[o.textSize] },
+      { label: 'Velocidade do texto', value: 'speed', right: o.textSpeed >= 2 ? 'Rápida' : o.textSpeed <= 0.6 ? 'Lenta' : 'Normal' },
+      { label: 'Alto contraste', value: 'contrast', right: o.contrast ? 'Ligado' : 'Desligado' },
+      { label: 'Reduzir tremor de câmera', value: 'shake', right: o.reduceShake ? 'Ligado' : 'Desligado' },
+      { label: 'Remapear teclado', value: 'keys', desc: 'Escolha a tecla principal de cada ação.' },
+      ...(inGame ? [{ label: 'Voltar ao título', value: 'titulo', desc: 'O progresso desde o último Marcador será perdido.' }] : []),
+    ];
+    const lr = (dir: number, key: string): void => {
+      const step = (v: number): number => Math.round(Math.min(1, Math.max(0, v + dir * 0.1)) * 10) / 10;
+      if (key === 'music') { o.music = step(o.music); audio.refresh(); }
+      else if (key === 'sfx') { o.sfx = step(o.sfx); sfx('ui_move'); }
+      else if (key === 'voice') { o.voice = step(o.voice); audio.voice('rosinha'); }
+      else return;
+      saveOptions(o);
+    };
+    let focus = start;
+    const res = await new Promise<string | null>((resolve) => {
+      let live = true;
+      const hook: Layer = { blocking: false, update: () => { if (!live) return; if (input.pressed('left')) { lr(-1, items[focus].value); refresh(); } if (input.pressed('right')) { lr(1, items[focus].value); refresh(); } } };
+      const refresh = (): void => {
+        const rows = document.querySelectorAll('.menu-options .mi-right');
+        const vals = [pct(o.music), pct(o.sfx), pct(o.voice)];
+        vals.forEach((v, i) => { if (rows[i]) rows[i].textContent = v; });
+      };
+      ui.push(hook);
+      void menu(items, { title: 'Opções', cls: 'menu-options', start, onFocus: (i) => { focus = i; } }).then((v) => { live = false; ui.pop(hook); resolve(v); });
+    });
+    if (res === null) return null;
+    start = items.findIndex((i) => i.value === res);
+    if (res === 'precision') o.precision = o.precision === 'normal' ? 'ampla' : o.precision === 'ampla' ? 'assistida' : 'normal';
+    else if (res === 'text') o.textSize = o.textSize === 'normal' ? 'grande' : o.textSize === 'grande' ? 'enorme' : 'normal';
+    else if (res === 'speed') o.textSpeed = o.textSpeed >= 2 ? 0.6 : o.textSpeed <= 0.6 ? 1 : 2;
+    else if (res === 'contrast') o.contrast = !o.contrast;
+    else if (res === 'shake') o.reduceShake = !o.reduceShake;
+    else if (res === 'keys') await remapMenu();
+    else if (res === 'titulo') { if (await confirm('Voltar à tela de título?')) return 'titulo'; }
+    applyOptions();
+    saveOptions(o);
+  }
+}
+
+const BTN_NAMES: Record<Btn, string> = { up: 'Cima', down: 'Baixo', left: 'Esquerda', right: 'Direita', a: 'Pular / Confirmar', b: 'Pena / Voltar', x: 'Interagir / Carimbo', y: 'Dica da Rosinha', start: 'Fichário (pausa)', run: 'Correr' };
+
+async function remapMenu(): Promise<void> {
+  let start = 0;
+  for (;;) {
+    const items: MenuItem<string>[] = [
+      ...BUTTONS.map((b) => ({ label: BTN_NAMES[b], value: b as string, right: keyName(input.keys[b][0] ?? '?') })),
+      { label: 'Restaurar padrão', value: 'reset' },
+    ];
+    const v = await menu(items, { title: 'Remapear teclado', cls: 'menu-options', start });
+    if (v === null) return;
+    start = items.findIndex((i) => i.value === v);
+    if (v === 'reset') { input.keys = structuredClone(DEFAULT_KEYS); game.options.keys = input.keys; saveOptions(game.options); continue; }
+    const b = v as Btn;
+    const code = await new Promise<string>((res) => {
+      const box = el('div', 'menu remap-wait', `<div class="menu-title">Pressione a nova tecla para<br><b>${BTN_NAMES[b]}</b></div>`);
+      const l: Layer = { blocking: true, el: box, update: () => {} };
+      ui.push(l);
+      input.capture = (c) => { ui.pop(l); res(c); };
+    });
+    // move the key away from any other action that used it
+    for (const other of BUTTONS) input.keys[other] = input.keys[other].filter((k) => k !== code || other === b);
+    input.keys[b] = [code, ...input.keys[b].filter((k) => k !== code)];
+    game.options.keys = input.keys;
+    saveOptions(game.options);
+    sfx('ui_ok');
+  }
+}
+
+export function applyOptions(): void {
+  const o = game.options;
+  document.documentElement.dataset.text = o.textSize;
+  document.documentElement.classList.toggle('contrast', o.contrast);
+  input.keys = structuredClone(o.keys);
+  audio.refresh();
+}
+
+// ------------------------------------------------------------------ touch controls
+
+export function initTouch(root: HTMLElement): void {
+  const pad = el('div', 'touch', `
+    <div class="stick"><div class="knob"></div></div>
+    <div class="tbtns">
+      <button class="tb tb-y" data-b="y">Y</button><button class="tb tb-x" data-b="x">X</button>
+      <button class="tb tb-b" data-b="b">B</button><button class="tb tb-a" data-b="a">A</button>
+    </div>
+    <button class="tb tb-start" data-b="start">☰</button>
+    <button class="tb tb-run" data-b="run">»</button>`);
+  root.appendChild(pad);
+  const show = (): void => { pad.classList.add('on'); };
+  window.addEventListener('touchstart', show, { passive: true, once: true });
+  if (matchMedia('(pointer: coarse)').matches) show();
+  input.onDevice((d) => pad.classList.toggle('dim', d !== 'touch'));
+  pad.querySelectorAll<HTMLButtonElement>('.tb').forEach((b) => {
+    const btn = b.dataset.b as Btn;
+    const on = (e: Event): void => { e.preventDefault(); input.setVirtual(btn, true); b.classList.add('down'); };
+    const off = (e: Event): void => { e.preventDefault(); input.setVirtual(btn, false); b.classList.remove('down'); };
+    b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); b.addEventListener('pointerleave', off);
+  });
+  const stick = pad.querySelector('.stick') as HTMLElement, knob = pad.querySelector('.knob') as HTMLElement;
+  let id = -1, cx = 0, cy = 0;
+  stick.addEventListener('pointerdown', (e) => { id = e.pointerId; stick.setPointerCapture(id); const r = stick.getBoundingClientRect(); cx = r.left + r.width / 2; cy = r.top + r.height / 2; move(e); });
+  const move = (e: PointerEvent): void => {
+    if (e.pointerId !== id) return;
+    let dx = (e.clientX - cx) / 50, dy = (e.clientY - cy) / 50;
+    const l = Math.hypot(dx, dy); if (l > 1) { dx /= l; dy /= l; }
+    knob.style.transform = `translate(${dx * 34}px, ${dy * 34}px)`;
+    input.setTouchStick(dx, dy);
+  };
+  stick.addEventListener('pointermove', move);
+  const end = (e: PointerEvent): void => { if (e.pointerId !== id) return; id = -1; knob.style.transform = ''; input.setTouchStick(0, 0); };
+  stick.addEventListener('pointerup', end); stick.addEventListener('pointercancel', end);
+}
+
+void test;

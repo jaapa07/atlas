@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4000 2400" data-atlas="border:0;grain:1;scale:0.35">
+<!-- Tampo da mesa de trabalho onde o Atlas se abre: tábuas largas, régua, lápis, mancha de chá. -->
+<defs>
+  <pattern id="wood" width="4000" height="300" patternUnits="userSpaceOnUse">
+    <rect width="4000" height="300" fill="#6a4a31"/>
+    <path d="M0 40 C800 20 1600 70 2400 40 C3000 20 3600 60 4000 40 M0 140 C900 120 1700 170 2600 130 C3200 110 3700 150 4000 140 M0 230 C700 210 1500 260 2300 230 C3000 210 3500 250 4000 230" fill="none" stroke="#5a3d27" stroke-width="10"/>
+    <path d="M0 298 H4000" stroke="#3f2a1b" stroke-width="12"/>
+    <ellipse cx="1300" cy="150" rx="60" ry="22" fill="none" stroke="#4f3522" stroke-width="8"/>
+  </pattern>
+</defs>
+<rect width="4000" height="2400" fill="url(#wood)"/>
+<!-- tea ring -->
+<circle cx="3500" cy="1900" r="190" fill="none" stroke="#4a3020" stroke-width="22" opacity="0.6"/>
+<!-- ruler -->
+<g transform="rotate(-8 520 1960)" stroke="#2a2230" stroke-width="10">
+  <rect x="80" y="1900" width="900" height="120" fill="#e7c77a"/>
+  <path d="M130 1900 V1960 M230 1900 V1940 M330 1900 V1960 M430 1900 V1940 M530 1900 V1960 M630 1900 V1940 M730 1900 V1960 M830 1900 V1940 M930 1900 V1960" stroke-width="7"/>
+</g>
+<!-- pencils -->
+<g stroke="#2a2230" stroke-width="10" stroke-linejoin="round">
+  <path d="M3200 300 L3900 160 L3920 230 L3220 370 Z" fill="#f0c33c"/><path d="M3900 160 L3990 180 L3920 230 Z" fill="#e9c9a0"/>
+  <path d="M3150 420 L3820 420 L3820 490 L3150 490 Z" fill="#3f63a8"/><path d="M3820 420 L3910 455 L3820 490 Z" fill="#e9c9a0"/>
+</g>
+<!-- ink blot -->
+<path d="M300 300 C360 240 460 260 470 330 C540 340 540 430 470 450 C460 520 360 520 330 470 C260 470 240 380 300 300 Z" fill="#1d2a4d" opacity="0.85"/>
+</svg>

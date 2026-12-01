@@ -1,0 +1,1059 @@
+/** Turn-based battle staged on the open Atlas: pop-up backdrop, marginalia audience, action commands. */
+import * as THREE from 'three';
+import { View } from '../render/view';
+import { Puppet } from '../render/puppet';
+import { Vfx } from '../render/vfx';
+import { paperSprite, paperBackdrop, part, asset, PPU } from '../render/paper';
+import { ENEMIES, type EnemyDef, type AttackDef } from '../data/enemies';
+import { ITEMS } from '../data/items';
+import { TECHNIQUES, ATLAS_TECHNIQUES, BASIC } from '../data/techniques';
+import { input } from '../core/input';
+import { audio, sfx } from '../core/audio';
+import { game, flag } from '../core/state';
+import { tw, wait, clamp } from '../core/tween';
+import { ui, el, say, menu, markup, btnLabels, type Layer, type MenuItem } from '../ui/ui';
+import { icon } from '../ui/icons';
+import { hud } from '../ui/hud';
+import * as cmd from './commands';
+import type { BattleReq, BattleResult } from '../world/world';
+
+interface Foe {
+  def: EnemyDef; p: Puppet; hp: number; maxHp: number;
+  home: THREE.Vector3; y: number;
+  grounded: number; flipped: number; armor: number; armorDown: number;
+  tag: HTMLElement; alive: boolean; slot: number;
+}
+
+type Action =
+  | { kind: 'carimbo'; target: Foe }
+  | { kind: 'pena'; target: Foe }
+  | { kind: 'tecnica'; id: string; target: Foe | null }
+  | { kind: 'atlas'; id: string }
+  | { kind: 'item'; id: string; target: Foe | null }
+  | { kind: 'defender' } | { kind: 'fugir' } | { kind: 'examinar'; target: Foe };
+
+const TOMO_HOME = new THREE.Vector3(-3.7, 0, 0.9);
+const SLOTS = [new THREE.Vector3(1.5, 0, 0.9), new THREE.Vector3(3.4, 0, 0.2), new THREE.Vector3(5.2, 0, 1.0)];
+const BOSS_SLOTS = [new THREE.Vector3(3.2, 0, 0.3), new THREE.Vector3(0.9, 0, 1.2), new THREE.Vector3(5.6, 0, 1.2)];
+
+export class Battle {
+  readonly scene = new THREE.Scene();
+  readonly vfx: Vfx;
+  private root = new THREE.Group();
+  private tomo!: Puppet;
+  private ros!: Puppet;
+  private foes: Foe[] = [];
+  private doodles: { g: THREE.Group; shown: boolean; base: THREE.Vector3 }[] = [];
+  meter = 0;
+  private defending = false;
+  private req!: BattleReq;
+  private banner: HTMLElement;
+  private meterEl: HTMLElement;
+  private layer: HTMLElement;
+  private tipsShown = new Set<string>();
+  private turn = 0;
+  private fled = false;
+  private camGoal = { pos: new THREE.Vector3(0, 6.6, 11.6), look: new THREE.Vector3(0, 1.0, 0) };
+  private coverR!: THREE.Group;
+  private pagesR!: THREE.Group;
+  private popups: THREE.Object3D[] = [];
+  private furia = false;
+  private examined = new Set<string>();
+
+  constructor(private view: View) {
+    this.vfx = new Vfx(this.scene, view.camera);
+    this.layer = el('div', 'battle-ui');
+    this.banner = el('div', 'battle-banner');
+    this.meterEl = el('div', 'margin-meter', `<div class="mm-label">Margem</div><div class="mm-bar"><div class="mm-fill"></div></div>${icon('tecnica')}`);
+    this.layer.append(this.banner, this.meterEl);
+  }
+
+  // ================================================================== stage
+
+  private build(req: BattleReq): void {
+    this.scene.clear();
+    this.root = new THREE.Group();
+    this.scene.add(this.root);
+    this.scene.background = new THREE.Color('#2b1d13');
+    this.scene.fog = null;
+    View.light(this.scene, { warm: '#ffd9a0', ambient: 0.95, key: 2.3, dark: true, size: 12 });
+    const lamp = new THREE.PointLight('#ffc070', 30, 30, 1.4);
+    lamp.position.set(-4, 7, 5);
+    this.scene.add(lamp);
+
+    // desk
+    const desk = paperBackdrop('batalha/mesa', 40);
+    desk.rotation.x = -Math.PI / 2;
+    desk.position.set(0, -0.06, 0);
+    (desk.material as THREE.MeshBasicMaterial).dispose();
+    desk.material = new THREE.MeshStandardMaterial({ map: part('batalha/mesa').tex, roughness: 0.8 });
+    desk.receiveShadow = true;
+    this.root.add(desk);
+
+    // book: halves split by UV so the right half can swing open around the spine
+    const W = 15, H = W * (1500 / 2400);
+    const half = (name: 'cover' | 'pages', side: 0 | 1, y: number): THREE.Mesh => {
+      const pt = part('batalha/livro', name);
+      const a = asset('batalha/livro');
+      const geo = new THREE.PlaneGeometry(W / 2, H);
+      const uv = geo.attributes.uv as THREE.BufferAttribute;
+      // map the half of the full svg width into the cropped part texture
+      for (let i = 0; i < uv.count; i++) {
+        const u = uv.getX(i), v = uv.getY(i);
+        const xs = (side * 0.5 + u * 0.5) * a.w, ys = (1 - v) * a.h;
+        uv.setXY(i, (xs - pt.x) / pt.w, 1 - (ys - pt.y) / pt.h);
+      }
+      geo.rotateX(-Math.PI / 2);
+      geo.translate(side === 0 ? -W / 4 : W / 4, y, 0);
+      const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: pt.tex, roughness: 0.9, side: THREE.DoubleSide, alphaTest: 0.3 }));
+      m.receiveShadow = true;
+      return m;
+    };
+    this.root.add(half('cover', 0, 0), half('pages', 0, 0.04));
+    this.coverR = new THREE.Group(); this.coverR.add(half('cover', 1, 0)); this.root.add(this.coverR);
+    this.pagesR = new THREE.Group(); this.pagesR.add(half('pages', 1, 0.04)); this.root.add(this.pagesR);
+    this.coverR.rotation.z = Math.PI; this.pagesR.rotation.z = Math.PI;
+
+    // pop-up scenery for the stage
+    this.popups = [];
+    const pop = (o: THREE.Object3D): void => { o.visible = false; this.popups.push(o); this.root.add(o); };
+    const back = paperSprite(req.stage === 'porao' ? 'batalha/popup_porao' : 'batalha/popup_vila', 'main');
+    back.scale.setScalar(0.95);
+    back.position.set(0, 0.05, -2.5);
+    pop(back);
+    const side = req.stage === 'porao'
+      ? [['scenery/porao/vela', -5.4, -1.4, 0.9], ['scenery/porao/livros', 5.5, -1.6, 0.8], ['scenery/porao/vela', 4.6, -2.0, 0.8]] as const
+      : [['scenery/vila/arvore', -5.6, -1.6, 0.75], ['scenery/vila/poste', 5.9, -1.6, 0.8], ['scenery/vila/arbusto', 4.6, -1.0, 0.8]] as const;
+    for (const [id, x, z, s] of side) { const g = paperSprite(id, 'main'); g.scale.setScalar(s); g.position.set(x, 0.05, z); pop(g); }
+
+    // marginalia: drawings lying in the margins that stand up as the crowd warms up
+    this.doodles = [];
+    const names = ['boneco', 'peixe', 'coruja', 'gato', 'estrela'];
+    const spots: [number, number][] = [[-6.6, -2.4], [6.6, -1.6], [-6.7, 0.4], [6.6, 1.2], [-6.5, 2.6], [6.7, 3.0], [-6.8, -0.9], [6.5, -0.2]];
+    spots.forEach(([x, z], i) => {
+      const g = paperSprite('batalha/marginalia', names[i % names.length]);
+      g.scale.setScalar(0.62);
+      g.position.set(x, 0.06, z);
+      g.rotation.x = -Math.PI / 2;
+      if (x > 0) g.scale.x *= -1;
+      this.root.add(g);
+      this.doodles.push({ g, shown: false, base: g.position.clone() });
+    });
+
+    // party
+    this.tomo = new Puppet('tomo');
+    this.tomo.root.position.copy(TOMO_HOME);
+    this.tomo.root.position.y = 0.05;
+    this.tomo.face(1, true);
+    this.tomo.root.visible = false;
+    this.root.add(this.tomo.root);
+    this.ros = new Puppet('rosinha');
+    this.ros.root.scale.setScalar(0.62);
+    this.ros.root.position.set(-5.3, 1.7, 0.2);
+    this.ros.root.visible = false;
+    if (flag('rosinha')) this.root.add(this.ros.root);
+
+    // foes
+    for (const t of this.foes) t.tag.remove();
+    this.foes = [];
+    req.party.forEach((id, i) => this.addFoe(id, i));
+  }
+
+  private addFoe(id: string, slot: number, entering = false): Foe {
+    const def = ENEMIES[id];
+    const p = new Puppet(def.rig);
+    const slots = this.req.boss ? BOSS_SLOTS : SLOTS;
+    const home = slots[slot % slots.length].clone();
+    const y = def.flying ? 0.9 : 0.05;
+    p.root.position.set(home.x, y, home.z);
+    p.face(-1, true);
+    p.root.visible = !!entering;
+    this.root.add(p.root);
+    const tag = el('div', 'foe-tag');
+    this.layer.appendChild(tag);
+    const f: Foe = { def, p, hp: def.hp, maxHp: def.hp, home, y, grounded: 0, flipped: 0, armor: 0, armorDown: 0, tag, alive: true, slot };
+    this.foes.push(f);
+    this.refreshTag(f);
+    return f;
+  }
+
+  private refreshTag(f: Foe): void {
+    const known = game.state.bestiary.includes(f.def.id) || this.examined.has(f.def.id);
+    const pips = known ? `<span class="hp">${f.hp}/${f.maxHp}</span><span class="hpbar"><i style="width:${(f.hp / f.maxHp) * 100}%"></i></span>` : '<span class="hp">?</span>';
+    const st = [f.flipped ? 'Virado' : '', f.grounded && f.def.flying ? 'No chão' : '', f.armor ? `Armadura ${f.armor}` : ''].filter(Boolean).join(' · ');
+    f.tag.innerHTML = `<span class="nm">${f.def.name}</span>${pips}${st ? `<span class="st">${st}</span>` : ''}`;
+  }
+
+  private screen(v: THREE.Vector3): { x: number; y: number } {
+    const p = v.clone().project(this.view.camera);
+    return { x: (p.x * 0.5 + 0.5) * ui.root.clientWidth, y: (-p.y * 0.5 + 0.5) * ui.root.clientHeight };
+  }
+  private above(o: THREE.Object3D, h: number): () => { x: number; y: number } {
+    return () => this.screen(o.position.clone().add(new THREE.Vector3(0, h, 0)));
+  }
+
+  // ================================================================== frame
+
+  update(dt: number): void {
+    this.tomo?.update(dt);
+    this.ros?.update(dt);
+    for (const f of this.foes) f.p.update(dt);
+    this.vfx.update(dt);
+    const c = this.view.camera;
+    c.position.lerp(this.camGoal.pos, Math.min(1, dt * 3));
+    c.lookAt(this.lookCur.lerp(this.camGoal.look, Math.min(1, dt * 3)));
+    for (const f of this.foes) {
+      if (!f.alive) { f.tag.style.display = 'none'; continue; }
+      const s = this.screen(f.p.root.position.clone().add(new THREE.Vector3(0, -0.25, 0.6)));
+      f.tag.style.display = '';
+      f.tag.style.left = `${s.x}px`; f.tag.style.top = `${s.y}px`;
+    }
+    const t = tw.time;
+    this.doodles.forEach((d, i) => { if (d.shown) d.g.position.y = d.base.y + Math.max(0, Math.sin(t * 3 + i)) * 0.06; });
+    (this.meterEl.querySelector('.mm-fill') as HTMLElement).style.height = `${this.meter}%`;
+    this.meterEl.classList.toggle('full', this.meter >= 100);
+  }
+  private lookCur = new THREE.Vector3(0, 1, 0);
+
+  // ================================================================== flow
+
+  async run(req: BattleReq): Promise<BattleResult> {
+    this.req = req;
+    this.turn = 0; this.fled = false; this.furia = false; this.defending = false;
+    this.examined = new Set(game.state.bestiary);
+    this.meter = req.tutorial ? 0 : Math.min(this.meter, 40);
+    this.build(req);
+    ui.root.appendChild(this.layer);
+    this.layer.classList.add('on');
+    this.view.scene = this.scene;
+    this.vfx.setScene(this.scene, this.view.camera);
+    // camera starts high over the closed book
+    this.view.camera.position.set(0, 13, 6);
+    this.lookCur.set(0, 0, 0);
+    this.camGoal.pos.set(0, 12, 6.5);
+    this.camGoal.look.set(0, 0, 0);
+    audio.play(req.music ?? 'batalha', 0.4);
+    await this.openBook();
+
+    if (req.boss) await this.bossIntro();
+    if (req.tutorial) await this.tip('menu', 'Bem-vindo ao *palco do Atlas*! No seu turno, escolha uma ação nas fichas em volta de você. Cada ataque tem um *comando*: acertar o tempo deixa tudo mais forte!');
+
+    if (req.firstStrike) { await this.banner_('Primeiro golpe!'); const f = this.foes[0]; await this.damage(f, 1, 'ok', { noDef: true }); }
+
+    let result: BattleResult | null = null;
+    // enemy ambush: they act first
+    if (req.enemyFirst && !req.firstStrike && !req.tutorial) { await this.banner_('Emboscada!'); if (await this.enemyPhase()) result = 'lose'; }
+    while (!result) {
+      this.turn++;
+      this.defending = false;
+      const act = await this.playerTurn();
+      if (this.fled) { result = 'flee'; break; }
+      if (!this.foes.some((f) => f.alive)) { result = 'win'; break; }
+      if (act) await this.audienceMoment();
+      if (game.state.stats.vigor <= 0) { result = 'lose'; break; }
+      if (await this.enemyPhase()) { result = 'lose'; break; }
+      if (!this.foes.some((f) => f.alive)) { result = 'win'; break; }
+    }
+    if (result === 'win') await this.victory();
+    else if (result === 'lose') await this.defeat();
+    else { sfx('fuga'); await this.banner_('Fugiu!'); }
+    await this.closeBook();
+    this.layer.classList.remove('on');
+    this.layer.remove();
+    for (const f of this.foes) f.tag.remove();
+    hud.refresh();
+    return result;
+  }
+
+  private async openBook(): Promise<void> {
+    sfx('livro_abre');
+    await wait(0.25);
+    await tw.run(0.75, (k) => { this.coverR.rotation.z = Math.PI * (1 - k); }, 'inOutCubic', 'battle');
+    sfx('pagina');
+    await tw.run(0.45, (k) => { this.pagesR.rotation.z = Math.PI * (1 - k); }, 'outCubic', 'battle');
+    this.camGoal.pos.set(0, 6.6, 11.6);
+    this.camGoal.look.set(0, 1.0, 0);
+    // pop-ups rise
+    this.popups.forEach((o, i) => {
+      o.rotation.x = -Math.PI / 2; o.visible = true;
+      void tw.wait(0.08 * i).then(() => { sfx('popup', { vol: 0.6 }); return tw.run(0.5, (k) => { o.rotation.x = -Math.PI / 2 * (1 - k); }, 'outBack'); });
+    });
+    await wait(0.35);
+    for (const o of [this.tomo.root, ...this.foes.map((f) => f.p.root)]) {
+      o.visible = true;
+      const y0 = o.position.y;
+      o.rotation.x = -Math.PI / 2;
+      void tw.run(0.45, (k) => { o.rotation.x = -Math.PI / 2 * (1 - k); o.position.y = y0; }, 'outBack');
+    }
+    if (flag('rosinha')) { this.ros.root.visible = true; }
+    this.tomo.play('ready');
+    this.showDoodles(1);
+    await wait(0.7);
+  }
+
+  private async closeBook(): Promise<void> {
+    this.camGoal.pos.set(0, 12, 6.5);
+    this.camGoal.look.set(0, 0, 0);
+    for (const o of [this.tomo.root, this.ros.root, ...this.foes.map((f) => f.p.root), ...this.popups, ...this.doodles.map((d) => d.g)]) {
+      void tw.run(0.3, (k) => { o.scale.y = Math.max(0.01, Math.abs(o.scale.y) * (1 - k * 0.9)); });
+    }
+    await wait(0.3);
+    sfx('livro_fecha');
+    await tw.run(0.55, (k) => { this.pagesR.rotation.z = Math.PI * k; this.coverR.rotation.z = Math.PI * k; }, 'inCubic', 'battle');
+  }
+
+  private showDoodles(n: number): void {
+    this.doodles.forEach((d, i) => {
+      const want = i < n;
+      if (want && !d.shown) {
+        d.shown = true;
+        void tw.run(0.45, (k) => { d.g.rotation.x = -Math.PI / 2 * (1 - k); }, 'outBack');
+      }
+    });
+  }
+
+  private addMeter(v: number): void {
+    const before = this.meter;
+    this.meter = clamp(this.meter + v, 0, 100);
+    this.showDoodles(1 + Math.floor(this.meter / 14));
+    if (before < 100 && this.meter >= 100) { sfx('margem_cheia'); this.banner_('Margem cheia! A plateia quer uma *Técnica de Atlas*!'); }
+    if (v >= 10) this.cheer();
+  }
+
+  private cheer(): void {
+    sfx('plateia', { vol: 0.7 });
+    this.doodles.filter((d) => d.shown).forEach((d, i) => {
+      void tw.wait(i * 0.05).then(() => tw.run(0.35, (k) => { d.g.position.y = d.base.y + Math.sin(k * Math.PI) * 0.5; d.g.rotation.z = Math.sin(k * Math.PI * 2) * 0.2; }));
+    });
+  }
+
+  private async banner_(text: string, time = 1.1): Promise<void> {
+    this.banner.innerHTML = markup(text);
+    this.banner.classList.remove('on'); void this.banner.offsetWidth; this.banner.classList.add('on');
+    await wait(time);
+  }
+
+  private async tip(id: string, text: string, force = false): Promise<void> {
+    if (!force && (this.tipsShown.has(id) || (!this.req.tutorial && !this.req.boss))) return;
+    this.tipsShown.add(id);
+    await say('rosinha', 'rosinha', text, 'neutral', this.above(this.ros.root, 0.9), (on) => this.ros.talk(on));
+  }
+
+  // ================================================================== player turn
+
+  private async playerTurn(): Promise<boolean> {
+    for (;;) {
+      this.tomo.play('ready');
+      const a = await this.chooseAction();
+      if (!a) continue;
+      if (a.kind === 'examinar') { await this.examine(a.target); continue; }
+      await this.perform(a);
+      return true;
+    }
+  }
+
+  private async chooseAction(): Promise<Action | null> {
+    const st = game.state.stats;
+    const techs = game.state.techniques.filter((t) => TECHNIQUES[t]);
+    const atlas = Object.values(ATLAS_TECHNIQUES).filter((t) => flag(t.flag));
+    const items = Object.entries(game.state.items).filter(([id, n]) => ITEMS[id] && n > 0);
+    const ground = this.foes.filter((f) => f.alive && (!f.def.flying || f.grounded));
+    const cards: { key: string; label: string; ic: string; desc: string; off: boolean }[] = [
+      { key: 'carimbo', label: 'Carimbo', ic: 'carimbo', desc: BASIC.carimbo.desc, off: ground.length === 0 },
+      { key: 'pena', label: 'Pena', ic: 'pena', desc: BASIC.pena.desc, off: false },
+      { key: 'tecnicas', label: 'Técnicas', ic: 'tecnica', desc: `Golpes de tinta. Você tem *${st.tinta} Tinta*.`, off: techs.length === 0 && atlas.length === 0 },
+      { key: 'itens', label: 'Itens', ic: 'itens', desc: 'Use algo da bolsa de mapas.', off: items.length === 0 },
+      { key: 'tatica', label: 'Tática', ic: 'tatica', desc: 'Defender, examinar com a Rosinha ou fugir.', off: false },
+    ];
+    const pick = await this.radial(cards);
+    if (pick === null) return null;
+    const key = cards[pick].key;
+    if (key === 'carimbo') { const t = await this.target(ground, 'carimbo'); return t ? { kind: 'carimbo', target: t } : null; }
+    if (key === 'pena') { const t = await this.target(this.foes.filter((f) => f.alive), 'pena'); return t ? { kind: 'pena', target: t } : null; }
+    if (key === 'tecnicas') {
+      const list: MenuItem<string>[] = [
+        ...techs.map((id) => { const t = TECHNIQUES[id]; return { label: t.name, value: id, icon: t.icon, right: `${t.cost} ${icon('tinta')}`, desc: t.desc, disabled: st.tinta < t.cost }; }),
+        ...atlas.map((t) => ({ label: t.name, value: `atlas:${t.id}`, icon: 'selos', right: 'Margem', desc: t.desc, disabled: this.meter < 100 })),
+      ];
+      const id = await menu(list, { title: 'Técnicas', cls: 'menu-battle' });
+      if (!id) return null;
+      if (id.startsWith('atlas:')) return { kind: 'atlas', id: id.slice(6) };
+      const t = TECHNIQUES[id];
+      if (t.target === 'todos') return { kind: 'tecnica', id, target: null };
+      const valid = this.foes.filter((f) => f.alive && (t.hitsFlying || !f.def.flying || f.grounded));
+      const tg = await this.target(valid, id);
+      return tg ? { kind: 'tecnica', id, target: tg } : null;
+    }
+    if (key === 'itens') {
+      const id = await menu(items.map(([iid, n]) => ({ label: ITEMS[iid].name, value: iid, icon: ITEMS[iid].icon, right: `×${n}`, desc: ITEMS[iid].desc })), { title: 'Itens', cls: 'menu-battle' });
+      if (!id) return null;
+      if (ITEMS[id].target === 'enemy') { const tg = await this.target(this.foes.filter((f) => f.alive), 'item'); return tg ? { kind: 'item', id, target: tg } : null; }
+      return { kind: 'item', id, target: null };
+    }
+    const tac: MenuItem<string>[] = [
+      { label: 'Defender', value: 'defender', icon: 'defender', desc: 'Reduz em 1 todo dano até o seu próximo turno.' },
+      { label: 'Examinar', value: 'examinar', icon: 'examinar', desc: 'A Rosinha lê a ficha de um inimigo. *Não gasta o turno.*', disabled: !flag('rosinha') },
+      { label: 'Fugir', value: 'fugir', icon: 'fugir', desc: 'Alterne ← → para correr da página.', disabled: !!this.req.noFlee },
+    ];
+    const tv = await menu(tac, { title: 'Tática', cls: 'menu-battle' });
+    if (tv === 'defender') return { kind: 'defender' };
+    if (tv === 'fugir') return { kind: 'fugir' };
+    if (tv === 'examinar') { const tg = await this.target(this.foes.filter((f) => f.alive), 'examinar'); return tg ? { kind: 'examinar', target: tg } : null; }
+    return null;
+  }
+
+  /** Folded cards fanned around Tomo. */
+  private radial(cards: { label: string; ic: string; desc: string; off: boolean }[]): Promise<number | null> {
+    return new Promise((resolve) => {
+      const box = el('div', 'radial');
+      const desc = el('div', 'radial-desc');
+      const els = cards.map((c, i) => {
+        const b = el('button', `rcard ${c.off ? 'off' : ''}`, `${icon(c.ic)}<span>${c.label}</span>`);
+        b.type = 'button';
+        b.style.setProperty('--i', String(i - (cards.length - 1) / 2));
+        b.addEventListener('click', () => { idx = i; choose(); });
+        b.addEventListener('pointerenter', () => { idx = i; render(); });
+        box.appendChild(b);
+        return b;
+      });
+      box.appendChild(desc);
+      let idx = Math.max(0, cards.findIndex((c) => !c.off));
+      const render = (): void => { els.forEach((b, i) => b.classList.toggle('on', i === idx)); desc.innerHTML = markup(cards[idx].desc); };
+      const choose = (): void => { if (cards[idx].off) { sfx('erro'); return; } sfx('ui_ok'); ui.pop(layer); resolve(idx); };
+      const layer: Layer = {
+        blocking: true, el: box,
+        update: () => {
+          const s = this.screen(this.tomo.root.position.clone().add(new THREE.Vector3(0, 2.3, 0)));
+          box.style.left = `${s.x}px`; box.style.top = `${s.y}px`;
+          if (input.pressed('left') || input.pressed('up')) { idx = (idx - 1 + cards.length) % cards.length; sfx('ui_move'); render(); }
+          else if (input.pressed('right') || input.pressed('down')) { idx = (idx + 1) % cards.length; sfx('ui_move'); render(); }
+          else if (input.pressed('a')) choose();
+        },
+      };
+      ui.push(layer);
+      input.consume();
+      render();
+    });
+  }
+
+  private target(list: Foe[], why: string): Promise<Foe | null> {
+    if (!list.length) return Promise.resolve(null);
+    return new Promise((resolve) => {
+      const arrow = el('div', 'target-pin', `${icon('alvo')}<span></span>`);
+      const lbl = arrow.querySelector('span') as HTMLElement;
+      let idx = 0;
+      const sorted = [...list].sort((a, b) => a.home.x - b.home.x);
+      const render = (): void => {
+        const f = sorted[idx];
+        const s = this.screen(f.p.root.position.clone().add(new THREE.Vector3(0, (f.def.flying && !f.grounded ? 0.4 : 0) + (f.def.boss ? 2.6 : 1.4), 0)));
+        arrow.style.left = `${s.x}px`; arrow.style.top = `${s.y}px`;
+        lbl.textContent = f.def.name;
+      };
+      const layer: Layer = {
+        blocking: true, el: arrow,
+        update: () => {
+          if (input.pressed('left') || input.pressed('up')) { idx = (idx - 1 + sorted.length) % sorted.length; sfx('ui_move'); }
+          else if (input.pressed('right') || input.pressed('down')) { idx = (idx + 1) % sorted.length; sfx('ui_move'); }
+          else if (input.pressed('a')) { sfx('ui_ok'); ui.pop(layer); resolve(sorted[idx]); return; }
+          else if (input.pressed('b')) { sfx('ui_back'); ui.pop(layer); resolve(null); return; }
+          render();
+        },
+      };
+      arrow.addEventListener('click', () => { ui.pop(layer); resolve(sorted[idx]); });
+      void why;
+      ui.push(layer);
+      input.consume();
+      render();
+    });
+  }
+
+  private async examine(f: Foe): Promise<void> {
+    if (!game.state.bestiary.includes(f.def.id)) game.state.bestiary.push(f.def.id);
+    this.examined.add(f.def.id);
+    this.foes.forEach((x) => this.refreshTag(x));
+    const box = el('div', 'catalog-card', `<div class="cc-title">${f.def.name}</div><div class="cc-stats"><span>${icon('vigor')} ${f.maxHp}</span><span>Ataque ${f.def.atk}</span><span>Defesa ${f.def.def}</span></div><p>${markup(f.def.card)}</p>`);
+    this.layer.appendChild(box);
+    sfx('ui_page');
+    await say('rosinha', 'rosinha', f.def.examine, 'neutral', this.above(this.ros.root, 0.9), (on) => this.ros.talk(on));
+    box.remove();
+  }
+
+  // ================================================================== actions
+
+  private async perform(a: Action): Promise<void> {
+    const st = game.state.stats;
+    switch (a.kind) {
+      case 'carimbo': await this.doCarimbo(a.target); break;
+      case 'pena': await this.doPena(a.target); break;
+      case 'tecnica': {
+        const t = TECHNIQUES[a.id];
+        st.tinta -= t.cost; hud.refresh();
+        await this.banner_(t.name, 0.6);
+        if (a.id === 'rascunho') await this.doRascunho(a.target!);
+        else if (a.id === 'sanfona') await this.doSanfona();
+        else if (a.id === 'rumo') await this.doRumo(a.target!);
+        break;
+      }
+      case 'atlas': { this.meter = 0; await this.doChuva(); break; }
+      case 'item': await this.useItem(a.id, a.target); break;
+      case 'defender': { this.defending = true; this.tomo.play('defend'); sfx('defesa'); this.vfx.spawn('escudo', this.tomo.root.position.clone().add(new THREE.Vector3(0.4, 1, 0.3))); await this.banner_('Em guarda!', 0.7); break; }
+      case 'fugir': {
+        this.tomo.face(-1); this.tomo.play('run');
+        const r = await cmd.alternar(this.above(this.tomo.root, 2.2), 1.8, 'Alterne ← → para fugir!');
+        if (r.value >= 0.5) { this.fled = true; await tw.to(this.tomo.root.position, { x: -9 }, 0.5, 'inQuad'); }
+        else { sfx('erro'); await this.banner_('Não conseguiu fugir!', 0.8); this.tomo.face(1); this.tomo.play('ready'); }
+        break;
+      }
+      default: break;
+    }
+  }
+
+  private async hop(p: THREE.Object3D, to: THREE.Vector3, dur: number, height: number): Promise<void> {
+    const from = p.position.clone();
+    await tw.run(dur, (k) => { p.position.lerpVectors(from, to, k); p.position.y = from.y + (to.y - from.y) * k + Math.sin(k * Math.PI) * height; });
+  }
+
+  private async doCarimbo(f: Foe): Promise<void> {
+    const t = this.tomo;
+    await t.once('stamp_windup', 1.2);
+    sfx('pulo');
+    t.play('stamp_air');
+    const top = f.p.root.position.clone().add(new THREE.Vector3(-0.15, f.def.boss ? 2.1 : f.def.flying ? 0.6 : 0.85, 0.05));
+    const jump = this.hop(t.root, top, 0.55, 2.2);
+    const r1 = await cmd.momento(this.above(f.p.root, f.def.boss ? 3 : 1.8), 0.55);
+    await jump;
+    t.play('stamp_hit', { restart: true });
+    sfx('carimbo');
+    if (f.def.spiky) {
+      await this.hurtTomo(1, 'Espinhos!');
+      await this.hop(t.root, TOMO_HOME.clone().setY(0.05), 0.5, 1.4);
+      return;
+    }
+    await this.damage(f, 1, r1.grade, { flip: true });
+    if (r1.grade !== 'falha' && f.alive) {
+      t.play('stamp_air');
+      const up = this.hop(t.root, top.clone(), 0.42, 1.0);
+      const r2 = await cmd.momento(this.above(f.p.root, f.def.boss ? 3 : 1.8), 0.42);
+      await up;
+      t.play('stamp_hit', { restart: true });
+      sfx('carimbo', { rate: 1.15 });
+      await this.damage(f, 1, r2.grade, { flip: true });
+    }
+    t.play('stamp_air');
+    await this.hop(t.root, TOMO_HOME.clone().setY(0.05), 0.5, 1.6);
+    t.play('land', { restart: true, onEnd: () => t.play('ready') });
+  }
+
+  private async doPena(f: Foe): Promise<void> {
+    const t = this.tomo;
+    t.showProp('prop_pena', true);
+    t.play('pena_windup');
+    const r = await cmd.segurar(this.above(t.root, 2.5));
+    t.play('pena_strike', { restart: true });
+    sfx('pena_golpe');
+    const mid = t.root.position.clone().lerp(f.p.root.position, 0.55).add(new THREE.Vector3(0, 1, 0.4));
+    this.vfx.spawn('traco', mid, { scale: 1.1 });
+    await wait(0.18);
+    const dmg = r.grade === 'falha' ? 1 : 2;
+    await this.damage(f, dmg, r.grade, { knock: r.grade !== 'falha' });
+    t.showProp('prop_pena', false);
+    t.play('ready');
+    if (this.req.tutorial && f.grounded && f.alive) await this.tip('derrubou', 'Derrubou! Agora ela está no chão: o *Carimbo* alcança. Na próxima, carimba!', true);
+  }
+
+  private async doRascunho(f: Foe): Promise<void> {
+    const t = this.tomo;
+    t.showProp('prop_pena', true);
+    t.play('draw');
+    const r = await cmd.sequencia(this.above(t.root, 2.6), 4);
+    t.play('pena_strike', { restart: true });
+    const hits = Math.max(1, r.hits ?? 0);
+    for (let i = 0; i < hits; i++) {
+      this.vfx.spawn('traco', f.p.root.position.clone().add(new THREE.Vector3(-0.5 + i * 0.2, 1 + i * 0.2, 0.4)), { scale: 0.8 });
+      sfx('pena_golpe', { rate: 1 + i * 0.1 });
+      await wait(0.12);
+    }
+    await this.damage(f, hits, r.grade, {});
+    t.showProp('prop_pena', false);
+    t.play('ready');
+  }
+
+  private async doSanfona(): Promise<void> {
+    const t = this.tomo;
+    t.play('mash');
+    const r = await cmd.alternar(this.above(t.root, 2.6));
+    const dmg = r.grade === 'exato' ? 3 : r.grade === 'ok' ? 2 : 1;
+    t.play('stamp_hit', { restart: true });
+    sfx('sanfona');
+    this.view.shake(0.18, 0.3);
+    for (const f of this.foes.filter((x) => x.alive)) {
+      if (f.def.flying && !f.grounded) { this.number(f, 'Voando!', 'miss'); continue; }
+      this.vfx.spawn('poeira', f.p.root.position.clone().setY(0.2), { scale: 1.2 });
+      await this.damage(f, dmg, r.grade, {});
+    }
+    t.play('ready');
+  }
+
+  private async doRumo(f: Foe): Promise<void> {
+    this.ros.play('point');
+    const r = await cmd.mira(this.above(f.p.root, f.def.boss ? 2.4 : 1.4));
+    this.ros.play('spin', { restart: true, onEnd: () => this.ros.play('idle') });
+    sfx('rumo');
+    const from = this.ros.root.position.clone();
+    const star = paperSprite('characters/rosinha', 'star');
+    star.scale.setScalar(0.35);
+    star.position.copy(from);
+    this.root.add(star);
+    await tw.run(0.3, (k) => { star.position.lerpVectors(from, f.p.root.position.clone().add(new THREE.Vector3(0, 1, 0.3)), k); star.rotation.z = k * 12; });
+    star.removeFromParent();
+    const dmg = r.grade === 'exato' ? 4 : r.grade === 'ok' ? 3 : 1;
+    await this.damage(f, dmg, r.grade, { noDef: true });
+  }
+
+  private async doChuva(): Promise<void> {
+    await this.banner_('Técnica de Atlas: *Chuva de Recortes*!', 0.9);
+    this.cheer();
+    this.ros.play('spin', { restart: true });
+    this.tomo.play('victory');
+    const r = await cmd.chuva(() => ({ x: ui.root.clientWidth / 2, y: ui.root.clientHeight * 0.32 }));
+    this.vfx.spawn('dourados', new THREE.Vector3(3, 4, 0.5), { scale: 2 });
+    sfx('chuva');
+    await wait(0.4);
+    const dmg = (r.hits ?? 0) + (r.hits === 5 ? 1 : 0);
+    for (const f of this.foes.filter((x) => x.alive)) await this.damage(f, Math.max(1, dmg), r.grade, { noDef: true, noMeter: true });
+    this.tomo.play('ready'); this.ros.play('idle');
+  }
+
+  private async useItem(id: string, f: Foe | null): Promise<void> {
+    const it = ITEMS[id];
+    game.state.items[id]--;
+    if (game.state.items[id] <= 0) delete game.state.items[id];
+    const st = game.state.stats;
+    await this.banner_(it.name, 0.6);
+    if (it.kind === 'cura' || it.kind === 'tinta') {
+      sfx('cura');
+      this.tomo.play('victory');
+      if (it.heal) { st.vigor = Math.min(st.vigorMax, st.vigor + it.heal); this.vfx.spawn('coracao', this.tomo.root.position.clone().setY(1.6)); this.numberAt(this.tomo.root, `+${it.heal}`, 'heal'); }
+      if (it.tinta) { st.tinta = Math.min(st.tintaMax, st.tinta + it.tinta); this.vfx.spawn('respingo', this.tomo.root.position.clone().setY(1.6), { scale: 0.6 }); this.numberAt(this.tomo.root, `+${it.tinta}`, 'ink'); }
+      hud.refresh();
+      await wait(0.8);
+      this.tomo.play('ready');
+    } else if (it.kind === 'ataque' && f) {
+      const r = await cmd.mira(this.above(f.p.root, 1.4));
+      this.tomo.play('throw', { restart: true });
+      sfx('arremesso');
+      const ball = paperSprite('vfx/efeitos', 'poeira');
+      ball.scale.setScalar(0.35);
+      const from = this.tomo.root.position.clone().add(new THREE.Vector3(0.4, 1.4, 0));
+      ball.position.copy(from);
+      this.root.add(ball);
+      await this.hop(ball, f.p.root.position.clone().add(new THREE.Vector3(0, 1, 0.3)), 0.35, 1.2);
+      ball.removeFromParent();
+      await this.damage(f, r.grade === 'falha' ? 1 : it.dmg ?? 3, r.grade, { noDef: true });
+      this.tomo.play('ready');
+    }
+  }
+
+  // ================================================================== damage
+
+  private numberAt(o: THREE.Object3D, text: string, cls: string): void {
+    const s = this.screen(o.position.clone().add(new THREE.Vector3(0, 1.8, 0)));
+    const n = el('div', `dmg ${cls}`, text);
+    n.style.left = `${s.x}px`; n.style.top = `${s.y}px`;
+    this.layer.appendChild(n);
+    setTimeout(() => n.remove(), 1200);
+  }
+  private number(f: Foe, text: string, cls = ''): void { this.numberAt(f.p.root, text, cls); }
+
+  private async damage(f: Foe, base: number, grade: cmd.Grade, o: { noDef?: boolean; flip?: boolean; knock?: boolean; noMeter?: boolean }): Promise<void> {
+    if (!f.alive) return;
+    const at = f.p.root.position.clone().add(new THREE.Vector3(0, f.def.boss ? 1.8 : 0.9, 0.4));
+    let def = o.noDef ? 0 : f.def.def + f.armor;
+    if (f.flipped) def = Math.max(0, def - f.def.def);
+    const dmg = Math.max(0, base - def);
+    if (grade === 'exato') { this.vfx.spawn('exato', at.clone().add(new THREE.Vector3(0, 0.8, 0))); this.vfx.spawn('dourados', at); sfx('exato'); if (!o.noMeter) this.addMeter(14); }
+    else if (grade === 'ok') { if (!o.noMeter) this.addMeter(5); }
+    this.vfx.spawn('acerto', at);
+    if (dmg > 0) this.vfx.spawn('pof', at.clone().add(new THREE.Vector3(0.3, 0.6, 0)), { scale: 0.8 });
+    sfx(dmg > 0 ? 'acerto' : 'bloqueio');
+    this.view.shake(dmg > 1 ? 0.16 : 0.08, 0.2);
+    f.hp = Math.max(0, f.hp - dmg);
+    this.number(f, dmg > 0 ? String(dmg) : (f.armor ? 'Armadura!' : 'Defesa!'), dmg > 0 ? '' : 'miss');
+    if (o.flip && f.def.flippable && !f.flipped && grade !== 'falha') {
+      f.flipped = 2; sfx('mola'); await f.p.once('flip'); f.p.play('flipped');
+      this.number(f, 'Virou!', 'info');
+    } else if (o.knock && f.def.flying && !f.grounded && f.alive) {
+      f.grounded = 2;
+      sfx('queda');
+      const p = f.p.root.position;
+      void tw.to(p, { y: 0.05 }, 0.35, 'outBounce');
+      f.p.play('grounded');
+      if (f.def.boss) f.p.play('grounded');
+      this.number(f, 'Caiu!', 'info');
+    } else if (!f.flipped) {
+      const hurt = f.def.boss && (f.grounded || this.furia) ? 'hurt_ground' : 'hurt';
+      void f.p.once(hurt).then(() => { if (f.alive) f.p.play(f.flipped ? 'flipped' : (f.grounded && f.def.flying) || (f.def.boss && this.furia) ? 'grounded' : 'idle'); });
+    }
+    f.p.setExpression('hurt');
+    setTimeout(() => f.alive && f.p.setExpression(f.def.boss && this.furia ? 'angry' : 'neutral'), 500);
+    this.refreshTag(f);
+    await wait(0.35);
+    if (f.hp <= 0) await this.kill(f);
+    else if (f.def.boss) await this.bossPhase(f);
+  }
+
+  private async kill(f: Foe): Promise<void> {
+    f.alive = false;
+    sfx(f.def.boss ? 'chefe_cai' : 'derrota_inimigo');
+    this.vfx.spawn('recortes', f.p.root.position.clone().add(new THREE.Vector3(0, 0.8, 0.3)), { scale: f.def.boss ? 2 : 1 });
+    this.vfx.spawn('fumaca', f.p.root.position.clone().add(new THREE.Vector3(0, 0.6, 0.2)), { scale: f.def.boss ? 1.8 : 0.9 });
+    await f.p.once('ko');
+    f.p.root.visible = false;
+    f.tag.remove();
+  }
+
+  // ================================================================== enemy phase
+
+  /** Returns true if Tomo was defeated. */
+  private async enemyPhase(): Promise<boolean> {
+    for (const f of this.foes.filter((x) => x.alive)) {
+      if (!f.alive) continue;
+      if (f.flipped) {
+        f.flipped--;
+        if (!f.flipped) { await f.p.once('unflip'); f.p.play('idle'); this.number(f, 'Desvirou', 'info'); this.refreshTag(f); }
+        else this.number(f, 'Esperneando…', 'info');
+        await wait(0.4);
+        continue;
+      }
+      if (f.def.flying && f.grounded && !(f.def.boss && this.furia)) {
+        f.grounded--;
+        if (!f.grounded) {
+          this.number(f, 'Levantou voo', 'info');
+          f.p.play('idle');
+          await tw.to(f.p.root.position, { y: f.y }, 0.5, 'outQuad');
+          this.refreshTag(f);
+          continue;
+        }
+      }
+      const atk = this.pickAttack(f);
+      if (this.req.tutorial) await this.tip('defesa', 'Lá vem ela! Quando o golpe for *encostar* em você, aperte {a}. No tempo exato, você não sofre dano e ainda devolve!', true);
+      await this.attack(f, atk);
+      if (game.state.stats.vigor <= 0) return true;
+      if (f.def.boss && this.furia && f.alive) { await wait(0.3); await this.attack(f, this.pickAttack(f)); if (game.state.stats.vigor <= 0) return true; }
+    }
+    // armor regrows
+    for (const f of this.foes.filter((x) => x.alive && x.def.boss)) {
+      if (f.armorDown > 0) { f.armorDown--; if (!f.armorDown && !this.furia && f.hp <= 10) await this.armorUp(f); }
+    }
+    return false;
+  }
+
+  private pickAttack(f: Foe): AttackDef {
+    const atks = f.def.attacks;
+    if (f.def.boss) {
+      const minions = this.foes.filter((x) => x.alive && !x.def.boss).length;
+      if (f.grounded || this.furia) return Math.random() < 0.55 ? atks.find((a) => a.kind === 'cetro')! : atks.find((a) => a.kind === 'leque')!;
+      if (minions < 2 && this.turn % 3 === 2) return atks.find((a) => a.kind === 'invocar')!;
+      const pool = atks.filter((a) => a.weight > 0 && a.kind !== 'invocar');
+      return pool[(this.turn + f.slot) % pool.length];
+    }
+    if (f.def.flying && f.grounded) return { id: 'cabecada', name: 'Cabeçada Desajeitada', kind: 'bote', dmg: 1, weight: 1 };
+    const total = atks.reduce((s, a) => s + a.weight, 0);
+    let r = Math.random() * total;
+    for (const a of atks) { r -= a.weight; if (r <= 0) return a; }
+    return atks[0];
+  }
+
+  private async attack(f: Foe, a: AttackDef): Promise<void> {
+    await this.banner_(a.name, 0.7);
+    const p = f.p;
+    const home = p.root.position.clone();
+    const tomoAt = this.tomo.root.position.clone();
+    if (f.def.boss) { this.vfx.spawn('brilho', p.root.position.clone().add(new THREE.Vector3(0, 2, 0.4)), { scale: 1.4 }); sfx('flash'); }
+    const dmgBase = a.dmg;
+    switch (a.kind) {
+      case 'mergulho': {
+        await p.once('windup');
+        sfx('asas');
+        const target = tomoAt.clone().add(new THREE.Vector3(0.8, 0.9, 0));
+        const lead = 0.42;
+        p.play('dive', { restart: true });
+        const mv = tw.run(lead, (k) => p.root.position.lerpVectors(home, target, k), 'inQuad');
+        const g = await cmd.defesa(this.above(this.tomo.root, 2.4), lead);
+        await mv;
+        await this.resolveHit(f, dmgBase, g, true);
+        p.play(f.def.boss ? 'idle' : 'idle');
+        await tw.run(0.45, (k) => p.root.position.lerpVectors(target, home, k), 'outQuad');
+        break;
+      }
+      case 'bote': {
+        await p.once('windup');
+        const target = tomoAt.clone().add(new THREE.Vector3(0.7, 0.4, 0));
+        const lead = 0.4;
+        p.play('pounce', { restart: true });
+        sfx('mola');
+        const mv = this.hop(p.root, target, lead, 1.4);
+        const g = await cmd.defesa(this.above(this.tomo.root, 2.4), lead);
+        await mv;
+        await this.resolveHit(f, dmgBase, g, true);
+        p.play('idle');
+        await this.hop(p.root, home, 0.45, 1.0);
+        if (f.def.flying && f.grounded) p.play('grounded');
+        break;
+      }
+      case 'respingo': {
+        await p.once('windup');
+        p.play('splash', { restart: true });
+        sfx('respingo');
+        const drop = paperSprite('vfx/efeitos', 'gota');
+        drop.scale.setScalar(0.5);
+        drop.position.copy(home.clone().add(new THREE.Vector3(-0.3, 0.8, 0)));
+        this.root.add(drop);
+        const lead = 0.55;
+        const mv = this.hop(drop, tomoAt.clone().add(new THREE.Vector3(0.2, 1.0, 0.2)), lead, 1.6);
+        const g = await cmd.defesa(this.above(this.tomo.root, 2.4), lead);
+        await mv;
+        drop.removeFromParent();
+        this.vfx.spawn('respingo', this.tomo.root.position.clone().setY(1), { scale: 0.7 });
+        await this.resolveHit(f, dmgBase, g, false);
+        p.play('idle');
+        break;
+      }
+      case 'leque': {
+        await p.once('windup');
+        p.play('swing', { restart: true });
+        for (let i = 0; i < (a.hits ?? 3); i++) {
+          sfx('grampeia');
+          const st = paperSprite('vfx/efeitos', 'grampo');
+          st.scale.setScalar(0.45);
+          const from = p.root.position.clone().add(new THREE.Vector3(-0.8, 1.6, 0.2));
+          st.position.copy(from);
+          this.root.add(st);
+          const lead = 0.46 - i * 0.04;
+          const mv = tw.run(lead, (k) => { st.position.lerpVectors(from, tomoAt.clone().add(new THREE.Vector3(0.2, 1.0 + (i - 1) * 0.3, 0.2)), k); st.rotation.z = k * 8; });
+          const g = await cmd.defesa(this.above(this.tomo.root, 2.4), lead);
+          await mv;
+          st.removeFromParent();
+          await this.resolveHit(f, a.dmg, g, false);
+          if (game.state.stats.vigor <= 0) break;
+        }
+        p.play(this.furia ? 'grounded' : 'idle');
+        await tw.run(0.3, (k) => p.root.position.lerpVectors(p.root.position.clone(), home, k));
+        break;
+      }
+      case 'cetro': {
+        p.play('rage');
+        const target = tomoAt.clone().add(new THREE.Vector3(1.6, 0.05, 0));
+        await tw.run(0.4, (k) => p.root.position.lerpVectors(home, target, k), 'inOutQuad');
+        await p.once('windup', 1.4);
+        const lead = 0.3;
+        p.play('swing', { restart: true });
+        const g = await cmd.defesa(this.above(this.tomo.root, 2.4), lead);
+        sfx('grampeia');
+        await this.resolveHit(f, a.dmg, g, true);
+        p.play(this.furia || f.grounded ? 'grounded' : 'idle');
+        await tw.run(0.45, (k) => p.root.position.lerpVectors(target, home, k), 'inOutQuad');
+        break;
+      }
+      case 'invocar': {
+        await p.once('summon');
+        sfx('rainha_grito');
+        const used = new Set(this.foes.filter((x) => x.alive).map((x) => x.slot));
+        const slot = [1, 2].find((s) => !used.has(s)) ?? 1;
+        const nf = this.addFoe('traca', slot, true);
+        nf.p.root.position.set(nf.home.x + 6, nf.y + 2, nf.home.z);
+        sfx('asas');
+        await tw.run(0.6, (k) => nf.p.root.position.set(nf.home.x + 6 * (1 - k), nf.y + 2 * (1 - k), nf.home.z), 'outQuad');
+        this.number(nf, 'Chegou reforço!', 'info');
+        p.play('idle');
+        break;
+      }
+    }
+  }
+
+  /** Applies an enemy hit to Tomo given the defense grade. Perfect defense counters melee. */
+  private async resolveHit(f: Foe, dmg: number, g: cmd.Grade, melee: boolean): Promise<void> {
+    let d = dmg;
+    if (this.defending) d -= 1;
+    const at = this.tomo.root.position.clone().add(new THREE.Vector3(0.4, 1.1, 0.3));
+    if (g === 'exato') {
+      d = 0;
+      this.vfx.spawn('escudo', at); this.vfx.spawn('trinca', at); sfx('defesa_perfeita');
+      this.addMeter(9);
+      this.numberAt(this.tomo.root, 'Defesa perfeita!', 'info');
+      if (f.def.boss && f.armor > 0) { await this.armorBreak(f); }
+      else if (melee && f.alive) { await wait(0.1); await this.damage(f, 1, 'ok', { noDef: true, noMeter: true }); }
+    } else if (g === 'ok') {
+      d -= 1;
+      this.vfx.spawn('escudo', at); sfx('defesa');
+      this.addMeter(3);
+    }
+    d = Math.max(0, d);
+    if (d > 0) await this.hurtTomo(d);
+    else if (g !== 'exato') { this.numberAt(this.tomo.root, '0', 'miss'); this.tomo.play('defend'); await wait(0.3); this.tomo.play('ready'); }
+  }
+
+  private async hurtTomo(d: number, label?: string): Promise<void> {
+    const st = game.state.stats;
+    st.vigor = Math.max(0, st.vigor - d);
+    hud.refresh();
+    sfx('dano');
+    this.view.shake(0.22, 0.3);
+    this.vfx.spawn('dano', this.tomo.root.position.clone().add(new THREE.Vector3(0, 1.1, 0.3)));
+    this.numberAt(this.tomo.root, label ? `${label} ${d}` : String(d), 'hurt');
+    this.tomo.setExpression('worried');
+    await this.tomo.once('hurt');
+    this.tomo.setExpression(st.vigor <= 3 ? 'worried' : 'neutral');
+    this.tomo.play(st.vigor > 0 ? 'ready' : 'ko');
+  }
+
+  // ================================================================== audience
+
+  private async audienceMoment(): Promise<void> {
+    if (this.meter < 25 || Math.random() > 0.2 || !this.foes.some((f) => f.alive)) return;
+    const shown = this.doodles.filter((d) => d.shown);
+    if (!shown.length) return;
+    const d = shown[Math.floor(Math.random() * shown.length)];
+    const tack = Math.random() < 0.35;
+    await this.banner_(tack ? 'Um rabisco travesso jogou uma *tachinha*!' : 'A plateia jogou uma *borracha*!', 0.6);
+    const obj = paperSprite('batalha/arremessos', tack ? 'tachinha' : 'borracha');
+    obj.scale.setScalar(0.6);
+    obj.position.copy(d.g.position).setY(0.8);
+    this.root.add(obj);
+    const lead = 0.8;
+    const mv = this.hop(obj, this.tomo.root.position.clone().add(new THREE.Vector3(0.2, 1.3, 0.2)), lead, 2.5);
+    const g = await cmd.pegar(this.above(this.tomo.root, 2.4), lead, tack);
+    await mv;
+    obj.removeFromParent();
+    const st = game.state.stats;
+    if (tack) {
+      if (g === 'falha') await this.hurtTomo(1, 'Tachinha!');
+      else { this.numberAt(this.tomo.root, 'Desviou!', 'info'); this.addMeter(4); }
+    } else if (g !== 'falha') {
+      st.vigor = Math.min(st.vigorMax, st.vigor + 1); hud.refresh();
+      this.vfx.spawn('coracao', this.tomo.root.position.clone().setY(1.6)); sfx('cura');
+      this.numberAt(this.tomo.root, '+1', 'heal');
+    }
+  }
+
+  // ================================================================== boss
+
+  private async bossIntro(): Promise<void> {
+    const f = this.foes[0];
+    this.examined.add(f.def.id);
+    if (!game.state.bestiary.includes(f.def.id)) game.state.bestiary.push(f.def.id);
+    this.refreshTag(f);
+    const title = el('div', 'boss-title', `<div class="bt-paper"><span>${f.def.name}</span><small>Soberana do Porão</small></div>`);
+    this.layer.appendChild(title);
+    sfx('chefe_titulo');
+    this.cheer();
+    await wait(2.0);
+    title.remove();
+    await this.tip('boss1', f.def.examine, true);
+  }
+
+  private async bossPhase(f: Foe): Promise<void> {
+    if (f.hp <= 4 && !this.furia) {
+      this.furia = true;
+      f.armor = 0; f.p.showProp('armor', false);
+      f.grounded = 99;
+      await this.banner_('A Traça-Rainha está *furiosa*!', 0.9);
+      audio.swap('chefe_prologo_furia');
+      sfx('rainha_grito');
+      await tw.to(f.p.root.position, { y: 0.05 }, 0.4, 'outBounce');
+      f.p.setExpression('angry');
+      f.p.play('grounded');
+      this.refreshTag(f);
+      await this.tip('furia', 'Ela caiu de vez e vai atacar *duas vezes* por turno! Mas no chão, o *Carimbo* e a *Dobra Sanfona* acertam. Vai com tudo!', true);
+    } else if (f.hp <= 10 && f.armor === 0 && f.armorDown === 0 && !this.tipsShown.has('armadura')) {
+      await this.armorUp(f);
+      await this.tip('armadura', 'Armadura de grampos! *Defesa 2*. Uma *defesa perfeita* contra o ataque dela vai trincar essa armadura!', true);
+    }
+  }
+
+  private async armorUp(f: Foe): Promise<void> {
+    f.armor = 2;
+    f.p.showProp('armor', true);
+    sfx('grampeia'); sfx('armadura');
+    this.vfx.spawn('brilho', f.p.root.position.clone().add(new THREE.Vector3(0, 1.4, 0.5)), { scale: 1.3 });
+    await this.banner_('Armadura de Grampos!', 0.8);
+    this.refreshTag(f);
+  }
+
+  private async armorBreak(f: Foe): Promise<void> {
+    f.armor = 0; f.armorDown = 2;
+    f.p.showProp('armor', false);
+    sfx('armadura_quebra');
+    this.vfx.spawn('recortes', f.p.root.position.clone().add(new THREE.Vector3(0, 1.4, 0.5)), { scale: 1.4 });
+    this.cheer();
+    this.addMeter(10);
+    await this.banner_('A armadura *trincou*!', 0.8);
+    this.refreshTag(f);
+  }
+
+  // ================================================================== end
+
+  private async victory(): Promise<void> {
+    audio.play('vitoria', 0.2);
+    this.tomo.play('victory');
+    this.ros.play('spin', { restart: true, onEnd: () => this.ros.play('idle') });
+    this.cheer();
+    const st = game.state.stats;
+    let marcos = 0, folhas = 0;
+    const drops: string[] = [];
+    for (const f of this.foes) {
+      const tier = 1;
+      const k = clamp(1 - (st.nivel - tier) * 0.34, 0, 1);
+      marcos += Math.round(f.def.marcos * k);
+      folhas += f.def.folhas;
+      for (const [it, ch] of f.def.drops ?? []) if (Math.random() < ch) drops.push(it);
+    }
+    st.marcos += marcos;
+    st.folhas += folhas;
+    for (const d of drops) game.state.items[d] = (game.state.items[d] ?? 0) + 1;
+    hud.refresh();
+    const box = el('div', 'victory-card', `<div class="vc-title">Vitória!</div>
+      <div class="vc-row">${icon('marcos')} <b>+${marcos}</b> Marcos${marcos === 0 ? ' <small>(fácil demais para você)</small>' : ''}</div>
+      <div class="vc-row">${icon('folhas')} <b>+${folhas}</b> Folhas</div>
+      ${drops.map((d) => `<div class="vc-row">${icon(ITEMS[d].icon)} ${ITEMS[d].name}</div>`).join('')}
+      <div class="vc-hint">${btnLabels('{a}')}</div>`);
+    this.layer.appendChild(box);
+    await wait(0.6);
+    await new Promise<void>((res) => {
+      const l: Layer = { blocking: true, update: () => { if (input.pressed('a') || input.pressed('x')) { ui.pop(l); res(); } } };
+      box.addEventListener('click', () => { ui.pop(l); res(); });
+      ui.push(l);
+      input.consume();
+    });
+    box.remove();
+    while (st.marcos >= 100) await this.levelUp();
+  }
+
+  private async levelUp(): Promise<void> {
+    const st = game.state.stats;
+    st.marcos -= 100;
+    st.nivel++;
+    audio.play('subiu_nivel', 0.2);
+    this.vfx.spawn('marco', this.tomo.root.position.clone().add(new THREE.Vector3(0, 2.6, 0.5)));
+    this.vfx.spawn('dourados', this.tomo.root.position.clone().add(new THREE.Vector3(0, 1.4, 0.5)));
+    const choice = await menu([
+      { label: '+5 Vigor', value: 'vigor', icon: 'vigor', desc: `Vigor máximo ${st.vigorMax} → ${st.vigorMax + 5}` },
+      { label: '+5 Tinta', value: 'tinta', icon: 'tinta', desc: `Tinta máxima ${st.tintaMax} → ${st.tintaMax + 5}` },
+      { label: '+3 Selos', value: 'selos', icon: 'selos', desc: `Capacidade de emblemas ${st.selos} → ${st.selos + 3}` },
+    ], { title: `Marco alcançado! *Nível ${st.nivel}*`, cls: 'menu-levelup', cancel: false });
+    if (choice === 'vigor') st.vigorMax += 5;
+    else if (choice === 'tinta') st.tintaMax += 5;
+    else st.selos += 3;
+    st.vigor = st.vigorMax; st.tinta = st.tintaMax;
+    hud.refresh();
+    sfx('item_raro');
+  }
+
+  private async defeat(): Promise<void> {
+    audio.play('derrota', 0.3);
+    this.tomo.play('ko');
+    await wait(1.4);
+  }
+}
+
+void PPU;

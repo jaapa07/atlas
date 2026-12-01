@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 220" data-atlas="border:5;grain:1;scale:1.25">
+<!-- Plateia de Marginália: rabiscos de nanquim que moram nas margens do Atlas. -->
+<g id="p:boneco" fill="none" stroke="#24315c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="90" cy="50" r="26" fill="#f6f1e2"/><path d="M80 46 L80 50 M100 46 L100 50 M82 62 C88 68 94 68 100 62"/>
+  <path d="M90 76 L90 150 M90 96 L54 70 M90 96 L128 70 M90 150 L64 200 M90 150 L118 200"/>
+</g><!--/p:boneco-->
+<g id="p:peixe" fill="none" stroke="#24315c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M220 110 C250 60 330 60 360 110 C330 160 250 160 220 110 Z" fill="#f6f1e2"/><path d="M360 110 L400 76 L398 144 Z" fill="#f6f1e2"/>
+  <circle cx="250" cy="102" r="5" fill="#24315c"/><path d="M280 90 C290 100 290 120 280 130 M308 90 C318 100 318 120 308 130"/>
+</g><!--/p:peixe-->
+<g id="p:coruja" fill="none" stroke="#24315c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M460 60 L476 30 L496 52 L516 30 L532 60 C556 90 556 170 496 196 C436 170 436 90 460 60 Z" fill="#f6f1e2"/>
+  <circle cx="478" cy="88" r="16"/><circle cx="514" cy="88" r="16"/><circle cx="480" cy="90" r="5" fill="#24315c"/><circle cx="512" cy="90" r="5" fill="#24315c"/>
+  <path d="M490 108 L496 120 L502 108 Z" fill="#c23b2e"/><path d="M470 140 L480 150 M496 144 L504 154 M516 138 L524 148"/>
+</g><!--/p:coruja-->
+<g id="p:gato" fill="none" stroke="#24315c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M620 196 C600 150 610 110 640 96 L630 50 L664 80 C676 78 688 78 700 80 L734 50 L724 96 C754 110 764 150 744 196 Z" fill="#f6f1e2"/>
+  <path d="M660 120 L664 128 M700 120 L704 128 M676 146 L682 152 L688 146 M640 140 L612 134 M640 150 L612 154 M724 140 L752 134 M724 150 L752 154"/>
+  <path d="M744 180 C780 180 790 140 770 130"/>
+</g><!--/p:gato-->
+<g id="p:estrela" fill="none" stroke="#24315c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M900 20 L922 80 L986 82 L936 120 L954 184 L900 146 L846 184 L864 120 L814 82 L878 80 Z" fill="#f3d98a"/>
+  <path d="M884 104 L888 112 M914 104 L918 112 M888 130 C896 138 908 138 916 130"/>
+</g><!--/p:estrela-->
+</svg>

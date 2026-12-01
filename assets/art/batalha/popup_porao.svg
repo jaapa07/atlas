@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 700" data-atlas="border:7;grain:1;scale:0.8">
+<!-- Pop-up do Porão: arcos de estantes e velas que se erguem da página. -->
+<g stroke="#2a2230" stroke-width="7" stroke-linejoin="round">
+  <path d="M0 700 L0 120 L2000 120 L2000 700 Z" fill="#7d6448"/>
+  <path d="M0 120 H2000" stroke-width="10"/>
+  <g fill="#3a2a1e">
+    <path d="M100 700 L100 330 C100 230 200 180 330 180 C460 180 560 230 560 330 L560 700 Z"/>
+    <path d="M770 700 L770 300 C770 200 870 150 1000 150 C1130 150 1230 200 1230 300 L1230 700 Z"/>
+    <path d="M1440 700 L1440 330 C1440 230 1540 180 1670 180 C1800 180 1900 230 1900 330 L1900 700 Z"/>
+  </g>
+  <g fill="#5a3f2c"><rect x="120" y="440" width="420" height="20"/><rect x="120" y="580" width="420" height="20"/><rect x="790" y="420" width="420" height="20"/><rect x="790" y="570" width="420" height="20"/><rect x="1460" y="440" width="420" height="20"/><rect x="1460" y="580" width="420" height="20"/></g>
+  <g fill="#c23b2e"><rect x="150" y="360" width="40" height="80"/><rect x="830" y="340" width="40" height="80"/><rect x="1500" y="360" width="40" height="80"/></g>
+  <g fill="#26386a"><rect x="200" y="380" width="30" height="60"/><rect x="900" y="350" width="50" height="70"/><rect x="1560" y="370" width="30" height="70"/></g>
+  <g fill="#e7c77a"><rect x="260" y="500" width="60" height="80"/><rect x="980" y="490" width="40" height="80"/><rect x="1640" y="500" width="70" height="80"/></g>
+  <g><rect x="640" y="480" width="40" height="140" fill="#f6efe0"/><path d="M660 480 C646 456 656 436 660 420 C668 440 676 460 660 480 Z" fill="#f6c75a"/>
+  <rect x="1320" y="480" width="40" height="140" fill="#f6efe0"/><path d="M1340 480 C1326 456 1336 436 1340 420 C1348 440 1356 460 1340 480 Z" fill="#f6c75a"/>
+  <path d="M610 620 L710 620 L700 650 L620 650 Z M1290 620 L1390 620 L1380 650 L1300 650 Z" fill="#d8b04a"/></g>
+</g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 700" data-atlas="border:7;grain:1;scale:0.8">
+<!-- Pop-up da Vila: fileira de casas de papelão que se ergue da página no combate. -->
+<g stroke="#2a2230" stroke-width="7" stroke-linejoin="round">
+  <path d="M40 700 L40 380 L180 260 L320 380 L320 700 Z" fill="#dca457"/><path d="M20 390 L180 250 L340 390" fill="none" stroke-width="14"/><path d="M40 380 L180 260 L320 380 Z" fill="#26386a"/>
+  <rect x="130" y="520" width="100" height="180" fill="#26386a"/><rect x="80" y="420" width="60" height="60" fill="#f5e9c8"/><rect x="220" y="420" width="60" height="60" fill="#f5e9c8"/>
+  <path d="M340 700 L340 300 L480 160 L620 300 L620 700 Z" fill="#efe3c4"/><path d="M340 300 L480 160 L620 300 Z" fill="#c23b2e"/>
+  <circle cx="480" cy="380" r="46" fill="#f5e9c8"/><circle cx="480" cy="380" r="46" fill="none" stroke="#7a4f33" stroke-width="12"/><rect x="430" y="540" width="100" height="160" fill="#7a4f33"/>
+  <path d="M640 700 L640 420 L980 420 L980 700 Z" fill="#cf9a52"/><path d="M620 420 L1000 420 L1020 480 L600 480 Z" fill="#c23b2e"/><path d="M640 480 C680 500 700 500 720 480 C760 500 780 500 800 480 C840 500 860 500 880 480 C920 500 940 500 960 480" fill="none"/>
+  <rect x="680" y="530" width="160" height="120" fill="#dff0f2"/><rect x="870" y="520" width="80" height="180" fill="#26386a"/>
+  <path d="M1000 700 L1000 360 L1250 220 L1500 360 L1500 700 Z" fill="#e6d6b4"/><path d="M990 366 L1250 214 L1510 366" fill="none" stroke-width="14"/><path d="M1000 360 L1250 220 L1500 360 Z" fill="#26386a"/>
+  <rect x="1040" y="380" width="40" height="320" fill="#f6ecd4"/><rect x="1420" y="380" width="40" height="320" fill="#f6ecd4"/><path d="M1180 700 L1180 520 C1180 480 1320 480 1320 520 L1320 700 Z" fill="#5a3726"/>
+  <path d="M1520 700 L1520 400 L1700 280 L1880 400 L1880 700 Z" fill="#a97a4c"/><path d="M1520 400 L1700 280 L1880 400 Z" fill="#26386a"/><path d="M1700 200 L1700 280" stroke-width="8"/><path d="M1700 206 L1712 230 L1700 254 L1688 230 Z" fill="#c23b2e"/>
+  <rect x="1560" y="450" width="150" height="120" fill="#f4ecd6"/><rect x="1760" y="520" width="80" height="180" fill="#26386a"/>
+  <path d="M1890 700 C1880 600 1900 520 1950 500 C1990 520 2000 600 1990 700 Z" fill="#6f8f55"/>
+</g>
+</svg>
