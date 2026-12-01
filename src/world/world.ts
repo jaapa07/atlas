@@ -429,7 +429,7 @@ export class World {
         const disc = paperDecal('scenery/teatro/luz_holofote', 'main', r * 2);
         disc.position.y = 0.03;
         g.add(disc);
-        const off = test(o.until);
+        const off = !!o.until && test(o.until);
         rt.done = off; g.visible = !off;
         g.position.set(o.x, this.groundAt(o.x, o.z), o.z);
         this.roomGroup.add(g); rt.node = g;
@@ -700,7 +700,7 @@ export class World {
     for (const o of this.objs) {
       const d = o.def;
       if (d.kind !== 'spot' || !o.node) continue;
-      const off = test(d.until);
+      const off = !!d.until && test(d.until);
       if (off !== o.done) { o.done = off; o.node.visible = !off; }
       if (off) continue;
       const ph = this.spotT * (d.speed ?? 0.6) + (d.phase ?? 0);
