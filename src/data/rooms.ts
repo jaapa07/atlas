@@ -6,6 +6,7 @@ import { ROOMS_CIDADE } from './rooms_cidade';
 import { ROOMS_TEATRO } from './rooms_teatro';
 import { ROOMS_ARQUIPELAGO } from './rooms_arquipelago';
 import { ROOMS_FERROVIA } from './rooms_ferrovia';
+import { ROOMS_ESPELHOS } from './rooms_espelhos';
 
 export interface Rect { x0: number; x1: number; z0: number; z1: number }
 
@@ -44,6 +45,7 @@ export type ObjDef =
   | { kind: 'spot'; id: string; x: number; z: number; w: number; dz?: number; speed?: number; r?: number; phase?: number; reset: Vec2; until?: Cond } // sweeping stage light: caught unveiled → back to reset
   | { kind: 'ferry'; id: string; x: number; z: number; to: Vec2; cond?: Cond }               // dock post: Pinça carries the group across the ink to `to`
   | { kind: 'dig'; id: string; x: number; z: number; done: string; w?: number; script?: string }   // cardboard wall: Turfa digs through it
+  | { kind: 'prism'; id: string; x: number; z: number; flag: string }                     // pedestal: Prisma spins the room 90° and toggles `flag` (alternate layout)
   | { kind: 'pickup'; id: string; x: number; z: number; y?: number; item: string; sprite: string; cond?: Cond };
 
 export interface Platform extends Rect { h: number }
@@ -342,4 +344,4 @@ export const ROOMS: Record<string, RoomDef> = {
   },
 };
 
-Object.assign(ROOMS, ROOMS_BOSQUE, ROOMS_DESERTO, ROOMS_CIDADE, ROOMS_TEATRO, ROOMS_ARQUIPELAGO, ROOMS_FERROVIA);
+Object.assign(ROOMS, ROOMS_BOSQUE, ROOMS_DESERTO, ROOMS_CIDADE, ROOMS_TEATRO, ROOMS_ARQUIPELAGO, ROOMS_FERROVIA, ROOMS_ESPELHOS);

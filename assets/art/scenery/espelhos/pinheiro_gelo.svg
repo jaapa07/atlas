@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 520" data-atlas="border:6;grain:1;scale:0.9">
+<!-- Pinheiro de gelo: árvore de papel verde-acinzentado dobrado em camadas, coberta de neve de papel de seda e pingentes cristalinos. -->
+<g stroke="#2a2230" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="136" y="420" width="28" height="90" fill="#8a6440"/>
+  <path d="M150 20 L230 160 H70 Z" fill="#7fa0a0"/><path d="M150 120 L260 290 H40 Z" fill="#7fa0a0"/><path d="M150 240 L290 430 H10 Z" fill="#7fa0a0"/>
+  <path d="M150 20 L190 90 C170 80 130 80 110 90 Z M150 120 L210 210 C180 196 120 196 90 210 Z M150 240 L230 350 C190 330 110 330 70 350 Z" fill="#f4f8fb"/>
+  <g fill="#b8e0f2" stroke-width="2.4"><path d="M80 160 L86 182 L92 160 Z M210 160 L216 186 L222 160 Z M60 290 L66 312 L72 290 Z M228 290 L234 316 L240 290 Z M30 430 L36 452 L42 430 Z M260 430 L266 456 L272 430 Z"/></g>
+</g>
+</svg>

@@ -37,4 +37,9 @@ export const BADGES: Record<string, BadgeDef> = {
   capacete: { id: 'capacete', name: 'Capacete de Mina', desc: 'Pisões e ataques pesados (Porta, Freio, Onda) causam 1 de dano a menos.', cost: 1, price: 35, color: '#c7ccd4' },
   trilho_duplo: { id: 'trilho_duplo', name: 'Trilho Duplo', desc: 'O Carimbo acerta também o inimigo ao lado com 1 de dano.', cost: 2, price: 60, color: '#5a6470' },
   relogio_corda: { id: 'relogio_corda', name: 'Relógio de Corda', desc: 'Começa cada batalha com +3 de Tinta (até o máximo).', cost: 1, price: 40, color: '#e0bf62' },
+  // Capítulo 7
+  gelo_fino: { id: 'gelo_fino', name: 'Gelo Fino', desc: 'Defesas perfeitas deixam o atacante virado (se puder ser virado).', cost: 2, price: 55, color: '#b8e0f2' },
+  sombra_fiel: { id: 'sombra_fiel', name: 'Sombra Fiel', desc: 'Quando o Vigor do Tomo cai a 3 ou menos, ele recebe 1 de dano a menos.', cost: 1, price: 40, color: '#3a3a52' },
+  prisma_bolso: { id: 'prisma_bolso', name: 'Prisma de Bolso', desc: 'Técnicas de Atlas causam +1 de dano.', cost: 2, price: 60, color: '#d6c4f0' },
+  cachecol: { id: 'cachecol', name: 'Cachecol Arco-Íris', desc: 'O parceiro recupera 1 de Vigor no começo de cada rodada.', cost: 2, price: 50, color: '#f2b8c6' },
 };

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4160 1600" data-atlas="border:0;grain:1;scale:0.5">
+<!-- Piso do Salão de Espelhos: xadrez de papel espelhado prata e branco-gelo, com reflexos coloridos em diagonal. -->
+<defs><pattern id="x" width="320" height="320" patternUnits="userSpaceOnUse"><rect width="320" height="320" fill="#f4f8fb"/><rect width="160" height="160" fill="#c7ccd4"/><rect x="160" y="160" width="160" height="160" fill="#c7ccd4"/><path d="M0 0 H320 V320" fill="none" stroke="#aab2bc" stroke-width="6"/></pattern>
+  <clipPath id="c"><path id="outline" d="M0 20 L4160 20 L4160 1600 L0 1600 Z"/></clipPath></defs>
+<g clip-path="url(#c)">
+  <rect width="4160" height="1600" fill="url(#x)"/>
+  <g stroke-width="60" stroke-opacity="0.35"><path d="M400 1600 L1200 0" stroke="#f2b8c6"/><path d="M1600 1600 L2400 0" stroke="#c8f2c8"/><path d="M2800 1600 L3600 0" stroke="#b8e0f2"/></g>
+  <path d="M0 20 H4160" stroke="#2a2230" stroke-width="12"/>
+</g>
+</svg>

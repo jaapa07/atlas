@@ -458,4 +458,66 @@ export const RIGS: Record<string, RigDef> = {
       { name: 'arm_r', parent: 'body', pivot: [380, 240], z: 1 },
     ],
   },
+  // ---- Capítulo 7: Montanha dos Espelhos
+  prisma: {
+    asset: 'characters/prisma', anchor: [110, 182], clips: 'turfa', height: 1.0, voice: 'prisma', flip: -1,
+    parts: [
+      { name: 'tail', pivot: [160, 120], z: 0 },
+      { name: 'body', pivot: [112, 160], z: 1 },
+      { name: 'acc_lv3', parent: 'body', pivot: [112, 156], z: 1.5, hidden: true },
+      { name: 'head', parent: 'body', pivot: [76, 102], z: 2 },
+      ...face('head', [76, 102], 3, ['face_neutral', 'face_happy', 'face_worried']),
+      { name: 'mouth_talk', parent: 'head', pivot: [76, 102], z: 4, back: false, shadow: false },
+      { name: 'acc_lv2', parent: 'head', pivot: [76, 102], z: 4.5, hidden: true },
+      { name: 'arm_front', parent: 'body', pivot: [86, 140], z: 5 },
+    ],
+  },
+  iglu: npc('characters/iglu', 200, [100, 240], [100, 130], 'iglu'),
+  gelinha: npc('characters/gelinha', 200, [100, 240], [100, 142], 'gelinha'),
+  quartzo: npc('characters/quartzo', 200, [100, 240], [100, 134], 'quartzo'),
+  caco: {
+    asset: 'enemies/caco', anchor: [100, 210], clips: 'mariposa', height: 1.0,
+    parts: [{ name: 'wing_back', pivot: [130, 70], z: 1 }, { name: 'body', pivot: [100, 200], z: 2 }, ...face('body', [100, 200], 3, ['face_neutral', 'face_hurt']), { name: 'wing_front', pivot: [60, 160], parent: 'body', z: 4 }],
+  },
+  floco: {
+    asset: 'enemies/floco', anchor: [110, 210], clips: 'mariposa', height: 1.0,
+    parts: [{ name: 'wing_back', pivot: [160, 70], z: 1 }, { name: 'body', pivot: [110, 200], z: 2 }, ...face('body', [110, 200], 3, ['face_neutral', 'face_hurt']), { name: 'wing_front', pivot: [60, 150], parent: 'body', z: 4 }],
+  },
+  estalactite: {
+    asset: 'enemies/estalactite', anchor: [90, 232], clips: 'mariposa', height: 1.3,
+    parts: [{ name: 'wing_back', pivot: [120, 50], z: 1 }, { name: 'body', pivot: [90, 228], z: 2 }, ...face('body', [90, 228], 3, ['face_neutral', 'face_hurt']), { name: 'wing_front', pivot: [60, 50], parent: 'body', z: 4 }],
+  },
+  pinguim: { asset: 'enemies/pinguim', anchor: [90, 248], clips: 'chao', height: 1.3, parts: [{ name: 'body', pivot: [90, 246], z: 1 }, ...face('body', [90, 246], 2, ['face_neutral', 'face_hurt'])] },
+  boneco_neve: { asset: 'enemies/boneco_neve', anchor: [100, 266], clips: 'chao', height: 1.6, parts: [{ name: 'body', pivot: [100, 264], z: 1 }, ...face('body', [100, 264], 2, ['face_neutral', 'face_hurt'])] },
+  ieti: {
+    asset: 'enemies/ieti', anchor: [160, 396], clips: 'guardiao', height: 2.6, voice: 'ieti',
+    parts: [
+      { name: 'body', pivot: [160, 380], z: 2 },
+      { name: 'arm_l', parent: 'body', pivot: [100, 180], z: 1 },
+      { name: 'armor', parent: 'body', pivot: [160, 230], z: 2.5, hidden: true },
+      { name: 'head', parent: 'body', pivot: [160, 160], z: 3 },
+      ...face('head', [160, 160], 4, ['face_neutral', 'face_angry', 'face_hurt']),
+      { name: 'arm_r', parent: 'body', pivot: [220, 180], z: 5 },
+    ],
+  },
+  espelho_falante: {
+    asset: 'enemies/espelho_falante', anchor: [150, 396], clips: 'guardiao', height: 2.5, voice: 'eco',
+    parts: [
+      { name: 'body', pivot: [150, 380], z: 2 },
+      { name: 'arm_l', parent: 'body', pivot: [70, 200], z: 1 },
+      { name: 'head', parent: 'body', pivot: [150, 30], z: 3 },
+      ...face('body', [150, 380], 4, ['face_neutral', 'face_angry', 'face_hurt']),
+      { name: 'arm_r', parent: 'body', pivot: [230, 200], z: 5 },
+    ],
+  },
+  regente: {
+    asset: 'enemies/regente', anchor: [170, 432], clips: 'guardiao', height: 2.9, voice: 'regente',
+    parts: [
+      { name: 'body', pivot: [170, 420], z: 2 },
+      { name: 'arm_l', parent: 'body', pivot: [120, 210], z: 1 },
+      { name: 'head', parent: 'body', pivot: [170, 186], z: 3 },
+      ...face('head', [170, 186], 4, ['face_neutral', 'face_angry', 'face_hurt']),
+      { name: 'arm_r', parent: 'body', pivot: [220, 210], z: 5 },
+    ],
+  },
 };

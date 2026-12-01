@@ -25,5 +25,6 @@ export const ATLAS_TECHNIQUES: Record<string, { id: string; name: string; desc: 
   cortina: { id: 'cortina', name: 'Cortina Final', desc: 'Medidor de Margem cheio. Siga os carimbos: as cortinas do palco desabam sobre todos os inimigos, até 5 de dano que ignora a Defesa, e libertam um parceiro mascarado.', flag: 'atlas_cortina' },
   mare: { id: 'mare', name: 'Maré Cheia', desc: 'Medidor de Margem cheio. Segure e solte na faixa: uma onda de nanquim varre o palco, até 5 de dano em todos e quem estiver de barriga pra cima afunda (dano dobrado).', flag: 'atlas_mare' },
   expresso: { id: 'expresso', name: 'Expresso Noturno', desc: 'Medidor de Margem cheio. Mire os trilhos: um trem de papel atravessa o palco, até 6 de dano no alvo e 2 em todos os outros.', flag: 'atlas_expresso' },
+  aurora: { id: 'aurora', name: 'Aurora de Prisma', desc: 'Medidor de Margem cheio. Segure e solte na faixa: a aurora cura o grupo em até 6 e corta todos os inimigos em até 3, ignorando a Defesa.', flag: 'atlas_aurora' },
   chuva: { id: 'chuva', name: 'Chuva de Recortes', desc: 'Medidor de Margem cheio. Acerte as cinco estrelas: cada uma corta 1 de todos os inimigos (+1 se acertar todas).', flag: 'atlas_chuva' },
 };

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 700" data-atlas="border:7;grain:1;scale:0.8">
+<!-- Pop-up da Montanha dos Espelhos: picos facetados de papel espelhado, uma aurora de prisma e espelhos de moldura prata. -->
+<g stroke="#2a2230" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+  <g fill="none" stroke-width="34" stroke-opacity="0.5"><path d="M100 200 C600 80 1400 260 1900 120" stroke="#f2b8c6"/><path d="M100 250 C600 130 1400 310 1900 170" stroke="#c8f2c8"/><path d="M100 300 C600 180 1400 360 1900 220" stroke="#b8e0f2"/></g>
+  <path d="M0 700 L240 340 L420 560 L700 260 L1000 600 L1300 280 L1580 560 L1800 360 L2000 600 L2000 700 Z" fill="#e3eef5"/>
+  <path d="M240 340 L200 420 L290 430 Z M700 260 L650 360 L760 370 Z M1300 280 L1250 380 L1360 390 Z M1800 360 L1760 440 L1850 450 Z" fill="#ffffff"/>
+  <path d="M860 700 V420 C860 330 1140 330 1140 420 V700 Z" fill="#dfe8ef"/><path d="M860 700 V420 C860 330 1140 330 1140 420 V700" fill="none" stroke="#aab2bc" stroke-width="18"/><path d="M900 520 L1060 420" stroke="#ffffff" stroke-width="14"/>
+</g>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" data-atlas="border:6;grain:1;scale:2">
+<!-- Vovô Iglu: ancião da Aldeia dos Reflexos, de papel branco-gelo com barba de algodão, gorro de tricô lilás e uma lanterna de cristal; o único que ainda tem sombra certa. -->
+<g id="p:body" stroke="#2a2230" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M82 264 L80 292 L98 292 L98 264 Z M104 264 L104 292 L122 292 L120 264 Z" fill="#6a6a8a"/>
+  <path d="M58 168 C58 140 78 130 100 130 C122 130 142 140 142 168 L150 270 L50 270 Z" fill="#d6c4f0"/>
+  <path d="M58 200 H142 M54 236 H146" stroke="#b8a4dc" stroke-width="5"/>
+  <path d="M74 132 C80 170 120 170 126 132 C120 190 80 190 74 132 Z" fill="#f4f8fb"/>
+  <path d="M58 174 C44 190 40 212 46 228 L58 226 C56 212 60 196 66 186 Z" fill="#d6c4f0"/>
+  <path d="M142 174 C156 186 160 198 158 212 L146 212 C146 202 142 192 134 186 Z" fill="#d6c4f0"/>
+  <path d="M152 212 V280" stroke="#8a6440" stroke-width="6"/><path d="M152 212 V280" stroke-width="2"/>
+  <path d="M140 196 L164 196 L160 214 L144 214 Z" fill="#b8e0f2"/>
+</g><!--/p:body-->
+<g id="p:head" stroke="#2a2230" stroke-width="3" stroke-linejoin="round">
+  <path d="M100 52 C124 52 138 68 138 92 C138 116 122 130 100 130 C78 130 62 116 62 92 C62 68 76 52 100 52 Z" fill="#f2e0d0"/>
+  <path d="M62 100 C66 136 134 136 138 100 C130 112 116 116 100 116 C84 116 70 112 62 100 Z" fill="#f4f8fb"/>
+  <path d="M58 74 C58 40 142 40 142 74 Z" fill="#b8a4dc"/><path d="M56 72 H144 V82 H56 Z" fill="#d6c4f0"/><circle cx="100" cy="36" r="12" fill="#f4f8fb"/>
+</g><!--/p:head-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round"><path d="M80 94 L90 94 M110 94 L120 94" stroke-width="3"/><path d="M76 86 L92 88 M108 88 L124 86" stroke="#f4f8fb" stroke-width="4"/></g><!--/p:face_neutral-->
+<g id="p:face_happy" data-border="0" stroke="#2a2230" stroke-linecap="round"><path d="M78 96 C81 89 87 89 90 96 M110 96 C113 89 119 89 122 96" fill="none" stroke-width="3"/><path d="M92 112 C96 116 104 116 108 112" fill="none" stroke-width="2.6"/></g><!--/p:face_happy-->
+<g id="p:mouth_talk" data-border="0" stroke="#2a2230" stroke-width="2.4"><ellipse cx="100" cy="112" rx="6" ry="4" fill="#8a2f2f"/></g><!--/p:mouth_talk-->
+</svg>

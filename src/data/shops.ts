@@ -44,4 +44,10 @@ export const SHOPS: Record<string, ShopDef> = {
     badges: ['bilhete_ida', 'capacete', 'relogio_corda', 'trilho_duplo'],
     greet: 'Pipoca, café, apito, emblema… e fofoca de graça. A fofoca é a melhor parte.', bye: 'Boa viagem! Cuidado com o fiscal.',
   },
+  quartzo: {
+    id: 'quartzo', name: 'Vitrine da Dona Quartzo', owner: 'quartzo',
+    items: ['chocolate', 'bola_neve', 'cafe_trem', 'apito_lata', 'tinta_dupla', 'remendo'],
+    badges: ['gelo_fino', 'sombra_fiel', 'prisma_bolso', 'cachecol'],
+    greet: 'Tudo que brilha está à venda. O que não brilha, eu faço brilhar.', bye: 'Volte quando quiser. Eu estou sempre aqui. Ou o meu reflexo está.',
+  },
 };

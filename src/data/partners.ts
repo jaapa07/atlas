@@ -145,6 +145,29 @@ export const PARTNERS: Record<string, PartnerDef> = {
       locomotiva: 'A Locomotiva! Cada *pista* que a gente achou tirou um vagão dela. Depois do *apito longo*, o Expresso vem dobrado!',
     },
   },
+  prisma: {
+    id: 'prisma', name: 'Prisma Camaleão', rig: 'prisma', region: 7,
+    verb: 'Inverter', verbDesc: 'Num pedestal de prisma, Prisma gira a sala inteira um quarto de volta: o que estava de um lado passa para o outro e caminhos novos aparecem.',
+    hp: [16, 20, 24],
+    moves: [
+      { id: 'lingua', name: 'Língua Comprida', desc: 'Aperte no impacto: a língua alcança até quem voa. 2 de dano; perfeito derruba voadores.', cost: 0, command: 'momento', kind: 'ataque', target: 'enemy', minLevel: 1, hitsFlying: true },
+      { id: 'copia', name: 'Cópia', desc: 'Mire: Prisma imita o *último golpe inimigo* (até 5 de dano). Perfeito ignora a Defesa.', cost: 3, command: 'mira', kind: 'tecnica', target: 'enemy', minLevel: 1, hitsFlying: true },
+      { id: 'camuflagem', name: 'Camuflagem', desc: 'Segure e solte na faixa: Tomo some no cenário; o próximo ataque erra e o seguinte dói 1 a menos.', cost: 2, command: 'segurar', kind: 'suporte', target: 'tomo', minLevel: 1, hitsFlying: false },
+      { id: 'arco_iris', name: 'Arco-Íris', desc: 'Siga os carimbos: luz de prisma em todos, 2 de dano que ignora Defesa (3 se perfeito) e *estilhaça reflexos*.', cost: 3, command: 'sequencia', kind: 'tecnica', target: 'todos', minLevel: 2, hitsFlying: true },
+    ],
+    levelPart: { 2: 'acc_lv2', 3: 'acc_lv3' },
+    examine: {
+      caco: 'Caco de Espelho. Três lascas. Eu pego com a língua, ó.',
+      pinguim: 'Pinguim de Dobradura. Desliza com força; virado, fica de barriga pro céu.',
+      floco: 'Floco Rabugento. *Pontas* por todo lado. Nada de pular em cima.',
+      boneco_neve: 'Boneco de Neve, *Defesa 2*, e se refaz. Golpe forte, de uma vez só.',
+      estalactite: 'Estalactite! Despenca com *4*. Derruba antes!',
+      ieti: 'O Iéti veste um *casaco de neve*. Só um *Carimbo perfeito* racha. E ele veste outro a cada três rodadas.',
+      espelho_falante: 'O Espelho Falante *devolve a Pena*. Não risca nele, Tomo!',
+      regente: 'O Regente troca de lugar com os *reflexos*. Olha a *sombra* no livro: reflexo não tem sombra. E meu *Arco-Íris* quebra todos eles!',
+      regente_reflexo: 'Sem sombra. Reflexo. Um golpe e pronto.',
+    },
+  },
 };
 
 /** Partner state saved per partner. */

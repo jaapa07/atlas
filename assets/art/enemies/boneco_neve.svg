@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 270" data-atlas="border:6;grain:1;scale:2">
+<!-- Boneco de Neve Espelhado: três bolas de papel amassado branco, cartola de papel espelhado e braços de galho; o cachecol arco-íris é a única cor. -->
+<g id="p:body" stroke="#2a2230" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+  <circle cx="100" cy="210" r="56" fill="#f4f8fb"/><path d="M60 196 C70 186 82 190 86 200 M120 230 C130 222 140 226 142 236" fill="none" stroke="#dfe8ef" stroke-width="4"/>
+  <circle cx="100" cy="128" r="40" fill="#f4f8fb"/>
+  <circle cx="100" cy="66" r="32" fill="#f4f8fb"/>
+  <path d="M74 40 H126 L122 4 H78 Z" fill="#c7ccd4"/><path d="M64 40 H136" stroke-width="6"/><path d="M84 10 L92 34" stroke="#ffffff" stroke-width="5"/><path d="M78 30 H122" stroke="#f2b8c6" stroke-width="5"/>
+  <circle cx="100" cy="150" r="4" fill="#3a3a52"/><circle cx="100" cy="190" r="4" fill="#3a3a52"/><circle cx="100" cy="222" r="4" fill="#3a3a52"/>
+  <path d="M62 128 L22 104 M30 110 L20 94 M138 128 L178 104 M170 110 L180 94" stroke="#8a6440" stroke-width="5"/>
+  <path d="M66 96 C84 108 116 108 134 96 L136 108 C116 120 84 120 64 108 Z" fill="#f2b8c6"/><path d="M118 108 L124 140 L110 140 Z" fill="#c8f2c8"/>
+</g><!--/p:body-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round"><circle cx="86" cy="62" r="4.6" fill="#2a2230" stroke="none"/><circle cx="114" cy="62" r="4.6" fill="#2a2230" stroke="none"/><path d="M100 70 L124 76 L100 80 Z" fill="#f2a64a" stroke-width="2"/><path d="M84 54 L94 58 M116 54 L106 58" stroke-width="3"/></g><!--/p:face_neutral-->
+<g id="p:face_hurt" data-border="0" stroke="#2a2230" stroke-linecap="round" stroke-width="3"><path d="M80 56 L92 68 M92 56 L80 68 M108 56 L120 68 M120 56 L108 68"/><path d="M100 72 L124 76 L100 82 Z" fill="#f2a64a" stroke-width="2"/></g><!--/p:face_hurt-->
+</svg>

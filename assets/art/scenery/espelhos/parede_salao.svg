@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5600 1920" data-atlas="border:0;grain:1;scale:0.35">
+<!-- Parede do Salão de Espelhos: painéis de papel espelhado em molduras prateadas, cada um com um reflexo de prisma; lustres de cristal. -->
+<rect width="5600" height="1920" fill="#c8d8e6"/>
+<g stroke="#2a2230" stroke-width="10" stroke-linejoin="round">
+  <g fill="#e3eef5"><path d="M200 1700 V600 C200 420 800 420 800 600 V1700 Z"/><path d="M1300 1700 V600 C1300 420 1900 420 1900 600 V1700 Z"/><path d="M2500 1700 V600 C2500 420 3100 420 3100 600 V1700 Z"/><path d="M3700 1700 V600 C3700 420 4300 420 4300 600 V1700 Z"/><path d="M4800 1700 V600 C4800 420 5400 420 5400 600 V1700 Z"/></g>
+  <g fill="none" stroke="#aab2bc" stroke-width="24"><path d="M200 1700 V600 C200 420 800 420 800 600 V1700"/><path d="M1300 1700 V600 C1300 420 1900 420 1900 600 V1700"/><path d="M2500 1700 V600 C2500 420 3100 420 3100 600 V1700"/><path d="M3700 1700 V600 C3700 420 4300 420 4300 600 V1700"/><path d="M4800 1700 V600 C4800 420 5400 420 5400 600 V1700"/></g>
+  <g stroke-width="30" stroke-opacity="0.5" fill="none"><path d="M300 900 L700 700" stroke="#f2b8c6"/><path d="M1400 1000 L1800 800" stroke="#f8e8a8"/><path d="M2600 900 L3000 700" stroke="#c8f2c8"/><path d="M3800 1000 L4200 800" stroke="#b8e0f2"/><path d="M4900 900 L5300 700" stroke="#d6c4f0"/></g>
+  <g fill="#ffffff"><path d="M1050 100 L1000 260 H1100 Z"/><path d="M2250 100 L2200 300 H2300 Z"/><path d="M3450 100 L3400 260 H3500 Z"/><path d="M4550 100 L4500 300 H4600 Z"/></g>
+  <path d="M0 1700 H5600 V1920 H0 Z" fill="#aab2bc"/>
+</g>
+</svg>

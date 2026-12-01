@@ -23,6 +23,8 @@ export const ITEMS: Record<string, ItemDef> = {
   ancora: { id: 'ancora', name: 'Âncora de Bolso', desc: 'Mire e solte: 6 de dano em um inimigo no chão. Pesada, mas cabe na bolsa.', icon: 'ancora', kind: 'ataque', dmg: 6, target: 'enemy', price: 22, field: false },
   cafe_trem: { id: 'cafe_trem', name: 'Café do Vagão-Restaurante', desc: 'Recupera 6 de Vigor e 6 de Tinta. Servido em xícara de papel com pires de lata.', icon: 'cha', kind: 'misto', heal: 6, tinta: 6, target: 'self', price: 22, field: true },
   apito_lata: { id: 'apito_lata', name: 'Apito de Lata', desc: 'Um silvo agudo: todos os inimigos erram o próximo ataque e quem voa cai.', icon: 'apito', kind: 'cegar', target: 'todos', price: 20, field: false },
+  chocolate: { id: 'chocolate', name: 'Chocolate Quente', desc: 'Recupera 12 de Vigor do Tomo e do parceiro. Com chantili de papel crepom.', icon: 'cha', kind: 'cura', heal: 12, target: 'self', price: 26, field: true, partner: 'also' },
+  bola_neve: { id: 'bola_neve', name: 'Bola de Neve', desc: 'Alterne ← → para arremessar: até 4 de dano em todos os inimigos.', icon: 'bolinha', kind: 'ataque', dmg: 4, target: 'todos', price: 20, field: false },
   bolinha: { id: 'bolinha', name: 'Bolinha de Papel', desc: 'Arremesse com mira: 3 de dano em um inimigo, voando ou não.', icon: 'bolinha', kind: 'ataque', dmg: 3, target: 'enemy', price: 5, field: false },
 };
 
@@ -57,5 +59,9 @@ export const KEY_ITEMS: Record<string, { name: string; desc: string; icon: strin
   carta_odila2: { name: 'Bilhete da Mestra Odila', desc: '"Tomo: o Encadernador me levou para o Arquivo do Mundo. Não venha sozinho. — O."', icon: 'envelope' },
   pagina_ferrovia: { name: 'Página da Ferrovia', desc: 'A folha do Atlas com o mapa da Ferrovia de Cristal. Tem cheiro de fumaça e chá.', icon: 'pagina' },
   selo_ferrovia: { name: 'Selo da Ferrovia', desc: 'O sexto Selo do Atlas. Apita baixinho quando está perto de uma estação.', icon: 'selos' },
+  sombra_gelinha: { name: 'Sombra da Gelinha', desc: 'Uma sombra de papel carbono dobrada em quatro. Tem o formato exato de uma menina de cachecol.', icon: 'retalho' },
+  lente_prisma: { name: 'Lente de Prisma', desc: 'Uma lente triangular que espalha arco-íris. A Dona Quartzo a procura há anos.', icon: 'selos' },
+  pagina_espelhos: { name: 'Página dos Espelhos', desc: 'A folha do Atlas com o mapa da Montanha dos Espelhos. O desenho aparece ao contrário até você virar a folha.', icon: 'pagina' },
+  selo_espelhos: { name: 'Selo dos Espelhos', desc: 'O sétimo Selo do Atlas. Mostra o seu reflexo… com um segundo de atraso.', icon: 'selos' },
   pagina_vila: { name: 'Página da Vila', desc: 'A folha arrancada do Atlas com o mapa da Vila do Compasso.', icon: 'pagina' },
 };

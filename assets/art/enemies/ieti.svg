@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 400" data-atlas="border:6;grain:1;scale:2">
+<!-- Iéti de Papel: gigante peludo de tiras de papel crepom branco, chifres de gelo e um casaco de neve dura (armadura) que se refaz com o frio. -->
+<g id="p:arm_l" stroke="#2a2230" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><path d="M90 170 C60 200 50 250 58 296 L88 296 C82 256 92 216 112 192 Z" fill="#f4f8fb"/><path d="M60 296 L54 316 M72 298 L70 318 M84 296 L88 316" stroke-width="5"/><path d="M66 220 L80 236 M62 250 L78 262" stroke="#dfe8ef" stroke-width="4"/></g><!--/p:arm_l-->
+<g id="p:body" stroke="#2a2230" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M110 330 L100 394 L144 394 L146 330 Z M174 330 L176 394 L220 394 L210 330 Z" fill="#f4f8fb"/>
+  <path d="M92 170 C96 140 224 140 228 170 L238 336 L82 336 Z" fill="#f4f8fb"/>
+  <path d="M110 190 L118 214 M150 180 L154 206 M190 186 L196 212 M104 250 L112 276 M150 246 L154 272 M200 250 L206 276 M120 300 L126 324 M184 300 L190 324" stroke="#dfe8ef" stroke-width="5"/>
+  <path d="M126 200 C140 220 180 220 194 200 L196 260 C180 274 140 274 124 260 Z" fill="#c8d8e6"/>
+</g><!--/p:body-->
+<g id="p:head" stroke="#2a2230" stroke-width="3.4" stroke-linejoin="round">
+  <path d="M110 70 L90 20 L130 56 Z M210 70 L230 20 L190 56 Z" fill="#b8e0f2"/>
+  <path d="M160 46 C204 46 222 80 220 116 C218 150 194 170 160 170 C126 170 102 150 100 116 C98 80 116 46 160 46 Z" fill="#f4f8fb"/>
+  <path d="M120 96 C130 82 190 82 200 96 L202 140 C186 156 134 156 118 140 Z" fill="#a8b4c8"/>
+  <path d="M126 64 L134 80 M160 56 L160 74 M194 64 L186 80" stroke="#dfe8ef" stroke-width="5"/>
+</g><!--/p:head-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round"><ellipse cx="140" cy="112" rx="6" ry="8" fill="#2a2230" stroke="none"/><ellipse cx="180" cy="112" rx="6" ry="8" fill="#2a2230" stroke="none"/><path d="M144 138 L152 132 L160 138 L168 132 L176 138" fill="none" stroke="#f4f8fb" stroke-width="3"/></g><!--/p:face_neutral-->
+<g id="p:face_angry" data-border="0" stroke="#2a2230" stroke-linecap="round"><path d="M126 98 L150 108 M194 98 L170 108" stroke-width="5"/><ellipse cx="142" cy="116" rx="5" ry="6" fill="#2a2230" stroke="none"/><ellipse cx="178" cy="116" rx="5" ry="6" fill="#2a2230" stroke="none"/><path d="M140 140 L150 132 L160 140 L170 132 L180 140" fill="none" stroke="#f4f8fb" stroke-width="4"/></g><!--/p:face_angry-->
+<g id="p:face_hurt" data-border="0" stroke="#2a2230" stroke-linecap="round" stroke-width="4"><path d="M132 104 L148 120 M148 104 L132 120 M172 104 L188 120 M188 104 L172 120"/><ellipse cx="160" cy="140" rx="9" ry="6" fill="#5b2a3a"/></g><!--/p:face_hurt-->
+<g id="p:armor" stroke="#2a2230" stroke-width="3.4" stroke-linejoin="round"><path d="M86 176 L120 152 H200 L234 176 L240 300 L80 300 Z" fill="#b8e0f2" fill-opacity="0.92"/><path d="M110 170 L120 230 M160 160 V240 M210 170 L200 230 M96 250 H224" stroke="#f4f8fb" stroke-width="6"/><path d="M80 300 L92 320 L104 300 L116 320 L128 300 L140 320 L152 300 L164 320 L176 300 L188 320 L200 300 L212 320 L224 300 L236 320 L240 300" fill="#b8e0f2"/></g><!--/p:armor-->
+<g id="p:arm_r" stroke="#2a2230" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><path d="M230 170 C260 200 270 250 262 296 L232 296 C238 256 228 216 208 192 Z" fill="#f4f8fb"/><path d="M260 296 L266 316 M248 298 L250 318 M236 296 L232 316" stroke-width="5"/></g><!--/p:arm_r-->
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" data-atlas="border:6;grain:1;scale:2">
+<!-- Gelinha: menina da aldeia com casaco de papel azul-gelo, cachecol arco-íris e patins de lâmina de papel-alumínio pendurados no ombro. -->
+<g id="p:body" stroke="#2a2230" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M86 260 L84 292 L98 292 L98 260 Z M104 260 L104 292 L118 292 L116 260 Z" fill="#6a6a8a"/>
+  <path d="M68 172 C70 154 130 154 132 172 L140 262 L60 262 Z" fill="#b8e0f2"/>
+  <path d="M100 160 V262" stroke="#8ac0de" stroke-width="3"/><circle cx="92" cy="196" r="4" fill="#f4f8fb"/><circle cx="92" cy="226" r="4" fill="#f4f8fb"/>
+  <path d="M70 160 C90 176 110 176 130 160 L132 170 C110 188 90 188 68 170 Z" fill="#f2b8c6"/><path d="M76 168 L80 176 M92 174 L94 182 M108 174 L106 182 M124 168 L120 176" stroke="#f8e8a8" stroke-width="4"/>
+  <path d="M120 172 L126 220 L114 220 Z" fill="#c8f2c8"/>
+  <path d="M68 178 C56 194 54 214 60 228 L72 226 C70 214 72 200 78 190 Z" fill="#b8e0f2"/>
+  <path d="M132 178 C144 194 146 214 140 228 L128 226 C130 214 128 200 122 190 Z" fill="#b8e0f2"/>
+  <path d="M60 150 L44 196 M44 196 H62" stroke="#c7ccd4" stroke-width="4"/>
+</g><!--/p:body-->
+<g id="p:head" stroke="#2a2230" stroke-width="3" stroke-linejoin="round">
+  <path d="M100 66 C122 66 136 82 136 104 C136 126 120 142 100 142 C80 142 64 126 64 104 C64 82 78 66 100 66 Z" fill="#f2e0d0"/>
+  <path d="M60 104 C56 70 80 56 100 56 C120 56 144 70 140 104 C134 86 120 78 100 78 C80 78 66 86 60 104 Z" fill="#5a4a6a"/>
+  <path d="M62 100 C50 110 48 130 56 140 M138 100 C150 110 152 130 144 140" fill="none" stroke="#5a4a6a" stroke-width="8"/>
+  <path d="M70 70 C70 48 130 48 130 70 Z" fill="#f4f8fb"/><circle cx="100" cy="46" r="9" fill="#f2b8c6"/>
+</g><!--/p:head-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round"><ellipse cx="86" cy="106" rx="4" ry="5.5" fill="#2a2230" stroke="none"/><ellipse cx="114" cy="106" rx="4" ry="5.5" fill="#2a2230" stroke="none"/><path d="M94 124 C98 127 102 127 106 124" fill="none" stroke-width="2.4"/><ellipse cx="76" cy="118" rx="6" ry="3.5" fill="#f2b8c6" stroke="none"/><ellipse cx="124" cy="118" rx="6" ry="3.5" fill="#f2b8c6" stroke="none"/></g><!--/p:face_neutral-->
+<g id="p:face_happy" data-border="0" stroke="#2a2230" stroke-linecap="round"><path d="M80 108 C83 101 89 101 92 108 M108 108 C111 101 117 101 120 108" fill="none" stroke-width="3"/><path d="M92 120 C96 130 104 130 108 120 Z" fill="#8a2f2f" stroke-width="2.2"/></g><!--/p:face_happy-->
+<g id="p:mouth_talk" data-border="0" stroke="#2a2230" stroke-width="2.2"><ellipse cx="100" cy="125" rx="5" ry="4" fill="#8a2f2f"/></g><!--/p:mouth_talk-->
+</svg>

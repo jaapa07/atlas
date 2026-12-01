@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" data-atlas="border:6;grain:1;scale:2">
+<!-- Caco de Espelho: estilhaço de papel espelhado que voa girando e solta lascas afiadas; reflete um arco-íris na borda. -->
+<g id="p:wing_back" stroke="#2a2230" stroke-width="3" stroke-linejoin="round"><path d="M120 70 L170 40 L160 90 Z" fill="#e3eef5"/></g><!--/p:wing_back-->
+<g id="p:body" stroke="#2a2230" stroke-width="3.2" stroke-linejoin="round">
+  <path d="M50 40 L150 60 L170 140 L90 200 L30 130 Z" fill="#dfe8ef"/>
+  <path d="M60 60 L140 74 M48 120 L80 180" fill="none" stroke="#ffffff" stroke-width="8"/>
+  <path d="M150 60 L170 140" stroke="#f2b8c6" stroke-width="5"/><path d="M170 140 L90 200" stroke="#b8e0f2" stroke-width="5"/><path d="M90 200 L30 130" stroke="#c8f2c8" stroke-width="5"/>
+  <path d="M50 40 L150 60 L170 140 L90 200 L30 130 Z" fill="none"/>
+</g><!--/p:body-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round"><path d="M76 106 L96 112 L76 118 Z M132 106 L112 112 L132 118 Z" fill="#2a2230" stroke-width="2"/><path d="M90 142 L104 136 L118 142" fill="none" stroke-width="2.6"/></g><!--/p:face_neutral-->
+<g id="p:face_hurt" data-border="0" stroke="#2a2230" stroke-linecap="round" stroke-width="3"><path d="M78 102 L92 116 M92 102 L78 116 M116 102 L130 116 M130 102 L116 116"/><path d="M60 70 L100 130 L80 170" fill="none" stroke-width="2.4"/></g><!--/p:face_hurt-->
+<g id="p:wing_front" stroke="#2a2230" stroke-width="3" stroke-linejoin="round"><path d="M60 150 L20 190 L70 176 Z" fill="#e3eef5"/></g><!--/p:wing_front-->
+</svg>

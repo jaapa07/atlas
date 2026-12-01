@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5600 1920" data-atlas="border:0;grain:1;scale:0.35">
+<!-- Céu da Montanha dos Espelhos: branco-azulado, picos de papel espelhado facetado e uma aurora de prisma em faixas suaves. -->
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe8ef"/><stop offset="1" stop-color="#f8fbfd"/></linearGradient></defs>
+<rect width="5600" height="1920" fill="url(#s)"/>
+<g fill="none" stroke-width="70" stroke-opacity="0.45" stroke-linecap="round">
+  <path d="M200 500 C1200 300 2400 600 3400 380 C4300 200 5000 420 5500 300" stroke="#f2b8c6"/>
+  <path d="M200 600 C1200 400 2400 700 3400 480 C4300 300 5000 520 5500 400" stroke="#f8e8a8"/>
+  <path d="M200 700 C1200 500 2400 800 3400 580 C4300 400 5000 620 5500 500" stroke="#c8f2c8"/>
+  <path d="M200 800 C1200 600 2400 900 3400 680 C4300 500 5000 720 5500 600" stroke="#b8e0f2"/>
+</g>
+<g stroke="#2a2230" stroke-width="10" stroke-linejoin="round">
+  <path d="M0 1500 L600 800 L1000 1200 L1600 600 L2200 1300 L2800 700 L3400 1250 L4000 650 L4600 1200 L5200 800 L5600 1100 L5600 1920 L0 1920 Z" fill="#e3eef5"/>
+  <path d="M600 800 L700 1500 M1600 600 L1500 1400 M2800 700 L2900 1500 M4000 650 L3900 1400 M5200 800 L5300 1500" fill="none" stroke="#c8d8e6" stroke-width="8"/>
+  <path d="M600 800 L520 900 L640 920 L700 860 Z M1600 600 L1520 720 L1660 740 L1700 680 Z M2800 700 L2720 820 L2860 840 L2900 780 Z M4000 650 L3920 770 L4060 790 L4100 730 Z" fill="#ffffff"/>
+</g>
+<path d="M0 1920 L0 1600 C800 1560 1600 1640 2400 1600 C3200 1560 4000 1640 5600 1590 L5600 1920 Z" fill="#f4f8fb" stroke="#c8d8e6" stroke-width="10"/>
+</svg>

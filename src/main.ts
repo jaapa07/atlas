@@ -274,6 +274,11 @@ class Game {
       audio.play('fim_prologo');
       await card('Fim do Capítulo 6', 'O trem noturno voltou a parar nas estações. Selos do Atlas: *6/8*. A Mestra Odila foi levada ao Arquivo do Mundo. Próximo: *Montanha dos Espelhos* — toque a página dela no Atlas da Praça.');
       await saveSlots();
+    } else if (n === 7) {
+      game.state.chapter = 8;
+      audio.play('fim_prologo');
+      await card('Fim do Capítulo 7', 'A Montanha dos Espelhos tem sombras de novo. Selos do Atlas: *7/8*. Último capítulo: *Arquivo do Mundo* — o Atlas da Praça vai abrir o caminho.');
+      await saveSlots();
     }
   }
 

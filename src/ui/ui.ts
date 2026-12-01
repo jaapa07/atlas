@@ -147,6 +147,8 @@ export const NAMES: Record<string, string> = {
   polvo: 'Polvo Carimbador', polvo_fim: 'Seu Octávio', leviata: 'Leviatã de Nanquim', peixinho: 'Peixinho de Nanquim',
   turfa: 'Turfa', prata: 'Dona Prata', apito: 'Seu Apito', bitoca: 'Bitoca', fiscal: 'Fiscal de Papelão', fiscal_fim: 'Fiscal de Papelão', lanterna_a: 'Lanterna de Sinal',
   cofre: 'Cofre-Mímico', locomotiva: 'Locomotiva Viva', locomotiva_livre: 'Locomotiva Viva',
+  prisma: 'Prisma', iglu: 'Vovô Iglu', gelinha: 'Gelinha', quartzo: 'Dona Quartzo', ieti: 'Iéti', ieti_fim: 'Iéti', espelho: 'Espelho Falante',
+  regente: 'Regente Prismático', regente_livre: 'Regente Prismático', prisma_falso: 'Caco',
 };
 
 // ------------------------------------------------------------------- speech

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" data-atlas="border:6;grain:1;scale:2">
+<!-- Floco Rabugento: floco de neve recortado em papel de seda branco, seis braços de picote; gira e solta granizo em todo mundo. -->
+<g id="p:wing_back" stroke="#2a2230" stroke-width="3" stroke-linejoin="round"><path d="M150 70 L190 50 L176 90 Z" fill="#e3eef5"/></g><!--/p:wing_back-->
+<g id="p:body" stroke="#2a2230" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+  <g fill="none" stroke="#b8e0f2" stroke-width="16"><path d="M110 20 V200 M32 65 L188 155 M32 155 L188 65"/></g>
+  <g fill="none" stroke-width="3"><path d="M110 20 V200 M32 65 L188 155 M32 155 L188 65"/></g>
+  <g fill="#f4f8fb" stroke-width="3"><path d="M96 36 L110 20 L124 36 L110 52 Z"/><path d="M96 184 L110 200 L124 184 L110 168 Z"/><path d="M38 52 L32 65 L46 76 L54 60 Z"/><path d="M182 168 L188 155 L174 144 L166 160 Z"/><path d="M38 168 L32 155 L46 144 L54 160 Z"/><path d="M182 52 L188 65 L174 76 L166 60 Z"/></g>
+  <circle cx="110" cy="110" r="42" fill="#f4f8fb"/>
+</g><!--/p:body-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round"><ellipse cx="96" cy="106" rx="5" ry="7" fill="#2a2230" stroke="none"/><ellipse cx="124" cy="106" rx="5" ry="7" fill="#2a2230" stroke="none"/><path d="M84 92 L102 98 M136 92 L118 98" stroke-width="3"/><path d="M98 128 C106 122 114 122 122 128" fill="none" stroke-width="2.6"/></g><!--/p:face_neutral-->
+<g id="p:face_hurt" data-border="0" stroke="#2a2230" stroke-linecap="round" stroke-width="3"><path d="M90 100 L102 112 M102 100 L90 112 M118 100 L130 112 M130 100 L118 112"/></g><!--/p:face_hurt-->
+<g id="p:wing_front" stroke="#2a2230" stroke-width="3" stroke-linejoin="round"><path d="M70 150 L30 170 L44 130 Z" fill="#e3eef5"/></g><!--/p:wing_front-->
+</svg>

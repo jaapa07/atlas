@@ -221,6 +221,13 @@ const VOICES: Record<string, { f: number; wave: 'sine' | 'tri' | 'sq'; scrib: nu
   apito: { f: N(53), wave: 'sq', scrib: 0.35 },
   bitoca: { f: N(75), wave: 'tri', scrib: 0.4 },
   locomotiva: { f: N(38), wave: 'sq', scrib: 0.6, vib: 2 },
+  // Capítulo 7
+  prisma: { f: N(85), wave: 'sine', scrib: 0.2, vib: 11 },
+  iglu: { f: N(52), wave: 'sine', scrib: 0.35, vib: 5 },
+  gelinha: { f: N(87), wave: 'tri', scrib: 0.2 },
+  quartzo: { f: N(71), wave: 'tri', scrib: 0.3, vib: 3 },
+  ieti: { f: N(43), wave: 'sq', scrib: 0.5, vib: 4 },
+  regente: { f: N(55), wave: 'sine', scrib: 0.15, vib: 14 },
 };
 for (const [who, v] of Object.entries(VOICES)) {
   [0, 2, -2].forEach((semi, i) => {

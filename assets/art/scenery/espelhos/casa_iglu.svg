@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 380" data-atlas="border:6;grain:1;scale:0.9">
+<!-- Casa-iglu: domo de blocos de papel branco com porta em túnel, janela redonda de papel espelhado e bandeirola arco-íris. -->
+<g stroke="#2a2230" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M40 370 C40 140 140 60 260 60 C380 60 480 140 480 370 Z" fill="#f4f8fb"/>
+  <path d="M60 300 H460 M80 230 H440 M120 160 H400 M180 100 H340 M160 370 V300 M260 300 V230 M360 370 V300 M200 230 V160 M320 230 V160 M260 160 V100" fill="none" stroke="#c8d8e6" stroke-width="5"/>
+  <path d="M180 370 V300 C180 250 340 250 340 300 V370 Z" fill="#f4f8fb"/><path d="M210 370 V310 C210 280 310 280 310 310 V370 Z" fill="#3a3a52"/>
+  <circle cx="380" cy="200" r="34" fill="#dfe8ef"/><path d="M362 186 L392 214" stroke="#ffffff" stroke-width="6"/>
+  <path d="M260 60 V0" stroke-width="4"/><path d="M260 4 L310 14 L260 26 Z" fill="#f2b8c6"/><path d="M260 26 L300 34 L260 44 Z" fill="#b8e0f2"/>
+</g>
+</svg>

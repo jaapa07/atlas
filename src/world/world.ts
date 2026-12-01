@@ -399,6 +399,16 @@ export class World {
         this.popIn(g, 0.25);
         break;
       }
+      case 'prism': {
+        const g = paperSprite('scenery/espelhos/prisma_pedestal', 'main');
+        g.scale.setScalar(0.7);
+        g.position.set(o.x, this.groundAt(o.x, o.z), o.z);
+        this.roomGroup.add(g); rt.node = g;
+        this.blockers.push({ x0: o.x - 0.35, x1: o.x + 0.35, z0: o.z - 0.25, z1: o.z + 0.25 });
+        this.sway.push({ node: g, kind: 'pickup', ph: 0, base: g.position.clone() });
+        this.popIn(g, 0.3);
+        break;
+      }
       case 'ferry': {
         const g = paperSprite('scenery/arquipelago/poste_cais', 'main');
         g.scale.setScalar(0.55);
@@ -501,6 +511,10 @@ export class World {
       });
       return g ? g.def.id : null;
     }
+    if (p.def.id === 'prisma') {
+      const pr = this.objs.find((o) => o.def.kind === 'prism' && Math.hypot(o.def.x - this.pos.x, o.def.z - this.pos.z) < 2.0);
+      return pr ? pr.def.id : null;
+    }
     if (p.def.id === 'turfa') {
       const d = this.objs.find((o) => o.def.kind === 'dig' && !o.done && Math.abs(o.def.x - this.pos.x) < 2.4 && Math.abs(o.def.z - this.pos.z) < 1.6);
       return d ? d.def.id : null;
@@ -552,6 +566,40 @@ export class World {
     bud.play('victory');
     await wait(0.6);
     if (d.script) await this.run(SCRIPTS[d.script]);
+    bud.play('idle');
+    this.buddyBusy = false; this.busy = false;
+    return true;
+  }
+
+  /** Prisma turns the prism: the whole room spins a quarter turn and shows its other face (alternate layout). */
+  private async spinRoom(): Promise<boolean> {
+    const id = this.partnerTarget();
+    const o = this.objs.find((x) => x.def.id === id);
+    if (!o || !this.buddy) return false;
+    const d = o.def as Extract<ObjDef, { kind: 'prism' }>;
+    this.busy = true; this.buddyBusy = true;
+    const bud = this.buddy;
+    bud.play('spin');
+    sfx('flash'); sfx('dobra');
+    this.vfx.spawn('brilho', new THREE.Vector3(d.x, 2.2, d.z), { scale: 2 });
+    const g = this.roomGroup;
+    const pivot = new THREE.Vector3(this.pos.x, 0, this.pos.z);
+    const spin = (a: number): void => { g.position.set(pivot.x - Math.cos(a) * pivot.x + Math.sin(a) * pivot.z, 0, pivot.z - Math.sin(a) * pivot.x - Math.cos(a) * pivot.z); g.rotation.y = a; };
+    await tw.run(0.4, (k) => spin(k * Math.PI / 2), 'inQuad');
+    setFlag(d.flag, flag(d.flag) ? 0 : 1);
+    this.refreshProps();
+    sfx('restaura');
+    await tw.run(0.4, (k) => spin(-Math.PI / 2 + k * Math.PI / 2), 'outQuad');
+    g.rotation.y = 0; g.position.set(0, 0, 0);
+    // if the new layout put a wall where Tomo stands, nudge him to the nearest free spot
+    if (!this.walkable(this.pos.x, this.pos.z, this.pos.y)) {
+      for (let r = 0.3; r < 3; r += 0.3) {
+        const c = [[r, 0], [-r, 0], [0, r], [0, -r]].find(([dx, dz]) => this.walkable(this.pos.x + dx, this.pos.z + dz, this.pos.y));
+        if (c) { this.pos.x += c[0]; this.pos.z += c[1]; this.player.root.position.copy(this.pos); break; }
+      }
+    }
+    bud.play('victory');
+    await wait(0.4);
     bud.play('idle');
     this.buddyBusy = false; this.busy = false;
     return true;
@@ -712,6 +760,7 @@ export class World {
     if (p?.def.id === 'veu') return this.veil();
     if (p?.def.id === 'pinca') return this.ferry();
     if (p?.def.id === 'turfa') return this.dig();
+    if (p?.def.id === 'prisma') return this.spinRoom();
     if (!p || !this.buddy || p.def.id !== 'ferrolho') return false;
     const dir = this.player.facing;
     // latch within reach in front (can be across a gap)

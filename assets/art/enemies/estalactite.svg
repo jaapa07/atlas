@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 240" data-atlas="border:6;grain:1;scale:2">
+<!-- Estalactite Pendurada: pingente de gelo de papel vegetal azulado com asinhas de morcego recortadas; despenca em quem passa embaixo. -->
+<g id="p:wing_back" stroke="#2a2230" stroke-width="3" stroke-linejoin="round"><path d="M110 50 L170 30 L156 54 L174 70 L120 76 Z" fill="#8ac0de"/></g><!--/p:wing_back-->
+<g id="p:body" stroke="#2a2230" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M40 30 H140 L100 230 Z" fill="#b8e0f2"/>
+  <path d="M60 40 L92 180" stroke="#f4f8fb" stroke-width="8"/>
+  <path d="M40 30 C60 20 120 20 140 30" fill="#f4f8fb"/>
+</g><!--/p:body-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round"><ellipse cx="78" cy="70" rx="5" ry="7" fill="#2a2230" stroke="none"/><ellipse cx="104" cy="70" rx="5" ry="7" fill="#2a2230" stroke="none"/><path d="M66 58 L84 62 M116 58 L98 62" stroke-width="3"/><path d="M84 92 L90 88 L96 92" fill="none" stroke-width="2.4"/></g><!--/p:face_neutral-->
+<g id="p:face_hurt" data-border="0" stroke="#2a2230" stroke-linecap="round" stroke-width="3"><path d="M72 64 L84 76 M84 64 L72 76 M98 64 L110 76 M110 64 L98 76"/></g><!--/p:face_hurt-->
+<g id="p:wing_front" stroke="#2a2230" stroke-width="3" stroke-linejoin="round"><path d="M70 50 L10 30 L24 54 L6 70 L60 76 Z" fill="#8ac0de"/></g><!--/p:wing_front-->
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" data-atlas="border:6;grain:1;scale:2">
+<!-- Espelho Falante: espelho de pé de moldura prateada rococó, com um rosto que aparece no vidro; devolve tudo o que é lançado nele. -->
+<g id="p:arm_l" stroke="#2a2230" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><path d="M70 200 C40 196 26 214 20 240 C36 230 52 230 64 240 Z" fill="#c7ccd4"/><path d="M30 236 C24 250 30 262 40 260" fill="none" stroke-width="3"/></g><!--/p:arm_l-->
+<g id="p:body" stroke="#2a2230" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M120 330 L90 392 M180 330 L210 392 M150 330 V392" stroke="#aab2bc" stroke-width="12"/><path d="M120 330 L90 392 M180 330 L210 392 M150 330 V392" stroke-width="3"/>
+  <path d="M150 20 C220 20 250 80 250 170 C250 260 220 330 150 330 C80 330 50 260 50 170 C50 80 80 20 150 20 Z" fill="#c7ccd4"/>
+  <path d="M150 44 C204 44 226 96 226 170 C226 246 204 306 150 306 C96 306 74 246 74 170 C74 96 96 44 150 44 Z" fill="#dfe8ef"/>
+  <path d="M100 80 C112 64 130 56 146 54 M90 240 L120 290" fill="none" stroke="#ffffff" stroke-width="10"/>
+  <g fill="#e0bf62" stroke-width="2.4"><circle cx="150" cy="20" r="12"/><circle cx="56" cy="120" r="9"/><circle cx="244" cy="120" r="9"/><circle cx="150" cy="330" r="10"/></g>
+  <path d="M226 170 C232 130 228 100 216 80" fill="none" stroke="#f2b8c6" stroke-width="5"/><path d="M74 170 C68 210 72 240 84 262" fill="none" stroke="#b8e0f2" stroke-width="5"/>
+</g><!--/p:body-->
+<g id="p:head" stroke="#2a2230" stroke-width="3.4" stroke-linejoin="round"><path d="M130 22 C134 4 166 4 170 22 C160 16 140 16 130 22 Z" fill="#e0bf62"/><circle cx="150" cy="8" r="5" fill="#f2b8c6"/></g><!--/p:head-->
+<g id="p:face_neutral" data-border="0" stroke="#5a6470" stroke-linecap="round"><ellipse cx="124" cy="160" rx="9" ry="12" fill="#5a6470" stroke="none" fill-opacity="0.7"/><ellipse cx="176" cy="160" rx="9" ry="12" fill="#5a6470" stroke="none" fill-opacity="0.7"/><path d="M128 214 C142 224 158 224 172 214" fill="none" stroke-width="4"/></g><!--/p:face_neutral-->
+<g id="p:face_angry" data-border="0" stroke="#5a6470" stroke-linecap="round"><path d="M106 138 L136 150 M194 138 L164 150" stroke-width="6"/><ellipse cx="126" cy="164" rx="8" ry="9" fill="#5a6470" stroke="none"/><ellipse cx="174" cy="164" rx="8" ry="9" fill="#5a6470" stroke="none"/><path d="M128 220 C142 210 158 210 172 220" fill="none" stroke-width="5"/></g><!--/p:face_angry-->
+<g id="p:face_hurt" data-border="0" stroke="#2a2230" stroke-linecap="round" stroke-width="4"><path d="M112 148 L136 172 M136 148 L112 172 M164 148 L188 172 M188 148 L164 172"/><path d="M150 44 L136 120 L166 180 L140 260 L158 306" fill="none" stroke-width="3"/></g><!--/p:face_hurt-->
+<g id="p:arm_r" stroke="#2a2230" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><path d="M230 200 C260 196 274 214 280 240 C264 230 248 230 236 240 Z" fill="#c7ccd4"/></g><!--/p:arm_r-->
+</svg>
