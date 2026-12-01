@@ -1,0 +1,119 @@
+// Playtest de ponta a ponta (Playwright): novo jogo → intro → Praça → Rua → Oficina (Pena) → redesenhar o rasgo →
+// batalha tutorial (comandos reais) → salvar no Marcador → recarregar a página → conferir que o estado voltou.
+// Uso: npm run build && npm run e2e   (sobe o `vite preview` sozinho na porta 4180)
+// Requer o Playwright instalado (o mesmo usado para os screenshots). Parâmetros: E2E_TS=3 para máquinas sem GPU.
+import { createRequire } from 'node:module';
+import { spawn } from 'node:child_process';
+import { mkdirSync } from 'node:fs';
+
+const require = createRequire(import.meta.url);
+const { chromium } = require('playwright');
+const PORT = 4180;
+const TS = process.env.E2E_TS ?? '3';
+const SHOTS = new URL('./shots/', import.meta.url).pathname;
+mkdirSync(SHOTS, { recursive: true });
+
+const server = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort'], { stdio: 'ignore' });
+const fail = (msg) => { console.error(`✗ ${msg}`); process.exitCode = 1; };
+const ok = (msg) => console.log(`✓ ${msg}`);
+
+try {
+  await new Promise((r) => setTimeout(r, 2500));
+  const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] });
+  const p = await browser.newPage({ viewport: { width: 960, height: 540 } });
+  const errors = [];
+  p.on('pageerror', (e) => errors.push(e.message));
+  await p.addInitScript(() => { try { localStorage.clear(); } catch { /* ignore */ } });
+  await p.goto(`http://localhost:${PORT}/?ts=${TS}`);
+
+  const state = () => p.evaluate(() => { const a = window.atlas; return a && a.world ? { mode: a.mode, room: a.world.room?.id, x: a.world.pos.x, z: a.world.pos.z, busy: a.world.busy } : { mode: a?.mode }; });
+  const ui = () => p.evaluate(() => !!document.querySelector('.balloon, .card-screen, .tutorial, .victory-card, .menu'));
+  const tap = async (k = 'Space') => { await p.keyboard.down(k); await p.waitForTimeout(60); await p.keyboard.up(k); };
+  /** Press A while any dialogue/card/menu/battle keeps the world busy (up to maxMs). */
+  const advance = async (maxMs = 120000) => {
+    const t0 = Date.now();
+    while (Date.now() - t0 < maxMs) {
+      const s = await state();
+      if (!(await ui()) && !s.busy && s.mode !== 'battle') { await p.waitForTimeout(600); if (!(await ui()) && !(await state()).busy) return; }
+      if (await ui()) await tap(); else await p.waitForTimeout(200);
+      await p.waitForTimeout(300);
+    }
+  };
+  const walkTo = async (x, z, maxMs = 60000) => {
+    const t0 = Date.now();
+    while (Date.now() - t0 < maxMs) {
+      const s = await state();
+      if (s.busy || (await ui())) { for (const k of ['KeyA', 'KeyD', 'KeyW', 'KeyS']) await p.keyboard.up(k); return s; }
+      const dx = x - s.x, dz = z - s.z;
+      if (Math.abs(dx) < 0.35 && Math.abs(dz) < 0.35) break;
+      for (const [k, on] of [['KeyD', dx > 0.35], ['KeyA', dx < -0.35], ['KeyS', dz > 0.35], ['KeyW', dz < -0.35]]) { if (on) await p.keyboard.down(k); else await p.keyboard.up(k); }
+      await p.waitForTimeout(60);
+    }
+    for (const k of ['KeyA', 'KeyD', 'KeyW', 'KeyS']) await p.keyboard.up(k);
+    return state();
+  };
+  /** Plays a battle reacting to every command widget with real timing. */
+  const fight = async (maxMs = 300000) => {
+    const t0 = Date.now();
+    while (Date.now() - t0 < maxMs) {
+      const s = await p.evaluate(() => {
+        const a = window.atlas; const q = (x) => document.querySelector(x);
+        return { mode: a.mode, menu: !!q('.menu, .radial, .target-pin, .balloon, .victory-card, .card-screen, .tutorial'), lit: !!q('.cmd-moment.lit, .cmd-defend.lit, .cmd-aim.lit'), hold: !!q('.cmd-hold:not(.end)'), seq: [...document.querySelectorAll('.cmd-seq:not(.end) .stamp:not(.ok)')].map((e) => e.textContent)[0] ?? null, mash: !!q('.cmd-mash:not(.end)') };
+      });
+      if (s.mode !== 'battle' && !s.menu) return 'fim';
+      if (s.lit) { await tap(); continue; }
+      if (s.hold) { await p.keyboard.down('Space'); while ((await p.evaluate(() => { const f = document.querySelector('.cmd-hold .fill'); return f ? parseFloat(f.style.width || '0') : 999; })) < 79) await p.waitForTimeout(8); await p.keyboard.up('Space'); continue; }
+      if (s.seq) { await tap({ '↑': 'KeyW', '↓': 'KeyS', '←': 'KeyA', '→': 'KeyD' }[s.seq] ?? 'Space'); continue; }
+      if (s.mash) { await tap('KeyA'); await tap('KeyD'); continue; }
+      if (s.menu) { await tap(); await p.waitForTimeout(250); continue; }
+      await p.waitForTimeout(30);
+    }
+    return 'tempo esgotado';
+  };
+
+  await p.waitForSelector('.menu-title-screen', { timeout: 60000 });
+  ok('tela de título');
+  await tap('Enter');
+  await p.waitForTimeout(3000);
+  await advance(240000);
+  let s = await state();
+  if (s.mode === 'world') ok(`intro concluída na sala ${s.room}`); else fail(`intro: modo ${s.mode}`);
+
+  await walkTo(13.2, 2); await p.waitForTimeout(2500); await advance(30000);
+  await walkTo(13.2, 2); await p.waitForTimeout(2500); await advance(30000);
+  s = await state();
+  if (s.room === 'rua') ok('Praça → Rua'); else fail(`esperava a Rua, está em ${s.room}`);
+
+  await walkTo(-4.5, -0.3); await tap('KeyE'); await p.waitForTimeout(600); await advance(90000);
+  await walkTo(4.6, 1.8);
+  await p.keyboard.down('KeyK'); await p.waitForTimeout(6000); await p.keyboard.up('KeyK');
+  await advance(30000);
+  await p.screenshot({ path: `${SHOTS}ponte.png` });
+  await walkTo(9.4, 1.8); await p.waitForTimeout(500);
+  await advance(8000);
+  const res = await fight();
+  await advance(60000);
+  s = await state();
+  if (res === 'fim' && s.mode === 'world') ok('batalha tutorial vencida'); else fail(`batalha: ${res}, modo ${s.mode}`);
+  await p.screenshot({ path: `${SHOTS}depois_batalha.png` });
+
+  // segue para o Largo da Biblioteca e salva no Marcador
+  await walkTo(13.2, 2); await p.waitForTimeout(2500); await advance(60000);
+  await walkTo(6.6, 1.2); await tap('KeyE'); await p.waitForTimeout(1200);
+  await tap('Enter'); await p.waitForTimeout(1500); await advance(10000);
+  const room = (await state()).room;
+  const slotBefore = await p.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('atlas.save')));
+  await p.reload();
+  await p.waitForSelector('.menu-title-screen', { timeout: 60000 });
+  const hasContinue = await p.evaluate(() => /Continuar/.test(document.querySelector('.menu-title-screen')?.textContent ?? ''));
+  if (slotBefore.length && hasContinue) ok(`caderno salvo (${slotBefore.join(', ')}) e "Continuar" disponível após recarregar`); else fail(`salvamento: chaves ${JSON.stringify(slotBefore)}, continuar=${hasContinue}`);
+  await tap('Enter'); await p.waitForTimeout(800); await tap('Enter'); await p.waitForTimeout(4000);
+  const back = await state();
+  if (back.room === room && back.mode === 'world') ok(`recarregado de volta em ${back.room}`); else fail(`recarregar: esperava ${room}, veio ${back.room}`);
+  if (errors.length) fail(`erros na página: ${errors.slice(0, 3).join(' | ')}`); else ok('sem erros de JavaScript na página');
+  await browser.close();
+} catch (e) {
+  fail(String(e?.stack ?? e));
+} finally {
+  server.kill();
+}

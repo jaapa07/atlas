@@ -16,6 +16,8 @@ import { game, flag, setFlag } from '../core/state';
 import { test } from '../core/cond';
 import { tw, wait, clamp, lerp } from '../core/tween';
 import { ui, say, card, tutorial, toast, fade, el, markup, btnLabels, menu } from '../ui/ui';
+import { atelieMenu } from '../ui/menus';
+import { TOWER } from '../data/tower';
 import { icon } from '../ui/icons';
 import { hud } from '../ui/hud';
 import { partner, joinPartner, levelUpPartner, healParty, hasBadge, tomoPower } from '../core/party';
@@ -703,7 +705,7 @@ export class World {
       const ph = this.spotT * (d.speed ?? 0.6) + (d.phase ?? 0);
       o.node.position.x = d.x + Math.sin(ph) * d.w;
       o.node.position.z = d.z + Math.sin(ph * 0.5) * (d.dz ?? 0);
-      if (ctl && this.veilT <= 0 && this.pos.y < 1.2 && Math.hypot(o.node.position.x - this.pos.x, o.node.position.z - this.pos.z) < (d.r ?? 1.4) * 0.8) { void this.guard(this.caught(d)); return; }
+      if (ctl && this.veilT <= 0 && this.pos.y < 1.2 && Math.hypot(o.node.position.x - this.pos.x, o.node.position.z - this.pos.z) < (d.r ?? 1.4) * (game.options.precision === 'assistida' ? 0.5 : game.options.precision === 'ampla' ? 0.65 : 0.8)) { void this.guard(this.caught(d)); return; }
     }
   }
   private spotT = 0;
@@ -1305,6 +1307,62 @@ export class World {
     this.busy = false;
   }
 
+  /** Torre das 50 Páginas: consecutive authored fights; checkpoints every 10 pages; losing just sends you back down. */
+  async towerRun(): Promise<void> {
+    const cp = flag('torre_checkpoint');
+    if (cp >= 50) { await card('Torre das 50 Páginas', 'Você já mapeou as cinquenta páginas. A torre agora é só sua: volte quando quiser treinar.'); }
+    const startAt = cp >= 50 ? 1 : cp + 1;
+    const go = await menu([
+      { label: `Subir a partir da página ${startAt}`, value: 'sim', icon: 'atlas', desc: `Recorde: página ${flag('torre_recorde')}. O progresso fica salvo a cada 10 páginas.` },
+      { label: 'Agora não', value: 'nao', icon: 'seta' },
+    ], { title: 'Torre das 50 Páginas' });
+    if (go !== 'sim') return;
+    audio.play('torre_paginas');
+    for (let n = startAt; n <= 50; n++) {
+      const fl = TOWER[n - 1];
+      if (fl.rest) {
+        healParty(); hud.refresh(); sfx('cura');
+        await card(`Página ${n} · Descanso`, 'Uma página em branco, macia como travesseiro. O grupo recupera todo o Vigor e a Tinta.');
+      } else {
+        toast(`Página ${n} de 50`, 'pagina');
+        this.active = false;
+        const res = await this.onBattle({ party: fl.party, boss: fl.boss, music: fl.music ?? 'torre_paginas', noFlee: true, stage: fl.stage as BattleReq['stage'] });
+        this.active = true;
+        audio.play('torre_paginas');
+        if (res !== 'win') {
+          healParty(); hud.refresh();
+          await card('A torre te devolveu à base', `Você chegou à página ${n}. Recomece da página ${flag('torre_checkpoint') + 1}.`);
+          audio.play(this.room.music);
+          return;
+        }
+      }
+      if (n > flag('torre_recorde')) setFlag('torre_recorde', n);
+      if (n % 10 === 0) {
+        setFlag('torre_checkpoint', n);
+        const r = fl.reward;
+        if (r) {
+          if (r.folhas) game.state.stats.folhas += r.folhas;
+          for (const [id, q] of Object.entries(r.items ?? {})) game.state.items[id] = (game.state.items[id] ?? 0) + q;
+          if (r.badge && !game.state.badges.includes(r.badge)) game.state.badges.push(r.badge);
+          hud.refresh(); sfx('item_raro');
+          await card(`Página ${n}: prêmio!`, [r.folhas ? `${r.folhas} Folhas` : '', ...Object.entries(r.items ?? {}).map(([id, q]) => `${q}× ${ITEMS[id]?.name ?? id}`), r.badge ? `Emblema ${BADGES[r.badge]?.name}` : ''].filter(Boolean).join(' · '));
+        }
+      }
+      if (n === 50) {
+        setFlag('torre_completa');
+        sfx('margem_cheia');
+        await card('Torre das 50 Páginas: mapeada!', 'Cinquenta páginas, cinquenta lutas. A Mestra Odila vai querer ver esse mapa.');
+        break;
+      }
+      const next = await menu([
+        { label: `Subir para a página ${n + 1}`, value: 'sim', icon: 'atlas' },
+        { label: 'Descer', value: 'nao', icon: 'seta', desc: n % 10 === 0 ? 'Progresso salvo nesta página.' : `O progresso fica salvo na página ${flag('torre_checkpoint')}.` },
+      ], { title: `Página ${n} concluída`, cancel: false });
+      if (next !== 'sim') break;
+    }
+    audio.play(this.room.music);
+  }
+
   async battle(o: Omit<BattleReq, 'stage'>): Promise<BattleResult> {
     this.active = false;
     const res = await this.onBattle({ ...o, stage: this.room.stage });
@@ -1507,12 +1565,15 @@ export class World {
         toast(`*${p.def.name}* subiu para o nível ${p.level + 1}!`, 'equipe');
         sfx('margem_cheia');
         if (this.buddy) { this.buddy.dispose(); this.actors.delete(p.def.id); this.buddy = null; this.spawnBuddy(); }
-      }
+      } else if (p && (game.state.items.retalho_raro ?? 0) > 0) { toast(`*${p.def.name}* já está no nível máximo. Troque de parceiro na aba *Equipe*.`, 'equipe'); sfx('erro'); }
+      else toast('Sem *Retalho Raro* na bolsa.', 'retalho');
     } else if ('badge' in s) {
       if (!game.state.badges.includes(s.badge)) game.state.badges.push(s.badge);
       toast(`Emblema: *${BADGES[s.badge]?.name ?? s.badge}*!`, 'emblemas');
       sfx('item_raro');
     } else if ('shop' in s) await shopMenu(s.shop);
+    else if ('atelie' in s) await atelieMenu();
+    else if ('torre' in s) await this.towerRun();
     else if ('board' in s) await questBoard();
     else if ('quest' in s) {
       const q = QUESTS[s.quest];

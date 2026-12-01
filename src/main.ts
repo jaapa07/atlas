@@ -20,6 +20,7 @@ import { hud } from './ui/hud';
 import { pauseMenu, optionsMenu, saveSlots, slotLabel, applyOptions, initTouch } from './ui/menus';
 import { ROOMS } from './data/rooms';
 import { CREDITS } from './data/credits';
+import { galleryMenu } from './ui/gallery';
 
 type Mode = 'loading' | 'title' | 'world' | 'battle';
 const TIME_SCALE = Math.max(1, Math.min(6, Number(new URLSearchParams(location.search).get('ts')) || 1));
@@ -127,11 +128,13 @@ class Game {
         ...(saves.length ? [{ label: 'Continuar', value: 'continuar', icon: 'salvar' }] : []),
         { label: 'Novo jogo', value: 'novo', icon: 'pena' },
         { label: 'Opções', value: 'opcoes', icon: 'opcoes' },
+        { label: 'Galerias', value: 'galerias', icon: 'atlas' },
         { label: 'Créditos', value: 'creditos', icon: 'diario' },
       ], { cls: 'menu-title-screen', cancel: false });
       if (choice === 'novo') { if (await this.newGame()) return; }
       else if (choice === 'continuar') { if (await this.continueGame()) return; }
       else if (choice === 'opcoes') await optionsMenu(false);
+      else if (choice === 'galerias') await galleryMenu(() => this.credits());
       else if (choice === 'creditos') await this.credits();
     }
   }

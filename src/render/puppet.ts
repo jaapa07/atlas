@@ -1,5 +1,6 @@
 /** Cut-out puppets: paper parts on pivots, animated by authored keyframe clips (src/data/anims.ts). */
 import * as THREE from 'three';
+import { unlockArt } from '../core/gallery';
 import { PPU, asset, paperSprite } from './paper';
 import { RIGS, type RigDef } from '../data/rigs';
 import { CLIPS, type Clip, type Key } from '../data/anims';
@@ -47,6 +48,7 @@ export class Puppet {
     const rig = RIGS[id];
     if (!rig) throw new Error(`rig ausente: ${id}`);
     this.rig = rig;
+    unlockArt(rig.asset);
     const a = asset(rig.asset);
     const [ax, ay] = rig.anchor;
     this.root.add(this.turn);

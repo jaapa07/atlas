@@ -1,5 +1,6 @@
 /** Music with crossfades and authored SFX files (Howler). Volumes follow the options. */
 import { Howl, Howler } from 'howler';
+import { unlockMusic } from './gallery';
 import { game } from './state';
 
 const musicFiles = import.meta.glob('/assets/music/out/*.ogg', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
@@ -48,6 +49,7 @@ class Audio {
     this.current = id;
     this.cur = null;
     if (!id) return;
+    unlockMusic(id);
     const h = this.musicHowl(id);
     if (!h) return;
     h.stop();

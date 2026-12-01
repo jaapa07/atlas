@@ -54,7 +54,7 @@ export const ui = new UIStack();
 
 // ------------------------------------------------------------------- menus
 
-export interface MenuItem<T> { label: string; value: T; icon?: string; desc?: string; disabled?: boolean; right?: string; note?: string }
+export interface MenuItem<T> { label: string; value: T; icon?: string; desc?: string; disabled?: boolean; right?: string; note?: string; html?: string /** trusted markup (galleries) shown above the description */ }
 
 export interface MenuOpts {
   title?: string; cls?: string; cancel?: boolean; horizontal?: boolean; start?: number;
@@ -68,7 +68,7 @@ export function menu<T>(items: MenuItem<T>[], o: MenuOpts = {}): Promise<T | nul
     if (o.title) box.appendChild(el('div', 'menu-title', markup(o.title)));
     const list = el('div', 'menu-list');
     box.appendChild(list);
-    const desc = o.descBox !== false && items.some((i) => i.desc) ? el('div', 'menu-desc') : null;
+    const desc = o.descBox !== false && items.some((i) => i.desc || i.html) ? el('div', 'menu-desc') : null;
     if (desc) box.appendChild(desc);
     let idx = Math.min(o.start ?? 0, items.length - 1);
     const rows = items.map((it, i) => {
@@ -83,7 +83,7 @@ export function menu<T>(items: MenuItem<T>[], o: MenuOpts = {}): Promise<T | nul
     const render = (): void => {
       rows.forEach((r, i) => r.classList.toggle('on', i === idx));
       rows[idx]?.scrollIntoView({ block: 'nearest' });
-      if (desc) desc.innerHTML = markup(items[idx]?.desc ?? '');
+      if (desc) desc.innerHTML = (items[idx]?.html ?? '') + markup(items[idx]?.desc ?? '');
       o.onFocus?.(idx);
     };
     const done = (v: T | null): void => { ui.pop(layer); resolve(v); };

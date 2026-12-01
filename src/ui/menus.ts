@@ -15,6 +15,7 @@ import { SHOPS } from '../data/shops';
 import { QUESTS } from '../data/quests';
 import { PARTNERS } from '../data/partners';
 import { toggleBadge, selosUsed, partner, setPartnerHp } from '../core/party';
+import { RECIPES, type Recipe } from '../data/recipes';
 
 const fmtTime = (s: number): string => { const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60); return `${h}h${String(m).padStart(2, '0')}`; };
 
@@ -254,7 +255,7 @@ export async function optionsMenu(inGame: boolean): Promise<string | null> {
       { label: 'Música', value: 'music', right: pct(o.music), desc: '← → ajusta.' },
       { label: 'Efeitos', value: 'sfx', right: pct(o.sfx), desc: '← → ajusta.' },
       { label: 'Vozes de lápis', value: 'voice', right: pct(o.voice), desc: 'Os "blips" de fala de cada personagem.' },
-      { label: 'Janela de precisão', value: 'precision', right: { normal: 'Normal', ampla: 'Ampla', assistida: 'Assistida' }[o.precision], desc: '*Ampla* alarga as janelas de tempo. *Assistida* acerta todos os comandos automaticamente.' },
+      { label: 'Janela de precisão', value: 'precision', right: { normal: 'Normal', ampla: 'Ampla', assistida: 'Assistida' }[o.precision], desc: '*Ampla* alarga as janelas de tempo. *Assistida* acerta todos os comandos automaticamente. Também deixa os holofotes do mapa menos atentos.' },
       { label: 'Tamanho do texto', value: 'text', right: { normal: 'Normal', grande: 'Grande', enorme: 'Enorme' }[o.textSize] },
       { label: 'Velocidade do texto', value: 'speed', right: o.textSpeed >= 2 ? 'Rápida' : o.textSpeed <= 0.6 ? 'Lenta' : 'Normal' },
       { label: 'Alto contraste', value: 'contrast', right: o.contrast ? 'Ligado' : 'Desligado' },
@@ -371,3 +372,29 @@ export function initTouch(root: HTMLElement): void {
 }
 
 void test;
+
+// ------------------------------------------------------------------ ateliê
+
+/** Ateliê de Encadernação: turn ingredients (and Folhas) into better items and badges. */
+export async function atelieMenu(): Promise<void> {
+  const st = game.state;
+  const name = (id: string): string => ITEMS[id]?.name ?? KEY_ITEMS[id]?.name ?? id;
+  for (;;) {
+    const list = RECIPES.filter((r) => r.chapter <= Math.max(1, st.chapter));
+    const can = (r: Recipe): boolean => st.stats.folhas >= r.folhas && Object.entries(r.needs).every(([id, n]) => (st.items[id] ?? 0) >= n) && !(r.gives.badge && st.badges.includes(r.gives.badge));
+    const pick = await menu(list.map((r) => ({
+      label: r.name, value: r.id, icon: r.gives.badge ? 'emblemas' : ITEMS[r.gives.item ?? '']?.icon ?? 'itens', disabled: !can(r),
+      right: r.gives.badge && st.badges.includes(r.gives.badge) ? 'Feito ✔' : r.folhas ? `${r.folhas} Folhas` : '',
+      desc: `${markup(r.desc)} <br>Precisa: ${Object.entries(r.needs).map(([id, n]) => `${n}× ${name(id)} (tem ${st.items[id] ?? 0})`).join(', ')}.`,
+    })), { title: `Ateliê de Encadernação · ${RECIPES.filter((r) => r.gives.badge && st.badges.includes(r.gives.badge)).length + list.filter((r) => !r.gives.badge).length}/${RECIPES.length} receitas`, cls: 'menu-gallery' });
+    if (!pick) return;
+    const r = RECIPES.find((x) => x.id === pick)!;
+    if (!can(r)) { sfx('erro'); continue; }
+    for (const [id, n] of Object.entries(r.needs)) { st.items[id] -= n; if (st.items[id] <= 0) delete st.items[id]; }
+    st.stats.folhas -= r.folhas;
+    if (r.gives.item) { st.items[r.gives.item] = (st.items[r.gives.item] ?? 0) + (r.gives.n ?? 1); toast(`Encadernou: *${name(r.gives.item)}*${(r.gives.n ?? 1) > 1 ? ` ×${r.gives.n}` : ''}`, ITEMS[r.gives.item]?.icon ?? 'itens'); }
+    if (r.gives.badge) { st.badges.push(r.gives.badge); toast(`Emblema encadernado: *${BADGES[r.gives.badge]?.name}*`, 'emblemas'); }
+    if (!st.flags[`receita_${r.id}`]) st.flags[`receita_${r.id}`] = 1;
+    sfx('carimbo'); hud.refresh();
+  }
+}

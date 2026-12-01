@@ -20,6 +20,9 @@ import { QUESTS } from '../src/data/quests';
 import { SHOPS } from '../src/data/shops';
 import { PARTNERS } from '../src/data/partners';
 import type { Step } from '../src/data/script';
+import { TOWER } from '../src/data/tower';
+import { RECIPES } from '../src/data/recipes';
+import { MUSIC as MUSIC_LIST } from '../src/data/music';
 
 const ROOT = join(import.meta.dirname, '..');
 const errors: string[] = [];
@@ -125,6 +128,13 @@ for (const [id, t] of Object.entries(TECHNIQUES)) if (!ICONS[t.icon]) err(`técn
 for (const sh of Object.values(SHOPS)) { for (const i of sh.items) if (!ITEMS[i]) err(`loja ${sh.id}: item ${i}`); for (const b of sh.badges) if (!BADGES[b]) err(`loja ${sh.id}: emblema ${b}`); }
 for (const q of Object.values(QUESTS)) { for (const i of Object.keys(q.reward.items ?? {})) if (!ITEMS[i] && !KEY_ITEMS[i]) err(`pedido ${q.id}: item ${i}`); if (q.reward.badge && !BADGES[q.reward.badge]) err(`pedido ${q.id}: emblema ${q.reward.badge}`); }
 for (const p of Object.values(PARTNERS)) { if (!RIGS[p.rig]) err(`parceiro ${p.id}: rig`); for (const part of Object.values(p.levelPart ?? {})) need(RIGS[p.rig].asset, part, `parceiro ${p.id}`); }
+
+// post-game: tower floors, Ateliê recipes and the sound gallery
+if (TOWER.length !== 50) err(`torre: ${TOWER.length} páginas (esperado 50)`);
+TOWER.forEach((f, i) => { for (const e of f.party) if (!ENEMIES[e]) err(`torre página ${i + 1}: inimigo ${e}`); if (f.music && !MUSIC.has(f.music)) err(`torre página ${i + 1}: música ${f.music}`); for (const it of Object.keys(f.reward?.items ?? {})) if (!ITEMS[it]) err(`torre página ${i + 1}: item ${it}`); if (f.reward?.badge && !BADGES[f.reward.badge]) err(`torre página ${i + 1}: emblema ${f.reward.badge}`); });
+for (const r of RECIPES) { for (const it of Object.keys(r.needs)) if (!ITEMS[it] && !KEY_ITEMS[it]) err(`receita ${r.id}: ingrediente ${it}`); if (r.gives.item && !ITEMS[r.gives.item]) err(`receita ${r.id}: produto ${r.gives.item}`); if (r.gives.badge && !BADGES[r.gives.badge]) err(`receita ${r.id}: emblema ${r.gives.badge}`); }
+for (const m of MUSIC_LIST) if (!MUSIC.has(m.id)) err(`galeria de som: faixa ${m.id} sem arquivo`);
+for (const id of MUSIC) if (!MUSIC_LIST.some((m) => m.id === id)) err(`galeria de som: faixa ${id} fora da lista`);
 
 // placeholders are forbidden in delivered content
 for (const f of codeFiles) {

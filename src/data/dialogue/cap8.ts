@@ -1,6 +1,8 @@
 /** Capítulo 8 — Arquivo do Mundo: o Encadernador reencaderna a realidade. Todos os parceiros reunidos. */
 import type { Step } from '../script';
 import { CAP7 } from './cap7';
+import { CAP5 } from './cap5';
+import { PROLOGO } from './prologo';
 
 export const CAP8: Record<string, Step[]> = {
   monumento: [{
@@ -176,4 +178,47 @@ export const CAP8: Record<string, Step[]> = {
     { chapterEnd: 8 },
     { cam: null },
   ],
+
+  barco_cais: [{
+    if: 'jogo_completo',
+    then: [
+      { say: 'rosinha', text: 'O barquinho agora conhece três caminhos. E tem uma torre de páginas que a Mestra Odila não para de comentar…', expr: 'happy' },
+      {
+        choice: ['“Torre das 50 Páginas.”', '“Arquipélago de Tinta.”', '“Deserto dos Relógios.”', '“Agora não.”'],
+        branches: [
+          [{ sfx: 'dobra' }, { fade: 'out', time: 0.6 }, { goto: 'torre_paginas', spawn: [-10.6, 2], face: 1 }, { fade: 'in', time: 0.6 }],
+          [{ sfx: 'dobra' }, { fade: 'out', time: 0.6 }, { goto: 'porto', spawn: [-10.6, 2], face: 1 }, { fade: 'in', time: 0.6 }],
+          [{ sfx: 'dobra' }, { fade: 'out', time: 0.6 }, { goto: 'dunas', spawn: [-8.5, 1.6], face: 1 }, { fade: 'in', time: 0.6 }],
+          [],
+        ],
+      },
+    ],
+    else: CAP5.barco_cais,
+  }],
+
+  odila_torre: [
+    { if: 'torre_recorde>=25 && !torre_meio_ok', then: [{ say: 'odila', text: 'Página vinte e cinco! Metade do caminho. Tome, um chá pra subida.', expr: 'happy' }, { set: 'torre_meio_ok' }, { quest: 'torre_meio', op: 'done' }] },
+    { if: 'torre_completa && !torre_ok', then: [{ set: 'torre_ok' }, { quest: 'torre', op: 'done' }] },
+    { if: '!torre_pedido', then: [{ set: 'torre_pedido' }, { quest: 'torre_meio', op: 'start' }, { quest: 'torre', op: 'start' }] },
+    {
+    if: 'torre_completa',
+    then: [{ say: 'odila', text: 'Cinquenta páginas! Você mapeou a torre inteira. Eu levei trinta anos pra chegar na página vinte e nove.', expr: 'happy' }],
+    else: [{ say: 'odila', text: 'Essa torre é feita de todas as lutas que este mundo já viu. Suba quando quiser; a cada dez páginas eu guardo o seu marcador.', expr: 'neutral' }],
+  }],
+
+  torre_subir: [{ torre: true }],
+
+  oficina: [{
+    if: 'prologo_fim',
+    then: [
+      { say: 'rosinha', text: 'A oficina da Mestra Odila. A cola especial reforça parceiros, e o *Ateliê de Encadernação* transforma o que a gente junta.', expr: 'neutral' },
+      { if: '!receitas_pedido', then: [{ set: 'receitas_pedido' }, { quest: 'receitas', op: 'start' }] },
+      { if: 'receita_r_bolo && receita_r_cafe && receita_r_chocolate && !receitas_ok', then: [{ set: 'receitas_ok' }, { quest: 'receitas', op: 'done' }] },
+      {
+        choice: ['“Ateliê de Encadernação.”', '“Reforçar o parceiro atual (Retalho Raro).”', '“Sair.”'],
+        branches: [[{ atelie: true }], [{ partnerUp: true }], []],
+      },
+    ],
+    else: PROLOGO.oficina,
+  }],
 };

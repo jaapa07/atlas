@@ -4,3 +4,4 @@ public/gen/
 test-results/
 *.log
 .DS_Store
+tests/e2e/shots/

@@ -196,4 +196,26 @@ export const ROOMS_ARQUIVO: Record<string, RoomDef> = {
     cam: [-3, 3],
     hints: [{ text: 'Capa, costura, página em branco. Na última fase, a plateia enche a Margem: *Atlas das Dobras*!' }],
   },
+
+  torre_paginas: {
+    id: 'torre_paginas', name: 'Torre das 50 Páginas', region: 'arquivo', music: 'torre_paginas', stage: 'arquivo', dark: true,
+    ground: `${R}chao_arquivo`, backdrop: stacks,
+    walk: [MAIN],
+    props: [
+      { sprite: `${R}escada_paginas`, x: 2, z: -3.2, s: 1.3, block: [5, 1.4], pop: 0.05 },
+      shelf(-9.6, -2.6, 0.9, 0.1), shelf(11, -2.6, 0.9, 0.12, true),
+      pile(-6, -2.0, 0.8, 0.15), pile(8, 4.2, 0.6, 0.2, true),
+      { sprite: 'scenery/porao/vela', x: -2.6, z: -1.2, sway: 'chama', pop: 0.25 },
+      { sprite: 'scenery/porao/vela', x: 6.4, z: -1.2, sway: 'chama', pop: 0.25 },
+    ],
+    npcs: [{ id: 'odila', rig: 'odila', x: -4, z: 1.2, talk: 'odila_torre' }],
+    enemies: [],
+    objects: [
+      { kind: 'inspect', id: 'torre_escada', x: 2, z: -1.6, r: 1.6, script: 'torre_subir' },
+      { kind: 'bookmark', id: 'marcador_torre', x: -10, z: 3.2 },
+    ],
+    exits: [{ x0: -14, x1: -12.4, z0: -1, z1: 4.5, to: 'cais', spawn: [8.5, -3.6], face: 1 }],
+    cam: [-5.2, 5.2],
+    hints: [{ text: 'Examine a escada para subir. A cada 10 páginas o progresso fica salvo e vem um prêmio.' }],
+  },
 };

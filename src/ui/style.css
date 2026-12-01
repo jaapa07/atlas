@@ -1,0 +1,7 @@
+
+/* ---------- galleries */
+.menu-gallery { max-width: min(860px, 94vw); }
+.menu-gallery .menu-list { max-height: 52vh; overflow-y: auto; }
+.menu-desc .portrait { position: relative; margin: 0 auto 10px; filter: drop-shadow(2px 4px 0 rgba(42, 34, 48, 0.25)); }
+.menu-desc .portrait img { position: absolute; image-rendering: auto; }
+.menu-desc .portrait.locked img { filter: brightness(0) opacity(0.55); }

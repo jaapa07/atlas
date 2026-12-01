@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 900" data-atlas="border:6;grain:1;scale:0.9">
+<!-- Escada da Torre das 50 Páginas: degraus de livros empilhados em espiral subindo até sumir, numerados a lápis, com um marcador de seda vermelho pendurado. -->
+<g stroke="#2a2230" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M200 900 V80 M320 900 V80" stroke="#5a3a28" stroke-width="16"/><path d="M200 900 V80 M320 900 V80" stroke-width="3"/>
+  <g fill="#f2e2c0"><path d="M60 860 H300 L320 820 H80 Z"/><path d="M220 780 H460 L440 740 H200 Z"/><path d="M60 700 H300 L320 660 H80 Z"/><path d="M220 620 H460 L440 580 H200 Z"/><path d="M60 540 H300 L320 500 H80 Z"/><path d="M220 460 H460 L440 420 H200 Z"/><path d="M80 380 H300 L316 344 H96 Z"/><path d="M220 310 H420 L406 278 H230 Z"/><path d="M110 250 H300 L312 222 H120 Z"/><path d="M220 196 H380 L370 172 H228 Z"/><path d="M150 150 H300 L306 130 H156 Z"/></g>
+  <g fill="#7a2f22"><path d="M60 880 H300 V860 H60 Z"/><path d="M220 800 H460 V780 H220 Z"/><path d="M60 720 H300 V700 H60 Z"/><path d="M220 640 H460 V620 H220 Z"/><path d="M60 560 H300 V540 H60 Z"/><path d="M220 480 H460 V460 H220 Z"/><path d="M80 398 H300 V380 H80 Z"/></g>
+  <g stroke="#9c8f7a" stroke-width="3"><path d="M110 846 L130 846 M270 766 L290 766 M110 686 L130 686 M270 606 L290 606 M110 526 L130 526 M270 446 L290 446"/></g>
+  <path d="M260 80 L260 0" stroke-width="3"/><path d="M250 80 H270 L276 160 L260 146 L244 160 Z" fill="#c23b2e"/>
+  <path d="M180 110 C220 60 300 60 340 110" fill="none" stroke="#e0bf62" stroke-width="8" stroke-dasharray="20 12"/>
+</g>
+</svg>

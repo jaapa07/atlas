@@ -1,5 +1,6 @@
 /** Turn-based battle staged on the open Atlas: pop-up backdrop, marginalia audience, action commands. */
 import * as THREE from 'three';
+import { unlockBeast } from '../core/gallery';
 import { View } from '../render/view';
 import { Puppet } from '../render/puppet';
 import { Vfx } from '../render/vfx';
@@ -667,6 +668,7 @@ export class Battle {
 
   private async examine(f: Foe): Promise<void> {
     if (!game.state.bestiary.includes(f.def.id)) game.state.bestiary.push(f.def.id);
+    unlockBeast(f.def.id);
     this.examined.add(f.def.id);
     this.foes.forEach((x) => this.refreshTag(x));
     const box = el('div', 'catalog-card', `<div class="cc-title">${f.def.name}</div><div class="cc-stats"><span>${icon('vigor')} ${f.maxHp}</span><span>Ataque ${f.def.atk}</span><span>Defesa ${f.def.def}</span></div><p>${markup(f.def.card)}</p>`);
@@ -2009,6 +2011,7 @@ export class Battle {
     const f = this.foes[0];
     this.examined.add(f.def.id);
     if (!game.state.bestiary.includes(f.def.id)) game.state.bestiary.push(f.def.id);
+    unlockBeast(f.def.id);
     this.refreshTag(f);
     const subtitle: Record<string, string> = { traca_rainha: 'Soberana do Porão', guardiao_casca: 'Guardião das Lanternas', guilhotina: 'Agente do Encadernador', guilhotina2: 'Medida Dupla', guilhotina3: 'Régua Final', gaivota: 'Cortadora de Linhas', maestro: 'Regente das Tempestades', mariposa_lampiao: 'Ladra de Luz', cuco: 'A Hora Errada', colosso: 'Vigia do Oásis Parado' };
     const title = el('div', 'boss-title', `<div class="bt-paper"><span>${f.def.name}</span><small>${subtitle[f.def.id] ?? ''}</small></div>`);
