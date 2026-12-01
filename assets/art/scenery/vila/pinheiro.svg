@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 480" data-atlas="border:6;grain:1;scale:1.5">
+<!-- Pinheiro de papel dobrado em sanfona: quatro saias de cartolina verde-escura, tronco curto. -->
+<g stroke="#2a2230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M114 470 L116 400 L146 400 L148 470 Z" fill="#8a5a34"/>
+  <path d="M20 410 L130 290 L240 410 C200 420 60 420 20 410 Z" fill="#2f5e3e"/>
+  <path d="M40 320 L130 200 L220 320 C186 332 74 332 40 320 Z" fill="#3c7048"/>
+  <path d="M60 230 L130 110 L200 230 C172 242 88 242 60 230 Z" fill="#4c8252"/>
+  <path d="M84 144 L130 40 L176 144 C156 154 104 154 84 144 Z" fill="#5e955c"/>
+  <path d="M70 404 L130 330 M190 404 L130 330 M84 316 L130 250 M176 316 L130 250 M100 228 L130 168 M160 228 L130 168" fill="none" stroke="#24482f" stroke-width="2.4"/>
+  <path d="M130 14 L138 34 L158 34 L142 46 L148 66 L130 54 L112 66 L118 46 L102 34 L122 34 Z" fill="#f0c33c"/>
+</g>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 140" data-atlas="border:4;grain:1;scale:1.5">
+<!-- Setas de papel recortado coladas no chão, apontando o caminho da saída. -->
+<g stroke="#2a2230" stroke-width="4" stroke-linejoin="round">
+  <path d="M10 30 L60 30 L100 70 L60 110 L10 110 L50 70 Z" fill="#f4ecd6" fill-opacity="0.9"/>
+  <path d="M90 30 L140 30 L180 70 L140 110 L90 110 L130 70 Z" fill="#f0c33c" fill-opacity="0.95"/>
+  <path d="M170 30 L220 30 L254 70 L220 110 L170 110 L210 70 Z" fill="#e0703a"/>
+</g>
+</svg>

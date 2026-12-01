@@ -21,6 +21,8 @@ export interface PropDef {
   partIf?: Record<string, Cond>;    // part visible only while condition holds
   lie?: boolean;                   // lies flat on the ground
   blockIf?: Cond;                  // the footprint only blocks while this holds (gates)
+  rot?: number;                    // spin around the facing axis (flat decals)
+  drive?: { x0: number; x1: number; speed: number; stop?: number; wait?: number }; // loops from x0 to x1 (trains), pausing `wait` s at `stop`
 }
 
 export interface NpcDef { id: string; rig: string; x: number; z: number; talk: string; face?: number; cond?: Cond; props?: Record<string, Cond> }

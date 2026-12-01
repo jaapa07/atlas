@@ -6,6 +6,8 @@ import { Vfx } from '../render/vfx';
 import { paperSprite, paperGround, paperBackdrop, paperDecal, asset, PPU, part } from '../render/paper';
 import { ROOMS, type RoomDef, type ObjDef, type PropDef, type Rect } from '../data/rooms';
 import { SCRIPTS } from '../data/scripts';
+import { DRESSING } from '../data/dressing';
+import type { Exit } from '../data/rooms';
 import type { Step } from '../data/script';
 import { RIGS } from '../data/rigs';
 import { ITEMS, KEY_ITEMS } from '../data/items';
@@ -73,6 +75,8 @@ export class World {
   private blockers: Rect[] = [];
   private sway: { node: THREE.Object3D; kind: string; ph: number; base: THREE.Vector3 }[] = [];
   private lights: THREE.PointLight[] = [];
+  private drives: { node: THREE.Object3D; d: NonNullable<PropDef['drive']>; x: number; y: number; t: number; stopped: boolean }[] = [];
+  private exitMarks: { e: Exit; sign?: THREE.Group; arrows: THREE.Group }[] = [];
   busy = false;
   active = false;
   private camFocus: THREE.Vector3 | null = null;
@@ -115,7 +119,7 @@ export class World {
     this.scene.clear();
     this.scene.add(this.roomGroup);
     this.vfx.setScene(this.scene, this.view.camera);
-    this.actors.clear(); this.enemies = []; this.objs = []; this.tears = []; this.props.clear(); this.blockers = []; this.sway = []; this.lights = [];
+    this.actors.clear(); this.enemies = []; this.objs = []; this.tears = []; this.props.clear(); this.blockers = []; this.sway = []; this.lights = []; this.drives = []; this.exitMarks = [];
     this.triggerInside.clear(); this.plateSeq = []; this.idleT = 0; this.hinted = false; this.blocks.clear(); this.buddy = null; this.buddyBusy = false; if (this.veilT > 0) { this.veilT = 0; this.setVeiled(false); } setFlag('veu_ativo', 0);
 
     // light & atmosphere
@@ -159,8 +163,10 @@ export class World {
     }
 
     // props
-    for (const p of room.props) this.addProp(p);
-    for (const p of room.props) if (p.block) this.blockers.push({ x0: p.x - p.block[0] / 2, x1: p.x + p.block[0] / 2, z0: p.z - p.block[1] / 2, z1: p.z + p.block[1] / 2, ...(p.blockIf ? { while: p.blockIf } : {}) } as Rect);
+    const dress = DRESSING[room.id];
+    const props = [...room.props, ...(dress?.props ?? [])];
+    for (const p of props) this.addProp(p);
+    for (const p of props) if (p.block) this.blockers.push({ x0: p.x - p.block[0] / 2, x1: p.x + p.block[0] / 2, z0: p.z - p.block[1] / 2, z1: p.z + p.block[1] / 2, ...(p.blockIf ? { while: p.blockIf } : {}) } as Rect);
 
     // platforms: cardboard boxes with plank tops
     for (const pf of room.platforms ?? []) {
@@ -182,7 +188,8 @@ export class World {
     }
 
     // objects
-    for (const o of room.objects) this.addObject(o);
+    for (const o of [...room.objects, ...(dress?.objects ?? [])]) this.addObject(o);
+    this.addExitMarks();
 
     // npcs
     for (const n of room.npcs) {
@@ -246,7 +253,13 @@ export class World {
     g.scale.set(p.flip ? -s : s, s, s);
     g.position.set(p.x, p.y ?? 0, p.z);
     if (p.lie) g.rotation.x = -Math.PI / 2;
+    if (p.rot) g.rotation.z = p.rot;
     this.roomGroup.add(g);
+    if (p.drive) {
+      if (p.drive.x1 < p.drive.x0) g.scale.x = -Math.abs(g.scale.x);
+      g.position.x = p.drive.stop !== undefined ? p.drive.x0 + (p.drive.x1 - p.drive.x0) * 0.25 : p.x;
+      this.drives.push({ node: g, d: p.drive, x: g.position.x, y: g.position.y, t: 0, stopped: false });
+    }
     if (p.id) this.props.set(p.id, g);
     if (p.sway) this.sway.push({ node: g, kind: p.sway, ph: Math.random() * 6, base: g.position.clone() });
     this.popIn(g, p.pop ?? 0.2);
@@ -841,7 +854,64 @@ export class World {
   }
 
   /** Re-evaluate conditional prop parts (lanterns lighting up, gates opening…). */
+  /** Every way out gets a signpost and paper arrows on the floor; closed paths show a ribbon and a padlock. */
+  private addExitMarks(): void {
+    for (const e of this.room.exits) {
+      const cx = (e.x0 + e.x1) / 2, cz = (e.z0 + e.z1) / 2;
+      const side = Math.abs(cx) > 10.5 && cz > -1.5 && cz < 4.5 ? Math.sign(cx) : 0;
+      const arrows = new THREE.Group();
+      const deco = paperSprite('scenery/objetos/seta_chao', 'main', { back: true });
+      arrows.add(deco);
+      arrows.rotation.x = -Math.PI / 2;
+      arrows.scale.setScalar(0.62);
+      let sign: THREE.Group | undefined;
+      if (side) {
+        arrows.position.set(cx - side * 1.55, 0.03, cz);
+        if (side < 0) arrows.rotation.z = Math.PI;
+        sign = new THREE.Group();
+        for (const [i, n] of ['post', 'fechada'].entries()) { const sp = paperSprite('scenery/objetos/saida', n, { back: true }); sp.name = n; sp.position.z = i * 0.006; sign.add(sp); }
+        sign.scale.set(side * 0.8, 0.8, 0.8);
+        sign.position.set(cx - side * 1.35, 0, Math.min(-1.5, Math.min(...this.room.walk.map((w) => w.z0)) - 0.2));
+        this.roomGroup.add(sign);
+        this.popIn(sign, 0.35);
+      } else if (cz < 0) {
+        arrows.position.set(cx, 0.03, e.z1 + 0.75); arrows.rotation.z = Math.PI / 2;
+      } else {
+        arrows.position.set(cx, 0.03, e.z0 - 0.75); arrows.rotation.z = -Math.PI / 2;
+      }
+      this.roomGroup.add(arrows);
+      this.exitMarks.push({ e, sign, arrows });
+    }
+    this.refreshExitMarks();
+  }
+
+  private refreshExitMarks(): void {
+    for (const m of this.exitMarks) {
+      const open = !m.e.cond || test(m.e.cond);
+      m.arrows.visible = open;
+      const f = m.sign?.getObjectByName('fechada'); if (f) f.visible = !open;
+    }
+  }
+
+  /** Trains roll along their track, ease into the stop, wait, and loop round from the far side. */
+  private updateDrives(dt: number): void {
+    for (const v of this.drives) {
+      const { d } = v;
+      const dir = Math.sign(d.x1 - d.x0) || 1;
+      if (v.t > 0) { v.t -= dt; v.node.position.y = v.y; continue; }
+      const toStop = d.stop !== undefined && !v.stopped ? (d.stop - v.x) * dir : Infinity;
+      const fromStop = d.stop !== undefined && v.stopped ? Math.abs(v.x - d.stop) : Infinity;
+      const k = clamp(Math.min(toStop, fromStop) / 5, 0.12, 1);
+      v.x += dir * d.speed * k * dt;
+      if (d.stop !== undefined && !v.stopped && (d.stop - v.x) * dir <= 0.02) { v.x = d.stop; v.stopped = true; v.t = d.wait ?? 4; if (Math.abs(v.x - this.pos.x) < 16) sfx('apito_trem'); }
+      if ((v.x - d.x1) * dir > 0) { v.x = d.x0; v.stopped = false; v.t = d.stop === undefined ? (d.wait ?? 3) : 2; }
+      v.node.position.x = v.x;
+      v.node.position.y = v.y + Math.abs(Math.sin(tw.time * 14 + v.x)) * 0.025;
+    }
+  }
+
   refreshProps(): void {
+    this.refreshExitMarks();
     for (const p of this.room.props) {
       if (!p.id || !p.partIf) continue;
       const g = this.props.get(p.id);
@@ -903,6 +973,7 @@ export class World {
     for (const e of this.enemies) e.puppet.update(dt);
     this.player.update(dt);
     this.animateSway(dt);
+    this.updateDrives(dt);
     this.updateCamera(dt);
     this.vfx.update(dt);
     if (ctl) { this.checkTriggers(); this.checkPickups(); this.checkExits(); }
@@ -991,6 +1062,17 @@ export class World {
     }
     const tear = this.nearTear();
     if (!n && tear && flag('pena')) { label = `Segure ${btnLabels('{b}')} · Pena (${tear.def.cost} Nanquim)`; ic = 'pena'; }
+    if (!label) {
+      let best = 2.6;
+      for (const e of this.room.exits) {
+        const cx = clamp((e.x0 + e.x1) / 2, -12, 12), cz = clamp((e.z0 + e.z1) / 2, -3, 4.4);
+        const d = Math.hypot(cx - this.pos.x, cz - this.pos.z);
+        if (d >= best || !ROOMS[e.to]) continue;
+        best = d;
+        const open = !e.cond || test(e.cond);
+        label = open ? `Para: *${ROOMS[e.to].name}*` : `${ROOMS[e.to].name} · fechado`; ic = 'seta';
+      }
+    }
     if (label) {
       const s = this.toScreen(this.pos.clone().setY(this.pos.y + 2.4));
       this.prompt.innerHTML = `${icon(ic)}<span>${n ? btnLabels('{x}') + ' ' : ''}${markup(label)}</span>`;

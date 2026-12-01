@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 360" data-atlas="border:5;grain:1;scale:1.5">
+<!-- Escadaria de pedra de papelão subindo até um mirante, com corrimão de madeira, vasinhos de flor e um lampião no topo. -->
+<g stroke="#2a2230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M60 360 L60 300 L140 300 L140 250 L220 250 L220 200 L300 200 L300 150 L380 150 L380 100 L500 100 L500 360 Z" fill="#b8a07e"/>
+  <path d="M60 300 H140 M140 250 H220 M220 200 H300 M300 150 H380" stroke-width="6" stroke="#e8dcc0"/>
+  <path d="M60 300 L60 360 M140 250 V360 M220 200 V360 M300 150 V360 M380 100 V360" stroke="#8f7a5c" stroke-width="2.4"/>
+  <path d="M80 330 H120 M160 290 H200 M240 240 H280 M320 190 H360 M400 140 H460" stroke="#9c8a6a" stroke-width="2.4"/>
+  <path d="M40 280 L380 70 L500 70" fill="none" stroke="#7a4f2c" stroke-width="9"/>
+  <path d="M40 280 L380 70 L500 70" fill="none" stroke="#9a6a3c" stroke-width="4"/>
+  <path d="M40 280 V340 M120 230 V300 M200 182 V250 M280 132 V200 M360 82 V150 M460 70 V100" stroke="#7a4f2c" stroke-width="6"/>
+  <path d="M470 100 V30" stroke-width="5"/>
+  <path d="M452 30 L488 30 L482 4 L458 4 Z" fill="#fbe27a"/>
+  <path d="M400 100 L396 84 L424 84 L420 100 Z" fill="#c9784a"/>
+  <circle cx="404" cy="76" r="8" fill="#d8443a"/><circle cx="416" cy="72" r="8" fill="#f0c33c"/>
+  <path d="M74 300 L70 284 L98 284 L94 300 Z" fill="#c9784a"/>
+  <circle cx="78" cy="276" r="8" fill="#e88aa0"/><circle cx="90" cy="274" r="8" fill="#f4ecd6"/>
+</g>
+</svg>

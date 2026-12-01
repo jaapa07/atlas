@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 470" data-atlas="border:6;grain:1;scale:1.5">
+<!-- Carvalho de papel: tronco torto em kraft, copa redonda de três camadas de cartolina verde com frutinhas vermelhas. -->
+<g stroke="#2a2230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M160 462 C168 400 150 350 132 300 L168 290 C176 320 182 330 190 300 L222 300 C206 350 196 400 206 462 Z" fill="#8a5a34"/>
+  <path d="M176 450 C178 400 172 360 164 320 M192 440 C192 390 196 350 204 318" fill="none" stroke="#6a4024" stroke-width="2.4"/>
+  <path d="M70 250 C20 240 14 170 60 150 C40 90 100 50 150 70 C170 20 250 22 268 70 C320 60 352 120 324 160 C356 200 330 262 280 262 C260 300 200 306 180 280 C150 306 90 296 70 250 Z" fill="#4f7d3f"/>
+  <path d="M96 232 C64 220 64 176 96 168 C88 122 130 98 160 112 C178 74 232 76 244 110 C284 104 306 140 290 168 C314 196 296 232 262 232 C246 256 206 260 190 240 C168 258 120 254 96 232 Z" fill="#6c9a4c"/>
+  <path d="M130 190 C120 160 150 140 172 152 C186 128 226 132 230 158 C258 160 262 196 238 204 C226 222 190 222 180 208 C164 222 136 214 130 190 Z" fill="#8cb85e"/>
+  <path d="M150 182 C160 174 172 176 178 184 M200 170 C210 164 222 166 226 174" fill="none" stroke="#5f8a40" stroke-width="2.4"/>
+  <circle cx="104" cy="196" r="9" fill="#d8443a"/><circle cx="262" cy="134" r="9" fill="#d8443a"/><circle cx="214" cy="236" r="9" fill="#d8443a"/><circle cx="150" cy="120" r="8" fill="#d8443a"/><circle cx="300" cy="206" r="8" fill="#d8443a"/>
+</g>
+</svg>

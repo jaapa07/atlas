@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 440" data-atlas="border:6;grain:1;scale:1.25">
+<!-- Trem de papel: locomotiva a vapor vermelha de cartolina com chaminé, cabine e limpa-trilhos, puxando dois vagões de passageiros em azul e creme. -->
+<g stroke="#2a2230" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <!-- couplings -->
+  <path d="M430 352 L500 352 M930 352 L1000 352" stroke-width="10"/>
+  <!-- car 1 -->
+  <path d="M20 140 C20 110 40 96 70 96 L380 96 C410 96 430 110 430 140 L430 360 L20 360 Z" fill="#3f63a8"/>
+  <path d="M10 104 C60 66 390 66 440 104 L440 120 L10 120 Z" fill="#24315c"/>
+  <rect x="20" y="300" width="410" height="26" fill="#efe4cf"/>
+  <g fill="#f4ecd6"><rect x="46" y="148" width="70" height="90" rx="10"/><rect x="140" y="148" width="70" height="90" rx="10"/><rect x="234" y="148" width="70" height="90" rx="10"/><rect x="328" y="148" width="70" height="90" rx="10"/></g>
+  <path d="M46 196 H116 M140 196 H210 M234 196 H304 M328 196 H398" stroke="#c9b494" stroke-width="2.4"/>
+  <!-- car 2 -->
+  <path d="M520 140 C520 110 540 96 570 96 L880 96 C910 96 930 110 930 140 L930 360 L520 360 Z" fill="#efe4cf"/>
+  <path d="M510 104 C560 66 890 66 940 104 L940 120 L510 120 Z" fill="#7a1f34"/>
+  <rect x="520" y="300" width="410" height="26" fill="#3f63a8"/>
+  <g fill="#bcd3df"><rect x="546" y="148" width="70" height="90" rx="10"/><rect x="640" y="148" width="70" height="90" rx="10"/><rect x="734" y="148" width="70" height="90" rx="10"/><rect x="828" y="148" width="70" height="90" rx="10"/></g>
+  <circle cx="676" cy="268" r="14" fill="#f0c33c"/>
+  <!-- locomotive -->
+  <path d="M1010 120 L1180 120 L1180 360 L1010 360 Z" fill="#c23b2e"/>
+  <path d="M996 104 L1196 104 L1196 128 L996 128 Z" fill="#2a2230"/>
+  <rect x="1034" y="150" width="120" height="90" rx="10" fill="#f4dca4"/>
+  <path d="M1094 150 V240" stroke-width="3"/>
+  <path d="M1180 190 L1400 190 C1430 190 1440 210 1440 236 L1440 360 L1180 360 Z" fill="#d8443a"/>
+  <path d="M1180 190 L1400 190 C1430 190 1440 210 1440 236 L1180 236 Z" fill="#2a2230" fill-opacity="0.2" stroke="none"/>
+  <path d="M1220 190 V360 M1290 190 V360 M1360 190 V360" stroke="#9c2a22" stroke-width="3"/>
+  <path d="M1360 190 L1350 110 L1410 110 L1400 190 Z" fill="#2a2230"/>
+  <path d="M1340 100 L1420 100 L1416 114 L1344 114 Z" fill="#c9a043"/>
+  <circle cx="1440" cy="258" r="22" fill="#fbe27a"/>
+  <path d="M1250 190 C1250 160 1290 160 1290 190 Z" fill="#c9a043"/>
+  <path d="M1440 360 L1476 410 L1400 410 Z" fill="#33393f"/>
+  <!-- chassis and wheels -->
+  <rect x="10" y="356" width="1440" height="18" fill="#33393f"/>
+  <g fill="#2a2230">
+    <circle cx="90" cy="392" r="34"/><circle cx="360" cy="392" r="34"/><circle cx="590" cy="392" r="34"/><circle cx="860" cy="392" r="34"/>
+    <circle cx="1060" cy="384" r="42"/><circle cx="1170" cy="384" r="42"/><circle cx="1290" cy="392" r="34"/><circle cx="1390" cy="392" r="34"/>
+  </g>
+  <g fill="#c7ccd4" stroke-width="3">
+    <circle cx="90" cy="392" r="12"/><circle cx="360" cy="392" r="12"/><circle cx="590" cy="392" r="12"/><circle cx="860" cy="392" r="12"/>
+    <circle cx="1060" cy="384" r="16"/><circle cx="1170" cy="384" r="16"/><circle cx="1290" cy="392" r="12"/><circle cx="1390" cy="392" r="12"/>
+  </g>
+  <path d="M1060 384 L1290 392" stroke="#c7ccd4" stroke-width="10"/>
+  <!-- steam puffs -->
+  <g fill="#f4f8fb" stroke-width="4"><circle cx="1380" cy="70" r="30"/><circle cx="1330" cy="40" r="24"/><circle cx="1290" cy="22" r="16"/></g>
+</g>
+</svg>

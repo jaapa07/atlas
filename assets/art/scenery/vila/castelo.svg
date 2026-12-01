@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -40 1280 1000" data-atlas="border:6;grain:1;scale:1">
+<!-- Castelo de papel na colina: muralha de cartão creme com ameias, quatro torres de telhado cônico azul-marinho, flâmulas, portão em arco com grade e uma escadaria de pedra que desce até a vila. -->
+<g stroke="#2a2230" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <!-- hill -->
+  <path d="M0 960 C120 760 320 700 640 690 C960 700 1160 760 1280 960 Z" fill="#7fa86a"/>
+  <path d="M80 900 C200 800 320 770 420 760 M1200 900 C1080 800 960 770 860 760" fill="none" stroke="#5f8a4f" stroke-width="3"/>
+  <!-- back keep -->
+  <rect x="500" y="200" width="280" height="420" fill="#e6d8bc"/>
+  <path d="M500 200 V170 H540 V200 H580 V170 H620 V200 H660 V170 H700 V200 H740 V170 H780 V200" fill="#e6d8bc"/>
+  <path d="M470 170 L640 30 L810 170 Z" fill="#24315c"/>
+  <path d="M640 30 V-30" stroke-width="5"/>
+  <path d="M642 -26 L720 -8 L642 10 Z" fill="#f0c33c"/>
+  <rect x="610" y="260" width="60" height="90" rx="30" fill="#fbe27a"/>
+  <path d="M640 260 V350 M610 305 H670" stroke-width="3"/>
+  <!-- curtain wall -->
+  <rect x="250" y="420" width="780" height="280" fill="#f1e6cc"/>
+  <path d="M250 420 V380 H300 V420 H350 V380 H400 V420 H450 V380 H500 V420 H550 V380 H600 V420 H650 V380 H700 V420 H750 V380 H800 V420 H850 V380 H900 V420 H950 V380 H1000 V420 H1030" fill="#f1e6cc"/>
+  <path d="M250 520 H1030 M250 610 H1030 M330 420 V520 M450 520 V610 M590 420 V520 M710 520 V610 M850 420 V520 M960 520 V610" fill="none" stroke="#cdbb98" stroke-width="2.6"/>
+  <!-- gate -->
+  <path d="M560 700 V560 C560 480 720 480 720 560 V700 Z" fill="#5a3a24"/>
+  <path d="M580 700 V566 C580 506 700 506 700 566 V700 M610 520 V700 M640 506 V700 M670 520 V700 M580 590 H700 M580 640 H700" fill="none" stroke="#2a2230" stroke-width="4"/>
+  <!-- side towers -->
+  <rect x="170" y="330" width="140" height="370" fill="#e6d8bc"/>
+  <path d="M150 340 L240 170 L330 340 Z" fill="#3f63a8"/>
+  <path d="M240 170 V120" stroke-width="4"/><path d="M242 122 L300 136 L242 150 Z" fill="#d8443a"/>
+  <rect x="215" y="400" width="50" height="76" rx="25" fill="#fbe27a"/>
+  <rect x="970" y="330" width="140" height="370" fill="#e6d8bc"/>
+  <path d="M950 340 L1040 170 L1130 340 Z" fill="#3f63a8"/>
+  <path d="M1040 170 V120" stroke-width="4"/><path d="M1042 122 L1100 136 L1042 150 Z" fill="#d8443a"/>
+  <rect x="1015" y="400" width="50" height="76" rx="25" fill="#fbe27a"/>
+  <!-- front little towers -->
+  <rect x="420" y="470" width="90" height="230" fill="#f4ecd6"/>
+  <path d="M404 476 L465 360 L526 476 Z" fill="#24315c"/>
+  <rect x="770" y="470" width="90" height="230" fill="#f4ecd6"/>
+  <path d="M754 476 L815 360 L876 476 Z" fill="#24315c"/>
+  <!-- banners -->
+  <path d="M440 520 H490 V600 L465 584 L440 600 Z" fill="#c23b2e"/><circle cx="465" cy="548" r="10" fill="#f0c33c"/>
+  <path d="M790 520 H840 V600 L815 584 L790 600 Z" fill="#c23b2e"/><circle cx="815" cy="548" r="10" fill="#f0c33c"/>
+  <!-- stone stairway down the hill -->
+  <path d="M560 700 L720 700 L760 740 L520 740 Z" fill="#c9b494"/>
+  <path d="M520 740 L760 740 L800 780 L480 780 Z" fill="#b8a07e"/>
+  <path d="M480 780 L800 780 L846 830 L434 830 Z" fill="#c9b494"/>
+  <path d="M434 830 L846 830 L900 890 L380 890 Z" fill="#b8a07e"/>
+  <path d="M380 890 L900 890 L960 960 L320 960 Z" fill="#c9b494"/>
+</g>
+</svg>

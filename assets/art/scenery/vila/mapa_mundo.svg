@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 380" data-atlas="border:5;grain:1;scale:1.5">
+<!-- Quadro do mapa-múndi da vila: cavalete de madeira com a carta das oito regiões desenhada à mão (vila no centro, bosque, deserto, cidade das pipas, teatro, ilhas, ferrovia, montanha, e o Arquivo no alto), ligadas por trilhas pontilhadas. -->
+<g stroke="#2a2230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M70 250 L40 376 M350 250 L380 376 M210 250 L210 376" stroke-width="10" stroke="#7a4f2c"/>
+  <path d="M70 250 L40 376 M350 250 L380 376 M210 250 L210 376" stroke-width="3"/>
+  <rect x="14" y="14" width="392" height="262" rx="8" fill="#9a6a3c"/>
+  <rect x="30" y="28" width="360" height="234" rx="4" fill="#f3ead2"/>
+  <path d="M60 230 C40 180 70 120 120 110 C150 60 260 50 300 90 C360 100 380 170 350 210 C330 250 140 260 60 230 Z" fill="#cfe0c4" stroke-width="3"/>
+  <path d="M120 140 Q170 150 210 150 Q250 150 300 130 M210 150 Q200 200 150 220 M210 150 Q250 190 310 200 M210 150 Q210 110 210 70 M210 150 Q150 170 90 180" fill="none" stroke="#9c7f5a" stroke-width="3" stroke-dasharray="6 8"/>
+  <!-- vila -->
+  <path d="M196 156 L196 140 L210 128 L224 140 L224 156 Z" fill="#d8443a"/>
+  <!-- bosque -->
+  <path d="M110 150 L124 120 L138 150 Z M92 152 L104 128 L116 152 Z" fill="#4f7d3f"/>
+  <!-- deserto -->
+  <path d="M132 228 L152 196 L172 228 Z" fill="#e8b45a"/>
+  <!-- cidade das pipas -->
+  <path d="M300 112 L312 96 L324 112 L312 130 Z" fill="#3f63a8"/>
+  <!-- teatro -->
+  <path d="M80 188 C80 172 108 172 108 188 C108 204 80 204 80 188 Z" fill="#7a1f34"/>
+  <!-- ilhas -->
+  <circle cx="326" cy="214" r="10" fill="#bcd3df"/><circle cx="346" cy="196" r="7" fill="#bcd3df"/>
+  <path d="M322 214 V196 L330 196 V214" fill="#f4ecd6" stroke-width="2.4"/>
+  <!-- ferrovia -->
+  <path d="M250 216 H290 M254 210 V222 M266 210 V222 M278 210 V222" stroke-width="3"/>
+  <!-- montanha -->
+  <path d="M250 110 L270 74 L290 110 Z" fill="#dfe8ef"/><path d="M262 88 L270 74 L278 88 Z" fill="#ffffff" stroke-width="2.4"/>
+  <!-- arquivo -->
+  <rect x="196" y="50" width="28" height="26" fill="#6a4a8c"/><path d="M210 50 V76" stroke-width="2.4"/>
+  <!-- compass -->
+  <circle cx="360" cy="58" r="20" fill="#f4ecd6" stroke-width="3"/>
+  <path d="M360 40 L366 58 L360 76 L354 58 Z" fill="#c23b2e" stroke-width="2"/>
+</g>
+</svg>

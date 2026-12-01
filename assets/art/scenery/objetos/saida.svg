@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 320" data-atlas="border:5;grain:1;scale:1.5">
+<!-- Placa de saída: poste de madeira com tábua em seta e flâmula; quando o caminho está fechado, uma fita vermelha e um cadeado de papel. -->
+<g id="p:post" stroke="#2a2230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M98 96 L122 96 L126 316 L94 316 Z" fill="#9a6a3c"/>
+  <path d="M106 120 L108 300 M114 110 L116 290" fill="none" stroke="#7a4f2c" stroke-width="2.2"/>
+  <path d="M80 306 C90 296 130 296 140 306 L144 316 L76 316 Z" fill="#7a8a52"/>
+  <path d="M110 12 L110 70" stroke-width="5"/>
+  <path d="M112 14 L160 26 L112 40 Z" fill="#c23b2e"/>
+  <path d="M18 52 L168 52 L206 92 L168 132 L18 132 L34 92 Z" fill="#e3c08a"/>
+  <path d="M30 70 L160 70 M30 114 L160 114" fill="none" stroke="#c49a62" stroke-width="2.4"/>
+  <path d="M70 92 L150 92" stroke-width="8"/>
+  <path d="M130 70 L156 92 L130 114" fill="none" stroke-width="8"/>
+  <circle cx="44" cy="92" r="8" fill="#f0c33c"/>
+</g><!--/p:post-->
+<g id="p:fechada" stroke="#2a2230" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M14 60 L196 128 L190 142 L8 74 Z" fill="#d8443a"/>
+  <path d="M14 124 L196 58 L202 72 L20 138 Z" fill="#d8443a"/>
+  <path d="M92 150 C92 128 128 128 128 150" fill="none" stroke-width="7"/>
+  <rect x="84" y="148" width="52" height="42" rx="6" fill="#f0c33c"/>
+  <circle cx="110" cy="166" r="6" fill="#2a2230"/>
+  <path d="M110 170 L110 180" stroke-width="4"/>
+</g><!--/p:fechada-->
+</svg>

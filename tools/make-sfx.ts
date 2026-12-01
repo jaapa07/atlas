@@ -140,6 +140,7 @@ const R: Record<string, () => Buf> = {
   porta: () => mix(0.6, [env(lp(noise(0.4, 121), 700), 0.05, 0.35), 0], [thump(90, 0.2), 0.35]),
   portao: () => mix(1.2, [gain(env(bp(noise(1.0, 123), (k) => 500 + k * 600, 6), 0.1, 0.9), 1.2), 0], [thump(70, 0.35), 0.8], [click(124, 2500, 0.05), 0.82]),
   assobio: () => gain(env(tone(1.1, 1900, 500, 'sine', 1.4), 0.05, 1.05, 0.6), 0.5),
+  apito_trem: () => mix(1.2, [gain(tone(1, N(74), N(73), 'tri'), 0.3), 0], [gain(tone(1, N(78), N(77), 'tri'), 0.26), 0], [gain(swoosh(1, 301, 1800, 5200), 0.12), 0]),
   baque: () => mix(0.6, [thump(70, 0.4), 0], [gain(crumple(0.4, 131, 40), 0.7), 0.01]),
   asas: () => gain(bursts(0.6, 133, 14, [400, 1200], [0.03, 0.05]), 1),
   casulo: () => mix(1.0, [gain(env(lp(noise(0.9, 141), (k) => 200 + Math.sin(k * 30) * 120), 0.1, 0.8), 1.4), 0], [gain(crumple(0.8, 142, 30), 0.4), 0.1]),
