@@ -291,3 +291,9 @@ button { font: inherit; color: inherit; }
 .menu-shop, .menu-board { min-width: min(92vw, 520px); }
 .partner-hud { position: absolute; left: 14px; bottom: 14px; display: flex; gap: 6px; align-items: center; padding: 4px 10px; background: var(--paper); border: 2px solid var(--ink); font-family: var(--display); font-weight: 700; box-shadow: 2px 3px 0 var(--shadow); }
 .partner-hud.ko { background: #ddd; color: #777; }
+
+/* opening */
+.opening-cap { position: absolute; left: 50%; bottom: 12%; transform: translate(-50%, 10px) rotate(-.6deg); max-width: min(88vw, 760px); padding: .55em 1.1em; background: var(--paper); border: 3px solid var(--ink); border-radius: 6px; box-shadow: 3px 4px 0 var(--shadow); font-family: var(--display); font-size: clamp(1.05rem, 2.6vw, 1.6rem); text-align: center; opacity: 0; transition: opacity .45s, transform .45s; pointer-events: none; }
+.opening-cap.on { opacity: 1; transform: translate(-50%, 0) rotate(-.6deg); }
+.opening-cap em, .opening-cap b { color: #c23b2e; font-style: normal; }
+.opening-skip { position: absolute; right: 14px; bottom: 10px; font-size: .8em; color: var(--ink); opacity: .7; background: var(--paper); padding: 2px 8px; border-radius: 10px; pointer-events: none; }

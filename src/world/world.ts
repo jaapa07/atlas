@@ -679,7 +679,7 @@ export class World {
       if (Math.random() < 0.05) this.vfx.spawn('respingo', this.pos.clone().setY(0.1), { scale: 0.5 });
     }, 'inOutQuad');
     this.pos.y = this.groundAt(to.x, to.z);
-    this.player.play('land', { restart: true, onEnd: () => this.player.play('idle') });
+    this.player.play('land', { restart: true, onEnd: () => this.player.play('idle') }); this.player.squash(0.22);
     sfx('aterrissa');
     await tw.run(0.3, (k) => bud.root.scale.setScalar(1.9 - k * 0.9));
     bud.root.scale.setScalar(1);
@@ -763,7 +763,7 @@ export class World {
       bud.root.position.copy(this.pos.clone().add(new THREE.Vector3(0, 2.1, 0)));
     }, 'inOutQuad');
     this.pos.y = 0;
-    this.player.play('land', { restart: true, onEnd: () => this.player.play('idle') });
+    this.player.play('land', { restart: true, onEnd: () => this.player.play('idle') }); this.player.squash(0.22);
     sfx('aterrissa');
     this.buddyPos.copy(this.pos);
     bud.play('idle');
@@ -999,7 +999,7 @@ export class World {
 
     if (input.pressed('a') && this.grounded && this.penaT === 0) {
       this.vy = JUMP_V; this.grounded = false;
-      this.player.play('jump', { restart: true, onEnd: () => this.player.play('fall') });
+      this.player.play('jump', { restart: true, onEnd: () => this.player.play('fall') }); this.player.squash(-0.16);
       sfx('pulo');
     }
     if (this.stampCd > 0) this.stampCd -= dt;
@@ -1017,7 +1017,7 @@ export class World {
       this.pos.y += this.vy * dt;
       if (this.pos.y <= gh) {
         this.pos.y = gh;
-        if (!this.grounded) { this.grounded = true; this.vy = 0; this.player.play('land', { restart: true, onEnd: () => this.player.play('idle') }); sfx('aterrissa', { vol: 0.6 }); this.vfx.spawn('poeira', this.pos.clone().setY(gh + 0.1), { scale: 0.6 }); }
+        if (!this.grounded) { this.grounded = true; this.vy = 0; this.player.play('land', { restart: true, onEnd: () => this.player.play('idle') }); this.player.squash(0.22); sfx('aterrissa', { vol: 0.6 }); this.vfx.spawn('poeira', this.pos.clone().setY(gh + 0.1), { scale: 0.6 }); }
         this.vy = 0;
       } else this.grounded = false;
     } else if (this.grounded) this.pos.y = gh; // walking up ramps

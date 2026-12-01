@@ -21,8 +21,10 @@ import { pauseMenu, optionsMenu, saveSlots, slotLabel, applyOptions, initTouch }
 import { ROOMS } from './data/rooms';
 import { CREDITS } from './data/credits';
 import { galleryMenu } from './ui/gallery';
+import { Opening } from './render/opening';
 
-type Mode = 'loading' | 'title' | 'world' | 'battle';
+type Mode = 'loading' | 'opening' | 'title' | 'world' | 'battle';
+const NO_INTRO = new URLSearchParams(location.search).has('nointro');
 const TIME_SCALE = Math.max(1, Math.min(6, Number(new URLSearchParams(location.search).get('ts')) || 1));
 
 class Game {
@@ -33,6 +35,7 @@ class Game {
   /** Exposed for automated playtests (read-only use). */
   readonly game = game;
   private titleScene = new THREE.Scene();
+  private opening: Opening | null = null;
   private titleCover: THREE.Group | null = null;
   private logo: HTMLElement;
   private last = performance.now();
@@ -72,7 +75,13 @@ class Game {
     this.world.onChapterEnd = (n) => this.chapterEnd(n);
     this.world.onGameOver = () => this.gameOver();
     (window as unknown as { atlas: Game }).atlas = this;
-    await this.title();
+    if (NO_INTRO) { await this.title(); return; }
+    this.mode = 'opening';
+    this.opening = new Opening(this.view);
+    let titled: Promise<void> = Promise.resolve();
+    await this.opening.play(() => { titled = this.title(); });
+    this.opening = null;
+    await titled;
   }
 
   // ------------------------------------------------------------------ title
@@ -309,6 +318,7 @@ class Game {
         void pauseMenu(() => { this.world.active = false; this.mode = 'title'; void this.view.pageTurn(() => { void this.title(); }); }).then(() => { this.world.busy = false; });
       }
     } else if (this.mode === 'battle') this.battle.update(dt);
+    else if (this.mode === 'opening') this.opening?.update(dt);
     else if (this.mode === 'title' && this.titleCover) {
       this.titleCover.position.y = Math.sin(t / 1400) * 0.02;
     }

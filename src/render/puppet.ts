@@ -33,6 +33,7 @@ const FALLBACK: Record<string, string[]> = {
 
 export class Puppet {
   readonly root = new THREE.Group();     // world placement
+  readonly lean = new THREE.Group();     // secondary motion: lean into movement, squash & stretch (pivot at the feet)
   readonly turn = new THREE.Group();     // flip-turn
   readonly body = new THREE.Group();     // clip root transform
   readonly rig: RigDef;
@@ -50,6 +51,13 @@ export class Puppet {
   private mouth: THREE.Object3D | null = null;
   private props = new Map<string, THREE.Object3D>();
   private turning = false;
+  // clip cross-fade: pose captured when the clip changes, eased into the new clip
+  private blendT = 0;
+  private from = new Map<THREE.Object3D, [number, number, number, number, number]>();
+  // secondary motion springs
+  private lastX: number | null = null; private leanA = 0;
+  private sq = 0; private sqV = 0;
+  private headT = Math.random() * 6;
 
   constructor(readonly id: string) {
     const rig = RIGS[id];
@@ -58,7 +66,8 @@ export class Puppet {
     unlockArt(rig.asset);
     const a = asset(rig.asset);
     const [ax, ay] = rig.anchor;
-    this.root.add(this.turn);
+    this.root.add(this.lean);
+    this.lean.add(this.turn);
     this.turn.add(this.body);
     this.root.name = id;
     // build joints in declaration order (parents first)
@@ -98,12 +107,22 @@ export class Puppet {
       else { console.warn('clip ausente', this.rig.clips, name); return; }
     }
     if (name === this.clipName && !opts.restart) { this.speed = opts.speed ?? this.speed; return; }
+    if (this.clip && name !== this.clipName) {
+      this.from.clear();
+      for (const g of [this.body, ...[...this.joints.values()].map((j) => j.group)]) this.from.set(g, [g.rotation.z, g.position.x, g.position.y, g.scale.x, g.scale.y]);
+      this.blendT = Puppet.BLEND;
+    }
     this.clip = clip;
     this.clipName = name;
     this.t = 0;
     this.speed = opts.speed ?? 1;
     this.onEnd = opts.onEnd ?? null;
   }
+
+  static readonly BLEND = 0.12;
+
+  /** Spring impulse: positive squashes (landing), negative stretches (take-off). */
+  squash(amount: number): void { this.sqV += amount * 14; }
 
   /** Play a one-shot clip and resolve when it ends. */
   once(name: string, speed = 1): Promise<void> {
@@ -171,6 +190,30 @@ export class Puppet {
         this.body.position.set(dx / PPU, -dy / PPU, 0);
         this.body.scale.set(sx, sy, 1);
       } else { this.body.rotation.z = 0; this.body.position.set(0, 0, 0); this.body.scale.set(1, 1, 1); }
+      if (this.blendT > 0) {
+        this.blendT = Math.max(0, this.blendT - dt);
+        const k = 1 - smooth(1 - this.blendT / Puppet.BLEND); // weight of the old pose
+        for (const [g, [r, px, py, sx, sy]] of this.from) {
+          g.rotation.z += (r - g.rotation.z) * k;
+          g.position.x += (px - g.position.x) * k; g.position.y += (py - g.position.y) * k;
+          g.scale.x += (sx - g.scale.x) * k; g.scale.y += (sy - g.scale.y) * k;
+        }
+      }
+    }
+    // secondary motion: lean (smoothed), squash spring, head nod while talking
+    const x = this.root.position.x;
+    const vx = this.lastX === null || dt <= 0 ? 0 : (x - this.lastX) / dt;
+    this.lastX = x;
+    const target = THREE.MathUtils.clamp(-vx * 0.022, -0.14, 0.14);
+    this.leanA += (target - this.leanA) * Math.min(1, dt * 8);
+    this.lean.rotation.z = this.leanA;
+    this.sqV += (-170 * this.sq - 13 * this.sqV) * Math.min(dt, 0.05);
+    this.sq = THREE.MathUtils.clamp(this.sq + this.sqV * Math.min(dt, 0.05), -0.25, 0.3);
+    this.lean.scale.set(1 + this.sq * 0.55, 1 - this.sq, 1);
+    if (this.talking) {
+      this.headT += dt;
+      const h = this.joints.get('head')?.group;
+      if (h) h.rotation.z += Math.sin(this.headT * 8.5) * 0.045;
     }
     if (this.talking && this.mouth) {
       this.talkT += dt;
