@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 460" data-atlas="border:6;grain:1;scale:1.25">
+<!-- Trono de papelão dourado com espaldar alto em ponta, almofada roxa e a rosa-dos-ventos no topo, sobre um estrado de dois degraus. -->
+<g stroke="#2a2230" stroke-width="5" stroke-linejoin="round">
+  <path d="M10 400 H350 V460 H10 Z" fill="#b8a07e"/>
+  <path d="M40 350 H320 V400 H40 Z" fill="#c9b494"/>
+  <path d="M90 360 V90 L180 20 L270 90 V360 Z" fill="#e0bf62"/>
+  <path d="M110 340 V110 L180 56 L250 110 V340 Z" fill="#6a3f8c"/>
+  <path d="M60 250 H300 L300 360 H60 Z" fill="#e0bf62"/>
+  <path d="M80 250 C80 220 280 220 280 250 Z" fill="#8a5aac"/>
+  <path d="M56 250 V200 H90 V250 M304 250 V200 H270 V250" fill="#e0bf62"/>
+  <path d="M180 0 L188 22 L210 26 L188 32 L180 54 L172 32 L150 26 L172 22 Z" fill="#f0c33c" stroke-width="3"/>
+  <circle cx="180" cy="150" r="22" fill="#f0c33c" stroke-width="4"/>
+</g>
+</svg>

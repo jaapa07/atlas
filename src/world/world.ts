@@ -28,6 +28,8 @@ import { BADGES } from '../data/badges';
 import { QUESTS } from '../data/quests';
 import { shopMenu, questBoard, onPartnerChanged } from '../ui/menus';
 
+const TREE_SPRITES = /\/(arvore|arvore_b|pinheiro|arvore_musgo|palmeira|pinheiro_gelo)$/;
+
 export type BattleResult = 'win' | 'lose' | 'flee';
 export interface BattleReq { party: string[]; stage: string; boss?: boolean; music?: string; tutorial?: boolean; noFlee?: boolean; firstStrike?: boolean; enemyFirst?: boolean }
 
@@ -77,6 +79,8 @@ export class World {
   private lights: THREE.PointLight[] = [];
   private drives: { node: THREE.Object3D; d: NonNullable<PropDef['drive']>; x: number; y: number; t: number; stopped: boolean }[] = [];
   private exitMarks: { e: Exit; sign?: THREE.Group; arrows: THREE.Group }[] = [];
+  private trees: { p: PropDef; node: THREE.Group; key: string }[] = [];
+  private treeT = new Map<string, number>(); // last shake (play time), survives room changes
   busy = false;
   active = false;
   private camFocus: THREE.Vector3 | null = null;
@@ -119,7 +123,7 @@ export class World {
     this.scene.clear();
     this.scene.add(this.roomGroup);
     this.vfx.setScene(this.scene, this.view.camera);
-    this.actors.clear(); this.enemies = []; this.objs = []; this.tears = []; this.props.clear(); this.blockers = []; this.sway = []; this.lights = []; this.drives = []; this.exitMarks = [];
+    this.actors.clear(); this.enemies = []; this.objs = []; this.tears = []; this.props.clear(); this.blockers = []; this.sway = []; this.lights = []; this.drives = []; this.exitMarks = []; this.trees = [];
     this.triggerInside.clear(); this.plateSeq = []; this.idleT = 0; this.hinted = false; this.blocks.clear(); this.buddy = null; this.buddyBusy = false; if (this.veilT > 0) { this.veilT = 0; this.setVeiled(false); } setFlag('veu_ativo', 0);
 
     // light & atmosphere
@@ -261,6 +265,7 @@ export class World {
       this.drives.push({ node: g, d: p.drive, x: g.position.x, y: g.position.y, t: 0, stopped: false });
     }
     if (p.id) this.props.set(p.id, g);
+    if (TREE_SPRITES.test(p.sprite) && !p.y) this.trees.push({ p, node: g, key: `arvore:${this.room.id}:${this.trees.length}` });
     if (p.sway) this.sway.push({ node: g, kind: p.sway, ph: Math.random() * 6, base: g.position.clone() });
     this.popIn(g, p.pop ?? 0.2);
   }
@@ -1048,14 +1053,48 @@ export class World {
       if (d.kind === 'door') consider(Math.hypot((d.x - px) / Math.max(1, (d.w ?? 1)), d.z - pz), 1.2, 'door', 'Entrar', () => this.useDoor(d));
       if (d.kind === 'gate') consider(dist, 1.6, 'door', flag(d.open) ? 'Passar' : 'Examinar', () => this.useGate(d));
     }
+    for (const t of this.trees) {
+      const dz = Math.max(0, pz - t.p.z - 0.9); // trees stand at the back edge: reach them from the floor in front
+      if (pz > t.p.z) consider(Math.hypot(t.p.x - px, dz), 1.5, 'tree', 'Sacudir', () => this.shakeTree(t));
+    }
     return best;
+  }
+
+  /** Shake a tree: leaves fall, and Folhas or a small item drop. First shake of each tree always pays; afterwards it refills every 90 s. */
+  private async shakeTree(t: { p: PropDef; node: THREE.Group; key: string }): Promise<void> {
+    this.busy = true;
+    this.player.face(t.p.x - this.pos.x);
+    this.player.play('stamp_hit', { restart: true, onEnd: () => this.player.play('idle') });
+    await wait(0.18);
+    sfx('folha'); sfx('caixote', { vol: 0.4 });
+    const s = t.p.s ?? 1;
+    const top = new THREE.Vector3(t.p.x, 2.2 * s, t.p.z + 0.3);
+    void tw.run(0.8, (k) => { t.node.rotation.z = Math.sin(k * Math.PI * 6) * 0.07 * (1 - k); });
+    for (let i = 0; i < 5; i++) this.vfx.spawn('folha', top.clone().add(new THREE.Vector3((Math.random() - 0.5) * 1.6 * s, Math.random() * 0.8, 0)));
+    await wait(0.45);
+    const st = game.state;
+    const first = !st.collected.includes(t.key);
+    const last = this.treeT.get(t.key);
+    const ready = first || last === undefined || st.playTime - last > 90;
+    this.treeT.set(t.key, st.playTime);
+    const drop = this.pos.clone().setY(this.pos.y + 0.8);
+    if (!ready) { toast('A árvore ainda está balançando. Volte daqui a pouco.'); this.busy = false; return; }
+    if (first) st.collected.push(t.key);
+    const r = Math.random();
+    const folhas = first ? 2 + Math.floor(Math.random() * 3) : r < 0.5 ? 1 + Math.floor(Math.random() * 2) : 0;
+    const pool = st.chapter >= 4 ? ['cha', 'tinteiro', 'bolinha', 'bolo_fuba', 'cha_mate', 'confete'] : ['cha', 'borracha', 'bolinha', 'tinteiro', 'bolo_fuba'];
+    const item = (first ? Math.random() < 0.45 : Math.random() < 0.15) ? pool[Math.floor(Math.random() * pool.length)] : null;
+    if (folhas) { st.stats.folhas += folhas; sfx('folha'); this.vfx.spawn('folha', drop); toast(`+${folhas} Folha${folhas > 1 ? 's' : ''}`, 'folhas'); hud.refresh(); }
+    if (item && ITEMS[item]) { this.vfx.spawn('brilho', drop); this.giveItem(item, 1); }
+    if (!folhas && !item) toast('Só caíram folhas secas.');
+    this.busy = false;
   }
 
   private updatePrompt(): void {
     const n = this.nearest();
     let label = '';
     let ic = '';
-    if (n) { label = n.label; ic = n.kind === 'talk' ? 'examinar' : n.kind === 'save' ? 'salvar' : 'seta'; }
+    if (n) { label = n.label; ic = n.kind === 'talk' ? 'examinar' : n.kind === 'save' ? 'salvar' : n.kind === 'tree' ? 'folhas' : 'seta'; }
     const p = partner();
     if (!n && p && this.buddy && !label) {
       if (this.partnerTarget()) { label = `${btnLabels('{y}')} ${p.def.name}: ${p.def.verb}`; ic = 'equipe'; }

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 660" data-atlas="border:5;grain:1;scale:1.25">
+<!-- Arco de pedra de papelão que leva do Largo à colina do castelo, com flâmula vermelha, lampiões e degraus. -->
+<g stroke="#2a2230" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M40 660 V180 C40 40 520 40 520 180 V660 H410 V220 C410 130 150 130 150 220 V660 Z" fill="#d8c8a4"/>
+  <path d="M40 300 H150 M40 440 H150 M40 560 H150 M410 300 H520 M410 440 H520 M410 560 H520 M100 180 V300 M470 180 V300 M90 440 V560 M470 440 V560" stroke="#b8a07e" stroke-width="3"/>
+  <path d="M60 150 C120 70 440 70 500 150" fill="none" stroke="#b8a07e" stroke-width="3"/>
+  <path d="M244 40 H316 V150 L280 128 L244 150 Z" fill="#c23b2e"/>
+  <circle cx="280" cy="78" r="16" fill="#f0c33c"/>
+  <path d="M150 620 H410 L430 660 H130 Z" fill="#b8a07e"/>
+  <path d="M164 580 H396 L410 620 H150 Z" fill="#c9b494"/>
+  <path d="M20 240 H40 M520 240 H540" stroke-width="5"/>
+  <path d="M6 240 L34 240 L30 286 L10 286 Z M526 240 L554 240 L550 286 L530 286 Z" fill="#fbe27a"/>
+</g>
+</svg>

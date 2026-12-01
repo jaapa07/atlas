@@ -25,7 +25,7 @@ const CAST: { rig: string; name: string; who: string }[] = [
   { rig: 'ferrolho', name: 'Besouro Ferrolho', who: 'Parceiro · Bosque' }, { rig: 'fennec', name: 'Areia Fennec', who: 'Parceira · Deserto' },
   { rig: 'andorinha', name: 'Pipa Andorinha', who: 'Parceira · Cidade' }, { rig: 'veu', name: 'Véu Mariposa', who: 'Parceira · Teatro' },
   { rig: 'pinca', name: 'Pinça Maré', who: 'Parceira · Arquipélago' }, { rig: 'turfa', name: 'Turfa Toupeira', who: 'Parceira · Ferrovia' },
-  { rig: 'prisma', name: 'Prisma Camaleão', who: 'Parceiro · Montanha' }, { rig: 'odila', name: 'Mestra Odila', who: 'Loba · Cartógrafa' },
+  { rig: 'prisma', name: 'Prisma Camaleão', who: 'Parceiro · Montanha' }, { rig: 'odila', name: 'Mestra Odila', who: 'Loba · Cartógrafa' }, { rig: 'capivara', name: 'Duquesa Capivara', who: 'Capivara · Castelo' },
   { rig: 'gaspar', name: 'Seu Gaspar', who: 'Morsa · Oficina' }, { rig: 'tecla', name: 'Tecla', who: 'Texugo · Papelaria' }, { rig: 'brochura', name: 'Dona Brochura', who: 'Ovelha · Biblioteca' },
   { rig: 'pipoca', name: 'Pipoca', who: 'Filhote · Vila' }, { rig: 'faisca', name: 'Dona Faísca', who: 'Bosque' }, { rig: 'castanho', name: 'Seu Castanho', who: 'Bosque' },
   { rig: 'lume', name: 'Lume', who: 'Bosque' }, { rig: 'clepsidra', name: 'Dona Clepsidra', who: 'Deserto' }, { rig: 'dromo', name: 'Seu Dromo', who: 'Deserto' },

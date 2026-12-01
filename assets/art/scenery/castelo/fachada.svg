@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 1240" data-atlas="border:6;grain:1;scale:0.6">
+<!-- Fachada do Castelo do Compasso vista do pátio: muralha de cartão creme com ameias, duas torres de telhado azul-marinho, flâmulas vermelhas com a rosa-dos-ventos, janelas iluminadas e o grande portão em arco aberto, com a grade levantada. -->
+<g stroke="#2a2230" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+  <!-- keep behind -->
+  <rect x="860" y="140" width="680" height="560" fill="#e6d8bc"/>
+  <path d="M860 140 V100 H920 V140 H980 V100 H1040 V140 H1100 V100 H1160 V140 H1220 V100 H1280 V140 H1340 V100 H1400 V140 H1460 V100 H1540 V140" fill="#e6d8bc"/>
+  <rect x="1140" y="220" width="120" height="170" rx="60" fill="#fbe27a"/><path d="M1200 220 V390 M1140 300 H1260" stroke-width="5"/>
+  <!-- curtain wall -->
+  <rect x="340" y="520" width="1720" height="720" fill="#f1e6cc"/>
+  <path d="M340 520 V460 H420 V520 H500 V460 H580 V520 H660 V460 H740 V520 H820 V460 H900 V520 H980 V460 H1060 V520 H1140 V460 H1220 V520 H1300 V460 H1380 V520 H1460 V460 H1540 V520 H1620 V460 H1700 V520 H1780 V460 H1860 V520 H1940 V460 H2060 V520" fill="#f1e6cc"/>
+  <path d="M340 680 H2060 M340 840 H2060 M340 1000 H2060 M480 520 V680 M760 680 V840 M620 840 V1000 M900 1000 V1240 M1500 520 V680 M1660 680 V840 M1800 840 V1000 M1560 1000 V1240" fill="none" stroke="#cdbb98" stroke-width="4"/>
+  <!-- windows -->
+  <g fill="#fbe27a"><rect x="560" y="600" width="90" height="140" rx="45"/><rect x="1750" y="600" width="90" height="140" rx="45"/></g>
+  <!-- gate -->
+  <path d="M1020 1240 V900 C1020 720 1380 720 1380 900 V1240 Z" fill="#3a2a22"/>
+  <path d="M1040 1240 V906 C1040 750 1360 750 1360 906 V1240 Z" fill="#5a3a24"/>
+  <path d="M1050 900 C1050 770 1350 770 1350 900 L1350 930 L1050 930 Z" fill="#33393f"/>
+  <path d="M1100 800 V930 M1150 776 V930 M1200 768 V930 M1250 776 V930 M1300 800 V930 M1060 880 H1340" stroke="#8a929c" stroke-width="6"/>
+  <path d="M1000 900 C1000 690 1400 690 1400 900" fill="none" stroke="#b8a07e" stroke-width="26"/>
+  <path d="M1000 900 C1000 690 1400 690 1400 900" fill="none" stroke-width="6"/>
+  <circle cx="1200" cy="700" r="44" fill="#f0c33c"/>
+  <path d="M1200 664 L1210 700 L1200 736 L1190 700 Z" fill="#c23b2e" stroke-width="4"/>
+  <!-- towers -->
+  <rect x="80" y="380" width="340" height="860" fill="#e6d8bc"/>
+  <path d="M40 400 L250 40 L460 400 Z" fill="#24315c"/>
+  <path d="M250 40 V-0" stroke-width="6"/><path d="M252 6 L340 26 L252 46 Z" fill="#d8443a"/>
+  <rect x="200" y="480" width="100" height="160" rx="50" fill="#fbe27a"/>
+  <rect x="1980" y="380" width="340" height="860" fill="#e6d8bc"/>
+  <path d="M1940 400 L2150 40 L2360 400 Z" fill="#24315c"/>
+  <path d="M2150 40 V0" stroke-width="6"/><path d="M2152 6 L2240 26 L2152 46 Z" fill="#d8443a"/>
+  <rect x="2100" y="480" width="100" height="160" rx="50" fill="#fbe27a"/>
+  <path d="M80 700 H420 M80 960 H420 M1980 700 H2320 M1980 960 H2320" stroke="#cdbb98" stroke-width="4"/>
+  <!-- banners -->
+  <path d="M760 560 H880 V780 L820 744 L760 780 Z" fill="#c23b2e"/><circle cx="820" cy="630" r="24" fill="#f0c33c"/>
+  <path d="M1520 560 H1640 V780 L1580 744 L1520 780 Z" fill="#c23b2e"/><circle cx="1580" cy="630" r="24" fill="#f0c33c"/>
+</g>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5600 1920" data-atlas="border:0;grain:1;scale:0.35">
+<!-- Interior da torre: pedra em fiadas curvas, vigas de madeira, uma grande janela redonda com o céu e a vila lá embaixo, e correntes com sinos de papel-alumínio. -->
+<defs><pattern id="st" width="240" height="120" patternUnits="userSpaceOnUse"><rect width="240" height="120" fill="#b3a487"/><path d="M0 0 H240 M0 60 H240 M60 0 V60 M180 60 V120" stroke="#928364" stroke-width="6"/></pattern></defs>
+<rect width="5600" height="1920" fill="url(#st)"/>
+<g stroke="#2a2230" stroke-width="10" stroke-linejoin="round">
+  <circle cx="2800" cy="820" r="460" fill="#bcd8ea"/>
+  <path d="M2380 1000 C2560 900 2700 980 2800 940 C2920 890 3060 960 3220 1000 L3220 1100 L2380 1100 Z" fill="#7fa86a" stroke-width="6"/>
+  <path d="M2520 1000 L2560 950 L2600 1000 Z M2900 980 L2950 920 L3000 980 Z M2700 990 L2740 940 L2780 990 Z" fill="#d8443a" stroke-width="5"/>
+  <circle cx="2800" cy="820" r="460" fill="none" stroke="#8a7a5c" stroke-width="60"/>
+  <circle cx="2800" cy="820" r="460" fill="none"/>
+  <path d="M2340 820 H3260 M2800 360 V1280" stroke="#8a7a5c" stroke-width="24"/>
+  <path d="M0 260 H5600 M0 1500 H5600" stroke="#6a4a30" stroke-width="70"/>
+  <path d="M0 260 H5600 M0 1500 H5600" stroke-width="8"/>
+  <path d="M900 260 V700 M4700 260 V700" stroke="#8a929c" stroke-width="14" stroke-dasharray="30 18"/>
+  <path d="M820 700 C820 600 980 600 980 700 L1000 780 H800 Z M4620 700 C4620 600 4780 600 4780 700 L4800 780 H4600 Z" fill="#c7ccd4"/>
+</g>
+</svg>

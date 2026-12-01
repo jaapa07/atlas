@@ -28,7 +28,7 @@ export const DRESSING: Record<string, { props: PropDef[]; objects?: ObjDef[] }> 
   },
   largo: {
     props: [
-      { sprite: `${V}castelo`, x: 9.6, z: -8.5, s: 0.75, pop: 0.02 },
+      { sprite: `${V}castelo`, x: -6.4, z: -8.6, s: 0.9, pop: 0.02 },
       { sprite: `${V}escadaria`, x: -11.2, z: -4.2, s: 1.05, pop: 0.12 },
       { sprite: `${V}arvore_b`, x: -5.8, z: -5.4, s: 1.05, sway: 'folha', pop: 0.15 },
       { sprite: `${V}pinheiro`, x: 6.2, z: -5.6, s: 1, sway: 'folha', pop: 0.16 },

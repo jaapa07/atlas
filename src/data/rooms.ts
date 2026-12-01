@@ -8,6 +8,7 @@ import { ROOMS_ARQUIPELAGO } from './rooms_arquipelago';
 import { ROOMS_FERROVIA } from './rooms_ferrovia';
 import { ROOMS_ESPELHOS } from './rooms_espelhos';
 import { ROOMS_ARQUIVO } from './rooms_arquivo';
+import { ROOMS_CASTELO } from './rooms_castelo';
 
 export interface Rect { x0: number; x1: number; z0: number; z1: number }
 
@@ -208,8 +209,9 @@ export const ROOMS: Record<string, RoomDef> = {
   largo: {
     id: 'largo', name: 'Largo da Biblioteca', region: 'vila', music: 'vila', stage: 'vila',
     ground: `${V}chao_largo`, backdrop: { id: `${V}ceu`, z: -9, w: 46, y: -1.2 },
-    walk: [MAIN],
+    walk: [MAIN, { x0: -7.2, x1: -5.6, z0: -3, z1: -0.4 }],
     props: [
+      { sprite: 'scenery/castelo/arco', x: -6.4, z: -3.2, s: 0.85, pop: 0.1 },
       { sprite: `${V}biblioteca`, x: 0, z: -3.3, s: 1.35, block: [7, 1.6], pop: 0.05 },
       { sprite: `${V}arvore`, x: -8.6, z: -2.4, s: 1.3, sway: 'folha', pop: 0.25 },
       { sprite: `${V}arvore`, x: 8.8, z: -2.3, s: 1.35, sway: 'folha', pop: 0.3, flip: true },
@@ -229,6 +231,7 @@ export const ROOMS: Record<string, RoomDef> = {
     ],
     exits: [
       { x0: -14, x1: -12.4, z0: -1, z1: 4.5, to: 'rua', spawn: [11.3, 2], face: -1 },
+      { x0: -7.2, x1: -5.6, z0: -3.6, z1: -3, to: 'castelo_patio', spawn: [0, 3.4], face: 1 },
       { x0: 12.4, x1: 14, z0: -1, z1: 4.5, to: 'trilha', spawn: [-11.3, 2], face: 1, cond: 'prologo_fim', locked: 'bosque_fechado' },
     ],
     cam: [-5.2, 5.2],
@@ -347,4 +350,4 @@ export const ROOMS: Record<string, RoomDef> = {
   },
 };
 
-Object.assign(ROOMS, ROOMS_BOSQUE, ROOMS_DESERTO, ROOMS_CIDADE, ROOMS_TEATRO, ROOMS_ARQUIPELAGO, ROOMS_FERROVIA, ROOMS_ESPELHOS, ROOMS_ARQUIVO);
+Object.assign(ROOMS, ROOMS_BOSQUE, ROOMS_DESERTO, ROOMS_CIDADE, ROOMS_TEATRO, ROOMS_ARQUIPELAGO, ROOMS_FERROVIA, ROOMS_ESPELHOS, ROOMS_ARQUIVO, ROOMS_CASTELO);

@@ -10,5 +10,6 @@ import { CAP6 } from './dialogue/cap6';
 import { CAP7 } from './dialogue/cap7';
 import { CAP8 } from './dialogue/cap8';
 import { DRESS_SCRIPTS } from './dressing';
+import { CASTELO } from './dialogue/castelo';
 
-export const SCRIPTS: Record<string, Step[]> = { ...PROLOGO, ...CAP1, ...CAP2, ...CAP3, ...CAP4, ...CAP5, ...CAP6, ...CAP7, ...CAP8, ...DRESS_SCRIPTS };
+export const SCRIPTS: Record<string, Step[]> = { ...PROLOGO, ...CAP1, ...CAP2, ...CAP3, ...CAP4, ...CAP5, ...CAP6, ...CAP7, ...CAP8, ...CASTELO, ...DRESS_SCRIPTS };

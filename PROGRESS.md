@@ -212,6 +212,24 @@ Medido **só** no ambiente desta sessão: Chromium headless com **renderização
   - desempenho em celular real;
   - "Baixar para jogar offline" até 100%: só o código, sem teste ponta a ponta.
 
+## Pedido extra 2 — árvores, castelo, GitHub Pages (situação)
+- **Sacudir árvores**:
+  - chegue perto de uma árvore e aperte *interagir*; ela balança e as folhas caem;
+  - 1ª vez de cada árvore: 2 a 4 Folhas e 45% de chance de item;
+  - depois, recarrega a cada 90 s com chance menor;
+  - vale para árvore, carvalho, pinheiro, árvore de musgo, palmeira e pinheiro de gelo.
+  - Verificado no navegador: folhas 9 → 12 e uma Bolinha de Papel; a 2ª sacudida respeitou a espera.
+- **Castelo do Compasso** (`rooms_castelo.ts`, `dialogue/castelo.ts`):
+  - entra-se pelo arco no fundo do Largo da Biblioteca;
+  - Pátio: fachada com portão, armaduras, árvores sacudíveis, baú, Marcador;
+  - Salão do Trono: Duquesa Capivara, personagem nova, que dá 2 Bolos de Fubá; e um baú;
+  - Torre: escada rasgada para redesenhar com a Pena, inimigos e o baú com o Chá da Mestra Odila.
+  - Verificado no navegador: Largo → Pátio → Salão (conversa e presente) → Torre, sem erros.
+  - Não verificado: o conserto da escada e o baú do alto da torre (mesmo mecanismo do Porão, já testado lá).
+- **GitHub Pages**: workflow `.github/workflows/pages.yml` publica o `dist/` a cada push.
+  - Precisa de *Settings → Pages → Source: GitHub Actions*.
+  - Não verificado: deste ambiente não há acesso ao github.io nem à API de Pages.
+
 ## Pendências e próximos passos
 1. **Jogar de ponta a ponta** os capítulos 2, 3 e 5 a 8 e a Torre no navegador (roteiros prontos para o Deserto e a Cidade; faltam os dos capítulos 5 a 8 e da Torre). As lutas foram jogadas com precisão *Assistida* porque a renderização por software (5–9 fps) não permite acertar as janelas de tempo; com comandos reais só a batalha tutorial foi vencida pelo robô.
 2. **60 fps em notebook comum**: não validado; esta sessão só tem renderização por software (SwiftShader).

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 340" data-atlas="border:5;grain:1;scale:1.25">
+<!-- Armadura de enfeite feita de papel-alumínio amassado sobre um pedestal, segurando uma lança de palito com flâmula. -->
+<g stroke="#2a2230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M40 310 H160 V340 H40 Z" fill="#8a7a5c"/>
+  <path d="M74 230 L70 310 H94 L98 236 Z M126 230 L130 310 H106 L102 236 Z" fill="#c7ccd4"/>
+  <path d="M62 120 C62 96 138 96 138 120 L132 236 H68 Z" fill="#d6dbe2"/>
+  <path d="M100 110 V230 M70 170 H130" stroke="#8a929c" stroke-width="3"/>
+  <path d="M60 120 C40 130 38 190 44 206 L60 204 C58 180 62 150 68 134 Z M140 120 C160 130 162 190 156 206 L140 204 C142 180 138 150 132 134 Z" fill="#c7ccd4"/>
+  <path d="M72 56 C72 22 128 22 128 56 V98 H72 Z" fill="#d6dbe2"/>
+  <path d="M80 62 H120 M80 72 H120" stroke-width="5"/>
+  <path d="M100 22 C106 6 120 4 128 10 C118 12 110 18 104 26 Z" fill="#c23b2e"/>
+  <path d="M164 30 V300" stroke="#9a6a3c" stroke-width="7"/>
+  <path d="M164 30 L190 46 L164 62 Z" fill="#d8443a"/>
+</g>
+</svg>

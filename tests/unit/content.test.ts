@@ -15,8 +15,10 @@ describe('integridade do conteúdo do prólogo', () => {
       expect(to.walk.some((w) => x >= w.x0 && x <= w.x1 && z >= w.z0 && z <= w.z1), `spawn ${e.to} ${x},${z}`).toBe(true);
     }
   });
-  it('a Vila tem 4 telas e o Porão 3, todas ligadas', () => {
-    expect(Object.values(ROOMS).filter((r) => r.region === 'vila')).toHaveLength(4);
+  it('a Vila tem 4 telas (mais as 3 do castelo opcional) e o Porão 3, todas ligadas', () => {
+    expect(Object.values(ROOMS).filter((r) => r.region === 'vila' && !r.id.startsWith('castelo_'))).toHaveLength(4);
+    expect(Object.values(ROOMS).filter((r) => r.id.startsWith('castelo_'))).toHaveLength(3);
+    expect(ROOMS.largo.exits.some((e) => e.to === 'castelo_patio')).toBe(true);
     expect(Object.values(ROOMS).filter((r) => r.region === 'porao')).toHaveLength(3);
   });
   it('o prólogo tem três inimigos comuns e a chefe', () => {
