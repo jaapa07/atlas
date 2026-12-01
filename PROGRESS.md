@@ -4,11 +4,11 @@
 
 ## Milestone atual
 
-**M1 — Fundação + Prólogo**: implementado e verificado no navegador até a batalha tutorial; porão em verificação.
-**M2 — Capítulo 1 (Bosque das Lanternas) + progressão**: implementado (conteúdo e sistemas); verificação jogável em andamento.
-**M3 — Capítulo 2 (Deserto dos Relógios)**: implementado (conteúdo e sistemas); verificação jogável pendente.
-**M4 — Capítulo 3 (Cidade Suspensa)**: implementado (conteúdo e sistemas); verificação jogável pendente.
-Próximo: **M5 — Capítulo 4 (Teatro dos Ecos)**.
+**M1 — Fundação + Prólogo**: implementado; verificado no navegador até a batalha tutorial (porão: verificação parcial).
+**M2 — Capítulo 1 (Bosque das Lanternas)**: implementado; verificado no navegador da Trilha até a Raiz Oca (detalhes abaixo). Minichefe e chefe ainda em verificação.
+**M3 — Capítulo 2 (Deserto dos Relógios)**, **M4 — Capítulo 3 (Cidade Suspensa)**: implementados; verificação jogável pendente.
+**M5 — Capítulo 4 (Teatro dos Ecos)**, **M6 — Capítulo 5 (Arquipélago de Tinta)**, **M7 — Capítulo 6 (Ferrovia de Cristal)**: implementados (conteúdo, sistemas, arte, música); `build`, validador e testes unitários passam; **verificação jogável no navegador ainda não executada**.
+Próximo: **M8 — Capítulo 7 (Montanha dos Espelhos)**, depois M9 (Arquivo do Mundo) e M10.
 
 ## M1 — requisitos e situação
 
@@ -42,10 +42,19 @@ Próximo: **M5 — Capítulo 4 (Teatro dos Ecos)**.
 
 | Verificação | Resultado |
 |---|---|
-| `npm run build` (rasteriza → valida conteúdo → `tsc` estrito → Vite) | ✅ passa; validador: 7 salas, 24 roteiros, 10 rigs, 84 SFX, 10 músicas, 61 artes, sem referências quebradas |
-| `npm test` (Vitest) | ✅ 16/16 (regras de combate, condições, save/migração, integridade do conteúdo) |
-| Playwright: título → novo jogo → intro inteira → Praça → Rua → Oficina (Pena) → redesenhar rasgo → batalha tutorial vencida | ✅ jogado de ponta a ponta com o bot reagindo aos comandos (sem modo assistido) |
-| Capturas inspecionadas | título, cais, praça, rua, rasgo e ponte, oficina, batalha (pop-up, plateia, dicas) |
+| `npm run build` (rasteriza → valida conteúdo → `tsc` estrito → Vite) | ✅ passa; validador: 55 salas, 109 roteiros, 80 rigs, 174 SFX, 29 músicas, 213 artes, sem referências quebradas |
+| `npm test` (Vitest) | ✅ 17/17 (regras de combate, condições incluindo `\|\|`, save/migração, integridade do conteúdo: toda saída leva a sala existente e todo spawn cai em área caminhável) |
+| Playwright: título → novo jogo → intro inteira → Praça → Rua → Oficina (Pena) → redesenhar rasgo → batalha tutorial vencida | ✅ jogado de ponta a ponta com o bot reagindo aos comandos |
+| Playwright Bosque: Trilha → Aldeia (diálogo da Faísca, loja do Castanho: compra debitou as Folhas) → Trilha do Musgo | ✅ |
+| Playwright Trilha do Musgo: Ferrolho empurra o bloco duas vezes (0,2 → 2,2 → 4,2) até a placa de pressão | ✅ (posição do bloco lida do jogo) |
+| Playwright Raiz Oca: Ferrolho aciona o ferrolho através das raízes e o portão abre; Pena redesenha a escada; Tomo sobe a rampa até a plataforma (y = 1,3) | ✅ depois das correções abaixo |
+| Playwright: derrota na luta contra o Mestre Guilhotina → volta à sala salva com Vigor cheio | ✅ (a derrota aconteceu de verdade: o bot usava só a Pena, que não fere Defesa 1) |
+| Capturas inspecionadas | título, cais, praça, rua, oficina, batalha tutorial, aldeia, loja, musgo (bloco e placa), Raiz Oca (portão aberto, escada), batalhas no bosque; folhas de contato da arte dos capítulos 4, 5 e 6 |
+
+### Bugs encontrados pelos playtests e corrigidos
+- Escadas redesenhadas pela Pena não eram alcançáveis (rampa fora da área caminhável) — afetava Porão, Raiz Oca, Pirâmide e Torre.
+- Turno do parceiro podia travar (todas as fichas desativadas sem Tinta contra voadores): nova ficha *Fôlego*.
+- Patrulha da Trilha do Musgo pegava o jogador no ponto do quebra-cabeça; spawn do Mirante caía no vão; Remendo usado no mapa curava o Tomo em vez do parceiro.
 
 ### Desempenho
 Medido **só** no ambiente desta sessão: Chromium headless com **renderização WebGL por software (SwiftShader), sem GPU**. 1280×720: ~6–7 fps; 960×540: ~8–11 fps. Esse número reflete a CPU emulando a GPU, não um notebook comum. Com essa taxa o jogo roda a ~1/3 da velocidade real, porque o passo de tempo é limitado a 50 ms por quadro, o que é intencional. **O critério de 60 fps em notebook comum ainda não foi validado** e precisa de uma máquina com GPU.
@@ -90,28 +99,64 @@ Medido **só** no ambiente desta sessão: Chromium headless com **renderização
 | Progressão | ✅ +4 emblemas, Pipas da Rabiola, 4 pedidos, Técnica de Atlas *Ventania* |
 | Música | ✅ Cidade Suspensa (6/8), Torre dos Ventos, Chefe da Cidade (valsa) |
 
+## M5 — Teatro dos Ecos (situação)
+
+| Requisito | Situação |
+|---|---|
+| Região completa | ✅ 8 salas: Bilheteria (ponto seguro), Plateia, ramos Camarins e Fosso da Orquestra (alçapão), Palco, Coxias Infinitas (o eco repete a coxia para quem é visto), Varanda de Manobras, Urdimento. Acesso pela página do Teatro no Atlas da Praça |
+| Parceira Véu Mariposa | ✅ verbo *Ocultar*: holofotes varrem o chão e devolvem quem pegam; véu de 6 s também esconde dos inimigos do mapa. Necessário na Plateia, nas Coxias (2 holofotes + eco) e na Varanda |
+| Inimigos / minichefes / chefe | ✅ 5 espécies; Eco Sem Rosto (copia o último golpe; golpe repetido rende menos), Contrarregra Marionete (chama fantoches); **Máscara Dupla**: Riso (espinhos) ↔ Pranto (Pena escorrega) a cada rodada, e rouba a identidade do parceiro (2 turnos sem agir) |
+| Progressão | ✅ 3 missões, 4 emblemas, 2 consumíveis, loja da Lantejoula, Técnica de Atlas *Cortina Final* |
+| Música | ✅ Valsa dos Ecos (cravo + eco), Na Ponta dos Pés (coxias), Riso e Pranto (chefe) |
+| Verificação jogável | ⏳ roteiro `t13` escrito, não executado |
+
+## M6 — Arquipélago de Tinta (situação)
+
+| Requisito | Situação |
+|---|---|
+| Região completa | ✅ 8 salas: Porto da Tinta, Praia, ramos Ilha do Farol e Baía do Naufrágio, Recife de Coral, Gruta do Tinteiro (canais, câmara), Poço do Tinteiro; mar de nanquim sob as ilhas. Acesso pelo barco do Cais (escolha de destino) |
+| Parceira Pinça Maré | ✅ verbo *Navegar*: postes de atracação levam o grupo sobre o nanquim. Necessário na Praia, Farol, Recife, Gruta (2 canais) e Câmara |
+| Inimigos / minichefes / chefe | ✅ 5 espécies; Capitão Mata-Borrão (Pena e técnicas de tinta o curam), Polvo Carimbador (ciclo fixo); **Leviatã de Nanquim**: a maré troca de lado a cada duas rodadas (do lado do Tomo: sem Carimbo e dano no fim da rodada; do lado dele: sem defesa) |
+| Progressão | ✅ 3 missões, 4 emblemas, 2 consumíveis, loja do Saveiro, Técnica de Atlas *Maré Cheia* |
+| Música | ✅ Maré de Nanquim (steel drum), Pingos no Escuro, Maré Cheia |
+| Verificação jogável | ⏳ pendente |
+
+## M7 — Ferrovia de Cristal (situação)
+
+| Requisito | Situação |
+|---|---|
+| Região completa | ✅ 8 salas: Estação (ponto seguro), Plataforma 6, Túnel dos Cristais, Pátio de Manobras, Vagão-Dormitório, Vagão-Restaurante, Vagão-Cofre, Cabine. Acesso pelo beco da Rua das Oficinas |
+| Parceira Turfa Toupeira | ✅ verbo *Perfurar*: paredes de papelão lacram a porta do trem, o túnel e a porta da locomotiva (3 usos obrigatórios + 2 nichos opcionais) |
+| Investigação | ✅ 4 pistas; cada par de pistas tira um vagão (fase) da Locomotiva Viva (3 → 2 → 1) |
+| Inimigos / minichefes / chefe | ✅ 5 espécies; Fiscal de Papelão (confere e multa), Cofre-Mímico (porta = armadura 3, aberta por defesas perfeitas ou pelo Túnel da Turfa); **Locomotiva Viva** (vagões, apito longo → Expresso dobrado) |
+| Progressão | ✅ 3 missões, 4 emblemas, 2 consumíveis, quiosque da Bitoca, Técnica de Atlas *Expresso Noturno*; revelação: a passageira era a Mestra Odila |
+| Música | ✅ Noturno das Sete e Quinze (metais com swing), Cabine Seis, Expresso sem Paradas |
+| Verificação jogável | ⏳ pendente |
+
 ## Pendências e próximos passos
-1. Terminar a verificação Playwright do porão (batalhas, escada, baú, enigma, portão, chefe, cena final, salvamento e recarregamento).
-2. M2: Bosque das Lanternas, Besouro Ferrolho, emblemas (12), itens (+6), lojas, quadro de pedidos (4), mudança do hub.
-3. M3–M10 conforme o documento.
+1. Verificação jogável no navegador: fim do Bosque (Guilhotina, Guardião, cena final), capítulos 2–6 inteiros, porão completo, salvar/recarregar no meio de um capítulo.
+2. M8 — Montanha dos Espelhos (Prisma Camaleão), M9 — Arquivo do Mundo (reencontro dos parceiros, Encadernador em 3 fases), M10 — Torre das 50 Páginas, galerias, Ateliê (15 receitas), balanceamento, acessibilidade.
+3. Teste e2e versionado no repositório (`tests/e2e/`), hoje os roteiros Playwright vivem fora do repositório.
 
 ## Cobertura das metas finais
 
 | Meta final | Feito | Meta |
 |---|---|---|
-| Regiões (capítulos) | 3 + prólogo | 8 |
-| Parceiros recrutáveis | 3 (Ferrolho, Fennec, Pipa) | 7 |
-| Espécies de inimigos | 18 comuns | 40 |
-| Minichefes | 6 | 16 |
-| Chefes principais | 3 + chefe do prólogo | 8 |
-| Emblemas | 20 | 40 |
-| Consumíveis | 10 | 20 |
+| Regiões (capítulos) | 6 + prólogo | 8 |
+| Parceiros recrutáveis | 6 (Ferrolho, Fennec, Pipa, Véu, Pinça, Turfa) | 7 |
+| Espécies de inimigos | 33 comuns | 40 |
+| Minichefes | 12 | 16 |
+| Chefes principais | 6 + chefe do prólogo | 8 |
+| Emblemas | 32 | 40 |
+| Consumíveis | 16 | 20 |
 | Receitas | 0 | 15 |
-| Missões | 12 | 30 |
-| Técnicas de Atlas | 4 | 6 |
-| Faixas musicais | 20 | ~35 |
+| Missões | 21 | 30 |
+| Técnicas de Atlas | 7 | 6+ |
+| Faixas musicais | 29 | ~35 |
 | Torre das 50 Páginas | — | 1 |
 | Galerias | — | 4 |
 
 ## Ponto de retomada
-Branch `main` do `jaapa07/atlas`. Para continuar: `npm install && npm run build && npm test`, depois `npx vite preview --port 4173` e os playtests em `tests/e2e/`.
+Branch `main` do `jaapa07/atlas`. Para continuar: `npm install && npm run build && npm test`, depois `npx vite preview --port 4173`.
+Parâmetros de teste: `?ts=3` (três subpassos de lógica por quadro, para máquinas sem GPU) e `?noenc` (sem encontros no mapa, para testar travessias e quebra-cabeças separados das lutas).
+Próxima tarefa: M8 (Capítulo 7). Estrutura de cada capítulo: `src/data/rooms_<região>.ts`, `src/data/dialogue/capN.ts`, entradas em `enemies.ts`, `partners.ts`, `rigs.ts`, `anims.ts`, `badges.ts`, `items.ts`, `quests.ts`, `shops.ts`, `techniques.ts`, arte em `assets/art/**`, música em `assets/music/src/*.ts`.
