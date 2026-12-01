@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" data-atlas="border:6;grain:1;scale:2">
-<!-- Vovô Iglu: ancião da Aldeia dos Reflexos, de papel branco-gelo com barba de algodão, gorro de tricô lilás e uma lanterna de cristal; o único que ainda tem sombra certa. -->
+<!-- Vovô Iglu: um urso-polar ancião de papel branco-gelo com barba de algodão, gorro de tricô lilás e lanterna de cristal. -->
 <g id="p:body" stroke="#2a2230" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
   <path d="M82 264 L80 292 L98 292 L98 264 Z M104 264 L104 292 L122 292 L120 264 Z" fill="#6a6a8a"/>
   <path d="M58 168 C58 140 78 130 100 130 C122 130 142 140 142 168 L150 270 L50 270 Z" fill="#d6c4f0"/>
@@ -10,12 +10,15 @@
   <path d="M152 212 V280" stroke="#8a6440" stroke-width="6"/><path d="M152 212 V280" stroke-width="2"/>
   <path d="M140 196 L164 196 L160 214 L144 214 Z" fill="#b8e0f2"/>
 </g><!--/p:body-->
-<g id="p:head" stroke="#2a2230" stroke-width="3" stroke-linejoin="round">
-  <path d="M100 52 C124 52 138 68 138 92 C138 116 122 130 100 130 C78 130 62 116 62 92 C62 68 76 52 100 52 Z" fill="#f2e0d0"/>
-  <path d="M62 100 C66 136 134 136 138 100 C130 112 116 116 100 116 C84 116 70 112 62 100 Z" fill="#f4f8fb"/>
-  <path d="M58 74 C58 40 142 40 142 74 Z" fill="#b8a4dc"/><path d="M56 72 H144 V82 H56 Z" fill="#d6c4f0"/><circle cx="100" cy="36" r="12" fill="#f4f8fb"/>
+<g id="p:head" stroke="#2a2230" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <circle cx="71" cy="62" r="12" fill="#f4f8fb"/><circle cx="71" cy="62" r="6" fill="#dfe8ef"/><circle cx="129" cy="62" r="12" fill="#f4f8fb"/><circle cx="129" cy="62" r="6" fill="#dfe8ef"/>
+  <path d="M100 52 C125 52 140 70 140 92 C140 117 124 132 100 132 C76 132 60 117 60 92 C60 70 75 52 100 52 Z" fill="#f4f8fb"/>
+  <ellipse cx="100" cy="111" rx="18" ry="12" fill="#dfe8ef"/>
+  <ellipse cx="100" cy="105" rx="5" ry="3" fill="#2a2230"/>
+  <path d="M70 110 C76 146 124 146 130 110 C112 122 88 122 70 110 Z" fill="#ffffff"/>
+  <path d="M62 74 C62 38 138 38 138 74 Z" fill="#b8a4dc"/><path d="M60 72 H140 V80 H60 Z" fill="#d6c4f0"/><circle cx="100" cy="40" r="11" fill="#f4f8fb"/>
 </g><!--/p:head-->
-<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round"><path d="M80 94 L90 94 M110 94 L120 94" stroke-width="3"/><path d="M76 86 L92 88 M108 88 L124 86" stroke="#f4f8fb" stroke-width="4"/></g><!--/p:face_neutral-->
-<g id="p:face_happy" data-border="0" stroke="#2a2230" stroke-linecap="round"><path d="M78 96 C81 89 87 89 90 96 M110 96 C113 89 119 89 122 96" fill="none" stroke-width="3"/><path d="M92 112 C96 116 104 116 108 112" fill="none" stroke-width="2.6"/></g><!--/p:face_happy-->
-<g id="p:mouth_talk" data-border="0" stroke="#2a2230" stroke-width="2.4"><ellipse cx="100" cy="112" rx="6" ry="4" fill="#8a2f2f"/></g><!--/p:mouth_talk-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round"><ellipse cx="85" cy="93" rx="4.4" ry="6.0" fill="#2a2230" stroke="none"/><ellipse cx="115" cy="93" rx="4.4" ry="6.0" fill="#2a2230" stroke="none"/><circle cx="87" cy="90" r="2.0" fill="#fff" stroke="none"/><circle cx="117" cy="90" r="2.0" fill="#fff" stroke="none"/><path d="M94 120 C98 123 102 123 106 120" fill="none" stroke-width="2.6"/></g><!--/p:face_neutral-->
+<g id="p:face_happy" data-border="0" stroke="#2a2230" stroke-linecap="round"><path d="M79 95 C82 88 88 88 91 95 M109 95 C112 88 118 88 121 95" fill="none" stroke="#2a2230" stroke-width="3"/><path d="M92 118 C95 129 105 129 108 118 Z" fill="#8a2f2f" stroke-width="2.4"/></g><!--/p:face_happy-->
+<g id="p:mouth_talk" data-border="0" stroke="#2a2230" stroke-width="2.4"><ellipse cx="100" cy="122" rx="5.2" ry="4.0" fill="#8a2f2f"/></g><!--/p:mouth_talk-->
 </svg>

@@ -1,21 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" data-atlas="border:6;grain:1;scale:2">
-<!-- Seu Apito: chefe de estação, um senhor de cartão grosso com bigode de vassourinha, colete de prata, apito de lata no pescoço e lanterna de sinal ciano. -->
+<!-- Seu Apito, chefe de estação: um buldogue de cartão grosso com bochechas caídas, bigode de vassourinha, quepe, colete de prata e apito de lata. -->
 <g id="p:body" stroke="#2a2230" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
   <path d="M80 264 L78 292 L98 292 L98 264 Z M104 264 L104 292 L124 292 L122 264 Z" fill="#33393f"/>
   <path d="M54 170 C56 140 76 132 100 132 C124 132 144 140 146 170 L150 268 L50 268 Z" fill="#7a5a3a"/>
   <path d="M74 140 L74 268 M126 140 L126 268" stroke="#5a4028" stroke-width="3"/>
   <path d="M76 140 C80 180 120 180 124 140 L124 230 L76 230 Z" fill="#c7ccd4"/><path d="M100 148 V230" stroke="#9aa4ae" stroke-width="3"/>
   <path d="M100 140 L96 168 L108 168 Z" fill="#e0bf62"/><rect x="92" y="168" width="20" height="10" rx="3" fill="#e0bf62"/>
-  <path d="M54 176 C40 194 38 216 44 232 L56 230 C54 216 58 200 64 188 Z" fill="#7a5a3a"/><ellipse cx="50" cy="236" rx="8" ry="8" fill="#e8c9a8"/>
+  <path d="M54 176 C40 194 38 216 44 232 L56 230 C54 216 58 200 64 188 Z" fill="#7a5a3a"/><ellipse cx="50" cy="236" rx="8" ry="8" fill="#c9a27a"/>
   <path d="M146 176 C158 188 162 202 160 214 L148 214 C148 204 144 194 136 186 Z" fill="#7a5a3a"/>
   <path d="M154 214 V224" stroke-width="2.4"/><rect x="142" y="224" width="26" height="34" rx="4" fill="#33393f"/><rect x="148" y="232" width="14" height="18" rx="2" fill="#9fd8e0"/>
 </g><!--/p:body-->
-<g id="p:head" stroke="#2a2230" stroke-width="3" stroke-linejoin="round">
-  <path d="M100 44 C126 44 140 62 140 88 C140 114 122 130 100 130 C78 130 60 114 60 88 C60 62 74 44 100 44 Z" fill="#e8c9a8"/>
-  <path d="M60 66 C60 40 140 40 140 66 Z" fill="#33393f"/><path d="M54 66 H146 L140 74 H60 Z" fill="#22272c"/><rect x="88" y="50" width="24" height="10" rx="2" fill="#c7ccd4"/>
-  <path d="M70 108 C80 100 94 104 100 110 C106 104 120 100 130 108 C122 118 108 116 100 112 C92 116 78 118 70 108 Z" fill="#f4ecd6"/>
+<g id="p:head" stroke="#2a2230" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M85 54 L64 31 L60 65 Z" fill="#c9a27a"/><path d="M79 54 L66 42 L64 59 Z" fill="#f2e2c8" stroke-width="1.6"/><path d="M115 54 L136 31 L140 65 Z" fill="#c9a27a"/><path d="M121 54 L134 42 L136 59 Z" fill="#f2e2c8" stroke-width="1.6"/>
+  <path d="M100 46 C126 46 142 65 142 88 C142 114 125 130 100 130 C75 130 58 114 58 88 C58 65 74 46 100 46 Z" fill="#c9a27a"/>
+  <ellipse cx="87" cy="108" rx="15" ry="13" fill="#f2e2c8"/>
+  <ellipse cx="113" cy="108" rx="15" ry="13" fill="#f2e2c8"/>
+  <ellipse cx="100" cy="101" rx="5" ry="3" fill="#2a2230"/>
+  <path d="M60 67 C60 36 140 36 140 67 Z" fill="#33393f"/><path d="M54 67 H146 L140 75 H60 Z" fill="#22272c"/><rect x="88" y="46" width="24" height="10" rx="2" fill="#c7ccd4"/>
 </g><!--/p:head-->
-<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round"><ellipse cx="84" cy="88" rx="4.5" ry="6" fill="#2a2230" stroke="none"/><ellipse cx="116" cy="88" rx="4.5" ry="6" fill="#2a2230" stroke="none"/><path d="M74 78 L92 80 M108 80 L126 78" stroke-width="3"/></g><!--/p:face_neutral-->
-<g id="p:face_happy" data-border="0" stroke="#2a2230" stroke-linecap="round"><path d="M78 90 C81 83 87 83 90 90 M110 90 C113 83 119 83 122 90" fill="none" stroke-width="3"/><path d="M74 76 L92 76 M108 76 L126 76" stroke-width="3"/></g><!--/p:face_happy-->
-<g id="p:mouth_talk" data-border="0" stroke="#2a2230" stroke-width="2.4"><ellipse cx="100" cy="120" rx="6" ry="4.5" fill="#8a2f2f"/></g><!--/p:mouth_talk-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round"><ellipse cx="84" cy="89" rx="4.6" ry="6.3" fill="#2a2230" stroke="none"/><ellipse cx="116" cy="89" rx="4.6" ry="6.3" fill="#2a2230" stroke="none"/><circle cx="86" cy="86" r="2.1" fill="#fff" stroke="none"/><circle cx="118" cy="86" r="2.1" fill="#fff" stroke="none"/><path d="M94 117 C98 120 102 120 106 117" fill="none" stroke-width="2.6"/><path d="M77 109 C87 103 96 106 100 108 C104 106 113 103 123 109 C113 114 87 114 77 109 Z" fill="#f4ecd6" stroke="#2a2230" stroke-width="2.4"/></g><!--/p:face_neutral-->
+<g id="p:face_happy" data-border="0" stroke="#2a2230" stroke-linecap="round"><path d="M78 91 C81 83 87 83 90 91 M110 91 C113 83 119 83 122 91" fill="none" stroke="#2a2230" stroke-width="3"/><path d="M92 116 C95 127 105 127 108 116 Z" fill="#8a2f2f" stroke-width="2.4"/><path d="M77 109 C87 103 96 106 100 108 C104 106 113 103 123 109 C113 114 87 114 77 109 Z" fill="#f4ecd6" stroke="#2a2230" stroke-width="2.4"/></g><!--/p:face_happy-->
+<g id="p:mouth_talk" data-border="0" stroke="#2a2230" stroke-width="2.4"><ellipse cx="100" cy="119" rx="5.5" ry="4.2" fill="#8a2f2f"/></g><!--/p:mouth_talk-->
 </svg>

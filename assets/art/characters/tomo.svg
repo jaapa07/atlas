@@ -63,10 +63,10 @@
   <ellipse cx="51" cy="86" rx="9" ry="12" fill="url(#skin)"/>
   <ellipse cx="149" cy="86" rx="9" ry="12" fill="url(#skin)"/>
   <path d="M100 28 C134 28 152 50 152 80 C152 110 130 128 100 128 C70 128 48 110 48 80 C48 50 66 28 100 28 Z" fill="url(#skin)"/>
-  <!-- hair -->
-  <path d="M50 76 C46 46 70 22 102 22 C128 22 152 38 153 70 C146 62 140 58 132 56 C130 64 124 66 118 60 C112 66 100 66 94 58 C86 66 74 66 70 58 C62 62 56 68 50 76 Z" fill="#4a3426"/>
-  <path d="M98 24 C94 12 102 4 112 6 C106 10 104 16 106 24" fill="#4a3426"/>
-  <path d="M72 40 C80 34 92 32 100 34 M114 32 C124 32 134 38 140 46" fill="none" stroke="#6e5040" stroke-width="2"/>
+  <!-- hair: spiky golden paper, folded into points -->
+  <path d="M46 84 L30 70 L46 66 L28 46 L50 48 L40 24 L62 34 L64 8 L80 26 L92 0 L102 22 L118 2 L124 26 L144 10 L140 34 L164 30 L152 50 L172 56 L154 66 L170 80 L152 78 C146 62 138 58 130 56 C128 64 120 66 114 58 C108 66 96 66 90 58 C84 66 72 68 66 58 C60 64 54 72 46 84 Z" fill="#f2c230"/>
+  <path d="M64 8 L74 36 M92 0 L96 30 M118 2 L114 30 M144 10 L132 38 M40 24 L60 44 M164 30 L144 48 M28 46 L50 58 M172 56 L152 62" fill="none" stroke="#d99a1c" stroke-width="2.4"/>
+  <path d="M62 34 L72 44 L80 26 L86 40 L92 30" fill="none" stroke="#fbe27a" stroke-width="3"/>
 </g><!--/p:head-->
 
 <g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round" stroke-linejoin="round">
