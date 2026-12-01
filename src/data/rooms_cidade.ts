@@ -82,7 +82,7 @@ export const ROOMS_CIDADE: Record<string, RoomDef> = {
     objects: [{ ...GAP, id: 'vao_ilhas' }, { kind: 'leaf', id: 'ilhas_f1', x: 11.6, z: 0.2, n: 3 }],
     exits: [
       { x0: -14, x1: -12.4, z0: -1, z1: 4.5, to: 'praca_ceu', spawn: [11.3, 2], face: -1 },
-      { x0: -9, x1: -6.4, z0: -3.2, z1: -2.6, to: 'mirante', spawn: [0, 3.4], face: 1 },
+      { x0: -9, x1: -6.4, z0: -3.2, z1: -2.6, to: 'mirante', spawn: [-8.5, 3.4], face: 1 },
       { x0: 8.4, x1: 11, z0: -3.2, z1: -2.6, to: 'varal', spawn: [0, 3.4], face: 1 },
       { x0: 12.4, x1: 14, z0: -1, z1: 4.5, to: 'torre_1', spawn: [-11.3, 2], face: 1 },
     ],

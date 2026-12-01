@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" data-atlas="border:0;grain:1;scale:0.6">
+<!-- Círculo de luz do holofote no chão: papel manteiga amarelo-claro com borda serrilhada de tesoura de picotar. -->
+<path d="M200 10 L222 24 L246 14 L262 34 L288 30 L298 54 L324 58 L326 84 L350 96 L344 120 L364 140 L350 162 L362 186 L344 204 L352 228 L330 242 L332 268 L308 276 L302 302 L278 306 L266 330 L242 326 L222 346 L200 334 L178 346 L158 326 L134 330 L122 306 L98 302 L92 276 L68 268 L70 242 L48 228 L56 204 L38 186 L50 162 L36 140 L56 120 L50 96 L74 84 L76 58 L102 54 L112 30 L138 34 L154 14 L178 24 Z" fill="#fff3c0" fill-opacity="0.82" stroke="#e0bf62" stroke-width="6"/>
+<circle cx="200" cy="180" r="100" fill="#fffbe6" fill-opacity="0.6"/>
+</svg>

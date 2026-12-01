@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240" data-atlas="border:6;grain:1;scale:2">
+<!-- Fantoche de Meia: meia listrada de feltro com olhos de botão e boca de papelão que estala; anda sobre o punho do titereiro sumido. -->
+<g id="p:body" stroke="#2a2230" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M60 236 C56 190 58 140 62 100 C66 50 96 24 130 30 C168 36 182 70 176 104 C170 136 146 150 120 150 L112 236 Z" fill="#9c2a44"/>
+  <path d="M60 206 L114 206 M60 178 L116 178 M62 150 L118 150" stroke="#e0bf62" stroke-width="10"/>
+  <path d="M60 206 L114 206 M60 178 L116 178 M62 150 L118 150" stroke="#2a2230" stroke-width="2" stroke-dasharray="6 8"/>
+  <path d="M120 150 C150 152 176 136 186 112 C160 120 138 122 118 120 Z" fill="#f4ecd6"/>
+  <path d="M118 120 C140 126 166 120 186 112" fill="none" stroke-width="3"/>
+  <path d="M96 40 C88 22 96 8 108 6 C106 18 108 28 114 34 Z" fill="#b49ad0"/>
+</g><!--/p:body-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round"><circle cx="118" cy="70" r="13" fill="#f4ecd6" stroke-width="2.6"/><circle cx="150" cy="66" r="11" fill="#f4ecd6" stroke-width="2.6"/><path d="M112 66 H124 M118 60 V72 M144 62 H156 M150 57 V69" stroke-width="2.4"/><path d="M106 54 L128 58 M140 52 L160 50" stroke-width="3"/></g><!--/p:face_neutral-->
+<g id="p:face_hurt" data-border="0" stroke="#2a2230" stroke-linecap="round" stroke-width="3"><circle cx="118" cy="70" r="13" fill="#f4ecd6" stroke-width="2.6"/><circle cx="150" cy="66" r="11" fill="#f4ecd6" stroke-width="2.6"/><path d="M112 64 L124 76 M124 64 L112 76 M144 60 L156 72 M156 60 L144 72"/></g><!--/p:face_hurt-->
+</svg>

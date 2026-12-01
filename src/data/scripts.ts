@@ -4,5 +4,6 @@ import { PROLOGO } from './dialogue/prologo';
 import { CAP1 } from './dialogue/cap1';
 import { CAP2 } from './dialogue/cap2';
 import { CAP3 } from './dialogue/cap3';
+import { CAP4 } from './dialogue/cap4';
 
-export const SCRIPTS: Record<string, Step[]> = { ...PROLOGO, ...CAP1, ...CAP2, ...CAP3 };
+export const SCRIPTS: Record<string, Step[]> = { ...PROLOGO, ...CAP1, ...CAP2, ...CAP3, ...CAP4 };

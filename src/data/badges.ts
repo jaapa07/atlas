@@ -22,4 +22,9 @@ export const BADGES: Record<string, BadgeDef> = {
   rabiola_sorte: { id: 'rabiola_sorte', name: 'Rabiola da Sorte', desc: 'Itens de batalha têm 25% de chance de não serem gastos.', cost: 2, price: 50, color: '#f0c33c' },
   sopro_firme: { id: 'sopro_firme', name: 'Sopro Firme', desc: 'Técnicas de tinta causam +1 de dano.', cost: 3, price: 75, color: '#cfe0e8' },
   lupa_cobre: { id: 'lupa_cobre', name: 'Lupa de Cobre', desc: 'Técnicas custam 1 de Tinta a menos (mínimo 1).', cost: 3, price: 70, color: '#8a4e1e' },
+  // Capítulo 4
+  aplauso: { id: 'aplauso', name: 'Aplauso Fácil', desc: 'Toda batalha começa com o Medidor de Margem em 30%.', cost: 1, price: 35, color: '#9c2a44' },
+  cortina_rapida: { id: 'cortina_rapida', name: 'Cortina Rápida', desc: 'O Fôlego do parceiro devolve 2 de Tinta em vez de 1.', cost: 1, price: 30, color: '#7a1f34' },
+  luz_baixa: { id: 'luz_baixa', name: 'Luz Baixa', desc: 'O Véu dura o dobro do tempo no mapa.', cost: 1, price: 30, color: '#b49ad0' },
+  eco_amigo: { id: 'eco_amigo', name: 'Eco Amigo', desc: 'Cada defesa perfeita devolve 1 de Vigor a quem defendeu.', cost: 2, price: 55, color: '#e0bf62' },
 };

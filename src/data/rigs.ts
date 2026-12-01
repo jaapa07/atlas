@@ -284,4 +284,63 @@ export const RIGS: Record<string, RigDef> = {
       { name: 'armor', parent: 'body', pivot: [200, 230], z: 7, hidden: true },
     ],
   },
+  // ---- Capítulo 4: Teatro dos Ecos
+  veu: {
+    asset: 'characters/veu', anchor: [110, 172], clips: 'andorinha', height: 1.2, voice: 'veu', flip: -1,
+    parts: [
+      { name: 'tail', pivot: [150, 126], z: 0 },
+      { name: 'wing_back', pivot: [130, 100], z: 1 },
+      { name: 'body', pivot: [112, 140], z: 2 },
+      { name: 'acc_lv3', parent: 'body', pivot: [120, 130], z: 2.5, hidden: true },
+      { name: 'wing_front', pivot: [108, 104], z: 3 },
+      { name: 'head', parent: 'body', pivot: [80, 96], z: 6 },
+      ...face('head', [80, 96], 7, ['face_neutral', 'face_happy', 'face_worried']),
+      { name: 'mouth_talk', parent: 'head', pivot: [80, 96], z: 8, back: false, shadow: false },
+      { name: 'acc_lv2', parent: 'head', pivot: [80, 96], z: 8.5, hidden: true },
+    ],
+  },
+  cortina: npc('characters/cortina', 200, [100, 240], [100, 120], 'cortina'),
+  ponto: npc('characters/ponto', 200, [100, 240], [100, 150], 'ponto'),
+  lantejoula: npc('characters/lantejoula', 200, [100, 240], [100, 104], 'lantejoula'),
+  fantoche: { asset: 'enemies/fantoche', anchor: [90, 236], clips: 'chao', height: 1.4, parts: [{ name: 'body', pivot: [90, 234], z: 1 }, ...face('body', [90, 234], 2, ['face_neutral', 'face_hurt'])] },
+  leque: { asset: 'enemies/leque', anchor: [110, 252], clips: 'chao', height: 1.5, parts: [{ name: 'body', pivot: [110, 250], z: 1 }, ...face('body', [110, 250], 2, ['face_neutral', 'face_hurt'])] },
+  sineta: { asset: 'enemies/sineta', anchor: [100, 226], clips: 'chao', height: 1.3, parts: [{ name: 'body', pivot: [100, 224], z: 1 }, ...face('body', [100, 224], 2, ['face_neutral', 'face_hurt'])] },
+  holofote: {
+    asset: 'enemies/holofote', anchor: [120, 206], clips: 'mariposa', height: 1.2,
+    parts: [{ name: 'wing_back', pivot: [136, 80], z: 1 }, { name: 'body', pivot: [120, 190], z: 2 }, ...face('body', [120, 190], 3, ['face_neutral', 'face_hurt']), { name: 'wing_front', pivot: [90, 156], parent: 'body', z: 4 }],
+  },
+  mascara_riso: {
+    asset: 'enemies/mascara_riso', anchor: [110, 200], clips: 'mariposa', height: 1.15,
+    parts: [{ name: 'wing_back', pivot: [156, 104], z: 1 }, { name: 'body', pivot: [110, 190], z: 2 }, ...face('body', [110, 190], 3, ['face_neutral', 'face_hurt']), { name: 'wing_front', pivot: [66, 104], parent: 'body', z: 4 }],
+  },
+  eco: {
+    asset: 'enemies/eco', anchor: [150, 372], clips: 'guardiao', height: 2.1, voice: 'eco',
+    parts: [
+      { name: 'body', pivot: [150, 360], z: 2 },
+      { name: 'arm_l', parent: 'body', pivot: [104, 176], z: 1 },
+      { name: 'head', parent: 'body', pivot: [150, 164], z: 3 },
+      ...face('head', [150, 164], 4, ['face_neutral', 'face_angry', 'face_hurt']),
+      { name: 'arm_r', parent: 'body', pivot: [196, 176], z: 5 },
+    ],
+  },
+  contrarregra: {
+    asset: 'enemies/contrarregra', anchor: [160, 414], clips: 'guardiao', height: 2.6, voice: 'gaspar',
+    parts: [
+      { name: 'body', pivot: [160, 400], z: 2 },
+      { name: 'arm_l', parent: 'body', pivot: [110, 196], z: 1 },
+      { name: 'head', parent: 'body', pivot: [160, 178], z: 3 },
+      ...face('head', [160, 178], 4, ['face_neutral', 'face_angry', 'face_hurt']),
+      { name: 'arm_r', parent: 'body', pivot: [210, 196], z: 5 },
+    ],
+  },
+  mascara_dupla: {
+    asset: 'enemies/mascara_dupla', anchor: [180, 432], clips: 'guardiao', height: 2.9, voice: 'eco',
+    parts: [
+      { name: 'body', pivot: [180, 420], z: 2 },
+      { name: 'arm_l', parent: 'body', pivot: [124, 200], z: 1 },
+      { name: 'head', parent: 'body', pivot: [180, 176], z: 3 },
+      ...face('head', [180, 176], 4, ['face_neutral', 'face_riso', 'face_pranto', 'face_hurt']),
+      { name: 'arm_r', parent: 'body', pivot: [236, 200], z: 5 },
+    ],
+  },
 };

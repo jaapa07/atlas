@@ -162,6 +162,8 @@ const R: Record<string, () => Buf> = {
   grampeia: () => mix(0.25, [click(183, 1500, 0.04), 0], [env(tone(0.06, 1800, 1200, 'sq'), 0.001, 0.05), 0.02], [thump(160, 0.08), 0]),
   armadura: () => mix(0.6, [env(tone(0.5, 700, 700, 'sq'), 0.005, 0.45), 0], [gain(env(tone(0.5, 1050, 1050, 'sq'), 0.005, 0.45), 0.5), 0.05]),
   armadura_quebra: () => mix(0.8, [gain(crumple(0.4, 191, 40), 0.6), 0], [chime(N(84), 0.6), 0], [chime(N(79), 0.6), 0.08], [chime(N(74), 0.6), 0.16]),
+  holofote_pega: () => gain(mix(0.7, [env(tone(0.25, 880, 880, 'sq'), 0.005, 0.2), 0], [env(tone(0.3, 660, 660, 'sq'), 0.005, 0.25), 0.28]), 0.45),
+  veu: () => gain(mix(0.9, [chime(N(88), 0.6), 0], [chime(N(92), 0.6), 0.1], [chime(N(95), 0.6), 0.2], [env(bp(noise(0.8, 911), 5000, 3), 0.2, 0.6), 0]), 0.6),
   plateia: () => gain(bursts(0.9, 193, 60, [900, 3200], [0.02, 0.06]), 0.8),
   margem_cheia: () => gain(arp([N(72), N(76), N(79), N(84), N(88), N(91)], 0.06, 0.7), 0.9),
   fuga: () => mix(0.6, ...[0, 1, 2, 3].map((i) => [passoLike(197 + i), i * 0.1] as [Buf, number]), [swoosh(0.3, 199, 2000, 600), 0.3]),
@@ -200,6 +202,12 @@ const VOICES: Record<string, { f: number; wave: 'sine' | 'tri' | 'sq'; scrib: nu
   rabiola: { f: N(74), wave: 'tri', scrib: 0.3 },
   fole: { f: N(48), wave: 'sq', scrib: 0.3, vib: 3 },
   bri: { f: N(84), wave: 'tri', scrib: 0.2 },
+  // Capítulo 4
+  veu: { f: N(83), wave: 'sine', scrib: 0.1, vib: 5 },
+  cortina: { f: N(66), wave: 'sine', scrib: 0.3, vib: 4 },
+  ponto: { f: N(90), wave: 'tri', scrib: 0.4 },
+  lantejoula: { f: N(79), wave: 'sine', scrib: 0.25 },
+  eco: { f: N(46), wave: 'sq', scrib: 0.1, vib: 18 },
 };
 for (const [who, v] of Object.entries(VOICES)) {
   [0, 2, -2].forEach((semi, i) => {
@@ -224,7 +232,9 @@ mkdirSync(OUT, { recursive: true });
 const tmp = join(tmpdir(), 'atlas-sfx');
 mkdirSync(tmp, { recursive: true });
 let n = 0;
+const only = process.argv.slice(2);
 for (const [id, make] of Object.entries(R)) {
+  if (only.length && !only.some((o) => id.startsWith(o))) continue;
   const b = normalize(make(), id.startsWith('voz_') ? 0.6 : id.startsWith('ui_') ? 0.55 : 0.85);
   // tiny fade-out to avoid clicks
   for (let i = 0; i < Math.min(200, b.length); i++) b[b.length - 1 - i] *= i / 200;

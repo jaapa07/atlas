@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 700" data-atlas="border:7;grain:1;scale:0.8">
+<!-- Pop-up do Teatro dos Ecos: boca de cena dourada com cortinas vinho abertas, lua de cenário e estrelas penduradas. -->
+<g stroke="#2a2230" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M160 700 L160 160 C160 60 500 10 1000 10 C1500 10 1840 60 1840 160 L1840 700 L1760 700 L1760 180 C1760 120 1480 90 1000 90 C520 90 240 120 240 180 L240 700 Z" fill="#e0bf62"/>
+  <path d="M240 180 C400 300 560 330 660 330 L660 700 L240 700 Z" fill="#7a1f34"/><path d="M1760 180 C1600 300 1440 330 1340 330 L1340 700 L1760 700 Z" fill="#7a1f34"/>
+  <path d="M330 280 C360 450 340 600 350 700 M460 320 C480 480 466 600 470 700 M1670 280 C1640 450 1660 600 1650 700 M1540 320 C1520 480 1534 600 1530 700" fill="none" stroke="#5a1626" stroke-width="8"/>
+  <rect x="660" y="160" width="680" height="540" fill="#2a1a24"/>
+  <path d="M1000 200 C930 200 890 250 890 310 C890 380 940 420 1010 420 C970 400 946 360 946 316 C946 266 976 230 1020 220 Z" fill="#f4ecd6"/>
+  <path d="M800 160 V230 M1200 160 V280 M1100 160 V200" stroke-width="3"/>
+  <path d="M800 230 L808 250 L830 252 L812 266 L818 288 L800 276 L782 288 L788 266 L770 252 L792 250 Z M1200 280 L1208 300 L1230 302 L1212 316 L1218 338 L1200 326 L1182 338 L1188 316 L1170 302 L1192 300 Z M1100 200 L1106 214 L1122 216 L1110 226 L1114 242 L1100 234 L1086 242 L1090 226 L1078 216 L1094 214 Z" fill="#e0bf62"/>
+  <path d="M640 640 H1360" stroke="#e0bf62" stroke-width="12"/>
+</g>
+</svg>

@@ -26,4 +26,10 @@ export const SHOPS: Record<string, ShopDef> = {
     badges: ['ampulheta_cheia', 'lupa_cobre', 'dobra_dupla', 'casca_grossa'],
     greet: 'Freguês! Mercadoria que atravessou três desertos e um mau humor.', bye: 'Volte antes que o tempo ande. Ou depois. Tanto faz, aqui ele não anda.',
   },
+  lantejoula: {
+    id: 'lantejoula', name: 'Bilheteria da Lantejoula', owner: 'lantejoula',
+    items: ['bala_goma', 'po_arroz', 'cha_mate', 'tinta_dupla', 'remendo', 'confete'],
+    badges: ['aplauso', 'eco_amigo', 'margem_larga', 'olho_coruja'],
+    greet: 'Ingresso, figurino ou um docinho de coxia? Tudo com desconto de ensaio.', bye: 'Merda! Quer dizer, boa sorte. É assim que se diz no teatro.',
+  },
 };

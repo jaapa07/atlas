@@ -257,7 +257,12 @@ class Game {
     } else if (n === 3) {
       game.state.chapter = 4;
       audio.play('fim_prologo');
-      await card('Fim do Capítulo 3', 'A Cidade Suspensa voltou a ter brisa. Selos do Atlas: *3/8*. Próximo: *Teatro dos Ecos*.');
+      await card('Fim do Capítulo 3', 'A Cidade Suspensa voltou a ter brisa. Selos do Atlas: *3/8*. Próximo: *Teatro dos Ecos* — toque a página dele no Atlas da Praça.');
+      await saveSlots();
+    } else if (n === 4) {
+      game.state.chapter = 5;
+      audio.play('fim_prologo');
+      await card('Fim do Capítulo 4', 'O Teatro dos Ecos devolveu todos os nomes. Selos do Atlas: *4/8*. Próximo: *Arquipélago de Tinta* — o barco do Cais já pode zarpar para o mar de nanquim.');
       await saveSlots();
     }
   }

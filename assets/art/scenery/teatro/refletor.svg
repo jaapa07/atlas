@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 520" data-atlas="border:6;grain:1;scale:0.9">
+<!-- Refletor de palco: lata de cartão dourado num tripé de palitos; o vidro aceso quando o holofote está ligado. -->
+<g id="p:main" stroke="#2a2230" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M130 250 L40 510 M130 250 L220 510 M130 250 L130 510" stroke="#3a2430" stroke-width="12"/>
+  <path d="M130 250 L40 510 M130 250 L220 510 M130 250 L130 510" stroke-width="3"/>
+  <path d="M80 70 C110 40 200 50 220 100 C236 150 210 210 160 220 C110 230 70 200 60 150 C54 116 60 90 80 70 Z" fill="#c9a043"/>
+  <path d="M92 86 C120 64 186 72 200 108" fill="none" stroke="#f4dd8c" stroke-width="8"/>
+  <path d="M90 230 L130 250 L170 226" fill="none" stroke-width="6"/>
+  <path d="M20 30 L80 70 L60 150 L10 150 Z" fill="#3a2430"/>
+</g><!--/p:main-->
+<g id="p:lit" stroke="#2a2230" stroke-width="5"><ellipse cx="44" cy="102" rx="26" ry="52" fill="#fff3c0" transform="rotate(-10 44 102)"/><ellipse cx="42" cy="102" rx="12" ry="30" fill="#fffbe6" stroke="none" transform="rotate(-10 42 102)"/></g><!--/p:lit-->
+</svg>

@@ -106,8 +106,8 @@ export const ROOMS_BOSQUE: Record<string, RoomDef> = {
     ],
     npcs: [],
     enemies: [
-      { id: 'musgo_galho', party: ['galho'], x: -4.4, z: 1.2, patrol: [[-5, 1.2], [-3, 3.4]] },
-      { id: 'musgo_lagarta', party: ['lagarta', 'vagalume'], x: 6.6, z: 1.6, patrol: [[5.6, 1], [7.6, 3.4]] },
+      { id: 'musgo_galho', party: ['galho'], x: -7, z: 0.4, patrol: [[-8, 0], [-6, 0.8]] },
+      { id: 'musgo_lagarta', party: ['lagarta', 'vagalume'], x: 7.2, z: 0.2, patrol: [[6.2, -0.2], [8.2, 0.6]] },
     ],
     objects: [
       { kind: 'block', id: 'bloco_musgo', x: 0.2, z: 3.0 },

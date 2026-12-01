@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 440" data-atlas="border:7;grain:1;scale:2">
+<!-- Máscara Dupla: a estrela do Teatro dos Ecos, manto de cortina vinho bordado de ouro e uma máscara que gira entre Riso (dourada) e Pranto (lilás). O Selo do Teatro preso no broche. -->
+<g id="p:arm_l" stroke="#2a2230" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"><path d="M118 196 C86 220 66 262 66 304 L94 306 C96 270 110 236 136 216 Z" fill="#7a1f34"/><path d="M66 304 C60 318 70 334 82 330 C96 326 98 312 94 306 Z" fill="#f4ecd6"/><path d="M68 312 L44 336 M78 330 L66 356" stroke-width="3"/></g><!--/p:arm_l-->
+<g id="p:body" stroke="#2a2230" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M120 180 C140 164 220 164 240 180 L296 430 L64 430 Z" fill="#7a1f34"/>
+  <path d="M136 200 C130 280 112 360 96 430 M180 190 V430 M224 200 C230 280 248 360 264 430" fill="none" stroke="#5a1626" stroke-width="4"/>
+  <path d="M64 430 L296 430 L290 412 L70 412 Z" fill="#e0bf62"/>
+  <path d="M120 180 C150 210 210 210 240 180 L250 196 C214 230 146 230 110 196 Z" fill="#e0bf62"/>
+  <path d="M90 300 C120 290 150 310 180 300 C210 290 240 310 270 300" fill="none" stroke="#c9a043" stroke-width="4"/>
+  <circle cx="180" cy="236" r="20" fill="#c23b2e"/><path d="M180 222 L184 232 L194 236 L184 240 L180 250 L176 240 L166 236 L176 232 Z" fill="#e0bf62" stroke-width="2"/>
+</g><!--/p:body-->
+<g id="p:head" stroke="#2a2230" stroke-width="3.6" stroke-linejoin="round">
+  <path d="M180 46 L180 176" stroke-width="3"/>
+  <path d="M180 40 C140 40 116 70 116 108 C116 148 142 176 180 180 Z" fill="#e0bf62"/>
+  <path d="M180 40 C220 40 244 70 244 108 C244 148 218 176 180 180 Z" fill="#b49ad0"/>
+  <path d="M132 70 C144 56 160 50 176 50" fill="none" stroke="#f4dd8c" stroke-width="6"/>
+  <path d="M228 70 C218 58 204 52 188 52" fill="none" stroke="#d6c4e8" stroke-width="6"/>
+  <path d="M116 100 C96 90 86 70 90 50 C104 66 114 72 120 76 Z" fill="#9c2a44"/><path d="M244 100 C264 90 274 70 270 50 C256 66 246 72 240 76 Z" fill="#9c2a44"/>
+</g><!--/p:head-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round" stroke-linejoin="round"><path d="M134 106 C140 92 156 92 162 106 C152 100 144 100 134 106 Z" fill="#2a2230" stroke-width="2.6"/><path d="M198 100 C204 112 220 112 226 100 C216 106 208 106 198 100 Z" fill="#2a2230" stroke-width="2.6"/><path d="M140 134 C150 156 172 158 178 146" fill="#3a2430" stroke-width="3"/><path d="M182 150 C192 138 214 140 222 150" fill="none" stroke-width="3.4"/><path d="M212 116 C210 128 214 136 212 144" fill="none" stroke="#3f63a8" stroke-width="4"/></g><!--/p:face_neutral-->
+<g id="p:face_riso" data-border="0" stroke="#2a2230" stroke-linecap="round" stroke-linejoin="round"><path d="M132 104 C140 86 160 86 166 104 C154 96 144 96 132 104 Z" fill="#2a2230" stroke-width="2.6"/><path d="M194 104 C200 86 220 86 228 104 C216 96 206 96 194 104 Z" fill="#3a2430" stroke-width="2.6"/><path d="M136 132 C150 172 210 172 224 132 C204 148 156 148 136 132 Z" fill="#3a2430" stroke-width="3"/><path d="M150 144 V154 M166 148 V158 M180 149 V159 M194 148 V158 M210 144 V153" stroke="#f4ecd6" stroke-width="3"/></g><!--/p:face_riso-->
+<g id="p:face_pranto" data-border="0" stroke="#2a2230" stroke-linecap="round" stroke-linejoin="round"><path d="M132 96 C140 110 156 110 166 96 C154 102 144 102 132 96 Z" fill="#2a2230" stroke-width="2.6"/><path d="M194 96 C202 110 218 110 228 96 C216 102 206 102 194 96 Z" fill="#2a2230" stroke-width="2.6"/><path d="M142 158 C154 132 206 132 218 158 C200 148 160 148 142 158 Z" fill="#3a2430" stroke-width="3"/><path d="M148 112 C146 124 150 132 148 142 M212 112 C210 124 214 132 212 142" fill="none" stroke="#3f63a8" stroke-width="4"/></g><!--/p:face_pranto-->
+<g id="p:face_hurt" data-border="0" stroke="#2a2230" stroke-linecap="round" stroke-width="3.6"><path d="M136 92 L160 112 M160 92 L136 112 M200 92 L224 112 M224 92 L200 112"/><path d="M152 150 C168 142 192 142 208 150" fill="none"/><path d="M180 40 L172 80 L188 110 L176 150" fill="none" stroke-width="3"/></g><!--/p:face_hurt-->
+<g id="p:arm_r" stroke="#2a2230" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"><path d="M242 196 C274 220 294 262 294 304 L266 306 C264 270 250 236 224 216 Z" fill="#7a1f34"/><path d="M294 304 C300 318 290 334 278 330 C264 326 262 312 266 306 Z" fill="#f4ecd6"/><path d="M286 330 L300 400" stroke="#3a2430" stroke-width="8"/><path d="M286 330 L300 400" stroke-width="2.4"/><path d="M290 340 C320 330 340 300 326 280 C318 304 306 316 288 322 Z" fill="#e0bf62"/></g><!--/p:arm_r-->
+</svg>

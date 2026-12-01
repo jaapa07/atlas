@@ -29,6 +29,7 @@ interface Foe {
   tag: HTMLElement; alive: boolean; slot: number;
   charged: boolean; measured: boolean; open: number; cracked: boolean;
   blind: number; defDown: number; clocks: number; high: boolean;
+  face?: string;      // persistent expression (Máscara Dupla: 'riso' | 'pranto')
 }
 
 type Action =
@@ -132,11 +133,14 @@ export class Battle {
     // pop-up scenery for the stage
     this.popups = [];
     const pop = (o: THREE.Object3D): void => { o.visible = false; this.popups.push(o); this.root.add(o); };
-    const back = paperSprite(req.stage === 'porao' ? 'batalha/popup_porao' : req.stage === 'bosque' || req.stage === 'raiz' ? 'batalha/popup_bosque' : req.stage === 'deserto' ? 'batalha/popup_deserto' : req.stage === 'cidade' ? 'batalha/popup_cidade' : 'batalha/popup_vila', 'main');
+    const POPUP: Record<string, string> = { porao: 'porao', bosque: 'bosque', raiz: 'bosque', deserto: 'deserto', piramide: 'deserto', cidade: 'cidade', torre: 'cidade', teatro: 'teatro', coxias: 'teatro' };
+    const back = paperSprite(`batalha/popup_${POPUP[req.stage] ?? 'vila'}`, 'main');
     back.scale.setScalar(0.95);
     back.position.set(0, 0.05, -2.5);
     pop(back);
     const sides: Record<string, (readonly [string, number, number, number])[]> = {
+      teatro: [['scenery/teatro/refletor', -5.8, -1.8, 0.8], ['scenery/teatro/lua_cenario', 5.6, -1.8, 0.6], ['scenery/teatro/caixa_ponto', 4.4, -0.8, 0.6]],
+      coxias: [['scenery/teatro/cortina_prop', -5.8, -1.8, 0.7], ['scenery/teatro/arara', 5.6, -1.6, 0.6], ['scenery/teatro/refletor', 4.4, -2.0, 0.7]],
       cidade: [['scenery/cidade/pipa', -5.8, -1.8, 0.7], ['scenery/cidade/nuvem_prop', 5.4, -1.6, 0.8], ['scenery/cidade/pipa', 4.6, -2.0, 0.6]],
       deserto: [['scenery/deserto/palmeira', -5.8, -1.8, 0.6], ['scenery/deserto/coluna', 5.6, -1.6, 0.6], ['scenery/deserto/relogio_sol', 4.4, -0.8, 0.6]],
       porao: [['scenery/porao/vela', -5.4, -1.4, 0.9], ['scenery/porao/livros', 5.5, -1.6, 0.8], ['scenery/porao/vela', 4.6, -2.0, 0.8]],
@@ -218,7 +222,7 @@ export class Battle {
   private refreshTag(f: Foe): void {
     const known = game.state.bestiary.includes(f.def.id) || this.examined.has(f.def.id);
     const pips = known ? `<span class="hp">${f.hp}/${f.maxHp}</span><span class="hpbar"><i style="width:${(f.hp / f.maxHp) * 100}%"></i></span>` : '<span class="hp">?</span>';
-    const st = [f.flipped ? 'Virado' : '', f.grounded && f.def.flying ? 'No chão' : '', f.armor ? `Armadura ${f.armor}` : '', f.def.id === 'guardiao_casca' ? (f.open ? 'Casca aberta!' : 'Casca 3') : '', f.charged ? 'Aceso' : '', f.measured ? 'Medindo' : '', f.cracked ? 'Vidro trincado' : '', f.blind ? 'Cego' : '', f.defDown ? `Defesa −${f.defDown}` : '', f.def.clocks ? (f.open ? 'Sem defesa!' : `Relógios ${f.clocks}/3`) : '', f.def.beat ? (f.high ? 'Plataforma alta' : 'Plataforma baixa') : ''].filter(Boolean).join(' · ');
+    const st = [f.flipped ? 'Virado' : '', f.grounded && f.def.flying ? 'No chão' : '', f.armor ? `Armadura ${f.armor}` : '', f.def.id === 'guardiao_casca' ? (f.open ? 'Casca aberta!' : 'Casca 3') : '', f.charged ? 'Aceso' : '', f.measured ? 'Medindo' : '', f.cracked ? 'Vidro trincado' : '', f.blind ? 'Cego' : '', f.defDown ? `Defesa −${f.defDown}` : '', f.def.clocks ? (f.open ? 'Sem defesa!' : `Relógios ${f.clocks}/3`) : '', f.def.beat ? (f.high ? 'Plataforma alta' : 'Plataforma baixa') : '', f.face === 'riso' ? 'Riso: espinhos' : f.face === 'pranto' ? 'Pranto: lágrimas' : ''].filter(Boolean).join(' · ');
     f.tag.innerHTML = `<span class="nm">${f.def.name}</span>${pips}${st ? `<span class="st">${st}</span>` : ''}`;
   }
 
@@ -229,6 +233,34 @@ export class Battle {
     this.buddyTag.classList.toggle('ko', pt.hp <= 0);
   }
   private air(f: Foe): boolean { return (!!f.def.flying && !f.grounded) || (!!f.def.beat && f.high); }
+  private prevAct = '';
+  private curAct = '';
+  private masked = 0;
+  private veiled = 0;
+
+  private setTomoVeiled(on: boolean): void {
+    this.tomo.root.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined; if (m && 'opacity' in m) { m.transparent = true; m.opacity = on ? 0.45 : 1; } });
+  }
+
+  /** Máscara Dupla turns its mask every round: Riso (spiky: no Carimbo) ↔ Pranto (tears: Pena slips). */
+  private async maskSwap(): Promise<void> {
+    const f = this.foes.find((x) => x.alive && x.def.id === 'mascara_dupla');
+    if (!f) return;
+    const next = f.face === 'riso' ? 'pranto' : 'riso';
+    sfx('dobra');
+    await tw.run(0.4, (k) => { f.p.root.rotation.y = Math.PI * 2 * k; });
+    f.p.root.rotation.y = 0;
+    f.face = next; f.p.setExpression(next);
+    this.number(f, next === 'riso' ? 'Riso! (espinhos: nada de Carimbo)' : 'Pranto! (lágrimas: a Pena escorrega)', 'info');
+    this.refreshTag(f);
+    await wait(0.5);
+  }
+
+  private setBuddyMasked(on: boolean): void {
+    if (!this.buddy) return;
+    this.buddy.root.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined; if (m && 'opacity' in m) { m.transparent = true; m.opacity = on ? 0.35 : 1; } });
+  }
+
   private buddyAlive(): boolean { const pt = partner(); return !!(pt && this.buddy && pt.hp > 0); }
   private vicRoot(): THREE.Object3D { return this.vic === 'buddy' && this.buddy ? this.buddy.root : this.tomo.root; }
 
@@ -285,6 +317,7 @@ export class Battle {
     audio.play(req.music ?? 'batalha', 0.4);
     await this.openBook();
 
+    if (hasBadge('aplauso')) this.addMeter(30 / (hasBadge('margem_larga') ? 1.5 : 1));
     if (req.boss) await this.bossIntro();
     if (req.tutorial) await this.tip('menu', 'Bem-vindo ao *palco do Atlas*! No seu turno, escolha uma ação nas fichas em volta de você. Cada ataque tem um *comando*: acertar o tempo deixa tudo mais forte!');
 
@@ -297,10 +330,15 @@ export class Battle {
       this.turn++;
       this.defending = false;
       this.tranca = false;
+      await this.maskSwap();
       const act = await this.playerTurn();
       if (this.fled) { result = 'flee'; break; }
       if (!this.foes.some((f) => f.alive)) { result = 'win'; break; }
-      if (this.buddyAlive()) { await this.partnerTurn(); if (!this.foes.some((f) => f.alive)) { result = 'win'; break; } }
+      if (this.buddyAlive() && this.masked > 0) {
+        this.masked--;
+        await this.banner_(this.masked ? `${partner()!.def.name} está preso no figurino!` : `${partner()!.def.name} rasgou o figurino!`, 0.9);
+        if (!this.masked) this.setBuddyMasked(false);
+      } else if (this.buddyAlive()) { await this.partnerTurn(); if (!this.foes.some((f) => f.alive)) { result = 'win'; break; } }
       if (act) await this.audienceMoment();
       if (game.state.stats.vigor <= 0) { result = 'lose'; break; }
       if (await this.enemyPhase()) { result = 'lose'; break; }
@@ -540,6 +578,7 @@ export class Battle {
 
   private async perform(a: Action): Promise<void> {
     const st = game.state.stats;
+    if (a.kind !== 'examinar') { this.prevAct = this.curAct; this.curAct = a.kind === 'tecnica' || a.kind === 'atlas' || a.kind === 'item' ? `${a.kind}:${a.id}` : a.kind; }
     switch (a.kind) {
       case 'carimbo': await this.doCarimbo(a.target); break;
       case 'pena': await this.doPena(a.target); break;
@@ -554,7 +593,7 @@ export class Battle {
         this.techBonus = 0;
         break;
       }
-      case 'atlas': { this.meter = 0; if (a.id === 'clarao') await this.doClarao(); else if (a.id === 'ampulheta') await this.doAmpulheta(); else if (a.id === 'ventania') await this.doVentania(); else await this.doChuva(); break; }
+      case 'atlas': { this.meter = 0; if (a.id === 'clarao') await this.doClarao(); else if (a.id === 'ampulheta') await this.doAmpulheta(); else if (a.id === 'ventania') await this.doVentania(); else if (a.id === 'cortina') await this.doCortina(); else await this.doChuva(); break; }
       case 'item': await this.useItem(a.id, a.target); break;
       case 'relogio': {
         const f = this.foes.find((x) => x.alive && x.def.clocks)!;
@@ -605,7 +644,7 @@ export class Battle {
     await jump;
     t.play('stamp_hit', { restart: true });
     sfx('carimbo');
-    if (f.def.spiky && !hasBadge('sola_grossa')) {
+    if ((f.def.spiky || f.face === 'riso') && !hasBadge('sola_grossa')) {
       await this.hurtTomo(1, 'Espinhos!');
       await this.hop(t.root, TOMO_HOME.clone().setY(0.05), 0.5, 1.4);
       return;
@@ -729,6 +768,24 @@ export class Battle {
     this.tomo.play('ready');
   }
 
+  /** Cortina Final: the stage curtains drop on every foe; ignores defense and strips masks. */
+  private async doCortina(): Promise<void> {
+    await this.banner_('Técnica de Atlas: *Cortina Final*!', 0.9);
+    this.cheer();
+    this.tomo.play('draw');
+    const r = await cmd.sequencia(this.above(this.tomo.root, 2.6), 5);
+    const dmg = Math.max(2, Math.min(5, (r.hits ?? 1) + (r.grade === 'exato' ? 1 : 0)));
+    sfx('livro_fecha'); sfx('plateia');
+    this.view.shake(0.2, 0.4);
+    for (const f of this.foes.filter((x) => x.alive)) {
+      this.vfx.spawn('recortes', f.p.root.position.clone().setY(2.4), { scale: 1.4 });
+      if (f.face) { f.face = f.face === 'riso' ? 'pranto' : 'riso'; }
+      await this.damage(f, dmg, r.grade, { noDef: true, noMeter: true });
+    }
+    if (this.masked) { this.masked = 0; this.setBuddyMasked(false); await this.banner_('O parceiro rasgou o figurino!', 0.7); }
+    this.tomo.play('ready');
+  }
+
   private async doAmpulheta(): Promise<void> {
     await this.banner_('Técnica de Atlas: *Ampulheta Invertida*!', 0.9);
     this.cheer();
@@ -770,7 +827,20 @@ export class Battle {
     if (game.state.items[id] <= 0) delete game.state.items[id];
     const st = game.state.stats;
     await this.banner_(it.name, 0.6);
-    if (id === 'remendo') {
+    if (it.kind === 'cegar') {
+      this.tomo.play('throw', { restart: true });
+      sfx('veu');
+      this.vfx.spawn('fumaca', new THREE.Vector3(3, 1.2, 0.5), { scale: 2.6 });
+      for (const f of this.foes.filter((x) => x.alive)) { f.blind = Math.max(f.blind, 1); this.refreshTag(f); this.number(f, 'Cego!', 'info'); }
+      await wait(0.6);
+      this.tomo.play('ready');
+      return;
+    }
+    if (it.partner === 'also') {
+      const pt = partner();
+      if (pt && this.buddy) { setPartnerHp(pt.hp + (it.heal ?? 0)); this.refreshBuddy(); this.numberAt(this.buddy.root, `+${it.heal}`, 'heal'); }
+    }
+    if (it.partner === 'only') {
       const pt = partner();
       if (pt && this.buddy) {
         setPartnerHp(pt.hp + (it.heal ?? 6));
@@ -834,7 +904,10 @@ export class Battle {
     const at = f.p.root.position.clone().add(new THREE.Vector3(0, f.def.boss ? 1.8 : 0.9, 0.4));
     const baseDef = f.open > 0 ? 0 : Math.max(0, (f.cracked ? f.def.def - 1 : f.def.def) - f.defDown);
     base += this.partnerBonus + this.techBonus;
-    const dmg = rules.damageToFoe(base, baseDef, f.armor, { pierce: o.noDef, flipped: !!f.flipped });
+    let extraDef = 0;
+    if (f.face === 'pranto' && this.curAct === 'pena') { extraDef = 2; this.number(f, 'A Pena escorrega nas lágrimas!', 'info'); }
+    if (f.def.id === 'eco' && this.curAct === this.prevAct && (this.curAct === 'carimbo' || this.curAct === 'pena')) { extraDef = 2; this.number(f, 'Eco já decorou esse golpe!', 'info'); }
+    const dmg = rules.damageToFoe(base, baseDef + extraDef, f.armor, { pierce: o.noDef, flipped: !!f.flipped });
     if (grade === 'exato') { this.vfx.spawn('exato', at.clone().add(new THREE.Vector3(0, 0.8, 0))); this.vfx.spawn('dourados', at); sfx('exato'); if (!o.noMeter) this.addMeter(rules.meterGain.exato); }
     else if (grade === 'ok') { if (!o.noMeter) this.addMeter(rules.meterGain.ok); }
     this.vfx.spawn('acerto', at);
@@ -861,7 +934,7 @@ export class Battle {
       void f.p.once(hurt).then(() => { if (f.alive) f.p.play(f.flipped ? 'flipped' : (f.grounded && f.def.flying) || (f.def.boss && this.furia) ? 'grounded' : 'idle'); });
     }
     f.p.setExpression('hurt');
-    setTimeout(() => f.alive && f.p.setExpression(f.def.boss && this.furia ? 'angry' : 'neutral'), 500);
+    setTimeout(() => f.alive && f.p.setExpression(f.face ?? (f.def.boss && this.furia ? 'angry' : 'neutral')), 500);
     this.refreshTag(f);
     await wait(0.35);
     if (f.hp <= 0) await this.kill(f);
@@ -954,6 +1027,22 @@ export class Battle {
       return [by('clava'), by('leque'), by('po'), by('clava')][(this.turn + this.roots) % 4];
     }
     if (f.def.id === 'guilhotina3') { if (f.measured) return by('corte'); return this.turn % 2 === 1 ? by('medir') : by('leque'); }
+    if (f.def.id === 'eco') {
+      if (this.prevAct === 'carimbo' || this.curAct === 'carimbo') return { id: 'eco_carimbo', name: 'Carimbo Roubado', kind: 'pisao', dmg: 3, weight: 1 };
+      if (this.curAct === 'pena') return { id: 'eco_pena', name: 'Pena Roubada', kind: 'mergulho', dmg: 3, weight: 1 };
+      return by('roubar');
+    }
+    if (f.def.id === 'mascara_dupla') {
+      const minions = this.foes.filter((x) => x.alive && !x.def.boss).length;
+      if (f.hp <= f.maxHp / 2 && this.buddyAlive() && !this.masked && this.turn % 3 === 0) return by('mascarar');
+      if (f.hp <= 18 && this.roots < 2 && minions === 0 && this.turn % 4 === 1) return by('raizes');
+      return f.face === 'riso' ? [by('leque'), by('dois_tempos')][this.turn % 2] : [by('clava'), by('po')][this.turn % 2];
+    }
+    if (f.def.id === 'contrarregra') {
+      const minions = this.foes.filter((x) => x.alive && !x.def.miniboss).length;
+      if (minions === 0 && this.turn % 3 === 0) return by('raizes');
+      return [by('clava'), by('leque')][this.turn % 2];
+    }
     if (f.def.id === 'balao') return f.hp < f.maxHp - 1 && this.turn % 2 === 0 ? by('inflar') : by('mergulho');
     if (f.def.id === 'cuco') return f.charged ? by('clava') : [by('po'), by('adiantar'), by('clava')][this.turn % 3];
     if (f.def.id === 'ampulheta') return f.hp <= 3 && this.turn % 3 !== 0 ? by('virar') : by('bote');
@@ -990,9 +1079,19 @@ export class Battle {
       p.play('windup', { restart: true });
       await wait(0.5);
       sfx('erro');
-      this.number(f, 'Errou! (areia nos olhos)', 'miss');
+      this.number(f, 'Errou! (não enxergou nada)', 'miss');
       p.play('idle');
       this.refreshTag(f);
+      return;
+    }
+    if (this.veiled > 0 && a.dmg > 0) {
+      this.veiled--;
+      p.play('windup', { restart: true });
+      await wait(0.5);
+      sfx('veu');
+      this.number(f, 'Errou! (sumiram no véu)', 'miss');
+      if (!this.veiled) this.setTomoVeiled(false);
+      p.play('idle');
       return;
     }
     const back = async (): Promise<void> => { await tw.run(0.4, (k) => p.root.position.lerpVectors(p.root.position.clone(), home, k), 'outQuad'); };
@@ -1191,6 +1290,21 @@ export class Battle {
         p.play('idle');
         break;
       }
+      case 'mascarar': {
+        if (!this.buddyAlive() || !this.buddy) { this.number(f, 'Ninguém para mascarar…', 'info'); break; }
+        await p.once('windup');
+        const bt = this.buddy.root.position.clone().add(new THREE.Vector3(0.9, 0.9, 0));
+        p.play('swing', { restart: true });
+        sfx('veu');
+        const mv = tw.run(0.45, (k) => p.root.position.lerpVectors(home, bt, k), 'inQuad');
+        const g = await this.defend(0.45, 'buddy');
+        await mv;
+        if (g === 'exato') { sfx('defesa_perfeita'); this.numberAt(this.buddy.root, 'Escapou da máscara!', 'info'); }
+        else { this.masked = 3; this.setBuddyMasked(true); this.numberAt(this.buddy.root, 'Identidade roubada!', 'ink'); sfx('erro'); }
+        await tw.run(0.45, (k) => p.root.position.lerpVectors(bt, home, k), 'outQuad');
+        p.play('idle');
+        break;
+      }
       case 'roubar': {
         await p.once('windup');
         const target = vAt.clone().add(new THREE.Vector3(0.8, 0.9, 0));
@@ -1250,6 +1364,7 @@ export class Battle {
       this.vfx.spawn('escudo', at); this.vfx.spawn('trinca', at); sfx('defesa_perfeita');
       this.addMeter(rules.meterGain.defesaPerfeita);
       this.numberAt(vr, 'Defesa perfeita!', 'info');
+      if (hasBadge('eco_amigo')) { if (this.vic === 'tomo') { const s3 = G2.state.stats; if (s3.vigor < s3.vigorMax) { s3.vigor++; hud.refresh(); this.numberAt(this.tomo.root, '+1', 'heal'); } } else { const pt = partner(); if (pt && pt.hp > 0) { setPartnerHp(pt.hp + 1); this.refreshBuddy(); } } }
       if (hasBadge('relogio_parado')) { const s2 = G2.state.stats; if (s2.tinta < s2.tintaMax) { s2.tinta++; hud.refresh(); this.numberAt(this.tomo.root, '+1 Tinta', 'ink'); } }
       if (f.def.id === 'traca_rainha' && f.armor > 0) await this.armorBreak(f);
       else if (f.def.id === 'guardiao_casca' && !f.open) await this.barkOpen(f);
@@ -1301,10 +1416,16 @@ export class Battle {
       b.play('ready');
       const others = G2.state.partners.filter((id) => id !== pt.def.id);
       const cards = moves.map((m) => ({ label: m.name, ic: m.kind === 'ataque' ? 'carimbo' : m.kind === 'suporte' ? 'vigor' : 'tecnica', desc: `${markup(m.desc)}${m.cost ? ` · *${m.cost} Tinta*` : ''}`, off: st.tinta < m.cost || (m.target === 'enemy' && !m.hitsFlying && ground.length === 0) }));
+      cards.push({ label: 'Fôlego', ic: 'tinta', desc: `${pt.def.name.split(' ').pop()} respira fundo e passa a vez: *+${hasBadge('cortina_rapida') ? 2 : 1} Tinta* para a equipe.`, off: false });
       if (others.length) cards.push({ label: 'Trocar', ic: 'equipe', desc: 'Chama outro parceiro para o palco. *Gasta o turno do parceiro.*', off: false });
       const pick = await this.radial(cards, b.root);
       if (pick === null) continue;
-      if (pick >= moves.length) { await this.swapPartner(); return; }
+      if (pick === moves.length) {
+        st.tinta = Math.min(st.tintaMax, st.tinta + (hasBadge('cortina_rapida') ? 2 : 1)); hud.refresh();
+        sfx('pena_enche'); await this.banner_('Fôlego', 0.5); await wait(0.3); b.play('idle');
+        return;
+      }
+      if (pick > moves.length) { await this.swapPartner(); return; }
       const m = moves[pick];
       let target: Foe | null = null;
       if (m.target === 'enemy') { target = await this.target(m.hitsFlying ? this.foes.filter((f) => f.alive) : ground, m.id); if (!target) continue; }
@@ -1319,7 +1440,7 @@ export class Battle {
     this.partnerBonus = hasBadge('asa_leve') ? 1 : 0;
     const home = b.root.position.clone();
     await this.banner_(m.name, 0.6);
-    if (m.id === 'bicada' && target) {
+    if ((m.id === 'bicada' || m.id === 'asa') && target) {
       b.play('windup', { restart: true });
       const to = target.p.root.position.clone().add(new THREE.Vector3(-0.9, 0.6, 0.1));
       b.play('dive', { restart: true });
@@ -1375,6 +1496,27 @@ export class Battle {
         this.refreshTag(target);
       } else { sfx('erro'); this.number(target, 'Rastro perdido', 'miss'); }
       await wait(0.5);
+    } else if (m.id === 'po_sombra') {
+      b.play('spin');
+      const r = await cmd.sequencia(this.above(b.root, 2.2), 4);
+      sfx('veu');
+      this.vfx.spawn('fumaca', new THREE.Vector3(3, 1.2, 0.5), { scale: 2.6 });
+      const n = r.grade === 'falha' ? 0 : r.grade === 'exato' ? 2 : 1;
+      if (n) for (const f of this.foes.filter((x) => x.alive)) { f.blind = Math.max(f.blind, n); this.refreshTag(f); this.number(f, n > 1 ? 'Cego por 2 ataques!' : 'Cego!', 'info'); }
+      else this.numberAt(b.root, 'O pó voou pro lado…', 'miss');
+      await wait(0.5);
+    } else if (m.id === 'casulo') {
+      b.play('shut');
+      const r = await cmd.segurar(this.above(b.root, 2.2), 'Teça o casulo!');
+      if (r.grade !== 'falha') { this.veiled = r.grade === 'exato' ? 2 : 1; this.setTomoVeiled(true); sfx('veu'); this.numberAt(this.tomo.root, this.veiled > 1 ? 'Invisível (2 ataques)' : 'Invisível!', 'info'); }
+      else this.numberAt(b.root, 'O véu rasgou…', 'miss');
+      await wait(0.5);
+    } else if (m.id === 'raio_lua' && target) {
+      b.play('charge');
+      const r = await cmd.mira(this.above(target.p.root, 1.6));
+      sfx('flash');
+      this.vfx.spawn('brilho', target.p.root.position.clone().setY(1.2), { scale: 1.8 });
+      await this.damage(target, r.grade === 'falha' ? 1 : 3, r.grade, { noDef: r.grade !== 'falha' });
     } else if (m.id === 'areia') {
       b.play('charge');
       const r = await cmd.alternar(this.above(b.root, 2.2), 1.8, 'Alterne ← → para levantar areia!');

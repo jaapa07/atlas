@@ -41,6 +41,8 @@ function fitDecal(id: string, lx: number, lz: number): THREE.Object3D {
   return m;
 }
 
+/** Test tooling: `?noenc` disables map encounters so traversal/puzzle runs don't depend on battle timing. */
+const NOENC = typeof location !== 'undefined' && new URLSearchParams(location.search).has('noenc');
 const RADIUS = 0.34;
 const STEP = 0.42;
 const GRAV = -24;
@@ -112,7 +114,7 @@ export class World {
     this.scene.add(this.roomGroup);
     this.vfx.setScene(this.scene, this.view.camera);
     this.actors.clear(); this.enemies = []; this.objs = []; this.tears = []; this.props.clear(); this.blockers = []; this.sway = []; this.lights = [];
-    this.triggerInside.clear(); this.plateSeq = []; this.idleT = 0; this.hinted = false; this.blocks.clear(); this.buddy = null; this.buddyBusy = false;
+    this.triggerInside.clear(); this.plateSeq = []; this.idleT = 0; this.hinted = false; this.blocks.clear(); this.buddy = null; this.buddyBusy = false; if (this.veilT > 0) { this.veilT = 0; this.setVeiled(false); } setFlag('veu_ativo', 0);
 
     // light & atmosphere
     if (room.dark) {
@@ -375,6 +377,18 @@ export class World {
         this.roomGroup.add(g); rt.node = g; rt.extra = { hidden, shown };
         break;
       }
+      case 'spot': {
+        const g = new THREE.Group();
+        const r = o.r ?? 1.4;
+        const disc = paperDecal('scenery/teatro/luz_holofote', 'main', r * 2);
+        disc.position.y = 0.03;
+        g.add(disc);
+        const off = test(o.until);
+        rt.done = off; g.visible = !off;
+        g.position.set(o.x, this.groundAt(o.x, o.z), o.z);
+        this.roomGroup.add(g); rt.node = g;
+        break;
+      }
       case 'pickup': {
         if (done || !test(o.cond)) { rt.done = true; break; }
         const [aid, part] = o.sprite.split(':');
@@ -456,6 +470,11 @@ export class World {
       });
       return g ? g.def.id : null;
     }
+    if (p.def.id === 'veu') {
+      if (this.veilT > 0) return null;
+      const sp = this.objs.find((o) => o.def.kind === 'spot' && !o.done && Math.hypot((o.node?.position.x ?? 0) - this.pos.x, (o.node?.position.z ?? 0) - this.pos.z) < 7);
+      return sp ? sp.def.id : null;
+    }
     if (p.def.id === 'fennec') {
       const g = this.objs.find((o) => o.def.kind === 'glyph' && !o.done && Math.hypot(o.def.x - this.pos.x, o.def.z - this.pos.z) < 2.4);
       return g ? g.def.id : null;
@@ -499,6 +518,56 @@ export class World {
     return true;
   }
 
+  /** Véu wraps Tomo in her wings: unseen by spotlights and map enemies for a few seconds. */
+  private veilT = 0;
+  private async veil(): Promise<boolean> {
+    if (!this.buddy || this.veilT > 0) return false;
+    this.veilT = hasBadge('luz_baixa') ? 12 : 6;
+    sfx('veu');
+    this.buddy.play('shut');
+    this.vfx.spawn('brilho', this.pos.clone().setY(1), { scale: 1.6 });
+    this.setVeiled(true);
+    setFlag('veu_ativo', 1);
+    toast('Véu: ninguém vê vocês por alguns segundos!', 'equipe');
+    return true;
+  }
+  private setVeiled(on: boolean): void {
+    for (const pup of [this.player, this.buddy]) pup?.root.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined; if (m && 'opacity' in m) { m.transparent = true; m.opacity = on ? 0.38 : 1; } });
+  }
+
+  private updateSpots(dt: number, ctl: boolean): void {
+    if (this.veilT > 0) { this.veilT -= dt; if (this.veilT <= 0) { this.veilT = 0; this.setVeiled(false); setFlag('veu_ativo', 0); sfx('dobra'); this.buddy?.play('idle'); } }
+    this.spotT += dt;
+    for (const o of this.objs) {
+      const d = o.def;
+      if (d.kind !== 'spot' || !o.node) continue;
+      const off = test(d.until);
+      if (off !== o.done) { o.done = off; o.node.visible = !off; }
+      if (off) continue;
+      const ph = this.spotT * (d.speed ?? 0.6) + (d.phase ?? 0);
+      o.node.position.x = d.x + Math.sin(ph) * d.w;
+      o.node.position.z = d.z + Math.sin(ph * 0.5) * (d.dz ?? 0);
+      if (ctl && this.veilT <= 0 && this.pos.y < 1.2 && Math.hypot(o.node.position.x - this.pos.x, o.node.position.z - this.pos.z) < (d.r ?? 1.4) * 0.8) { void this.guard(this.caught(d)); return; }
+    }
+  }
+  private spotT = 0;
+
+  private async caught(d: Extract<ObjDef, { kind: 'spot' }>): Promise<void> {
+    this.busy = true;
+    sfx('holofote_pega');
+    this.player.play('surprise', { restart: true });
+    toast('Pego pelo holofote! De volta à coxia…', 'alvo');
+    await wait(0.6);
+    await fade(true, 0.35);
+    this.pos.set(d.reset[0], this.groundAt(d.reset[0], d.reset[1]), d.reset[1]);
+    this.player.root.position.copy(this.pos);
+    this.buddyPos.copy(this.pos).add(new THREE.Vector3(-0.8, 0, 0));
+    if (this.buddy) this.buddy.root.position.copy(this.buddyPos);
+    this.player.play('idle');
+    await fade(false, 0.35);
+    this.busy = false;
+  }
+
   /** Pipa grabs Tomo's scarf and glides over a gap to the next island. */
   private async glide(): Promise<boolean> {
     const id = this.partnerTarget();
@@ -534,6 +603,7 @@ export class World {
     const p = partner();
     if (p?.def.id === 'andorinha') return this.glide();
     if (p?.def.id === 'fennec') return this.fennecRead();
+    if (p?.def.id === 'veu') return this.veil();
     if (!p || !this.buddy || p.def.id !== 'ferrolho') return false;
     const dir = this.player.facing;
     // latch within reach in front (can be across a gap)
@@ -663,6 +733,7 @@ export class World {
     if (ctl) this.control(dt); else { this.prompt.classList.remove('on'); this.penaBar.classList.remove('on'); }
     this.physics(dt);
     this.updateEnemies(dt, ctl);
+    this.updateSpots(dt, ctl);
     this.updateRosinha(dt);
     this.updateBuddy(dt);
     for (const a of this.actors.values()) a.puppet.update(dt);
@@ -689,7 +760,7 @@ export class World {
       else if (this.walkable(this.pos.x, nz, this.pos.y)) this.pos.z = nz;
       if (Math.abs(ax.x) > 0.2) this.player.face(ax.x);
       if (this.grounded) this.player.play(run ? 'run' : 'walk');
-      if (this.grounded && Math.random() < dt * (run ? 4 : 1.6)) sfx(this.room.region === 'porao' ? 'passo_madeira' : 'passo', { vol: 0.35 });
+      if (this.grounded && Math.random() < dt * (run ? 4 : 1.6)) sfx(this.room.region === 'porao' || this.room.region === 'teatro' || this.room.region === 'ferrovia' ? 'passo_madeira' : 'passo', { vol: 0.35 });
     } else if (this.grounded && !['land', 'stamp_hit', 'surprise'].includes(this.player.name)) { this.player.play('idle'); this.idleT += dt; }
 
     if (input.pressed('a') && this.grounded && this.penaT === 0) {
@@ -1042,7 +1113,7 @@ export class World {
       const dx = this.pos.x - e.x, dz = this.pos.z - e.z;
       const dist = Math.hypot(dx, dz);
       let tx = e.x, tz = e.z, sp = 1.3;
-      if (ctl && dist < (hasBadge('pe_leve') ? 2.2 : 3.6)) { e.chasing = true; tx = this.pos.x; tz = this.pos.z; sp = 2.7; }
+      if (ctl && this.veilT <= 0 && dist < (hasBadge('pe_leve') ? 2.2 : 3.6)) { e.chasing = true; tx = this.pos.x; tz = this.pos.z; sp = 2.7; }
       else if (e.spawn.patrol?.length) {
         e.chasing = false;
         const p = e.spawn.patrol[e.leg % e.spawn.patrol.length];
@@ -1055,7 +1126,7 @@ export class World {
         if (Math.abs(ddx) > 0.1) e.puppet.face(ddx);
       }
       e.puppet.root.position.set(e.x, 0, e.z);
-      if (ctl && dist < 0.85 && this.pos.y < 1) { void this.guard(this.startEncounter(e, false)); return; }
+      if (ctl && !NOENC && this.veilT <= 0 && dist < 0.85 && this.pos.y < 1) { void this.guard(this.startEncounter(e, false)); return; }
     }
   }
 
@@ -1296,7 +1367,7 @@ export class World {
     else if ('selo' in s) {
       setFlag(`selo_${s.selo}`);
       if (s.atlas) setFlag(s.atlas);
-      this.giveItem(['', 'selo_bosque', 'selo_deserto', 'selo_cidade'][s.selo] ?? 'selo_bosque', 1, true);
+      this.giveItem(['', 'selo_bosque', 'selo_deserto', 'selo_cidade', 'selo_teatro', 'selo_arquipelago', 'selo_ferrovia', 'selo_espelhos', 'selo_arquivo'][s.selo] ?? 'selo_bosque', 1, true);
       sfx('margem_cheia');
       const at = Object.values(ATLAS_TECHNIQUES).find((t) => t.flag === s.atlas);
       await card(`Selo do Atlas obtido! (${s.selo}/8)`, at ? `A plateia aprendeu uma nova *Técnica de Atlas*: *${at.name}*.` : undefined);

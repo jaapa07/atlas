@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 260" data-atlas="border:6;grain:1;scale:2">
+<!-- Leque Bailarino: leque de papel plissado vinho e dourado que dança na ponta do cabo; abre num golpe e fecha num giro. -->
+<g id="p:body" stroke="#2a2230" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M110 250 L100 180 L120 180 Z" fill="#3a2430"/><path d="M90 252 H130" stroke-width="5"/>
+  <path d="M110 186 L14 92 C40 40 80 18 110 16 C140 18 180 40 206 92 Z" fill="#9c2a44"/>
+  <path d="M110 186 L34 64 M110 186 L62 36 M110 186 L92 22 M110 186 L128 22 M110 186 L158 36 M110 186 L186 64" stroke="#2a2230" stroke-width="2.4"/>
+  <path d="M30 76 C70 40 150 40 190 76 L176 90 C140 62 80 62 44 90 Z" fill="#e0bf62"/>
+  <path d="M58 70 L66 82 M92 56 L96 70 M128 56 L124 70 M162 70 L154 82" stroke="#c9a043" stroke-width="3"/>
+  <circle cx="110" cy="186" r="9" fill="#e0bf62"/>
+</g><!--/p:body-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round"><ellipse cx="94" cy="126" rx="5" ry="7" fill="#2a2230" stroke="none"/><ellipse cx="126" cy="126" rx="5" ry="7" fill="#2a2230" stroke="none"/><path d="M84 112 C90 108 98 108 102 112 M118 112 C124 108 132 108 136 112" fill="none" stroke-width="2.6"/><path d="M102 148 C106 152 114 152 118 148" fill="none" stroke-width="2.6"/><ellipse cx="82" cy="140" rx="7" ry="4" fill="#e6a0c0" stroke="none"/><ellipse cx="138" cy="140" rx="7" ry="4" fill="#e6a0c0" stroke="none"/></g><!--/p:face_neutral-->
+<g id="p:face_hurt" data-border="0" stroke="#2a2230" stroke-linecap="round" stroke-width="3"><path d="M88 120 L100 132 M100 120 L88 132 M120 120 L132 132 M132 120 L120 132"/><ellipse cx="110" cy="150" rx="6" ry="5" fill="#5b2a3a"/></g><!--/p:face_hurt-->
+</svg>

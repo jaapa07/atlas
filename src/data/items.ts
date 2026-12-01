@@ -1,9 +1,10 @@
 /** Consumables. Effects are applied by battle/field systems by `kind`. */
-export type ItemKind = 'cura' | 'tinta' | 'ataque' | 'misto';
+export type ItemKind = 'cura' | 'tinta' | 'ataque' | 'misto' | 'cegar';
 export interface ItemDef {
   id: string; name: string; desc: string; icon: string; kind: ItemKind;
   heal?: number; tinta?: number; dmg?: number; target: 'self' | 'enemy' | 'todos';
   price: number; field: boolean;
+  partner?: 'only' | 'also';   // heals the partner instead of / as well as Tomo
 }
 
 export const ITEMS: Record<string, ItemDef> = {
@@ -13,9 +14,11 @@ export const ITEMS: Record<string, ItemDef> = {
   bolo_fuba: { id: 'bolo_fuba', name: 'Bolo de Fubá', desc: 'Recupera 8 de Vigor. Receita da Dona Brochura, com erva-doce.', icon: 'bolo', kind: 'cura', heal: 8, target: 'self', price: 12, field: true },
   tinta_dupla: { id: 'tinta_dupla', name: 'Tinteiro Duplo', desc: 'Recupera 10 de Tinta. Duas tampas, zero paciência.', icon: 'tinteiro', kind: 'tinta', tinta: 10, target: 'self', price: 15, field: true },
   cha_mate: { id: 'cha_mate', name: 'Chá-Mate Gelado', desc: 'Recupera 4 de Vigor e 4 de Tinta. Com limão, claro.', icon: 'cha', kind: 'misto', heal: 4, tinta: 4, target: 'self', price: 14, field: true },
-  remendo: { id: 'remendo', name: 'Remendo de Fita', desc: 'Recupera 6 de Vigor do parceiro, mesmo desmaiado.', icon: 'remendo', kind: 'cura', heal: 6, target: 'self', price: 10, field: true },
+  remendo: { id: 'remendo', name: 'Remendo de Fita', desc: 'Recupera 6 de Vigor do parceiro, mesmo desmaiado.', icon: 'remendo', kind: 'cura', heal: 6, target: 'self', price: 10, field: true, partner: 'only' },
   confete: { id: 'confete', name: 'Saquinho de Confete', desc: 'Alterne ← → para espalhar: até 3 de dano em todos os inimigos.', icon: 'confete', kind: 'ataque', dmg: 3, target: 'todos', price: 12, field: false },
   vaga_luz: { id: 'vaga_luz', name: 'Pote de Vaga-luz', desc: 'Mire o clarão: 4 de dano e o inimigo voador cai.', icon: 'vagaluz', kind: 'ataque', dmg: 4, target: 'enemy', price: 16, field: false },
+  bala_goma: { id: 'bala_goma', name: 'Bala de Goma', desc: 'Recupera 5 de Vigor do Tomo e do parceiro. Doce de coxia, gruda nos dentes.', icon: 'bala', kind: 'cura', heal: 5, target: 'self', price: 14, field: true, partner: 'also' },
+  po_arroz: { id: 'po_arroz', name: 'Pó-de-Arroz', desc: 'Uma nuvem de maquiagem: todos os inimigos erram o próximo ataque.', icon: 'po', kind: 'cegar', target: 'todos', price: 15, field: false },
   bolinha: { id: 'bolinha', name: 'Bolinha de Papel', desc: 'Arremesse com mira: 3 de dano em um inimigo, voando ou não.', icon: 'bolinha', kind: 'ataque', dmg: 3, target: 'enemy', price: 5, field: false },
 };
 
@@ -37,5 +40,9 @@ export const KEY_ITEMS: Record<string, { name: string; desc: string; icon: strin
   carta_fole: { name: 'Carta do Prefeito Fole', desc: 'Envelope de papel vegetal endereçado à Biblioteca do Compasso.', icon: 'envelope' },
   pagina_cidade: { name: 'Página da Cidade', desc: 'A folha do Atlas com o mapa da Cidade Suspensa. Leve como uma pipa.', icon: 'pagina' },
   selo_cidade: { name: 'Selo da Cidade', desc: 'O terceiro Selo do Atlas. Assobia quando venta.', icon: 'selos' },
+  roteiro_ponto: { name: 'Roteiro do Ponto', desc: 'Um roteiro enrolado, cheio de anotações a lápis. Na capa: "Seu Ponto — não perder!!!".', icon: 'diario' },
+  lantejoula: { name: 'Lantejoula Dourada', desc: 'Uma lantejoula grande, do tamanho de uma moeda. Caiu da casaca de alguém.', icon: 'selos' },
+  pagina_teatro: { name: 'Página do Teatro', desc: 'A folha do Atlas com o mapa do Teatro dos Ecos. Faz eco quando você a vira.', icon: 'pagina' },
+  selo_teatro: { name: 'Selo do Teatro', desc: 'O quarto Selo do Atlas. Repete baixinho o que você diz.', icon: 'selos' },
   pagina_vila: { name: 'Página da Vila', desc: 'A folha arrancada do Atlas com o mapa da Vila do Compasso.', icon: 'pagina' },
 };

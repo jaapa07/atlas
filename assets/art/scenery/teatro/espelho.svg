@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" data-atlas="border:6;grain:1;scale:0.9">
+<!-- Espelho de camarim: moldura de cartão com lâmpadas redondas, penteadeira com potes de pó-de-arroz e um bilhete preso na borda. -->
+<g stroke="#2a2230" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="60" y="30" width="280" height="320" rx="14" fill="#c9a043"/>
+  <rect x="92" y="62" width="216" height="256" rx="6" fill="#bcc9d6"/>
+  <path d="M120 100 L180 80 M110 160 L230 100 M130 240 L290 140" stroke="#e3ecf1" stroke-width="12"/>
+  <g fill="#fff3c0" stroke-width="3"><circle cx="76" cy="60" r="12"/><circle cx="76" cy="140" r="12"/><circle cx="76" cy="220" r="12"/><circle cx="76" cy="300" r="12"/><circle cx="324" cy="60" r="12"/><circle cx="324" cy="140" r="12"/><circle cx="324" cy="220" r="12"/><circle cx="324" cy="300" r="12"/><circle cx="160" cy="44" r="12"/><circle cx="240" cy="44" r="12"/></g>
+  <rect x="270" y="250" width="50" height="60" fill="#f4ecd6" transform="rotate(12 295 280)"/><path d="M282 268 L308 274 M280 282 L304 288" stroke="#9c2a44" stroke-width="3"/>
+  <rect x="20" y="350" width="360" height="40" fill="#7a5a3a"/><path d="M40 390 V540 M360 390 V540" stroke="#7a5a3a" stroke-width="20"/><path d="M40 390 V540 M360 390 V540" stroke-width="3"/>
+  <path d="M90 350 C90 320 130 320 130 350 Z" fill="#f2c4cf"/><rect x="160" y="324" width="34" height="26" rx="5" fill="#b49ad0"/><path d="M230 350 L240 300 L254 300 L262 350 Z" fill="#9c2a44"/>
+</g>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" data-atlas="border:6;grain:1;scale:2">
+<!-- Máscara Risonha: máscara de papel machê dourado que flutua presa em fitas lilás; ri duas vezes antes de morder. -->
+<g id="p:wing_back" stroke="#2a2230" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M150 96 C176 80 200 90 214 70 C206 104 182 116 156 116 Z" fill="#b49ad0"/></g><!--/p:wing_back-->
+<g id="p:body" stroke="#2a2230" stroke-width="3.2" stroke-linejoin="round">
+  <path d="M110 30 C160 30 176 70 172 110 C168 156 140 190 110 196 C80 190 52 156 48 110 C44 70 60 30 110 30 Z" fill="#e0bf62"/>
+  <path d="M70 60 C90 46 130 46 150 60" fill="none" stroke="#f4dd8c" stroke-width="6"/>
+  <path d="M60 120 C70 136 80 140 90 136 M130 136 C140 140 150 136 160 120" fill="none" stroke="#c9a043" stroke-width="4"/>
+  <circle cx="110" cy="40" r="7" fill="#9c2a44"/>
+</g><!--/p:body-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round" stroke-linejoin="round"><path d="M70 96 C78 80 96 80 102 96 C92 90 80 90 70 96 Z M118 96 C124 80 142 80 150 96 C140 90 128 90 118 96 Z" fill="#2a2230" stroke-width="2.6"/><path d="M70 136 C84 170 136 170 150 136 C132 150 88 150 70 136 Z" fill="#3a2430" stroke-width="3"/><path d="M84 146 L84 156 M98 150 L98 160 M112 151 L112 161 M126 150 L126 160 M138 146 L138 155" stroke="#f4ecd6" stroke-width="3"/></g><!--/p:face_neutral-->
+<g id="p:face_hurt" data-border="0" stroke="#2a2230" stroke-linecap="round" stroke-width="3"><path d="M74 84 L98 100 M98 84 L74 100 M122 84 L146 100 M146 84 L122 100"/><path d="M84 150 C96 140 124 140 136 150" fill="none" stroke-width="4"/><path d="M110 30 L104 70 L116 100" fill="none" stroke-width="2.6"/></g><!--/p:face_hurt-->
+<g id="p:wing_front" stroke="#2a2230" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M70 96 C44 80 20 92 6 72 C14 106 38 118 64 118 Z" fill="#d6c4e8"/><path d="M60 104 C44 100 30 98 18 88" fill="none" stroke="#b49ad0" stroke-width="2"/></g><!--/p:wing_front-->
+</svg>

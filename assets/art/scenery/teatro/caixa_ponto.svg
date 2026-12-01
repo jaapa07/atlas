@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" data-atlas="border:6;grain:1;scale:0.9">
+<!-- Caixa do ponto: concha de cartão dourado na beira do palco, de onde o Ponto sopra as falas esquecidas. -->
+<g stroke="#2a2230" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M20 250 C20 90 100 20 200 20 C300 20 380 90 380 250 Z" fill="#c9a043"/>
+  <path d="M60 250 C60 120 120 60 200 60 C280 60 340 120 340 250 Z" fill="#2a1a24"/>
+  <path d="M200 20 V60 M110 46 L130 82 M290 46 L270 82 M50 120 L84 140 M350 120 L316 140" stroke-width="5"/>
+  <path d="M40 140 C60 70 130 34 200 34" fill="none" stroke="#f4dd8c" stroke-width="7"/>
+  <ellipse cx="200" cy="220" rx="44" ry="20" fill="#f4ecd6"/><path d="M168 216 H232 M174 226 H226" stroke="#9c8f7a" stroke-width="3"/>
+  <circle cx="160" cy="170" r="8" fill="#fff3c0"/><circle cx="244" cy="170" r="8" fill="#fff3c0"/>
+</g>
+</svg>

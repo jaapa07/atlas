@@ -47,4 +47,34 @@
   <path d="M500 320 L520 316 L516 326 Z M540 318 L560 314 L556 324 Z" fill="#f6f8fa"/>
   <path d="M510 316 L504 300 M550 314 L556 298" stroke-width="1.6"/><path d="M504 300 L508 294 L504 288 L500 294 Z M556 298 L560 292 L556 286 L552 292 Z" fill="#f0c33c" stroke-width="1.6"/>
 </g><!--/p:page_cidade-->
+<g id="p:page_teatro" stroke="#2a2230" stroke-width="3" stroke-linejoin="round">
+  <!-- the echo theatre sketched at the top-left corner: a curtained stage with a half-moon -->
+  <path d="M92 196 L90 156 C120 146 150 146 178 152 L180 190 C150 184 120 186 92 196 Z" fill="#4a2c3a"/>
+  <path d="M96 158 C104 172 110 180 112 192 L96 194 Z M174 154 C166 168 160 176 158 186 L176 188 Z" fill="#7a1f34" stroke-width="2"/>
+  <path d="M140 162 C130 162 126 170 128 176 C130 182 138 184 144 180 C138 178 134 172 140 162 Z" fill="#f4ecd6" stroke-width="1.6"/>
+</g><!--/p:page_teatro-->
+<g id="p:page_arquipelago" stroke="#2a2230" stroke-width="3" stroke-linejoin="round">
+  <!-- the ink archipelago at the top-right corner: islands in an ink sea -->
+  <path d="M482 152 C510 146 548 146 572 156 L570 196 C544 186 510 186 484 192 Z" fill="#2f4f7a"/>
+  <path d="M498 174 C504 164 520 164 526 174 Z M540 168 C546 160 560 160 564 170 Z" fill="#f2c4a8" stroke-width="2"/>
+  <path d="M492 184 C506 178 520 186 534 180" fill="none" stroke="#e2725b" stroke-width="2"/>
+</g><!--/p:page_arquipelago-->
+<g id="p:page_ferrovia" stroke="#2a2230" stroke-width="3" stroke-linejoin="round">
+  <!-- the crystal railway across the left page: rails and a little train -->
+  <path d="M100 312 C150 300 220 300 300 318" fill="none" stroke="#5a6470" stroke-width="5"/>
+  <path d="M120 300 L128 312 M160 296 L166 308 M200 296 L204 308 M240 298 L242 310 M280 304 L280 316" stroke-width="2"/>
+  <rect x="210" y="282" width="40" height="18" rx="3" fill="#9fd8e0" stroke-width="2"/><rect x="254" y="286" width="26" height="14" rx="3" fill="#c7ccd4" stroke-width="2"/>
+</g><!--/p:page_ferrovia-->
+<g id="p:page_espelhos" stroke="#2a2230" stroke-width="3" stroke-linejoin="round">
+  <!-- the mirror mountain across the right page: a peak with a prism glint -->
+  <path d="M370 320 L430 254 L470 290 L510 244 L566 320 Z" fill="#eef4f8"/>
+  <path d="M430 254 L444 274 L420 274 Z M510 244 L524 264 L498 264 Z" fill="#ffffff" stroke-width="2"/>
+  <path d="M476 300 L488 286 L500 300 Z" fill="#d6c4e8" stroke-width="2"/><path d="M488 286 L494 296" stroke="#9fd8e0" stroke-width="2"/>
+</g><!--/p:page_espelhos-->
+<g id="p:page_arquivo" stroke="#2a2230" stroke-width="3" stroke-linejoin="round">
+  <!-- the world archive: the spine is sewn back with golden thread and the book glows -->
+  <path d="M330 168 L330 360" stroke="#e0bf62" stroke-width="8"/>
+  <path d="M320 190 L340 200 M320 220 L340 230 M320 250 L340 260 M320 280 L340 290 M320 310 L340 320" stroke="#c9a043" stroke-width="3"/>
+  <path d="M330 120 L340 146 L366 150 L346 166 L352 192 L330 178 L308 192 L314 166 L294 150 L320 146 Z" fill="#f0c33c"/>
+</g><!--/p:page_arquivo-->
 </svg>

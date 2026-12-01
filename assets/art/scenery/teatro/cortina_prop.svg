@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 760" data-atlas="border:6;grain:1;scale:0.9">
+<!-- Cortina de coxia: pano vinho de papel crepom pregueado, preso por cordão dourado com borla. -->
+<g stroke="#2a2230" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M10 10 H350 L350 40 H10 Z" fill="#3a2430"/>
+  <path d="M20 40 C60 200 40 420 30 750 L330 750 C320 520 300 330 340 40 Z" fill="#7a1f34"/>
+  <path d="M70 50 C100 260 80 500 74 750 M130 50 C150 280 140 500 136 750 M190 50 C200 280 196 500 196 750 M250 50 C250 280 252 500 256 750 M300 50 C290 260 296 500 300 750" fill="none" stroke="#5a1626" stroke-width="6"/>
+  <path d="M30 380 C120 420 220 420 330 370" fill="none" stroke="#e0bf62" stroke-width="12"/>
+  <path d="M30 380 C120 420 220 420 330 370" fill="none" stroke="#2a2230" stroke-width="3"/>
+  <path d="M310 380 L300 470 L330 470 Z" fill="#e0bf62"/><circle cx="314" cy="378" r="16" fill="#c9a043"/>
+  <path d="M30 750 L330 750 L330 730 L30 730 Z" fill="#e0bf62"/>
+</g>
+</svg>

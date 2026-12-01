@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5600 1920" data-atlas="border:0;grain:1;scale:0.35">
+<!-- Fundo do Teatro dos Ecos: parede de camurça, camarotes dourados, arco de proscênio e cortinas vinho presas por cordões. -->
+<rect width="5600" height="1920" fill="#3a2430"/>
+<g stroke="#2a2230" stroke-width="10" stroke-linejoin="round">
+  <g fill="#4a2c3a"><path d="M200 600 C400 520 800 520 1000 600 L1000 900 L200 900 Z"/><path d="M4600 600 C4800 520 5200 520 5400 600 L5400 900 L4600 900 Z"/></g>
+  <g fill="#e0bf62"><path d="M180 900 H1020 V960 H180 Z"/><path d="M4580 900 H5420 V960 H4580 Z"/></g>
+  <g fill="#c9a043"><circle cx="400" cy="930" r="18"/><circle cx="600" cy="930" r="18"/><circle cx="800" cy="930" r="18"/><circle cx="4800" cy="930" r="18"/><circle cx="5000" cy="930" r="18"/><circle cx="5200" cy="930" r="18"/></g>
+  <path d="M1300 1920 L1300 500 C1300 200 1900 60 2800 60 C3700 60 4300 200 4300 500 L4300 1920" fill="none" stroke="#e0bf62" stroke-width="60"/>
+  <path d="M1300 1920 L1300 500 C1300 200 1900 60 2800 60 C3700 60 4300 200 4300 500 L4300 1920" fill="none" stroke="#2a2230" stroke-width="8"/>
+  <path d="M1360 140 C1700 300 2000 340 2200 340 L2200 1920 L1360 1920 Z" fill="#7a1f34"/>
+  <path d="M4240 140 C3900 300 3600 340 3400 340 L3400 1920 L4240 1920 Z" fill="#7a1f34"/>
+  <path d="M1500 360 C1600 900 1520 1400 1560 1920 M1800 400 C1880 900 1820 1400 1860 1920 M2040 360 C2100 900 2040 1400 2080 1920 M4100 360 C4000 900 4080 1400 4040 1920 M3800 400 C3720 900 3780 1400 3740 1920 M3560 360 C3500 900 3560 1400 3520 1920" fill="none" stroke="#5a1626" stroke-width="12"/>
+  <path d="M2140 900 C2200 860 2260 900 2240 960 C2220 1020 2160 1000 2140 960 Z M3460 900 C3400 860 3340 900 3360 960 C3380 1020 3440 1000 3460 960 Z" fill="#e0bf62"/>
+  <path d="M2200 340 L2200 900 M3400 340 L3400 900" stroke="#e0bf62" stroke-width="8"/>
+  <rect x="2200" y="420" width="1200" height="1500" fill="#2a1a24"/>
+  <circle cx="2800" cy="760" r="180" fill="#f4ecd6" fill-opacity="0.9"/><circle cx="2860" cy="720" r="160" fill="#2a1a24" stroke="none"/>
+  <g fill="#e0bf62" stroke-width="4"><path d="M2400 600 L2412 630 L2444 634 L2420 654 L2428 686 L2400 668 L2372 686 L2380 654 L2356 634 L2388 630 Z"/><path d="M3200 520 L3210 544 L3236 548 L3216 564 L3222 590 L3200 576 L3178 590 L3184 564 L3164 548 L3190 544 Z"/><path d="M3260 980 L3268 1000 L3290 1003 L3274 1016 L3278 1038 L3260 1026 L3242 1038 L3246 1016 L3230 1003 L3252 1000 Z"/></g>
+  <path d="M1300 70 H4300 L4300 150 C3700 230 1900 230 1300 150 Z" fill="#9c2a44"/>
+  <path d="M1400 150 C1500 210 1600 210 1700 160 C1800 210 1900 220 2000 170 M3600 170 C3700 220 3800 210 3900 160 C4000 210 4100 210 4200 150" fill="none" stroke="#e0bf62" stroke-width="10"/>
+</g>
+</svg>

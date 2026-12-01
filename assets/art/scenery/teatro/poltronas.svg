@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" data-atlas="border:6;grain:1;scale:0.9">
+<!-- Fileira de poltronas: veludo vinho de feltro, braços de madeira dourada e números de lugar escritos à mão. -->
+<g stroke="#2a2230" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <g id="seat"><path d="M20 120 C20 50 140 50 140 120 L140 230 L20 230 Z" fill="#7a1f34"/><path d="M36 120 C40 80 120 80 124 120" fill="none" stroke="#9c2a44" stroke-width="8"/><rect x="14" y="200" width="132" height="44" rx="10" fill="#9c2a44"/></g>
+  <use href="#seat" x="160"/><use href="#seat" x="320"/><use href="#seat" x="480"/>
+  <g fill="#c9a043"><rect x="6" y="180" width="18" height="110"/><rect x="150" y="180" width="18" height="110"/><rect x="310" y="180" width="18" height="110"/><rect x="470" y="180" width="18" height="110"/><rect x="616" y="180" width="18" height="110"/></g>
+  <g fill="#f4ecd6" stroke-width="3"><rect x="62" y="64" width="36" height="24"/><rect x="222" y="64" width="36" height="24"/><rect x="382" y="64" width="36" height="24"/><rect x="542" y="64" width="36" height="24"/></g>
+  <path d="M70 80 h6 M80 72 v12 M232 76 h16 M392 70 l10 12 M552 76 h16 M560 68 v16" stroke-width="3"/>
+</g>
+</svg>

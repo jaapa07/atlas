@@ -1,5 +1,5 @@
 /** Enemy species: stats, readable weaknesses, attacks and Rosinha's examine card. */
-export type AttackKind = 'mergulho' | 'bote' | 'respingo' | 'leque' | 'invocar' | 'cetro' | 'acender' | 'dois_tempos' | 'clarao' | 'rolar' | 'medir' | 'corte' | 'po' | 'pisao' | 'clava' | 'folhas' | 'raizes' | 'virar' | 'roubar' | 'adiantar' | 'inflar' | 'compasso';
+export type AttackKind = 'mergulho' | 'bote' | 'respingo' | 'leque' | 'invocar' | 'cetro' | 'acender' | 'dois_tempos' | 'clarao' | 'rolar' | 'medir' | 'corte' | 'po' | 'pisao' | 'clava' | 'folhas' | 'raizes' | 'virar' | 'roubar' | 'adiantar' | 'inflar' | 'compasso' | 'mascarar';
 export interface AttackDef { id: string; name: string; kind: AttackKind; dmg: number; hits?: number; weight: number }
 export interface EnemyDef {
   id: string; name: string; rig: string;
@@ -241,5 +241,73 @@ export const ENEMIES: Record<string, EnemyDef> = {
     ],
     card: 'O regente que mantinha os ventos da cidade afinados. Com o Selo na lapela, rege só tempestades.',
     examine: 'O palco *sobe e desce* no compasso. Quando ele estiver *alto*, só Pena, Rumo, Rajada e técnicas alcançam. *Baixo*: carimba!',
+  },
+  // ---- Capítulo 4: Teatro dos Ecos (tier 5)
+  fantoche: {
+    id: 'fantoche', name: 'Fantoche de Meia', rig: 'fantoche', hp: 9, atk: 2, def: 1, flippable: true, tier: 5,
+    marcos: 13, folhas: 7, drops: [['remendo', 0.2]],
+    attacks: [{ id: 'bote', name: 'Bocada de Papelão', kind: 'bote', dmg: 3, weight: 1 }],
+    card: 'Meia listrada de feltro que perdeu o titereiro. Agora fala sozinha, sempre a fala dos outros.',
+    examine: '*Defesa 1*. O Carimbo vira ele do avesso, e de avesso a meia não morde.',
+  },
+  holofote: {
+    id: 'holofote', name: 'Holofote Vivo', rig: 'holofote', hp: 8, atk: 2, def: 0, flying: true, tier: 5,
+    marcos: 13, folhas: 7, drops: [['tinteiro', 0.2]],
+    attacks: [{ id: 'clarao', name: 'Luz na Cara', kind: 'clarao', dmg: 2, weight: 1 }, { id: 'mergulho', name: 'Facho', kind: 'mergulho', dmg: 3, weight: 1 }],
+    card: 'Refletor de lata que acordou com a mania de seguir quem anda pelo palco.',
+    examine: 'Voa. O *clarão* deixa a próxima defesa mais apertada. Derruba com a Pena.',
+  },
+  mascara_riso: {
+    id: 'mascara_riso', name: 'Máscara Risonha', rig: 'mascara_riso', hp: 8, atk: 2, def: 1, flying: true, tier: 5,
+    marcos: 13, folhas: 8, drops: [['confete', 0.2]],
+    attacks: [{ id: 'dois_tempos', name: 'Gargalhada Dupla', kind: 'dois_tempos', dmg: 2, hits: 2, weight: 1 }],
+    card: 'Máscara de papel machê dourado presa em fitas. Ri de tudo, inclusive de você, duas vezes.',
+    examine: 'Voa, *Defesa 1*, e ri *duas vezes*: duas defesas no tempo da risada.',
+  },
+  leque: {
+    id: 'leque', name: 'Leque Bailarino', rig: 'leque', hp: 9, atk: 2, def: 1, tier: 5,
+    marcos: 13, folhas: 8, drops: [['cha_mate', 0.15]],
+    attacks: [{ id: 'leque', name: 'Pirueta de Varetas', kind: 'leque', dmg: 1, hits: 3, weight: 1 }],
+    card: 'Leque plissado que dança sem parar no próprio cabo. Cada vareta é uma lâmina de papel.',
+    examine: '*Defesa 1*. A pirueta solta *três varetas*: três defesas seguidas.',
+  },
+  sineta: {
+    id: 'sineta', name: 'Sineta de Camarim', rig: 'sineta', hp: 10, atk: 2, def: 1, spiky: true, tier: 5,
+    marcos: 14, folhas: 8, drops: [['bolinha', 0.2]],
+    attacks: [{ id: 'po', name: 'Badalada de Eco', kind: 'po', dmg: 2, weight: 1 }],
+    card: 'O sino que chama os atores para a cena. Cheio de grampos espetados, ecoa até doer.',
+    examine: '*Espinhos*: nada de Carimbo. A badalada pega o *grupo todo*.',
+  },
+  eco: {
+    id: 'eco', name: 'Eco Sem Rosto', rig: 'eco', hp: 24, atk: 3, def: 1, tier: 5, miniboss: true,
+    marcos: 55, folhas: 40, drops: [['tinta_dupla', 1]],
+    attacks: [{ id: 'roubar', name: 'Pegar Emprestado', kind: 'roubar', dmg: 2, weight: 1 }],
+    card: 'Uma silhueta de papel-carbono com o crachá do Tomo no peito. Repete tudo o que vê, até o nome dos outros.',
+    examine: 'Ele *copia o seu último golpe* e devolve. E se você repetir o mesmo golpe, ele já *decorou*: alterne Carimbo e Pena!',
+  },
+  contrarregra: {
+    id: 'contrarregra', name: 'Contrarregra Marionete', rig: 'contrarregra', hp: 28, atk: 3, def: 2, tier: 5, miniboss: true, minion: 'fantoche',
+    marcos: 60, folhas: 45, drops: [['bolo_fuba', 1]],
+    attacks: [
+      { id: 'clava', name: 'Martelada de Cenário', kind: 'clava', dmg: 4, weight: 1 },
+      { id: 'leque', name: 'Chuva de Pregos', kind: 'leque', dmg: 1, hits: 3, weight: 1 },
+      { id: 'raizes', name: 'Chamar Figurantes', kind: 'raizes', dmg: 0, weight: 0 },
+    ],
+    card: 'O maquinista do teatro virou marionete do Encadernador. Os fios sobem até o urdimento.',
+    examine: '*Defesa 2*. Ele chama *figurantes* (fantoches). Virados pelo Carimbo, eles param de morder.',
+  },
+  mascara_dupla: {
+    id: 'mascara_dupla', name: 'Máscara Dupla', rig: 'mascara_dupla', hp: 38, atk: 3, def: 1, tier: 5, boss: true, stage: 'teatro', minion: 'mascara_riso',
+    marcos: 120, folhas: 80, drops: [],
+    attacks: [
+      { id: 'leque', name: 'Confete Cortante', kind: 'leque', dmg: 1, hits: 3, weight: 1 },
+      { id: 'dois_tempos', name: 'Riso em Dois Atos', kind: 'dois_tempos', dmg: 2, hits: 2, weight: 1 },
+      { id: 'clava', name: 'Lamento Pesado', kind: 'clava', dmg: 4, weight: 1 },
+      { id: 'po', name: 'Lágrimas de Papel', kind: 'po', dmg: 2, weight: 1 },
+      { id: 'mascarar', name: 'Roubar Identidade', kind: 'mascarar', dmg: 0, weight: 0 },
+      { id: 'raizes', name: 'Chamar o Coro', kind: 'raizes', dmg: 0, weight: 0 },
+    ],
+    card: 'A estrela do Teatro dos Ecos. Com o Selo no broche, trocou de rosto tantas vezes que esqueceu o próprio.',
+    examine: 'A máscara *gira a cada rodada*. *Riso*: espinhos, nada de Carimbo. *Pranto*: lágrimas, a Pena escorrega. Ferida, ela *rouba a identidade* do parceiro: defesa perfeita para escapar!',
   },
 };

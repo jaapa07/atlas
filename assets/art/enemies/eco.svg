@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 380" data-atlas="border:6;grain:1;scale:2">
+<!-- Eco Sem Rosto: silhueta de papel-carbono recortada no formato do Tomo, sem rosto, com o crachá do nome dele roubado preso no peito. -->
+<g id="p:arm_l" stroke="#2a2230" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><path d="M96 168 C74 196 62 232 66 270 L86 272 C86 240 96 210 112 188 Z" fill="#2f2a3a"/><circle cx="76" cy="280" r="14" fill="#2f2a3a"/></g><!--/p:arm_l-->
+<g id="p:body" stroke="#2a2230" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M118 300 L110 370 L140 370 L146 300 Z M158 300 L164 370 L194 370 L184 300 Z" fill="#2f2a3a"/>
+  <path d="M100 166 C110 150 190 150 200 166 L210 306 L92 306 Z" fill="#3c3548"/>
+  <path d="M110 176 C130 220 120 270 104 300 M190 176 C176 220 184 270 198 300" fill="none" stroke="#575069" stroke-width="3"/>
+  <path d="M190 160 L232 180 L206 214 Z" fill="#3c3548"/>
+  <rect x="122" y="200" width="66" height="40" rx="4" fill="#f4ecd6" transform="rotate(-6 155 220)"/>
+  <path d="M132 214 C140 208 146 222 154 214 C160 208 166 222 176 214" fill="none" stroke="#9c2a44" stroke-width="3" transform="rotate(-6 155 220)"/>
+  <path d="M120 196 L190 188" stroke="#e0bf62" stroke-width="3"/>
+</g><!--/p:body-->
+<g id="p:head" stroke="#2a2230" stroke-width="3.4" stroke-linejoin="round">
+  <path d="M150 58 C192 58 212 88 210 120 C208 150 184 168 150 168 C116 168 92 150 90 120 C88 88 108 58 150 58 Z" fill="#3c3548"/>
+  <path d="M96 100 C100 64 128 44 158 46 C190 48 210 72 208 100 C196 80 176 72 150 72 C126 72 106 82 96 100 Z" fill="#2f2a3a"/>
+  <path d="M150 46 C146 30 154 18 166 14 C162 26 164 36 170 44 Z" fill="#2f2a3a"/>
+  <path d="M112 112 C130 122 170 122 188 112" fill="none" stroke="#575069" stroke-width="2.6" stroke-dasharray="7 6"/>
+</g><!--/p:head-->
+<g id="p:face_neutral" data-border="0" stroke="#d6c4e8" stroke-linecap="round"><path d="M122 118 L136 118 M164 118 L178 118" stroke-width="3"/></g><!--/p:face_neutral-->
+<g id="p:face_angry" data-border="0" stroke="#d6c4e8" stroke-linecap="round"><path d="M120 110 L138 120 M180 110 L162 120" stroke-width="4"/><ellipse cx="129" cy="124" rx="4" ry="3" fill="#d6c4e8"/><ellipse cx="171" cy="124" rx="4" ry="3" fill="#d6c4e8"/><path d="M132 146 C144 140 156 140 168 146" fill="none" stroke-width="3"/></g><!--/p:face_angry-->
+<g id="p:face_hurt" data-border="0" stroke="#d6c4e8" stroke-linecap="round" stroke-width="3.4"><path d="M122 112 L136 126 M136 112 L122 126 M164 112 L178 126 M178 112 L164 126"/><path d="M140 148 L160 148"/></g><!--/p:face_hurt-->
+<g id="p:arm_r" stroke="#2a2230" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><path d="M204 168 C226 196 238 232 234 270 L214 272 C214 240 204 210 188 188 Z" fill="#2f2a3a"/><circle cx="224" cy="280" r="14" fill="#2f2a3a"/><path d="M232 270 L276 228 L284 236 L242 280 Z" fill="#575069"/><path d="M272 224 L292 214 L288 238 Z" fill="#2f2a3a"/></g><!--/p:arm_r-->
+</svg>

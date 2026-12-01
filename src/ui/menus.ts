@@ -14,7 +14,7 @@ import { BADGES } from '../data/badges';
 import { SHOPS } from '../data/shops';
 import { QUESTS } from '../data/quests';
 import { PARTNERS } from '../data/partners';
-import { toggleBadge, selosUsed, partner } from '../core/party';
+import { toggleBadge, selosUsed, partner, setPartnerHp } from '../core/party';
 
 const fmtTime = (s: number): string => { const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60); return `${h}h${String(m).padStart(2, '0')}`; };
 
@@ -228,9 +228,14 @@ async function useFieldItem(): Promise<void> {
   const id = await menu(its.map(([k, n]) => ({ label: ITEMS[k].name, value: k, icon: ITEMS[k].icon, right: `×${n}`, desc: ITEMS[k].desc })), { title: 'Usar item' });
   if (!id) return;
   const it = ITEMS[id], st = game.state.stats;
-  if ((it.heal && st.vigor >= st.vigorMax && !it.tinta) || (it.tinta && st.tinta >= st.tintaMax && !it.heal)) { toast('Já está no máximo.'); sfx('erro'); return; }
+  const pt = partner();
+  if (it.partner === 'only') {
+    if (!pt) { toast('Nenhum parceiro na equipe.'); sfx('erro'); return; }
+    if (pt.hp >= pt.def.hp[pt.level - 1]) { toast('Já está no máximo.'); sfx('erro'); return; }
+  } else if ((it.heal && st.vigor >= st.vigorMax && !it.tinta && !(it.partner === 'also' && pt && pt.hp < pt.def.hp[pt.level - 1])) || (it.tinta && st.tinta >= st.tintaMax && !it.heal)) { toast('Já está no máximo.'); sfx('erro'); return; }
   game.state.items[id]--;
-  if (it.heal) st.vigor = Math.min(st.vigorMax, st.vigor + it.heal);
+  if (it.heal && it.partner && pt) setPartnerHp(pt.hp + it.heal);
+  if (it.heal && it.partner !== 'only') st.vigor = Math.min(st.vigorMax, st.vigor + it.heal);
   if (it.tinta) st.tinta = Math.min(st.tintaMax, st.tinta + it.tinta);
   sfx('cura');
   hud.refresh();

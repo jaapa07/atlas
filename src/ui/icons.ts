@@ -38,6 +38,8 @@ export const ICONS: Record<string, string> = {
   retalho: wrap('<path d="M5 8L25 5L27 22L18 27L6 24Z" fill="#d8c7a0"/><path d="M8 10L23 8M8 15L24 13M9 20L20 18" stroke="#8d7a58"/><circle cx="22" cy="22" r="3" fill="#c23b2e"/>'),
   envelope: wrap('<rect x="4" y="8" width="24" height="17" rx="2" fill="#f4ecd6"/><path d="M4 9L16 18L28 9"/><circle cx="16" cy="18" r="2.6" fill="#c23b2e"/>'),
   oculos: wrap('<path d="M3 15H11L10 21C8 23 5 23 4 21Z M21 15H29L28 21C26 23 23 23 22 21Z" fill="#dff0f2"/><path d="M11 16C13 14 19 14 21 16" stroke="#c9a85a"/>'),
+  bala: wrap('<path d="M4 10L9 13L4 16Z M28 16L23 19L28 22Z" fill="#b49ad0"/><ellipse cx="16" cy="16" rx="8" ry="6" fill="#9c2a44" transform="rotate(20 16 16)"/><path d="M12 13C14 12 16 12 18 13" stroke="#f2c4cf"/>'),
+  po: wrap('<path d="M8 20H24V27C24 28 23 29 22 29H10C9 29 8 28 8 27Z" fill="#f2c4cf"/><path d="M7 20H25" /><path d="M10 15C10 11 13 9 16 9C19 9 22 11 22 15" fill="#f4ecd6"/><circle cx="9" cy="6" r="1.6" fill="#f4ecd6"/><circle cx="23" cy="5" r="1.4" fill="#f4ecd6"/><circle cx="16" cy="4" r="1.2" fill="#f4ecd6"/>'),
   emblemas: wrap('<circle cx="16" cy="14" r="9" fill="#d8b04a"/><path d="M11 22L9 30L16 27L23 30L21 22" fill="#c23b2e"/><path d="M16 9L18 14L16 19L14 14Z" fill="#f4ecd6"/>'),
 };
 

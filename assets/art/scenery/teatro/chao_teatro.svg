@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4160 1600" data-atlas="border:0;grain:1;scale:0.5">
+<!-- Chão do Teatro dos Ecos: tábuas de palco em papel-camurça escuro, marcas de fita dourada no chão e um alçapão. -->
+<defs><pattern id="t" width="520" height="120" patternUnits="userSpaceOnUse"><rect width="520" height="120" fill="#4a2c3a"/><path d="M0 0 H520 M0 60 H520 M0 0 V60 M260 60 V120" stroke="#2e1a24" stroke-width="6"/><path d="M40 30 C120 26 200 34 240 30 M300 92 C380 88 440 96 500 90" stroke="#5a3a4a" stroke-width="4" fill="none"/><circle cx="20" cy="14" r="5" fill="#2e1a24"/><circle cx="500" cy="14" r="5" fill="#2e1a24"/></pattern>
+  <clipPath id="c"><path id="outline" d="M0 20 L4160 20 L4160 1600 L0 1600 Z"/></clipPath></defs>
+<g clip-path="url(#c)">
+  <rect width="4160" height="1600" fill="url(#t)"/>
+  <path d="M0 20 H4160" stroke="#e0bf62" stroke-width="18"/>
+  <g stroke="#e0bf62" stroke-width="16" stroke-linecap="round"><path d="M900 700 L980 780 M980 700 L900 780"/><path d="M3180 700 L3260 780 M3260 700 L3180 780"/><path d="M2040 1100 H2120 M2080 1060 V1140"/></g>
+  <rect x="1780" y="380" width="600" height="320" fill="#3a2230" stroke="#2a2230" stroke-width="12"/><path d="M1780 540 H2380" stroke="#2a2230" stroke-width="8"/><circle cx="2340" cy="420" r="14" fill="#c9a043"/>
+  <path d="M0 1500 C1000 1470 3000 1470 4160 1500" stroke="#2e1a24" stroke-width="10" fill="none"/>
+</g>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 640" data-atlas="border:6;grain:1;scale:0.9">
+<!-- Lua de cenário: meia-lua de papelão pintado com purpurina dourada, pendurada por cordas e um contrapeso de saquinho de areia. -->
+<g stroke="#2a2230" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M150 0 V180 M290 0 V160" stroke-width="3"/>
+  <path d="M220 160 C120 160 60 240 60 340 C60 450 140 530 250 530 C190 500 150 430 150 350 C150 260 200 190 270 170 C254 164 238 160 220 160 Z" fill="#f4ecd6"/>
+  <path d="M100 300 C110 260 140 230 170 220" fill="none" stroke="#e0bf62" stroke-width="8"/>
+  <circle cx="110" cy="380" r="14" fill="#e3d6b6"/><circle cx="150" cy="460" r="10" fill="#e3d6b6"/>
+  <path d="M100 336 C104 330 112 330 116 336" fill="none" stroke-width="4"/><path d="M84 372 C94 384 110 384 118 374" fill="none" stroke-width="4"/>
+  <path d="M290 160 L290 420" stroke-width="3"/><path d="M270 420 C262 470 318 470 310 420 Z" fill="#c69a5c"/>
+  <path d="M340 60 L350 84 L376 88 L356 104 L362 130 L340 116 L318 130 L324 104 L304 88 L330 84 Z" fill="#e0bf62"/><path d="M340 0 V60" stroke-width="3"/>
+</g>
+</svg>

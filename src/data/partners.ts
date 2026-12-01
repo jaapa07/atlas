@@ -79,6 +79,28 @@ export const PARTNERS: Record<string, PartnerDef> = {
       maestro: 'O Maestro rege o palco: as plataformas *sobem e descem* no compasso. Lá em cima, só Pena, Rajada e técnicas de mira alcançam.',
     },
   },
+  veu: {
+    id: 'veu', name: 'Véu Mariposa', rig: 'veu', region: 4,
+    verb: 'Ocultar', verbDesc: 'Véu cobre o Tomo com as asas de papel vegetal: por alguns segundos ninguém vê vocês, nem holofote, nem sentinela.',
+    hp: [12, 16, 20],
+    moves: [
+      { id: 'asa', name: 'Asa Cortante', desc: 'Rasante com a borda da asa. Aperte no impacto para 2 de dano. Alcança voadores.', cost: 0, command: 'momento', kind: 'ataque', target: 'enemy', minLevel: 1, hitsFlying: true },
+      { id: 'po_sombra', name: 'Pó de Sombra', desc: 'Siga os carimbos: todos os inimigos erram o próximo ataque (dois, se for perfeito).', cost: 2, command: 'sequencia', kind: 'tecnica', target: 'todos', minLevel: 1, hitsFlying: true },
+      { id: 'casulo', name: 'Casulo de Véu', desc: 'Segure e solte na faixa: o grupo some e o próximo ataque erra (dois, se for perfeito).', cost: 2, command: 'segurar', kind: 'suporte', target: 'tomo', minLevel: 1, hitsFlying: false },
+      { id: 'raio_lua', name: 'Raio de Lua', desc: 'Mire o reflexo da asa: 3 de dano que *ignora a Defesa*.', cost: 3, command: 'mira', kind: 'tecnica', target: 'enemy', minLevel: 2, hitsFlying: true },
+    ],
+    levelPart: { 2: 'acc_lv2', 3: 'acc_lv3' },
+    examine: {
+      fantoche: 'Fantoche de Meia. Fala com a voz dos outros… um Carimbo e ele fica do avesso, quietinho.',
+      holofote: 'Holofote Vivo. Eu passei a vida fugindo desses. O *clarão* atrapalha sua defesa; derruba ele.',
+      mascara_riso: 'Máscara Risonha. Ri *duas vezes* antes de morder. Eu acho a risada dela triste.',
+      leque: 'Leque Bailarino. *Três varetas* em sequência, no ritmo da valsa. Conta: um, dois, três.',
+      sineta: 'Sineta de Camarim. *Espinhos* de grampo e uma badalada que pega todo mundo.',
+      eco: 'O Eco… ele está usando o seu nome, Tomo. *Copia o seu último golpe*: se você repetir, ele já sabe. Varie!',
+      contrarregra: 'O Contrarregra virou marionete. *Defesa 2* e chama figurantes. Corte o coro primeiro.',
+      mascara_dupla: 'A Máscara Dupla *gira a cada rodada*. Riso tem espinhos; Pranto escorre a Pena. E cuidado: ela rouba o *rosto* de quem estiver do seu lado.',
+    },
+  },
 };
 
 /** Partner state saved per partner. */

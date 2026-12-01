@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 520" data-atlas="border:6;grain:1;scale:0.9">
+<!-- Arara de figurinos: cabideiro de arame com fantasias de papel (capa vinho, vestido lilás, gibão dourado) e rodinhas de botão. -->
+<g stroke="#2a2230" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M40 60 H520 M60 60 V470 M500 60 V470 M30 470 H90 M470 470 H530" stroke="#9aa4ae" stroke-width="12"/>
+  <path d="M40 60 H520 M60 60 V470 M500 60 V470" stroke-width="3"/>
+  <circle cx="40" cy="490" r="18" fill="#3a2430"/><circle cx="80" cy="490" r="18" fill="#3a2430"/><circle cx="480" cy="490" r="18" fill="#3a2430"/><circle cx="520" cy="490" r="18" fill="#3a2430"/>
+  <path d="M140 60 C130 74 150 82 140 92" fill="none" stroke-width="3"/><path d="M90 92 H190 L220 400 L60 400 Z" fill="#7a1f34"/><path d="M90 92 C110 130 170 130 190 92" fill="#5a1626"/><path d="M120 140 L100 400 M160 140 L180 400" stroke="#5a1626" stroke-width="4"/>
+  <path d="M280 60 C270 74 290 82 280 92" fill="none" stroke-width="3"/><path d="M250 92 H310 L300 160 L360 380 L200 380 L260 160 Z" fill="#b49ad0"/><path d="M220 330 C260 350 300 350 344 330" fill="none" stroke="#d6c4e8" stroke-width="6"/><path d="M262 160 H298" stroke="#e0bf62" stroke-width="8"/>
+  <path d="M420 60 C410 74 430 82 420 92" fill="none" stroke-width="3"/><path d="M370 92 H470 L480 260 L360 260 Z" fill="#e0bf62"/><path d="M380 120 L460 240 M460 120 L380 240" stroke="#c9a043" stroke-width="5"/><path d="M370 92 L350 180 L372 186 M470 92 L490 180 L468 186" fill="#e0bf62"/>
+</g>
+</svg>
