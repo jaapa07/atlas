@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4160 1600" data-atlas="border:0;grain:1;scale:0.5">
+<!-- Chão de rocha da Gruta do Tinteiro: uma plataforma inteira de pedra aquarelada com poças de nanquim. -->
+<defs><pattern id="r" width="260" height="180" patternUnits="userSpaceOnUse"><rect width="260" height="180" fill="#5f7898"/><path d="M0 60 L80 40 L160 70 L260 50 M0 150 L100 130 L180 160 L260 140" stroke="#4d6484" stroke-width="8" fill="none"/><circle cx="210" cy="110" r="8" fill="#7f96b4"/></pattern>
+  <clipPath id="c"><path id="outline" d="M0 30 C1000 0 3000 0 4160 30 L4160 1600 L0 1600 Z"/></clipPath></defs>
+<g clip-path="url(#c)">
+  <rect width="4160" height="1600" fill="url(#r)"/>
+  <g fill="#121c30" fill-opacity="0.75"><ellipse cx="700" cy="1200" rx="220" ry="60"/><ellipse cx="3400" cy="700" rx="260" ry="70"/><ellipse cx="2000" cy="1400" rx="180" ry="50"/></g>
+  <circle cx="2080" cy="800" r="420" fill="none" stroke="#e0bf62" stroke-width="14" stroke-dasharray="40 30"/>
+</g>
+</svg>

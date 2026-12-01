@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 760" data-atlas="border:6;grain:1;scale:0.9">
+<!-- Farol de papel: torre listrada creme e coral, galeria de palitos, lanterna amarela. Partes: torre e luz (acesa quando o farol volta a funcionar). -->
+<g id="p:main" stroke="#2a2230" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M90 740 L120 220 H200 L230 740 Z" fill="#f4ecd6"/>
+  <path d="M104 600 H216 L222 680 H98 Z M112 440 H208 L212 520 H108 Z M118 300 H202 L206 370 H114 Z" fill="#e2725b"/>
+  <rect x="140" y="640" width="40" height="100" fill="#2f4f7a"/>
+  <path d="M90 220 H230 V240 H90 Z" fill="#2f4f7a"/><path d="M100 200 V220 M130 200 V220 M160 200 V220 M190 200 V220 M220 200 V220 M96 200 H224" stroke-width="4"/>
+  <rect x="124" y="110" width="72" height="90" fill="#bcd3df"/><path d="M160 110 V200" stroke-width="3"/>
+  <path d="M110 110 L160 50 L210 110 Z" fill="#2f4f7a"/><circle cx="160" cy="46" r="8" fill="#e0bf62"/>
+</g><!--/p:main-->
+<g id="p:luz" stroke="#2a2230" stroke-width="4"><rect x="128" y="116" width="64" height="80" fill="#fff3c0"/><path d="M196 140 L316 100 L316 210 L196 176 Z M124 140 L4 100 L4 210 L124 176 Z" fill="#fff3c0" fill-opacity="0.5" stroke="#e0bf62"/></g><!--/p:luz-->
+</svg>

@@ -4,6 +4,7 @@ import { ROOMS_BOSQUE } from './rooms_bosque';
 import { ROOMS_DESERTO } from './rooms_deserto';
 import { ROOMS_CIDADE } from './rooms_cidade';
 import { ROOMS_TEATRO } from './rooms_teatro';
+import { ROOMS_ARQUIPELAGO } from './rooms_arquipelago';
 
 export interface Rect { x0: number; x1: number; z0: number; z1: number }
 
@@ -40,6 +41,7 @@ export type ObjDef =
   | { kind: 'glyph'; id: string; x: number; z: number; done: string; script?: string }      // hidden inscription a reader partner reveals
   | { kind: 'gap'; id: string; x0: number; x1: number; z0: number; z1: number }          // a drop between islands; a gliding partner carries Tomo over
   | { kind: 'spot'; id: string; x: number; z: number; w: number; dz?: number; speed?: number; r?: number; phase?: number; reset: Vec2; until?: Cond } // sweeping stage light: caught unveiled → back to reset
+  | { kind: 'ferry'; id: string; x: number; z: number; to: Vec2; cond?: Cond }               // dock post: Pinça carries the group across the ink to `to`
   | { kind: 'pickup'; id: string; x: number; z: number; y?: number; item: string; sprite: string; cond?: Cond };
 
 export interface Platform extends Rect { h: number }
@@ -49,7 +51,7 @@ export interface RoomDef {
   id: string; name: string; region: 'vila' | 'porao' | 'bosque' | 'deserto' | 'cidade' | 'teatro' | 'arquipelago' | 'ferrovia' | 'espelhos' | 'arquivo';
   music: string; stage: 'vila' | 'porao' | 'bosque' | 'raiz' | 'deserto' | 'cidade' | 'teatro' | 'coxias' | 'arquipelago' | 'gruta' | 'ferrovia' | 'vagao' | 'espelhos' | 'salao' | 'arquivo' | 'estantes';
   ground: string; backdrop: { id: string; z: number; w: number; y: number };
-  sea?: boolean;
+  sea?: boolean | string;           // true: the village sea behind; an asset id: that sea lies under the whole room (islands)
   walk: Rect[];
   platforms?: Platform[];
   props: PropDef[];
@@ -101,7 +103,7 @@ export const ROOMS: Record<string, RoomDef> = {
     ],
     exits: [
       { x0: 12.4, x1: 14, z0: -1, z1: 4.5, to: 'praca', spawn: [-11.3, 2], face: 1 },
-      { x0: 7.3, x1: 9.7, z0: -5.6, z1: -4.9, to: 'dunas', spawn: [-8.5, 1.6], face: 1, cond: 'cap1_fim', locked: 'deserto_fechado' },
+      { x0: 7.3, x1: 9.7, z0: -5.6, z1: -4.9, to: 'dunas', spawn: [-8.5, 1.6], face: 1, cond: 'cap1_fim && !cap4_fim', locked: 'barco_cais' },
     ],
     onEnter: { script: 'intro', cond: '!intro' },
     cam: [-5.2, 5.2],
@@ -336,4 +338,4 @@ export const ROOMS: Record<string, RoomDef> = {
   },
 };
 
-Object.assign(ROOMS, ROOMS_BOSQUE, ROOMS_DESERTO, ROOMS_CIDADE, ROOMS_TEATRO);
+Object.assign(ROOMS, ROOMS_BOSQUE, ROOMS_DESERTO, ROOMS_CIDADE, ROOMS_TEATRO, ROOMS_ARQUIPELAGO);

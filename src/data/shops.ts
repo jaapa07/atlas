@@ -32,4 +32,10 @@ export const SHOPS: Record<string, ShopDef> = {
     badges: ['aplauso', 'eco_amigo', 'margem_larga', 'olho_coruja'],
     greet: 'Ingresso, figurino ou um docinho de coxia? Tudo com desconto de ensaio.', bye: 'Merda! Quer dizer, boa sorte. É assim que se diz no teatro.',
   },
+  saveiro: {
+    id: 'saveiro', name: 'Mercado Flutuante do Saveiro', owner: 'saveiro',
+    items: ['agua_coco', 'ancora', 'bala_goma', 'tinta_dupla', 'remendo', 'po_arroz'],
+    badges: ['casco_firme', 'sal_grosso', 'bussola_mar', 'tinteiro_extra'],
+    greet: 'Tudo fresquinho, direto do papo! Bom, quase tudo. Não pergunte do que está no fundo.', bye: 'Bons ventos e pouca tinta!',
+  },
 };

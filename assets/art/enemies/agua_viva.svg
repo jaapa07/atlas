@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240" data-atlas="border:6;grain:1;scale:2">
+<!-- Água-Viva de Papel de Seda: sino translúcido coral com tentáculos de fita crepe; queima quem encosta. -->
+<g id="p:body" stroke="#2a2230" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M60 120 C70 160 50 190 64 230 M84 124 C92 170 80 196 92 232 M116 124 C110 170 124 196 112 232 M140 120 C132 160 150 190 138 230" fill="none" stroke="#f2c4a8" stroke-width="9"/>
+  <path d="M60 120 C70 160 50 190 64 230 M84 124 C92 170 80 196 92 232 M116 124 C110 170 124 196 112 232 M140 120 C132 160 150 190 138 230" fill="none" stroke-width="2"/>
+  <path d="M24 120 C20 60 60 20 100 20 C140 20 180 60 176 120 C160 112 150 126 136 118 C122 128 112 116 100 124 C88 116 78 128 64 118 C50 126 40 112 24 120 Z" fill="#e2725b" fill-opacity="0.85"/>
+  <path d="M48 72 C60 48 80 38 100 36" fill="none" stroke="#f6d3c4" stroke-width="7"/>
+  <g fill="#f4ecd6" stroke-width="2"><path d="M36 100 L22 92 L36 88 Z"/><path d="M164 100 L178 92 L164 88 Z"/><path d="M100 20 L104 4 L110 20 Z"/></g>
+</g><!--/p:body-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round"><ellipse cx="80" cy="84" rx="5" ry="7" fill="#2a2230" stroke="none"/><ellipse cx="120" cy="84" rx="5" ry="7" fill="#2a2230" stroke="none"/><path d="M90 100 C96 104 104 104 110 100" fill="none" stroke-width="2.6"/></g><!--/p:face_neutral-->
+<g id="p:face_hurt" data-border="0" stroke="#2a2230" stroke-linecap="round" stroke-width="3"><path d="M74 78 L86 90 M86 78 L74 90 M114 78 L126 90 M126 78 L114 90"/><ellipse cx="100" cy="104" rx="6" ry="5" fill="#5b2a3a"/></g><!--/p:face_hurt-->
+</svg>

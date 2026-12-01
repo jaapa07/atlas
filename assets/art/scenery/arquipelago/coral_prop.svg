@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 320" data-atlas="border:6;grain:1;scale:0.9">
+<!-- Coral de papel: galhos coral recortados em papel aquarela, com bolinhas de papel crepom e uma concha creme na base. -->
+<g stroke="#2a2230" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M150 300 C150 240 140 200 110 160 C90 130 80 100 90 60 M140 220 C170 190 200 160 200 110 C200 80 220 60 240 50 M150 260 C120 250 80 240 60 200 C50 180 40 160 50 130 M200 140 C220 130 250 130 270 110" fill="none" stroke="#e2725b" stroke-width="26"/>
+  <path d="M150 300 C150 240 140 200 110 160 C90 130 80 100 90 60 M140 220 C170 190 200 160 200 110 C200 80 220 60 240 50 M150 260 C120 250 80 240 60 200 C50 180 40 160 50 130 M200 140 C220 130 250 130 270 110" fill="none" stroke-width="3"/>
+  <g fill="#f2c4a8" stroke-width="3"><circle cx="90" cy="56" r="14"/><circle cx="242" cy="48" r="12"/><circle cx="50" cy="126" r="12"/><circle cx="272" cy="108" r="10"/></g>
+  <path d="M100 310 C100 270 200 270 200 310 Z" fill="#f2e6c8"/><path d="M150 310 L150 276 M150 310 L124 282 M150 310 L176 282" stroke-width="3"/>
+</g>
+</svg>

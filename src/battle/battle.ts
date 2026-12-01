@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { View } from '../render/view';
 import { Puppet } from '../render/puppet';
 import { Vfx } from '../render/vfx';
-import { paperSprite, paperBackdrop, part, asset, PPU } from '../render/paper';
+import { paperSprite, paperBackdrop, paperDecal, part, asset, PPU } from '../render/paper';
 import { ENEMIES, type EnemyDef, type AttackDef } from '../data/enemies';
 import { ITEMS } from '../data/items';
 import { TECHNIQUES, ATLAS_TECHNIQUES, BASIC } from '../data/techniques';
@@ -133,12 +133,14 @@ export class Battle {
     // pop-up scenery for the stage
     this.popups = [];
     const pop = (o: THREE.Object3D): void => { o.visible = false; this.popups.push(o); this.root.add(o); };
-    const POPUP: Record<string, string> = { porao: 'porao', bosque: 'bosque', raiz: 'bosque', deserto: 'deserto', piramide: 'deserto', cidade: 'cidade', torre: 'cidade', teatro: 'teatro', coxias: 'teatro' };
+    const POPUP: Record<string, string> = { porao: 'porao', bosque: 'bosque', raiz: 'bosque', deserto: 'deserto', piramide: 'deserto', cidade: 'cidade', torre: 'cidade', teatro: 'teatro', coxias: 'teatro', arquipelago: 'arquipelago', gruta: 'arquipelago' };
     const back = paperSprite(`batalha/popup_${POPUP[req.stage] ?? 'vila'}`, 'main');
     back.scale.setScalar(0.95);
     back.position.set(0, 0.05, -2.5);
     pop(back);
     const sides: Record<string, (readonly [string, number, number, number])[]> = {
+      arquipelago: [['scenery/arquipelago/coral_prop', -5.8, -1.6, 0.8], ['scenery/arquipelago/palafita', 5.6, -1.8, 0.55], ['scenery/arquipelago/poste_cais', 4.4, -0.8, 0.7]],
+      gruta: [['scenery/arquipelago/rocha_tinta', -5.6, -1.6, 0.8], ['scenery/arquipelago/coral_prop', 5.6, -1.6, 0.7], ['scenery/arquipelago/rocha_tinta', 4.4, -2.0, 0.6]],
       teatro: [['scenery/teatro/refletor', -5.8, -1.8, 0.8], ['scenery/teatro/lua_cenario', 5.6, -1.8, 0.6], ['scenery/teatro/caixa_ponto', 4.4, -0.8, 0.6]],
       coxias: [['scenery/teatro/cortina_prop', -5.8, -1.8, 0.7], ['scenery/teatro/arara', 5.6, -1.6, 0.6], ['scenery/teatro/refletor', 4.4, -2.0, 0.7]],
       cidade: [['scenery/cidade/pipa', -5.8, -1.8, 0.7], ['scenery/cidade/nuvem_prop', 5.4, -1.6, 0.8], ['scenery/cidade/pipa', 4.6, -2.0, 0.6]],
@@ -222,7 +224,7 @@ export class Battle {
   private refreshTag(f: Foe): void {
     const known = game.state.bestiary.includes(f.def.id) || this.examined.has(f.def.id);
     const pips = known ? `<span class="hp">${f.hp}/${f.maxHp}</span><span class="hpbar"><i style="width:${(f.hp / f.maxHp) * 100}%"></i></span>` : '<span class="hp">?</span>';
-    const st = [f.flipped ? 'Virado' : '', f.grounded && f.def.flying ? 'No chão' : '', f.armor ? `Armadura ${f.armor}` : '', f.def.id === 'guardiao_casca' ? (f.open ? 'Casca aberta!' : 'Casca 3') : '', f.charged ? 'Aceso' : '', f.measured ? 'Medindo' : '', f.cracked ? 'Vidro trincado' : '', f.blind ? 'Cego' : '', f.defDown ? `Defesa −${f.defDown}` : '', f.def.clocks ? (f.open ? 'Sem defesa!' : `Relógios ${f.clocks}/3`) : '', f.def.beat ? (f.high ? 'Plataforma alta' : 'Plataforma baixa') : '', f.face === 'riso' ? 'Riso: espinhos' : f.face === 'pranto' ? 'Pranto: lágrimas' : ''].filter(Boolean).join(' · ');
+    const st = [f.flipped ? 'Virado' : '', f.grounded && f.def.flying ? 'No chão' : '', f.armor ? `Armadura ${f.armor}` : '', f.def.id === 'guardiao_casca' ? (f.open ? 'Casca aberta!' : 'Casca 3') : '', f.charged ? 'Aceso' : '', f.measured ? 'Medindo' : '', f.cracked ? 'Vidro trincado' : '', f.blind ? 'Cego' : '', f.defDown ? `Defesa −${f.defDown}` : '', f.def.clocks ? (f.open ? 'Sem defesa!' : `Relógios ${f.clocks}/3`) : '', f.def.beat ? (f.high ? 'Plataforma alta' : 'Plataforma baixa') : '', f.face === 'riso' ? 'Riso: espinhos' : f.face === 'pranto' ? 'Pranto: lágrimas' : '', f.def.id === 'leviata' ? (this.tide === 'boss' ? 'Submerso: sem defesa' : 'Fora d\'água') : '', f.def.id === 'mata_borrao' ? 'Bebe tinta' : ''].filter(Boolean).join(' · ');
     f.tag.innerHTML = `<span class="nm">${f.def.name}</span>${pips}${st ? `<span class="st">${st}</span>` : ''}`;
   }
 
@@ -236,6 +238,32 @@ export class Battle {
   private prevAct = '';
   private curAct = '';
   private masked = 0;
+  private tide: 'tomo' | 'boss' | null = null;
+  private tidePlane: THREE.Object3D | null = null;
+  private bubble = 0;
+
+  /** Leviatã de Nanquim floods half of the stage, alternating every two rounds. */
+  private async tideTurn(): Promise<void> {
+    const f = this.foes.find((x) => x.alive && x.def.id === 'leviata');
+    if (!f) { if (this.tidePlane) { this.tidePlane.visible = false; this.tide = null; } return; }
+    if (this.turn % 2 !== 0 && this.tide) return;
+    const next = this.tide === 'tomo' ? 'boss' : 'tomo';
+    if (!this.tidePlane) {
+      const pl = paperDecal('scenery/arquipelago/mar_nanquim', 'main', 7);
+      pl.scale.z = 0.45; this.root.add(pl); this.tidePlane = pl;
+    }
+    const pl: THREE.Object3D = this.tidePlane!;
+    pl.visible = true;
+    sfx('respingo'); sfx('chuva');
+    const x0 = pl.position.x, x1 = next === 'tomo' ? -3.4 : 3.4;
+    await tw.run(0.6, (k) => { pl.position.set(x0 + (x1 - x0) * k, 0.12 + Math.sin(k * Math.PI) * 0.3, 0.3); });
+    this.tide = next;
+    f.open = next === 'boss' ? 99 : 0;
+    if (next === 'boss') { void tw.to(f.p.root.position, { y: -0.5 }, 0.5, 'outQuad'); this.number(f, 'A maré cobriu ele: sem defesa!', 'info'); }
+    else { void tw.to(f.p.root.position, { y: f.y }, 0.5, 'outQuad'); this.numberAt(this.tomo.root, 'Maré do seu lado: nada de Carimbo!', 'ink'); }
+    this.refreshTag(f);
+    await wait(0.5);
+  }
   private veiled = 0;
 
   private setTomoVeiled(on: boolean): void {
@@ -331,6 +359,7 @@ export class Battle {
       this.defending = false;
       this.tranca = false;
       await this.maskSwap();
+      await this.tideTurn();
       const act = await this.playerTurn();
       if (this.fled) { result = 'flee'; break; }
       if (!this.foes.some((f) => f.alive)) { result = 'win'; break; }
@@ -343,6 +372,10 @@ export class Battle {
       if (game.state.stats.vigor <= 0) { result = 'lose'; break; }
       if (await this.enemyPhase()) { result = 'lose'; break; }
       if (!this.foes.some((f) => f.alive)) { result = 'win'; break; }
+      if (this.tide === 'tomo') {
+        if (this.bubble > 0) { this.bubble--; this.numberAt(this.tomo.root, 'A bolha segurou a maré!', 'info'); }
+        else { await this.hurtTomo(1, 'Nanquim!'); if (game.state.stats.vigor <= 0) { result = 'lose'; break; } }
+      }
     }
     if (result === 'win') await this.victory();
     else if (result === 'lose') await this.defeat();
@@ -453,7 +486,7 @@ export class Battle {
     const items = Object.entries(game.state.items).filter(([id, n]) => ITEMS[id] && n > 0);
     const ground = this.foes.filter((f) => f.alive && !this.air(f));
     const cards: { key: string; label: string; ic: string; desc: string; off: boolean }[] = [
-      { key: 'carimbo', label: 'Carimbo', ic: 'carimbo', desc: BASIC.carimbo.desc, off: ground.length === 0 },
+      { key: 'carimbo', label: 'Carimbo', ic: 'carimbo', desc: this.tide === 'tomo' ? 'A maré de nanquim cobre o seu lado: *não dá para pular* até ela baixar.' : BASIC.carimbo.desc, off: ground.length === 0 || this.tide === 'tomo' },
       { key: 'pena', label: 'Pena', ic: 'pena', desc: BASIC.pena.desc, off: false },
       { key: 'tecnicas', label: 'Técnicas', ic: 'tecnica', desc: `Golpes de tinta. Você tem *${st.tinta} Tinta*.`, off: techs.length === 0 && atlas.length === 0 },
       { key: 'itens', label: 'Itens', ic: 'itens', desc: 'Use algo da bolsa de mapas.', off: items.length === 0 },
@@ -593,7 +626,7 @@ export class Battle {
         this.techBonus = 0;
         break;
       }
-      case 'atlas': { this.meter = 0; if (a.id === 'clarao') await this.doClarao(); else if (a.id === 'ampulheta') await this.doAmpulheta(); else if (a.id === 'ventania') await this.doVentania(); else if (a.id === 'cortina') await this.doCortina(); else await this.doChuva(); break; }
+      case 'atlas': { this.meter = 0; if (a.id === 'clarao') await this.doClarao(); else if (a.id === 'ampulheta') await this.doAmpulheta(); else if (a.id === 'ventania') await this.doVentania(); else if (a.id === 'cortina') await this.doCortina(); else if (a.id === 'mare') await this.doMare(); else await this.doChuva(); break; }
       case 'item': await this.useItem(a.id, a.target); break;
       case 'relogio': {
         const f = this.foes.find((x) => x.alive && x.def.clocks)!;
@@ -649,7 +682,7 @@ export class Battle {
       await this.hop(t.root, TOMO_HOME.clone().setY(0.05), 0.5, 1.4);
       return;
     }
-    const stomp = 1 + (hasBadge('pe_de_areia') ? 1 : 0);
+    const stomp = 1 + (hasBadge('pe_de_areia') ? 1 : 0) + (hasBadge('sal_grosso') && f.flipped ? 1 : 0);
     await this.damage(f, stomp, r1.grade, { flip: true });
     if (r1.grade !== 'falha' && f.alive) {
       t.play('stamp_air');
@@ -765,6 +798,23 @@ export class Battle {
       if (f.def.beat && f.high) { f.high = false; void tw.to(f.p.root.position, { y: 0.05 }, 0.4, 'outBounce'); }
       await this.damage(f, dmg, r.grade, { noDef: true, noMeter: true, knock: true });
     }
+    this.tomo.play('ready');
+  }
+
+  /** Maré Cheia: an ink wave sweeps the stage; flipped foes go under for double damage. */
+  private async doMare(): Promise<void> {
+    await this.banner_('Técnica de Atlas: *Maré Cheia*!', 0.9);
+    this.cheer();
+    this.tomo.play('draw');
+    const r = await cmd.segurar(this.above(this.tomo.root, 2.6), 'Solte a onda na hora certa!');
+    const dmg = r.grade === 'exato' ? 5 : r.grade === 'ok' ? 4 : 2;
+    const wave = paperDecal('scenery/arquipelago/mar_nanquim', 'main', 4);
+    wave.scale.z = 0.5; this.root.add(wave);
+    sfx('chuva'); sfx('respingo');
+    await tw.run(0.7, (k) => { wave.position.set(-6 + k * 12, 0.2 + Math.sin(k * Math.PI) * 0.8, 0.3); });
+    wave.removeFromParent();
+    this.view.shake(0.25, 0.4);
+    for (const f of this.foes.filter((x) => x.alive)) await this.damage(f, f.flipped ? dmg * 2 : dmg, r.grade, { noDef: true, noMeter: true, knock: true });
     this.tomo.play('ready');
   }
 
@@ -905,6 +955,13 @@ export class Battle {
     const baseDef = f.open > 0 ? 0 : Math.max(0, (f.cracked ? f.def.def - 1 : f.def.def) - f.defDown);
     base += this.partnerBonus + this.techBonus;
     let extraDef = 0;
+    if (f.def.id === 'mata_borrao' && (this.curAct === 'pena' || this.curAct.startsWith('tecnica:'))) {
+      const heal = Math.max(1, base - 1);
+      f.hp = Math.min(f.maxHp, f.hp + heal);
+      sfx('respingo'); this.number(f, `Bebeu a tinta! +${heal}`, 'heal'); this.refreshTag(f);
+      await wait(0.35);
+      return;
+    }
     if (f.face === 'pranto' && this.curAct === 'pena') { extraDef = 2; this.number(f, 'A Pena escorrega nas lágrimas!', 'info'); }
     if (f.def.id === 'eco' && this.curAct === this.prevAct && (this.curAct === 'carimbo' || this.curAct === 'pena')) { extraDef = 2; this.number(f, 'Eco já decorou esse golpe!', 'info'); }
     const dmg = rules.damageToFoe(base, baseDef + extraDef, f.armor, { pierce: o.noDef, flipped: !!f.flipped });
@@ -1027,6 +1084,14 @@ export class Battle {
       return [by('clava'), by('leque'), by('po'), by('clava')][(this.turn + this.roots) % 4];
     }
     if (f.def.id === 'guilhotina3') { if (f.measured) return by('corte'); return this.turn % 2 === 1 ? by('medir') : by('leque'); }
+    if (f.def.id === 'leviata') {
+      const minions = this.foes.filter((x) => x.alive && !x.def.boss).length;
+      if (f.hp <= 22 && this.roots < 2 && minions === 0 && this.turn % 3 === 2) return by('raizes');
+      if (this.tide === 'boss') return by('respingo');
+      return [by('clava'), by('leque'), by('pisao')][this.turn % 3];
+    }
+    if (f.def.id === 'polvo') return [by('leque'), by('roubar'), by('clava')][this.turn % 3];
+    if (f.def.id === 'mata_borrao') return this.turn % 3 === 0 ? by('roubar') : by('clava');
     if (f.def.id === 'eco') {
       if (this.prevAct === 'carimbo' || this.curAct === 'carimbo') return { id: 'eco_carimbo', name: 'Carimbo Roubado', kind: 'pisao', dmg: 3, weight: 1 };
       if (this.curAct === 'pena') return { id: 'eco_pena', name: 'Pena Roubada', kind: 'mergulho', dmg: 3, weight: 1 };
@@ -1313,7 +1378,8 @@ export class Battle {
         const g = await this.defend(0.4);
         await mv;
         await this.resolveHit(f, dmgBase, g, true);
-        if (g !== 'exato' && G2.state.stats.tinta > 0) {
+        if (g !== 'exato' && G2.state.stats.tinta > 0 && hasBadge('mata_borrao')) { this.numberAt(this.tomo.root, 'O mata-borrão protegeu o tinteiro!', 'info'); }
+        else if (g !== 'exato' && G2.state.stats.tinta > 0) {
           const st = G2.state.stats;
           const took = Math.min(2, st.tinta);
           st.tinta -= took; hud.refresh();
@@ -1357,6 +1423,7 @@ export class Battle {
     const defending = this.vic === 'tomo' ? this.defending : false;
     let d = rules.damageToTomo(dmg, g, defending || this.tranca);
     if (this.vic === 'tomo' && hasBadge('casca_grossa')) d = Math.max(0, d - 1);
+    if (this.vic === 'buddy' && hasBadge('casco_firme')) d = Math.max(0, d - 1);
     if (soft && hasBadge('papel_encerado')) d = Math.max(0, d - 1);
     const vr = this.vicRoot();
     const at = vr.position.clone().add(new THREE.Vector3(0.4, 1.1, 0.3));
@@ -1496,6 +1563,35 @@ export class Battle {
         this.refreshTag(target);
       } else { sfx('erro'); this.number(target, 'Rastro perdido', 'miss'); }
       await wait(0.5);
+    } else if (m.id === 'pinca' && target) {
+      await b.once('windup');
+      b.play('charge');
+      const to = target.p.root.position.clone().add(new THREE.Vector3(-0.9, 0, 0.1));
+      const mv = this.hop(b.root, to, 0.45, 0.8);
+      const r = await cmd.momento(this.above(target.p.root, 1.8), 0.45);
+      await mv;
+      b.play('hit', { restart: true });
+      sfx('corte');
+      await this.damage(target, r.grade === 'falha' ? 1 : 2, r.grade, { flip: true });
+    } else if (m.id === 'belisco' && target) {
+      b.play('charge');
+      const to = target.p.root.position.clone().add(new THREE.Vector3(-0.9, 0, 0.1));
+      await this.hop(b.root, to, 0.4, 0.8);
+      const r = await cmd.alternar(this.above(target.p.root, 2), 1.6, 'Alterne ← → para beliscar!');
+      const hits = r.grade === 'exato' ? 2 : 1;
+      for (let i = 0; i < hits && target.alive; i++) { b.play('hit', { restart: true }); sfx('corte'); await this.damage(target, 2, r.grade, {}); }
+    } else if (m.id === 'bolha') {
+      b.play('shut');
+      const r = await cmd.segurar(this.above(b.root, 2.2), 'Sopre a bolha!');
+      if (r.grade !== 'falha') { this.bubble = r.grade === 'exato' ? 2 : 1; this.tranca = true; sfx('pena_enche'); this.vfx.spawn('escudo', this.tomo.root.position.clone().setY(1)); this.numberAt(this.tomo.root, 'Bolha de maré!', 'info'); }
+      else this.numberAt(b.root, 'A bolha estourou…', 'miss');
+      await wait(0.5);
+    } else if (m.id === 'maremoto') {
+      b.play('spin');
+      const r = await cmd.sequencia(this.above(b.root, 2.2), 4);
+      const dmg = Math.max(1, Math.min(3, r.hits ?? 1));
+      sfx('chuva'); this.view.shake(0.2, 0.3);
+      for (const f of this.foes.filter((x) => x.alive)) { if (this.air(f)) { this.number(f, 'Alto demais', 'miss'); continue; } this.vfx.spawn('respingo', f.p.root.position.clone().setY(0.6)); await this.damage(f, dmg, r.grade, {}); }
     } else if (m.id === 'po_sombra') {
       b.play('spin');
       const r = await cmd.sequencia(this.above(b.root, 2.2), 4);
@@ -1721,7 +1817,7 @@ export class Battle {
     const drops: string[] = [];
     for (const f of this.foes) {
       marcos += rules.marcosFor(f.def.marcos, st.nivel, f.def.tier ?? 1);
-      folhas += Math.round(f.def.folhas * (hasBadge('folha_dourada') ? 1.5 : 1));
+      folhas += Math.round(f.def.folhas * (hasBadge('folha_dourada') ? 1.5 : 1) * (hasBadge('bussola_mar') ? 1.2 : 1));
       for (const [it, ch] of f.def.drops ?? []) if (Math.random() < ch) drops.push(it);
     }
     st.marcos += marcos;

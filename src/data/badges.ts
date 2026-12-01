@@ -27,4 +27,9 @@ export const BADGES: Record<string, BadgeDef> = {
   cortina_rapida: { id: 'cortina_rapida', name: 'Cortina Rápida', desc: 'O Fôlego do parceiro devolve 2 de Tinta em vez de 1.', cost: 1, price: 30, color: '#7a1f34' },
   luz_baixa: { id: 'luz_baixa', name: 'Luz Baixa', desc: 'O Véu dura o dobro do tempo no mapa.', cost: 1, price: 30, color: '#b49ad0' },
   eco_amigo: { id: 'eco_amigo', name: 'Eco Amigo', desc: 'Cada defesa perfeita devolve 1 de Vigor a quem defendeu.', cost: 2, price: 55, color: '#e0bf62' },
+  // Capítulo 5
+  casco_firme: { id: 'casco_firme', name: 'Casco Firme', desc: 'O parceiro recebe 1 de dano a menos.', cost: 2, price: 50, color: '#e2725b' },
+  sal_grosso: { id: 'sal_grosso', name: 'Sal Grosso', desc: 'O Carimbo causa +1 de dano em inimigos virados.', cost: 1, price: 35, color: '#f2e6c8' },
+  mata_borrao: { id: 'mata_borrao', name: 'Mata-Borrão', desc: 'Inimigos não conseguem roubar a sua Tinta.', cost: 1, price: 30, color: '#e8b4b0' },
+  bussola_mar: { id: 'bussola_mar', name: 'Bússola do Mar', desc: 'Vitórias rendem 20% mais Folhas.', cost: 1, price: 40, color: '#2f4f7a' },
 };

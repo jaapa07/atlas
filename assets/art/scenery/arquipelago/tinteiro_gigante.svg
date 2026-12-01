@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 600" data-atlas="border:6;grain:1;scale:0.9">
+<!-- Tinteiro gigante: o vidro rachado de onde vaza o mar de nanquim do arquipélago; tampa dourada caída ao lado. Partes: vidro (vazando) e vazio (depois do chefe). -->
+<g id="p:main" stroke="#2a2230" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M90 580 L90 260 C90 220 140 200 200 200 L200 140 H320 V200 C380 200 430 220 430 260 L430 580 Z" fill="#bcd3df" fill-opacity="0.85"/>
+  <path d="M120 270 C120 250 150 240 180 240" fill="none" stroke="#f4ecd6" stroke-width="12"/>
+  <path d="M260 220 L250 300 L290 340 L270 420" fill="none" stroke-width="4"/>
+  <rect x="190" y="110" width="140" height="36" rx="6" fill="#c9a043"/>
+</g><!--/p:main-->
+<g id="p:cheio" stroke="#2a2230" stroke-width="6" stroke-linejoin="round"><path d="M96 360 C200 340 320 380 424 350 L424 574 L96 574 Z" fill="#22324e"/><path d="M270 420 C280 460 260 500 280 600" fill="none" stroke="#22324e" stroke-width="22"/></g><!--/p:cheio-->
+<g id="p:tampa" stroke="#2a2230" stroke-width="6" stroke-linejoin="round"><path d="M380 580 C380 540 500 540 500 580 Z" fill="#e0bf62"/><circle cx="440" cy="546" r="10" fill="#c9a043"/></g><!--/p:tampa-->
+</svg>

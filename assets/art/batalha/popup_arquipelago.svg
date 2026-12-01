@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 700" data-atlas="border:7;grain:1;scale:0.8">
+<!-- Pop-up do Arquipélago de Tinta: ondas de nanquim recortadas em camadas, uma palafita, um farol e uma vela de jornal. -->
+<g stroke="#2a2230" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M0 700 L0 560 C120 520 240 600 360 560 C480 520 600 600 720 560 C840 520 960 600 1080 560 C1200 520 1320 600 1440 560 C1560 520 1680 600 1800 560 C1880 534 1960 560 2000 550 L2000 700 Z" fill="#22324e"/>
+  <path d="M0 620 C140 590 280 650 420 620 C560 590 700 650 840 620 C980 590 1120 650 1260 620 C1400 590 1540 650 1680 620 C1820 590 1920 630 2000 620" fill="none" stroke="#3f6fa8" stroke-width="16"/>
+  <path d="M220 560 L220 300 L260 280 L300 300 L300 560 Z" fill="#f4ecd6"/><path d="M220 380 H300 M220 460 H300" stroke="#e2725b" stroke-width="20"/><path d="M240 280 L260 230 L280 280 Z" fill="#2f4f7a"/><rect x="236" y="300" width="48" height="40" fill="#fff3c0"/>
+  <path d="M1500 560 L1500 440 M1700 560 L1700 440" stroke="#8a5a3b" stroke-width="12"/><rect x="1460" y="340" width="280" height="110" fill="#e2725b"/><path d="M1440 350 L1600 250 L1760 350 Z" fill="#7fa88a"/>
+  <path d="M900 560 L1100 560 L1060 600 L940 600 Z" fill="#e8dcc0"/><path d="M1000 560 L1000 380" stroke-width="5"/><path d="M1000 390 L1090 520 L1000 520 Z" fill="#f4ecd6"/>
+</g>
+</svg>

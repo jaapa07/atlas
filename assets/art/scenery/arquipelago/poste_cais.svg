@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 360" data-atlas="border:6;grain:1;scale:0.9">
+<!-- Poste de atracação: estaca de palito com corda azul enrolada e uma boia coral; marca onde a Pinça pode levar o grupo pela água. -->
+<g stroke="#2a2230" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="80" y="60" width="40" height="290" rx="8" fill="#8a5a3b"/><path d="M80 120 H120 M80 220 H120" stroke="#6a4a2c" stroke-width="4"/>
+  <ellipse cx="100" cy="60" rx="24" ry="10" fill="#a8744a"/>
+  <path d="M78 150 C100 160 120 150 122 140 M78 170 C100 180 120 170 122 160 M78 190 C100 200 120 190 122 180" fill="none" stroke="#2f4f7a" stroke-width="7"/>
+  <circle cx="150" cy="210" r="34" fill="#f4ecd6"/><circle cx="150" cy="210" r="16" fill="none" stroke="#2a2230" stroke-width="4"/>
+  <path d="M150 176 V192 M150 228 V244 M116 210 H132 M168 210 H184" stroke="#e2725b" stroke-width="12"/>
+  <path d="M122 200 C130 196 134 196 138 200" fill="none" stroke="#2f4f7a" stroke-width="4"/>
+</g>
+</svg>

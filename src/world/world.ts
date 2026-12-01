@@ -133,7 +133,14 @@ export class World {
     const bd = paperBackdrop(room.backdrop.id, room.backdrop.w);
     bd.position.set(0, room.backdrop.y + (bd.userData.height as number) / 2, room.backdrop.z);
     this.roomGroup.add(bd);
-    if (room.sea) {
+    if (typeof room.sea === 'string') {
+      const sea = paperBackdrop(room.sea, 70);
+      sea.rotation.x = -Math.PI / 2;
+      sea.position.set(0, -0.35, 2);
+      sea.scale.y = 2.2;
+      this.roomGroup.add(sea);
+      this.sway.push({ node: sea, kind: 'onda', ph: 0, base: sea.position.clone() });
+    } else if (room.sea) {
       const sea = paperBackdrop('scenery/vila/mar', 90);
       sea.rotation.x = -Math.PI / 2;
       sea.position.set(0, -0.45, -8);
@@ -377,6 +384,15 @@ export class World {
         this.roomGroup.add(g); rt.node = g; rt.extra = { hidden, shown };
         break;
       }
+      case 'ferry': {
+        const g = paperSprite('scenery/arquipelago/poste_cais', 'main');
+        g.scale.setScalar(0.55);
+        g.position.set(o.x, this.groundAt(o.x, o.z), o.z - 0.2);
+        this.roomGroup.add(g); rt.node = g;
+        this.blockers.push({ x0: o.x - 0.2, x1: o.x + 0.2, z0: o.z - 0.35, z1: o.z - 0.05 });
+        this.popIn(g, 0.3);
+        break;
+      }
       case 'spot': {
         const g = new THREE.Group();
         const r = o.r ?? 1.4;
@@ -470,6 +486,10 @@ export class World {
       });
       return g ? g.def.id : null;
     }
+    if (p.def.id === 'pinca') {
+      const f = this.objs.find((o) => o.def.kind === 'ferry' && test(o.def.cond) && Math.hypot(o.def.x - this.pos.x, o.def.z - this.pos.z) < 1.6);
+      return f ? f.def.id : null;
+    }
     if (p.def.id === 'veu') {
       if (this.veilT > 0) return null;
       const sp = this.objs.find((o) => o.def.kind === 'spot' && !o.done && Math.hypot((o.node?.position.x ?? 0) - this.pos.x, (o.node?.position.z ?? 0) - this.pos.z) < 7);
@@ -513,6 +533,44 @@ export class World {
     bud.play('victory');
     await wait(0.6);
     if (d.script) await this.run(SCRIPTS[d.script]);
+    bud.play('idle');
+    this.buddyBusy = false; this.busy = false;
+    return true;
+  }
+
+  /** Pinça grows into a raft-crab and carries the group across the ink to the paired dock. */
+  private async ferry(): Promise<boolean> {
+    const id = this.partnerTarget();
+    const o = this.objs.find((x) => x.def.id === id);
+    if (!o || !this.buddy) return false;
+    const d = o.def as Extract<ObjDef, { kind: 'ferry' }>;
+    this.busy = true; this.buddyBusy = true;
+    const bud = this.buddy;
+    const from = this.pos.clone();
+    const to = new THREE.Vector3(d.to[0], 0, d.to[1]);
+    sfx('dobra');
+    bud.play('windup', { restart: true });
+    await tw.run(0.35, (k) => { bud.root.position.lerpVectors(this.buddyPos, from, k); bud.root.scale.setScalar(1 + k * 0.9); });
+    sfx('respingo');
+    this.player.play('idle');
+    bud.play('walk');
+    bud.face(to.x - from.x);
+    const len = from.distanceTo(to);
+    await tw.run(len / 3.2, (k) => {
+      this.pos.lerpVectors(from, to, k);
+      const bob = Math.sin(k * Math.PI * 6) * 0.06;
+      bud.root.position.copy(this.pos).setY(-0.25 + bob);
+      this.pos.y = 0.55 + bob;
+      this.player.root.position.copy(this.pos);
+      if (Math.random() < 0.05) this.vfx.spawn('respingo', this.pos.clone().setY(0.1), { scale: 0.5 });
+    }, 'inOutQuad');
+    this.pos.y = this.groundAt(to.x, to.z);
+    this.player.play('land', { restart: true, onEnd: () => this.player.play('idle') });
+    sfx('aterrissa');
+    await tw.run(0.3, (k) => bud.root.scale.setScalar(1.9 - k * 0.9));
+    bud.root.scale.setScalar(1);
+    this.buddyPos.copy(this.pos).add(new THREE.Vector3(-0.8 * Math.sign(to.x - from.x || 1), 0, 0));
+    bud.root.position.copy(this.buddyPos);
     bud.play('idle');
     this.buddyBusy = false; this.busy = false;
     return true;
@@ -604,6 +662,7 @@ export class World {
     if (p?.def.id === 'andorinha') return this.glide();
     if (p?.def.id === 'fennec') return this.fennecRead();
     if (p?.def.id === 'veu') return this.veil();
+    if (p?.def.id === 'pinca') return this.ferry();
     if (!p || !this.buddy || p.def.id !== 'ferrolho') return false;
     const dir = this.player.facing;
     // latch within reach in front (can be across a gap)
@@ -714,7 +773,8 @@ export class World {
   }
 
   private walkable(x: number, z: number, y: number): boolean {
-    if (!this.room.walk.some((r) => this.inRect(r, x, z, -RADIUS * 0.5))) return false;
+    const onRamp = this.tears.some((t) => { const r = t.def.ramp; return t.fixed && r && x >= r.x0 && x <= r.x1 + RADIUS && z >= r.z0 + RADIUS * 0.5 && z <= r.z1 + 0.4; }); // ramps reach forward into the main floor
+    if (!onRamp && !this.room.walk.some((r) => this.inRect(r, x, z, -RADIUS * 0.5))) return false;
     for (const b of this.blockers) if (this.inRect(b, x, z, RADIUS) && (!(b as Rect & { while?: string }).while || test((b as Rect & { while?: string }).while))) return false;
     for (const t of this.tears) {
       if (t.fixed || t.def.fix !== 'ponte') continue;

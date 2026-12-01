@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" data-atlas="border:6;grain:1;scale:0.9">
+<!-- Navio naufragado: barco de dobradura de jornal encalhado e torto, vela rasgada com caveira desenhada a nanquim, mastro quebrado. -->
+<g stroke="#2a2230" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M40 300 L680 260 L600 440 L120 450 Z" fill="#e8dcc0"/>
+  <path d="M90 320 L640 286 M110 360 L620 334 M130 400 L600 380" stroke="#9c8f7a" stroke-width="4"/>
+  <path d="M160 330 L180 350 M260 320 L280 340 M520 300 L540 320" stroke="#5a5050" stroke-width="5"/>
+  <path d="M360 290 L330 40" stroke="#8a5a3b" stroke-width="16"/><path d="M360 290 L330 40" stroke-width="3"/>
+  <path d="M330 40 L250 70" stroke="#8a5a3b" stroke-width="10"/>
+  <path d="M340 70 L520 110 L470 170 L500 230 L352 250 Z" fill="#f4ecd6"/>
+  <circle cx="430" cy="160" r="26" fill="#f4ecd6"/><circle cx="420" cy="156" r="6" fill="#22324e"/><circle cx="442" cy="156" r="6" fill="#22324e"/><path d="M418 174 H444 M410 196 L450 220 M450 196 L410 220" stroke="#22324e" stroke-width="5"/>
+  <path d="M120 450 C200 430 300 470 400 440 C500 410 560 450 620 430" fill="none" stroke="#22324e" stroke-width="14"/>
+</g>
+</svg>

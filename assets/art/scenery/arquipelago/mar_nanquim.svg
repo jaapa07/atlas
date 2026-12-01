@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5600 900" data-atlas="border:0;grain:1;scale:0.35">
+<!-- Mar de nanquim: papel aquarela tingido de azul-nanquim em camadas, com cristas creme e manchas de tinta que se espalham. -->
+<rect width="5600" height="900" fill="#1e2e4a"/>
+<g fill="none" stroke-linecap="round">
+  <path d="M0 100 C300 60 600 140 900 100 C1200 60 1500 140 1800 100 C2100 60 2400 140 2700 100 C3000 60 3300 140 3600 100 C3900 60 4200 140 4500 100 C4800 60 5100 140 5600 100" stroke="#2f4f7a" stroke-width="40"/>
+  <path d="M0 330 C300 290 600 370 900 330 C1200 290 1500 370 1800 330 C2100 290 2400 370 2700 330 C3000 290 3300 370 3600 330 C3900 290 4200 370 4500 330 C4800 290 5100 370 5600 330" stroke="#2f4f7a" stroke-width="40"/>
+  <path d="M0 560 C300 520 600 600 900 560 C1200 520 1500 600 1800 560 C2100 520 2400 600 2700 560 C3000 520 3300 600 3600 560 C3900 520 4200 600 4500 560 C4800 520 5100 600 5600 560" stroke="#2f4f7a" stroke-width="40"/>
+  <path d="M0 790 C300 750 600 830 900 790 C1200 750 1500 830 1800 790 C2100 750 2400 830 2700 790 C3000 750 3300 830 3600 790 C3900 750 4200 830 4500 790 C4800 750 5100 830 5600 790" stroke="#2f4f7a" stroke-width="40"/>
+  <path d="M200 210 C260 196 320 222 380 210 M1400 440 C1460 426 1520 452 1580 440 M2600 210 C2660 196 2720 222 2780 210 M3800 670 C3860 656 3920 682 3980 670 M4900 440 C4960 426 5020 452 5080 440 M800 670 C860 656 920 682 980 670" stroke="#f2e6c8" stroke-width="12"/>
+</g>
+<g fill="#121c30"><ellipse cx="1100" cy="240" rx="160" ry="40"/><ellipse cx="3300" cy="480" rx="200" ry="50"/><ellipse cx="4700" cy="200" rx="140" ry="36"/><ellipse cx="500" cy="500" rx="120" ry="30"/></g>
+</svg>

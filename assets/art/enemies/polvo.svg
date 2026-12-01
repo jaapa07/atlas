@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 380" data-atlas="border:6;grain:1;scale:2">
+<!-- Polvo Carimbador: polvo de papel aquarela roxo-azulado; cada tentáculo segura um carimbo de borracha diferente e ele carimba tudo de nanquim. -->
+<g id="p:arm_l" stroke="#2a2230" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><path d="M120 220 C80 240 50 280 60 330 C70 300 90 270 130 250 Z" fill="#6a5a9a"/><rect x="36" y="320" width="44" height="26" rx="4" fill="#c69a5c"/><rect x="40" y="344" width="36" height="12" fill="#22324e"/></g><!--/p:arm_l-->
+<g id="p:body" stroke="#2a2230" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M110 250 C96 290 110 330 90 370 C116 350 130 310 136 270 Z M150 260 C150 300 150 340 136 376 C164 356 172 316 168 270 Z M190 260 C194 300 200 340 216 374 C224 340 214 300 206 264 Z M224 250 C240 290 240 330 262 360 C266 320 252 284 238 252 Z" fill="#7a6aaa"/>
+  <path d="M120 268 L124 276 M156 290 L158 298 M196 290 L198 298 M232 274 L236 282" stroke="#f4ecd6" stroke-width="5"/>
+</g><!--/p:body-->
+<g id="p:head" stroke="#2a2230" stroke-width="3.4" stroke-linejoin="round">
+  <path d="M170 30 C232 30 262 80 262 150 C262 220 226 266 170 266 C114 266 78 220 78 150 C78 80 108 30 170 30 Z" fill="#7a6aaa"/>
+  <path d="M110 80 C124 56 146 46 170 44" fill="none" stroke="#a99ad0" stroke-width="10"/>
+  <circle cx="220" cy="90" r="10" fill="#a99ad0" stroke="none"/><circle cx="236" cy="130" r="7" fill="#a99ad0" stroke="none"/>
+  <path d="M130 30 L150 10 L170 26 L190 10 L210 30" fill="#22324e"/>
+</g><!--/p:head-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round"><ellipse cx="140" cy="170" rx="14" ry="18" fill="#f4ecd6" stroke-width="2.6"/><ellipse cx="200" cy="170" rx="14" ry="18" fill="#f4ecd6" stroke-width="2.6"/><rect x="134" y="164" width="12" height="16" fill="#2a2230" stroke="none"/><rect x="194" y="164" width="12" height="16" fill="#2a2230" stroke="none"/><path d="M156 220 C164 226 176 226 184 220" fill="none" stroke-width="3"/></g><!--/p:face_neutral-->
+<g id="p:face_angry" data-border="0" stroke="#2a2230" stroke-linecap="round"><ellipse cx="140" cy="172" rx="14" ry="14" fill="#f4ecd6" stroke-width="2.6"/><ellipse cx="200" cy="172" rx="14" ry="14" fill="#f4ecd6" stroke-width="2.6"/><rect x="136" y="170" width="10" height="10" fill="#2a2230" stroke="none"/><rect x="194" y="170" width="10" height="10" fill="#2a2230" stroke="none"/><path d="M120 148 L156 158 M220 148 L184 158" stroke-width="5"/><path d="M152 224 L188 224" stroke-width="4"/></g><!--/p:face_angry-->
+<g id="p:face_hurt" data-border="0" stroke="#2a2230" stroke-linecap="round" stroke-width="4"><path d="M128 160 L152 184 M152 160 L128 184 M188 160 L212 184 M212 160 L188 184"/><ellipse cx="170" cy="224" rx="9" ry="7" fill="#22324e"/></g><!--/p:face_hurt-->
+<g id="p:arm_r" stroke="#2a2230" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><path d="M220 220 C260 240 290 280 280 330 C270 300 250 270 210 250 Z" fill="#6a5a9a"/><rect x="260" y="320" width="44" height="26" rx="4" fill="#c69a5c"/><rect x="264" y="344" width="36" height="12" fill="#e2725b"/></g><!--/p:arm_r-->
+</svg>

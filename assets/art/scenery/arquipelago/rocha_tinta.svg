@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" data-atlas="border:6;grain:1;scale:0.9">
+<!-- Rocha manchada de nanquim: pedra de papel amassado azul-cinza com escorridos de tinta e uma craca coral. -->
+<g stroke="#2a2230" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M20 230 L40 120 L110 50 L210 30 L300 80 L340 230 Z" fill="#6f86a6"/>
+  <path d="M110 50 L140 130 L210 30 M140 130 L300 80 M140 130 L120 230" fill="none" stroke="#4d6484" stroke-width="4"/>
+  <path d="M200 34 C204 80 196 120 204 170 M250 56 C254 90 248 120 252 150" fill="none" stroke="#22324e" stroke-width="12"/>
+  <path d="M60 200 C60 180 90 172 100 192 C110 178 130 184 130 200 Z" fill="#e2725b"/>
+</g>
+</svg>

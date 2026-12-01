@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 560" data-atlas="border:6;grain:1;scale:0.9">
+<!-- Palafita: casinha de papel aquarela coral sobre estacas de palito, telhado de folha dobrada, rede de pesca pendurada. -->
+<g stroke="#2a2230" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M100 360 L90 550 M200 360 L200 550 M300 360 L300 550 M390 360 L400 550" stroke="#8a5a3b" stroke-width="16"/>
+  <path d="M100 360 L90 550 M200 360 L200 550 M300 360 L300 550 M390 360 L400 550" stroke-width="3"/>
+  <path d="M60 350 H420 V380 H60 Z" fill="#c69a5c"/>
+  <rect x="90" y="190" width="300" height="170" fill="#e2725b"/>
+  <path d="M90 230 H390 M90 270 H390 M90 310 H390" stroke="#c4553f" stroke-width="4"/>
+  <path d="M60 200 L240 70 L420 200 Z" fill="#7fa88a"/><path d="M110 170 L240 90 L370 170" fill="none" stroke="#5f8a6a" stroke-width="5"/>
+  <rect x="200" y="260" width="70" height="100" fill="#2f4f7a"/><circle cx="256" cy="312" r="5" fill="#e0bf62"/>
+  <rect x="120" y="230" width="50" height="50" fill="#f6e6cf"/><path d="M145 230 V280 M120 255 H170" stroke-width="3"/>
+  <path d="M310 220 L380 220 L370 330 L320 330 Z" fill="none" stroke="#f4ecd6" stroke-width="3"/><path d="M314 250 L376 250 M316 280 L374 280 M318 310 L372 310 M330 220 L334 330 M350 220 L350 330 M366 220 L362 330" stroke="#f4ecd6" stroke-width="2"/>
+</g>
+</svg>

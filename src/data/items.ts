@@ -19,6 +19,8 @@ export const ITEMS: Record<string, ItemDef> = {
   vaga_luz: { id: 'vaga_luz', name: 'Pote de Vaga-luz', desc: 'Mire o clarão: 4 de dano e o inimigo voador cai.', icon: 'vagaluz', kind: 'ataque', dmg: 4, target: 'enemy', price: 16, field: false },
   bala_goma: { id: 'bala_goma', name: 'Bala de Goma', desc: 'Recupera 5 de Vigor do Tomo e do parceiro. Doce de coxia, gruda nos dentes.', icon: 'bala', kind: 'cura', heal: 5, target: 'self', price: 14, field: true, partner: 'also' },
   po_arroz: { id: 'po_arroz', name: 'Pó-de-Arroz', desc: 'Uma nuvem de maquiagem: todos os inimigos erram o próximo ataque.', icon: 'po', kind: 'cegar', target: 'todos', price: 15, field: false },
+  agua_coco: { id: 'agua_coco', name: 'Água de Coco de Papel', desc: 'Recupera 10 de Vigor. Vem num coco dobrado com canudinho.', icon: 'cha', kind: 'cura', heal: 10, target: 'self', price: 18, field: true },
+  ancora: { id: 'ancora', name: 'Âncora de Bolso', desc: 'Mire e solte: 6 de dano em um inimigo no chão. Pesada, mas cabe na bolsa.', icon: 'ancora', kind: 'ataque', dmg: 6, target: 'enemy', price: 22, field: false },
   bolinha: { id: 'bolinha', name: 'Bolinha de Papel', desc: 'Arremesse com mira: 3 de dano em um inimigo, voando ou não.', icon: 'bolinha', kind: 'ataque', dmg: 3, target: 'enemy', price: 5, field: false },
 };
 
@@ -44,5 +46,9 @@ export const KEY_ITEMS: Record<string, { name: string; desc: string; icon: strin
   lantejoula: { name: 'Lantejoula Dourada', desc: 'Uma lantejoula grande, do tamanho de uma moeda. Caiu da casaca de alguém.', icon: 'selos' },
   pagina_teatro: { name: 'Página do Teatro', desc: 'A folha do Atlas com o mapa do Teatro dos Ecos. Faz eco quando você a vira.', icon: 'pagina' },
   selo_teatro: { name: 'Selo do Teatro', desc: 'O quarto Selo do Atlas. Repete baixinho o que você diz.', icon: 'selos' },
+  rede_farol: { name: 'Rede do Farol', desc: 'Uma rede de pesca enroscada com uma lente de farol no meio. Brilha mesmo sem luz.', icon: 'retalho' },
+  concha_mapa: { name: 'Concha-Mapa', desc: 'Uma concha com um mapinha pintado por dentro. Pertence a alguém do porto.', icon: 'selos' },
+  pagina_arquipelago: { name: 'Página do Arquipélago', desc: 'A folha do Atlas com o mapa do Arquipélago de Tinta. Ainda úmida nas bordas.', icon: 'pagina' },
+  selo_arquipelago: { name: 'Selo do Arquipélago', desc: 'O quinto Selo do Atlas. Cheira a maresia e nanquim.', icon: 'selos' },
   pagina_vila: { name: 'Página da Vila', desc: 'A folha arrancada do Atlas com o mapa da Vila do Compasso.', icon: 'pagina' },
 };

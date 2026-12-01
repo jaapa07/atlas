@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" data-atlas="border:6;grain:1;scale:2">
+<!-- Seu Saveiro: pelicano de papel creme, mercador do mercado flutuante; o papo do bico é a sacola das mercadorias, avental listrado. -->
+<g id="p:body" stroke="#2a2230" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M84 262 L80 292 M116 262 L120 292" stroke="#e2725b" stroke-width="6"/><path d="M70 292 H92 M108 292 H130" stroke-width="5"/>
+  <path d="M56 200 C52 150 74 134 100 134 C126 134 148 150 144 200 C142 246 124 266 100 266 C76 266 58 246 56 200 Z" fill="#f4ecd6"/>
+  <path d="M70 170 L130 170 L136 262 L64 262 Z" fill="#5f86a8"/><path d="M76 170 V262 M90 170 V262 M104 170 V262 M118 170 V262" stroke="#f4ecd6" stroke-width="5"/>
+  <path d="M56 170 C36 190 30 214 40 232 C52 230 60 214 64 196 Z" fill="#e8dcc0"/>
+  <path d="M144 170 C164 190 170 214 160 232 C148 230 140 214 136 196 Z" fill="#e8dcc0"/>
+</g><!--/p:body-->
+<g id="p:head" stroke="#2a2230" stroke-width="3" stroke-linejoin="round">
+  <path d="M110 60 C134 60 146 76 144 96 C142 112 128 122 110 122 C92 122 80 110 80 94 C80 74 90 60 110 60 Z" fill="#f4ecd6"/>
+  <path d="M84 92 L12 108 C18 116 34 118 50 118 C64 140 92 150 104 132 Z" fill="#f0c33c"/>
+  <path d="M30 118 C40 144 70 150 92 138" fill="#e9b04a"/>
+  <rect x="44" y="120" width="16" height="12" rx="2" fill="#e2725b" transform="rotate(10 52 126)"/><circle cx="72" cy="132" r="7" fill="#7fa88a"/>
+  <path d="M112 60 C116 44 132 40 140 46 C130 50 124 56 122 64 Z" fill="#f4ecd6"/>
+</g><!--/p:head-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round"><ellipse cx="114" cy="86" rx="4.5" ry="6" fill="#2a2230" stroke="none"/><path d="M106 76 L122 78" stroke-width="2.6"/></g><!--/p:face_neutral-->
+<g id="p:face_happy" data-border="0" stroke="#2a2230" stroke-linecap="round"><path d="M108 88 C111 81 117 81 120 88" fill="none" stroke-width="3"/><path d="M106 74 L122 74" stroke-width="2.6"/></g><!--/p:face_happy-->
+<g id="p:mouth_talk" data-border="0" stroke="#2a2230" stroke-width="2.4"><path d="M84 96 L16 112 L84 104 Z" fill="#e9b04a"/></g><!--/p:mouth_talk-->
+</svg>

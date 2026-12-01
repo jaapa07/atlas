@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 260" data-atlas="border:6;grain:1;scale:2">
+<!-- Cavalo-Marinho de Dobradura: papel creme e coral em pregas de sanfona; dá dois coices de cauda. -->
+<g id="p:body" stroke="#2a2230" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M96 100 C130 110 140 150 124 186 C112 212 120 236 140 240 C120 256 92 246 92 218 C92 196 108 176 100 150 C96 136 82 130 70 132 Z" fill="#f2c4a8"/>
+  <path d="M100 118 L128 128 M106 140 L132 148 M106 162 L128 168 M102 186 L120 190" stroke="#e2725b" stroke-width="3"/>
+  <path d="M120 120 L150 112 L140 132 L158 140 L134 150" fill="#e2725b"/>
+  <path d="M70 60 C92 40 124 50 124 80 C124 104 104 114 84 110 L30 112 C26 104 30 96 38 94 L70 86 Z" fill="#f2c4a8"/>
+  <path d="M84 52 L90 30 L100 48 L110 28 L114 52" fill="#e2725b"/>
+</g><!--/p:body-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round"><circle cx="96" cy="74" r="8" fill="#f4ecd6" stroke-width="2.4"/><circle cx="94" cy="75" r="4" fill="#2a2230" stroke="none"/><path d="M84 62 L104 66" stroke-width="3"/></g><!--/p:face_neutral-->
+<g id="p:face_hurt" data-border="0" stroke="#2a2230" stroke-linecap="round" stroke-width="3"><path d="M88 68 L102 82 M102 68 L88 82"/></g><!--/p:face_hurt-->
+</svg>

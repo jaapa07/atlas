@@ -101,6 +101,28 @@ export const PARTNERS: Record<string, PartnerDef> = {
       mascara_dupla: 'A Máscara Dupla *gira a cada rodada*. Riso tem espinhos; Pranto escorre a Pena. E cuidado: ela rouba o *rosto* de quem estiver do seu lado.',
     },
   },
+  pinca: {
+    id: 'pinca', name: 'Pinça Maré', rig: 'pinca', region: 5,
+    verb: 'Navegar', verbDesc: 'Num poste de atracação, Pinça vira jangada: leva o grupo nas costas por cima do nanquim até o outro poste.',
+    hp: [14, 18, 22],
+    moves: [
+      { id: 'pinca', name: 'Pinçada', desc: 'Corre de lado e belisca. Aperte no impacto para 2 de dano; vira quem pode ser virado.', cost: 0, command: 'momento', kind: 'ataque', target: 'enemy', minLevel: 1, hitsFlying: false },
+      { id: 'belisco', name: 'Beliscão Duplo', desc: 'Alterne ← → com as duas pinças: 2 de dano, duas vezes se for perfeito.', cost: 2, command: 'alternar', kind: 'tecnica', target: 'enemy', minLevel: 1, hitsFlying: false },
+      { id: 'bolha', name: 'Bolha de Maré', desc: 'Segure e solte na faixa: o Tomo leva 1 de dano a menos neste turno e a maré de nanquim não o fere (2 rodadas, se for perfeito).', cost: 2, command: 'segurar', kind: 'suporte', target: 'tomo', minLevel: 1, hitsFlying: false },
+      { id: 'maremoto', name: 'Maremoto', desc: 'Siga os carimbos: uma onda de nanquim atinge todos no chão, até 3 de dano.', cost: 3, command: 'sequencia', kind: 'tecnica', target: 'todos', minLevel: 2, hitsFlying: false },
+    ],
+    levelPart: { 2: 'acc_lv2', 3: 'acc_lv3' },
+    examine: {
+      peixe_voador: 'Peixe-Voador! Pula alto, cai como dardo. Eu não alcanço lá em cima, chefe. É com a Pena.',
+      agua_viva: 'Água-viva arde, chefe. Arde! Nem encosta. Belisco de longe? Também não. Pena, Pena.',
+      gota: 'Gota de Nanquim. Tem sede de tinta, a danada. Defende bem que ela não bebe a sua.',
+      cavalo_marinho: 'Cavalo-marinho dá *dois coices*. Depois de virado, fica bem quietinho.',
+      concha: 'Concha-Tinteiro: *Defesa 2*. Eu viro ela com a pinça e você carimba a barriga!',
+      mata_borrao: 'O Capitão Mata-Borrão *bebe toda tinta*! Pena, técnica de tinta… tudo vira suco pra ele. Carimbo e pinça, chefe!',
+      polvo: 'O Polvo tem ritmo: *quatro carimbos, sugar tinta, Carimbão*. Guarda a defesa perfeita pro Carimbão.',
+      leviata: 'O Leviatã! A *maré troca de lado a cada duas rodadas*. Do nosso lado, eu faço *bolha*. Do lado dele, ele afunda e fica sem defesa: aí é tudo!',
+    },
+  },
 };
 
 /** Partner state saved per partner. */

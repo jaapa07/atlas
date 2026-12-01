@@ -264,6 +264,11 @@ class Game {
       audio.play('fim_prologo');
       await card('Fim do Capítulo 4', 'O Teatro dos Ecos devolveu todos os nomes. Selos do Atlas: *4/8*. Próximo: *Arquipélago de Tinta* — o barco do Cais já pode zarpar para o mar de nanquim.');
       await saveSlots();
+    } else if (n === 5) {
+      game.state.chapter = 6;
+      audio.play('fim_prologo');
+      await card('Fim do Capítulo 5', 'O mar do Arquipélago voltou a ser azul (com um pouco de nanquim nas ondas). Selos do Atlas: *5/8*. Próximo: *Ferrovia de Cristal* — a estação abre no fim da Rua das Oficinas.');
+      await saveSlots();
     }
   }
 

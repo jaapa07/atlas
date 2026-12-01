@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200" data-atlas="border:6;grain:1;scale:2">
+<!-- Peixe-Voador de Origami: peixe dobrado em papel aquarela azul com nadadeiras-asas de leque; salta do nanquim e cai como dardo. -->
+<g id="p:wing_back" stroke="#2a2230" stroke-width="3" stroke-linejoin="round"><path d="M110 90 L150 30 L170 46 L160 60 L178 70 L130 100 Z" fill="#7fa6c9"/><path d="M118 92 L156 40 M126 96 L168 64" stroke="#2f4f7a" stroke-width="2"/></g><!--/p:wing_back-->
+<g id="p:body" stroke="#2a2230" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M30 110 L80 80 L150 86 L176 110 L150 134 L80 140 Z" fill="#3f6fa8"/>
+  <path d="M80 80 L100 110 L80 140 M150 86 L130 110 L150 134" fill="none" stroke="#2f4f7a" stroke-width="2.4"/>
+  <path d="M30 110 L80 110 L150 110" fill="none" stroke="#9fc2e0" stroke-width="3"/>
+  <path d="M176 110 L210 80 L200 110 L210 140 Z" fill="#e2725b"/>
+  <path d="M100 140 L110 162 L124 138 Z" fill="#e2725b"/>
+</g><!--/p:body-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round"><circle cx="62" cy="104" r="9" fill="#f4ecd6" stroke-width="2.4"/><circle cx="60" cy="104" r="4.6" fill="#2a2230" stroke="none"/><path d="M52 92 L70 96" stroke-width="2.6"/><path d="M34 112 L44 116" stroke-width="2.6"/></g><!--/p:face_neutral-->
+<g id="p:face_hurt" data-border="0" stroke="#2a2230" stroke-linecap="round" stroke-width="3"><path d="M55 97 L69 111 M69 97 L55 111"/><path d="M34 116 C38 112 42 112 46 116" fill="none"/></g><!--/p:face_hurt-->
+<g id="p:wing_front" stroke="#2a2230" stroke-width="3" stroke-linejoin="round"><path d="M96 120 L70 176 L94 172 L96 190 L120 128 Z" fill="#9fc2e0"/><path d="M100 124 L80 170 M108 126 L98 180" stroke="#3f6fa8" stroke-width="2"/></g><!--/p:wing_front-->
+</svg>

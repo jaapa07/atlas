@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 440" data-atlas="border:7;grain:1;scale:2">
+<!-- Leviatã de Nanquim: serpente-marinha feita de borrões de tinta azul-nanquim, crista de penas de escrever, olhos de papel e o Selo do Arquipélago preso na garganta como um anzol dourado. -->
+<g id="p:arm_l" stroke="#2a2230" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"><path d="M110 260 C70 250 40 270 20 310 C50 300 70 300 90 310 C80 290 96 276 120 280 Z" fill="#2f4f7a"/><path d="M40 300 L60 286 M64 300 L76 286" stroke="#9fc2e0" stroke-width="3"/></g><!--/p:arm_l-->
+<g id="p:body" stroke="#2a2230" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M0 430 C40 380 80 420 120 380 C150 350 130 300 160 260 L240 260 C270 300 250 350 280 380 C320 420 360 380 400 430 Z" fill="#22324e"/>
+  <path d="M120 380 C150 400 180 380 200 400 C220 380 250 400 280 380" fill="none" stroke="#3f6fa8" stroke-width="6"/>
+  <path d="M160 260 C150 200 160 150 200 130 C240 150 250 200 240 260 Z" fill="#2f4f7a"/>
+  <path d="M176 250 C172 210 176 180 200 160 C224 180 228 210 224 250" fill="none" stroke="#9fc2e0" stroke-width="4"/>
+  <path d="M188 228 L212 228 L200 248 Z" fill="#e0bf62"/><path d="M200 228 V214" stroke="#e0bf62" stroke-width="4"/>
+  <ellipse cx="40" cy="420" rx="14" ry="6" fill="#3f6fa8" stroke="none"/><ellipse cx="360" cy="420" rx="14" ry="6" fill="#3f6fa8" stroke="none"/>
+</g><!--/p:body-->
+<g id="p:head" stroke="#2a2230" stroke-width="3.6" stroke-linejoin="round">
+  <path d="M120 120 C120 60 160 30 200 30 C260 30 300 70 300 120 C300 160 270 180 240 176 L250 150 C220 160 180 160 150 150 L160 176 C136 176 120 156 120 120 Z" fill="#2f4f7a"/>
+  <path d="M150 40 L136 4 L170 30 L176 0 L196 28 L214 0 L222 30 L254 6 L246 42" fill="#f4ecd6"/>
+  <path d="M146 22 L156 34 M180 12 L186 28 M216 12 L212 28 M240 22 L232 36" stroke-width="2"/>
+  <path d="M150 150 C180 166 220 166 250 150 L246 140 L236 150 L226 140 L216 152 L206 140 L196 152 L186 140 L176 152 L166 140 L156 150 Z" fill="#f4ecd6" stroke-width="2.4"/>
+  <path d="M146 70 C164 50 190 44 210 46" fill="none" stroke="#5f86a8" stroke-width="8"/>
+</g><!--/p:head-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round"><ellipse cx="170" cy="100" rx="16" ry="20" fill="#f4ecd6" stroke-width="2.6"/><ellipse cx="240" cy="100" rx="16" ry="20" fill="#f4ecd6" stroke-width="2.6"/><ellipse cx="168" cy="104" rx="7" ry="10" fill="#2a2230" stroke="none"/><ellipse cx="238" cy="104" rx="7" ry="10" fill="#2a2230" stroke="none"/></g><!--/p:face_neutral-->
+<g id="p:face_angry" data-border="0" stroke="#2a2230" stroke-linecap="round"><ellipse cx="170" cy="104" rx="16" ry="15" fill="#f4ecd6" stroke-width="2.6"/><ellipse cx="240" cy="104" rx="16" ry="15" fill="#f4ecd6" stroke-width="2.6"/><ellipse cx="172" cy="106" rx="6" ry="8" fill="#e2725b" stroke="none"/><ellipse cx="238" cy="106" rx="6" ry="8" fill="#e2725b" stroke="none"/><path d="M146 78 L188 92 M264 78 L222 92" stroke-width="6"/></g><!--/p:face_angry-->
+<g id="p:face_hurt" data-border="0" stroke="#2a2230" stroke-linecap="round" stroke-width="4.4"><path d="M156 88 L184 114 M184 88 L156 114 M226 88 L254 114 M254 88 L226 114"/></g><!--/p:face_hurt-->
+<g id="p:arm_r" stroke="#2a2230" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"><path d="M290 260 C330 250 360 270 380 310 C350 300 330 300 310 310 C320 290 304 276 280 280 Z" fill="#2f4f7a"/><path d="M360 300 L340 286 M336 300 L324 286" stroke="#9fc2e0" stroke-width="3"/></g><!--/p:arm_r-->
+</svg>

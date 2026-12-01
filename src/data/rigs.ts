@@ -343,4 +343,60 @@ export const RIGS: Record<string, RigDef> = {
       { name: 'arm_r', parent: 'body', pivot: [236, 200], z: 5 },
     ],
   },
+  // ---- Capítulo 5: Arquipélago de Tinta
+  pinca: {
+    asset: 'characters/pinca', anchor: [110, 186], clips: 'pinca', height: 1.0, voice: 'pinca',
+    parts: [
+      { name: 'legs', pivot: [110, 150], z: 1 },
+      { name: 'body', pivot: [110, 150], z: 2 },
+      { name: 'arm_back', parent: 'body', pivot: [168, 120], z: 0 },
+      { name: 'acc_lv3', parent: 'body', pivot: [110, 146], z: 2.5, hidden: true },
+      { name: 'head', parent: 'body', pivot: [110, 76], z: 3 },
+      ...face('head', [110, 76], 4, ['face_neutral', 'face_happy', 'face_worried']),
+      { name: 'mouth_talk', parent: 'body', pivot: [110, 76], z: 5, back: false, shadow: false },
+      { name: 'acc_lv2', parent: 'head', pivot: [110, 76], z: 5.5, hidden: true },
+      { name: 'arm_front', parent: 'body', pivot: [62, 116], z: 6 },
+    ],
+  },
+  coral: npc('characters/coral', 200, [100, 240], [100, 128], 'coral'),
+  saveiro: npc('characters/saveiro', 200, [100, 240], [110, 120], 'saveiro'),
+  faroleiro: npc('characters/faroleiro', 200, [100, 240], [100, 128], 'faroleiro'),
+  peixe_voador: {
+    asset: 'enemies/peixe_voador', anchor: [110, 180], clips: 'mariposa', height: 1.0,
+    parts: [{ name: 'wing_back', pivot: [120, 96], z: 1 }, { name: 'body', pivot: [110, 170], z: 2 }, ...face('body', [110, 170], 3, ['face_neutral', 'face_hurt']), { name: 'wing_front', pivot: [100, 124], parent: 'body', z: 4 }],
+  },
+  agua_viva: { asset: 'enemies/agua_viva', anchor: [100, 236], clips: 'chao', height: 1.4, parts: [{ name: 'body', pivot: [100, 234], z: 1 }, ...face('body', [100, 234], 2, ['face_neutral', 'face_hurt'])] },
+  gota: { asset: 'enemies/gota', anchor: [90, 216], clips: 'chao', height: 1.2, parts: [{ name: 'body', pivot: [90, 214], z: 1 }, ...face('body', [90, 214], 2, ['face_neutral', 'face_hurt'])] },
+  cavalo_marinho: { asset: 'enemies/cavalo_marinho', anchor: [110, 252], clips: 'chao', height: 1.5, parts: [{ name: 'body', pivot: [110, 250], z: 1 }, ...face('body', [110, 250], 2, ['face_neutral', 'face_hurt'])] },
+  concha: { asset: 'enemies/concha', anchor: [110, 194], clips: 'chao', height: 1.1, parts: [{ name: 'body', pivot: [110, 192], z: 1 }, ...face('body', [110, 192], 2, ['face_neutral', 'face_hurt'])] },
+  mata_borrao: {
+    asset: 'enemies/mata_borrao', anchor: [160, 396], clips: 'guardiao', height: 2.4, voice: 'mata_borrao',
+    parts: [
+      { name: 'body', pivot: [160, 380], z: 2 },
+      { name: 'arm_l', parent: 'body', pivot: [106, 182], z: 1 },
+      { name: 'head', parent: 'body', pivot: [160, 166], z: 3 },
+      ...face('head', [160, 166], 4, ['face_neutral', 'face_angry', 'face_hurt']),
+      { name: 'arm_r', parent: 'body', pivot: [214, 182], z: 5 },
+    ],
+  },
+  polvo: {
+    asset: 'enemies/polvo', anchor: [170, 376], clips: 'guardiao', height: 2.4, voice: 'rainha',
+    parts: [
+      { name: 'body', pivot: [170, 370], z: 1 },
+      { name: 'arm_l', parent: 'body', pivot: [124, 226], z: 1.5 },
+      { name: 'head', parent: 'body', pivot: [170, 250], z: 3 },
+      ...face('head', [170, 250], 4, ['face_neutral', 'face_angry', 'face_hurt']),
+      { name: 'arm_r', parent: 'body', pivot: [216, 226], z: 5 },
+    ],
+  },
+  leviata: {
+    asset: 'enemies/leviata', anchor: [200, 436], clips: 'guardiao', height: 3.0, voice: 'leviata',
+    parts: [
+      { name: 'body', pivot: [200, 420], z: 2 },
+      { name: 'arm_l', parent: 'body', pivot: [120, 270], z: 1 },
+      { name: 'head', parent: 'body', pivot: [200, 170], z: 3 },
+      ...face('head', [200, 170], 4, ['face_neutral', 'face_angry', 'face_hurt']),
+      { name: 'arm_r', parent: 'body', pivot: [280, 270], z: 5 },
+    ],
+  },
 };

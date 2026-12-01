@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4160 1600" data-atlas="border:0;grain:1;scale:0.5">
+<!-- Duas ilhas de areia de aquarela separadas por um canal de nanquim (só a Pinça atravessa). -->
+<defs><pattern id="a" width="300" height="200" patternUnits="userSpaceOnUse"><rect width="300" height="200" fill="#f2e6c8"/><circle cx="40" cy="40" r="5" fill="#e3d2ac"/><circle cx="200" cy="130" r="6" fill="#e3d2ac"/><path d="M220 40 C240 34 260 46 280 40" stroke="#d9c49c" stroke-width="5" fill="none"/></pattern>
+  <clipPath id="c"><path id="outline" d="M0 30 L1700 40 C1760 300 1660 600 1740 900 C1800 1200 1700 1400 1720 1600 L0 1600 Z M2500 40 L4160 30 L4160 1600 L2480 1600 C2420 1300 2540 1000 2460 700 C2400 450 2520 250 2500 40 Z"/></clipPath></defs>
+<g clip-path="url(#c)">
+  <rect width="4160" height="1600" fill="url(#a)"/>
+  <path d="M1700 40 C1760 300 1660 600 1740 900 C1800 1200 1700 1400 1720 1600 M2500 40 C2520 250 2400 450 2460 700 C2540 1000 2420 1300 2480 1600" stroke="#22324e" stroke-width="44" fill="none" stroke-opacity="0.6"/>
+  <g fill="#e2725b" stroke="#2a2230" stroke-width="8"><path d="M300 1300 C300 1250 360 1230 390 1270 C410 1240 460 1250 460 1300 Z"/><path d="M3700 400 C3700 350 3760 330 3790 370 C3810 340 3860 350 3860 400 Z"/></g>
+</g>
+</svg>

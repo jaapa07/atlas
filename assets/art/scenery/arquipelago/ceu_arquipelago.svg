@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5600 1920" data-atlas="border:0;grain:1;scale:0.35">
+<!-- Céu do Arquipélago de Tinta: aquarela creme e coral manchada, ilhas distantes engolidas por um horizonte de nanquim. -->
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2c4a8"/><stop offset="0.6" stop-color="#f6e6cf"/><stop offset="1" stop-color="#f2e6c8"/></linearGradient></defs>
+<rect width="5600" height="1920" fill="url(#s)"/>
+<g fill="#f8d8c4" fill-opacity="0.8"><ellipse cx="900" cy="400" rx="500" ry="140"/><ellipse cx="3600" cy="300" rx="700" ry="160"/><ellipse cx="2200" cy="700" rx="400" ry="100"/></g>
+<circle cx="4600" cy="560" r="160" fill="#e2725b" fill-opacity="0.85" stroke="#2a2230" stroke-width="10"/>
+<g stroke="#2a2230" stroke-width="10" stroke-linejoin="round">
+  <path d="M300 1360 C400 1200 560 1180 700 1300 C760 1250 860 1260 900 1360 Z" fill="#7fa88a"/>
+  <path d="M2600 1360 C2700 1150 2900 1100 3100 1260 C3200 1200 3320 1230 3360 1360 Z" fill="#6f9a7c"/><path d="M2960 1160 L2960 1000 M2960 1000 C3000 980 3040 1000 3060 1030 M2960 1000 C2920 980 2880 990 2860 1020" fill="none" stroke-width="8"/>
+  <path d="M4300 1360 C4380 1240 4500 1230 4600 1320 C4660 1290 4740 1300 4760 1360 Z" fill="#7fa88a"/>
+  <path d="M1700 1360 L1700 1100 L1760 1060 L1820 1100 L1820 1360 Z" fill="#f4ecd6"/><path d="M1700 1180 H1820 M1700 1260 H1820" stroke="#e2725b" stroke-width="16"/><path d="M1740 1060 L1760 1020 L1780 1060 Z" fill="#f0c33c"/>
+</g>
+<path d="M0 1920 L0 1360 C600 1330 1200 1400 1900 1360 C2600 1320 3300 1400 4000 1360 C4700 1320 5200 1390 5600 1360 L5600 1920 Z" fill="#22324e" stroke="#2a2230" stroke-width="10"/>
+<path d="M0 1420 C600 1390 1200 1460 1900 1420 C2600 1380 3300 1460 4000 1420 C4700 1380 5200 1450 5600 1420" fill="none" stroke="#3f6fa8" stroke-width="14"/>
+</svg>

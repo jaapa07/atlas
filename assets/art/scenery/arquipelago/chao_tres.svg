@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4160 1600" data-atlas="border:0;grain:1;scale:0.5">
+<!-- Três ilhotas de rocha aquarelada separadas por dois canais de nanquim: chão da Gruta do Tinteiro. -->
+<defs><pattern id="r" width="260" height="180" patternUnits="userSpaceOnUse"><rect width="260" height="180" fill="#5f7898"/><path d="M0 60 L80 40 L160 70 L260 50 M0 150 L100 130 L180 160 L260 140" stroke="#4d6484" stroke-width="8" fill="none"/><circle cx="210" cy="110" r="8" fill="#7f96b4"/></pattern>
+  <clipPath id="c"><path id="outline" d="M0 30 L1280 40 C1330 400 1250 800 1310 1200 L1300 1600 L0 1600 Z M1700 40 L2480 40 C2440 400 2520 800 2470 1200 L2490 1600 L1690 1600 C1740 1200 1660 800 1720 400 Z M2900 40 L4160 30 L4160 1600 L2880 1600 C2940 1200 2860 800 2910 400 Z"/></clipPath></defs>
+<g clip-path="url(#c)">
+  <rect width="4160" height="1600" fill="url(#r)"/>
+  <path d="M1280 40 C1330 400 1250 800 1310 1200 L1300 1600 M1700 40 C1660 800 1740 1200 1690 1600 M2480 40 C2440 400 2520 800 2470 1200 L2490 1600 M2900 40 C2860 800 2940 1200 2880 1600" stroke="#121c30" stroke-width="40" fill="none" stroke-opacity="0.6"/>
+  <g fill="#e2725b" stroke="#2a2230" stroke-width="8"><path d="M200 1400 C200 1360 250 1340 280 1380 C300 1350 340 1360 340 1400 Z"/><path d="M2000 300 C2000 260 2050 240 2080 280 C2100 250 2140 260 2140 300 Z"/><path d="M3600 1300 C3600 1260 3650 1240 3680 1280 C3700 1250 3740 1260 3740 1300 Z"/></g>
+</g>
+</svg>

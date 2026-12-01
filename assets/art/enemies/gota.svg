@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" data-atlas="border:6;grain:1;scale:2">
+<!-- Gota de Nanquim: pingo de tinta preto-azulado com reflexo de papel brilhante; respinga em quem chega perto. -->
+<g id="p:body" stroke="#2a2230" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M90 10 C110 50 160 100 160 148 C160 190 128 214 90 214 C52 214 20 190 20 148 C20 100 70 50 90 10 Z" fill="#22324e"/>
+  <path d="M52 120 C54 96 66 76 80 60" fill="none" stroke="#9fc2e0" stroke-width="9"/>
+  <path d="M20 190 C10 196 8 208 18 212 M160 190 C170 196 172 208 162 212" fill="none" stroke="#22324e" stroke-width="8"/>
+  <circle cx="36" cy="206" r="7" fill="#22324e"/><circle cx="148" cy="204" r="6" fill="#22324e"/>
+</g><!--/p:body-->
+<g id="p:face_neutral" data-border="0" stroke="#f4ecd6" stroke-linecap="round"><ellipse cx="72" cy="150" rx="7" ry="9" fill="#f4ecd6" stroke="none"/><ellipse cx="108" cy="150" rx="7" ry="9" fill="#f4ecd6" stroke="none"/><circle cx="74" cy="152" r="3.6" fill="#22324e" stroke="none"/><circle cx="110" cy="152" r="3.6" fill="#22324e" stroke="none"/><path d="M80 178 C86 184 96 184 102 178" fill="none" stroke-width="3"/></g><!--/p:face_neutral-->
+<g id="p:face_hurt" data-border="0" stroke="#f4ecd6" stroke-linecap="round" stroke-width="3.2"><path d="M64 142 L80 158 M80 142 L64 158 M100 142 L116 158 M116 142 L100 158"/><ellipse cx="90" cy="182" rx="7" ry="5" fill="#f4ecd6"/></g><!--/p:face_hurt-->
+</svg>
