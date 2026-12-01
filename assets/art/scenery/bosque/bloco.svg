@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 170" data-atlas="border:5;grain:1;scale:1.5">
+<!-- Bloco de papelão com musgo: pesado demais para Tomo, empurrável pelo Ferrolho. -->
+<g stroke="#2a2230" stroke-width="4" stroke-linejoin="round">
+  <rect x="10" y="22" width="160" height="144" rx="6" fill="#9a7a52"/>
+  <path d="M10 70 H170 M10 118 H170 M64 22 V70 M116 70 V118 M64 118 V166" stroke="#6e5638" stroke-width="3"/>
+  <path d="M10 30 C40 8 130 8 170 30 C150 38 120 34 100 40 C70 34 40 40 10 30 Z" fill="#567f45"/>
+  <path d="M74 86 L90 100 L106 86" fill="none" stroke="#ffd23f" stroke-width="6"/>
+</g>
+</svg>

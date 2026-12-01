@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4160 1600" data-atlas="border:0;grain:1;scale:0.5">
+<!-- Chão da Raiz Oca: terra escura com raízes de papel trançadas e manchas de fungo luminoso. -->
+<defs><pattern id="soil" width="300" height="200" patternUnits="userSpaceOnUse"><rect width="300" height="200" fill="#4a3424"/><circle cx="40" cy="40" r="10" fill="#3d2a1a"/><circle cx="200" cy="140" r="14" fill="#3d2a1a"/><circle cx="250" cy="40" r="6" fill="#5e4430"/></pattern>
+  <clipPath id="c"><path id="outline" d="M0 0 L4160 0 L4160 1600 L0 1600 Z"/></clipPath></defs>
+<g clip-path="url(#c)">
+  <rect width="4160" height="1600" fill="url(#soil)"/>
+  <path d="M0 300 C700 420 1300 200 2000 360 C2700 520 3400 300 4160 420 M0 1300 C800 1200 1500 1420 2200 1300 C2900 1180 3500 1400 4160 1280 M600 0 C700 500 500 1000 700 1600 M3500 0 C3300 600 3600 1100 3400 1600" fill="none" stroke="#6a4a2c" stroke-width="60"/>
+  <path d="M0 300 C700 420 1300 200 2000 360 C2700 520 3400 300 4160 420 M0 1300 C800 1200 1500 1420 2200 1300 C2900 1180 3500 1400 4160 1280 M600 0 C700 500 500 1000 700 1600 M3500 0 C3300 600 3600 1100 3400 1600" fill="none" stroke="#2a2230" stroke-width="8"/>
+  <g fill="#a6d4a0" opacity="0.8"><circle cx="1200" cy="800" r="30"/><circle cx="1260" cy="840" r="18"/><circle cx="2900" cy="900" r="34"/><circle cx="2850" cy="950" r="16"/><circle cx="2000" cy="1100" r="22"/></g>
+</g>
+</svg>

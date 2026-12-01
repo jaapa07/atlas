@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 320" data-atlas="border:6;grain:1;scale:1.5">
+<!-- Quadro de Pedidos: cortiça num cavalete, bilhetes presos com tachinhas. -->
+<g stroke="#2a2230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M40 316 L60 120 M220 316 L200 120" stroke="#7a4f33" stroke-width="10"/>
+  <path d="M40 316 L60 120 M220 316 L200 120" stroke-width="2"/>
+  <rect x="20" y="20" width="220" height="170" rx="8" fill="#7a4f33"/>
+  <rect x="34" y="34" width="192" height="142" fill="#c98a4e"/>
+  <g fill="#b8793e" stroke="none"><circle cx="60" cy="60" r="3"/><circle cx="120" cy="150" r="3"/><circle cx="190" cy="80" r="3"/><circle cx="90" cy="110" r="2"/><circle cx="170" cy="160" r="2"/></g>
+  <path d="M46 46 L110 42 L114 100 L50 104 Z" fill="#f4ecd6"/><path d="M58 60 H100 M58 72 H96 M58 84 H90" stroke="#8d7a58" stroke-width="3"/>
+  <path d="M128 50 L200 54 L196 112 L124 108 Z" fill="#fff3c0"/><path d="M138 66 H186 M138 78 H180 M138 90 H170" stroke="#8d7a58" stroke-width="3"/>
+  <path d="M70 116 L130 120 L126 166 L66 162 Z" fill="#dff0f2"/><path d="M80 132 H118 M80 144 H112" stroke="#8d7a58" stroke-width="3"/>
+  <path d="M150 122 L212 118 L214 164 L152 168 Z" fill="#f2a7a7"/><path d="M162 136 H202 M162 148 H196" stroke="#8d7a58" stroke-width="3"/>
+  <circle cx="78" cy="46" r="6" fill="#c23b2e"/><circle cx="164" cy="52" r="6" fill="#3f63a8"/><circle cx="98" cy="118" r="6" fill="#e7c77a"/><circle cx="182" cy="120" r="6" fill="#6f8f55"/>
+  <rect x="80" y="0" width="100" height="30" rx="6" fill="#26386a"/>
+  <path d="M96 15 H164" stroke="#f4ecd6" stroke-width="4" stroke-dasharray="10 6"/>
+</g>
+</svg>

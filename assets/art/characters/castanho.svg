@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" data-atlas="border:6;grain:1;scale:2">
+<!-- Seu Castanho: esquilo mascate de papel kraft, cauda de papel crepom, mochila-barraca cheia de frascos. -->
+<g id="p:body" stroke="#2a2230" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M130 250 C176 240 190 190 172 150 C158 120 172 96 190 92 C176 70 140 80 132 110 C124 140 150 170 136 210 Z" fill="#b8692e"/>
+  <path d="M150 118 C160 108 172 104 182 106 M152 150 C160 144 168 144 176 148 M146 190 C154 186 162 186 170 192" fill="none" stroke="#8a4a20" stroke-width="2.4"/>
+  <rect x="30" y="140" width="56" height="80" rx="8" fill="#6f8f55"/>
+  <path d="M34 152 L82 152" stroke="#4f6b3a" stroke-width="3"/>
+  <rect x="38" y="160" width="14" height="22" rx="3" fill="#d7e6ee"/><rect x="58" y="164" width="12" height="18" rx="3" fill="#f2a7a7"/><rect x="40" y="188" width="16" height="22" rx="3" fill="#f6c75a"/>
+  <path d="M70 140 C80 128 120 128 130 140 L136 256 L64 256 Z" fill="#c98a4e"/>
+  <path d="M84 170 C92 178 108 178 116 170" fill="none" stroke="#f2e1c6" stroke-width="8"/>
+  <path d="M84 256 L80 286 L96 288 L98 256 M104 256 L104 288 L120 286 L118 256" fill="#8a5a3b"/>
+  <path d="M74 150 C60 164 58 186 64 200 L76 198 C74 186 76 172 84 162 Z" fill="#c98a4e"/>
+  <path d="M126 150 C140 164 142 186 136 200 L124 198 C126 186 124 172 116 162 Z" fill="#c98a4e"/>
+</g><!--/p:body-->
+<g id="p:head" stroke="#2a2230" stroke-width="3" stroke-linejoin="round">
+  <path d="M68 66 L60 30 L88 54 Z M132 66 L140 30 L112 54 Z" fill="#b8692e"/>
+  <path d="M66 46 L76 56 M134 46 L124 56" stroke="#f2a7a7" stroke-width="4"/>
+  <ellipse cx="100" cy="94" rx="44" ry="40" fill="#c98a4e"/>
+  <ellipse cx="100" cy="112" rx="26" ry="18" fill="#f2e1c6"/>
+  <path d="M56 70 C70 52 130 52 144 70 C132 64 68 64 56 70 Z" fill="#6f8f55"/>
+  <path d="M56 70 L144 70 L148 78 L52 78 Z" fill="#4f6b3a"/>
+</g><!--/p:head-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round">
+  <ellipse cx="84" cy="94" rx="5" ry="6.5" fill="#2a2230" stroke="none"/><ellipse cx="116" cy="94" rx="5" ry="6.5" fill="#2a2230" stroke="none"/>
+  <circle cx="85.5" cy="91.5" r="1.8" fill="#fff" stroke="none"/><circle cx="117.5" cy="91.5" r="1.8" fill="#fff" stroke="none"/>
+  <ellipse cx="100" cy="106" rx="6" ry="4" fill="#5a3726" stroke="none"/>
+  <path d="M92 116 C96 120 104 120 108 116 M100 110 V116" fill="none" stroke-width="2.6"/>
+</g><!--/p:face_neutral-->
+<g id="p:face_happy" data-border="0" stroke="#2a2230" stroke-linecap="round">
+  <path d="M78 96 C80 88 88 88 90 96 M110 96 C112 88 120 88 122 96" fill="none" stroke-width="3"/>
+  <ellipse cx="100" cy="106" rx="6" ry="4" fill="#5a3726" stroke="none"/>
+  <path d="M90 114 C94 124 106 124 110 114 Z" fill="#8a2f2f" stroke-width="2.4"/>
+  <rect x="96" y="114" width="8" height="6" fill="#fff" stroke-width="1.6"/>
+</g><!--/p:face_happy-->
+<g id="p:mouth_talk" data-border="0" stroke="#2a2230" stroke-width="2.4"><ellipse cx="100" cy="118" rx="6" ry="5" fill="#8a2f2f"/></g><!--/p:mouth_talk-->
+</svg>

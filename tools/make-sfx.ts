@@ -170,6 +170,10 @@ const R: Record<string, () => Buf> = {
   chuva: () => gain(mix(1.4, ...[0, 1, 2, 3, 4, 5, 6].map((i) => [chime(N(84 + [0, 4, 7, 12, 16, 19, 24][i]), 0.6), i * 0.07] as [Buf, number]), [gain(crumple(1.2, 209, 80), 0.4), 0]), 0.8),
   cura: () => gain(mix(0.8, [chime(N(84), 0.5), 0], [chime(N(88), 0.5), 0.08], [chime(N(91), 0.6), 0.16]), 0.7),
   arremesso: () => gain(swoosh(0.3, 211, 1200, 3600), 0.8),
+  investida: () => mix(0.45, [gain(swoosh(0.3, 221, 600, 2400), 0.8), 0], [gain(bursts(0.3, 222, 10, [300, 900], [0.02, 0.04]), 0.7), 0]),
+  bloco: () => mix(0.6, [thump(70, 0.35), 0], [gain(env(lp(noise(0.45, 223), 500), 0.02, 0.4), 1.2), 0.05]),
+  ferrolho_trava: () => mix(0.5, [click(225, 1800, 0.04), 0], [env(tone(0.12, 1100, 900, 'sq'), 0.001, 0.1), 0.03], [chime(N(84), 0.4), 0.08]),
+  corte: () => mix(0.5, [gain(swoosh(0.22, 227, 6000, 1500), 1), 0], [env(tone(0.3, 2400, 2000, 'saw'), 0.002, 0.28), 0.02], [click(228, 2500, 0.03), 0.2]),
   dobra: () => mix(0.1, [gain(swoosh(0.07, 213, 2000, 3800), 0.7), 0], [click(214, 2500, 0.01), 0.05]),
 };
 
@@ -184,6 +188,10 @@ const VOICES: Record<string, { f: number; wave: 'sine' | 'tri' | 'sq'; scrib: nu
   pipoca: { f: N(84), wave: 'sine', scrib: 0.2 },
   brochura: { f: N(64), wave: 'sine', scrib: 0.35, vib: 6 },
   rainha: { f: N(58), wave: 'sq', scrib: 0.2, vib: 14 },
+  ferrolho: { f: N(52), wave: 'tri', scrib: 0.45 },
+  faisca: { f: N(70), wave: 'sine', scrib: 0.25, vib: 7 },
+  castanho: { f: N(76), wave: 'tri', scrib: 0.35 },
+  lume: { f: N(88), wave: 'sine', scrib: 0.15, vib: 10 },
 };
 for (const [who, v] of Object.entries(VOICES)) {
   [0, 2, -2].forEach((semi, i) => {

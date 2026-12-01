@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240" data-atlas="border:5;grain:1;scale:1.5">
+<!-- Ferrolho de mecanismo: base de latão com trinco. Só um empurrão forte de besouro aciona. Partes: base, trinco fechado, trinco aberto. -->
+<g id="p:base" stroke="#2a2230" stroke-width="4" stroke-linejoin="round">
+  <rect x="30" y="120" width="140" height="110" rx="10" fill="#6a4a2c"/>
+  <rect x="44" y="134" width="112" height="82" rx="6" fill="#d8b04a"/>
+  <circle cx="58" cy="148" r="5" fill="#8a6a26"/><circle cx="142" cy="148" r="5" fill="#8a6a26"/><circle cx="58" cy="202" r="5" fill="#8a6a26"/><circle cx="142" cy="202" r="5" fill="#8a6a26"/>
+  <rect x="64" y="160" width="72" height="22" rx="10" fill="#8a6a26"/>
+</g><!--/p:base-->
+<g id="p:closed" stroke="#2a2230" stroke-width="4" stroke-linejoin="round"><rect x="58" y="162" width="64" height="18" rx="8" fill="#f3d98a"/><path d="M118 171 L118 120 L140 108" fill="none" stroke="#2a2230" stroke-width="10"/><path d="M118 171 L118 120 L140 108" fill="none" stroke="#f3d98a" stroke-width="6"/><circle cx="142" cy="106" r="10" fill="#c23b2e"/></g><!--/p:closed-->
+<g id="p:open" stroke="#2a2230" stroke-width="4" stroke-linejoin="round"><rect x="78" y="162" width="64" height="18" rx="8" fill="#f3d98a"/><path d="M82 171 L82 120 L60 108" fill="none" stroke="#2a2230" stroke-width="10"/><path d="M82 171 L82 120 L60 108" fill="none" stroke="#f3d98a" stroke-width="6"/><circle cx="58" cy="106" r="10" fill="#6f8f55"/></g><!--/p:open-->
+</svg>

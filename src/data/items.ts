@@ -10,11 +10,23 @@ export const ITEMS: Record<string, ItemDef> = {
   cha: { id: 'cha', name: 'Chá de Cidreira', desc: 'Recupera 5 de Vigor. Morno, como chá de bibliotecária deve ser.', icon: 'cha', kind: 'cura', heal: 5, target: 'self', price: 6, field: true },
   tinteiro: { id: 'tinteiro', name: 'Tinteiro de Bolso', desc: 'Recupera 5 de Tinta. Não sacuda.', icon: 'tinteiro', kind: 'tinta', tinta: 5, target: 'self', price: 8, field: true },
   borracha: { id: 'borracha', name: 'Borracha Macia', desc: 'Recupera 3 de Vigor apagando os amassados.', icon: 'borracha', kind: 'cura', heal: 3, target: 'self', price: 4, field: true },
+  bolo_fuba: { id: 'bolo_fuba', name: 'Bolo de Fubá', desc: 'Recupera 8 de Vigor. Receita da Dona Brochura, com erva-doce.', icon: 'bolo', kind: 'cura', heal: 8, target: 'self', price: 12, field: true },
+  tinta_dupla: { id: 'tinta_dupla', name: 'Tinteiro Duplo', desc: 'Recupera 10 de Tinta. Duas tampas, zero paciência.', icon: 'tinteiro', kind: 'tinta', tinta: 10, target: 'self', price: 15, field: true },
+  cha_mate: { id: 'cha_mate', name: 'Chá-Mate Gelado', desc: 'Recupera 4 de Vigor e 4 de Tinta. Com limão, claro.', icon: 'cha', kind: 'misto', heal: 4, tinta: 4, target: 'self', price: 14, field: true },
+  remendo: { id: 'remendo', name: 'Remendo de Fita', desc: 'Recupera 6 de Vigor do parceiro, mesmo desmaiado.', icon: 'remendo', kind: 'cura', heal: 6, target: 'self', price: 10, field: true },
+  confete: { id: 'confete', name: 'Saquinho de Confete', desc: 'Alterne ← → para espalhar: até 3 de dano em todos os inimigos.', icon: 'confete', kind: 'ataque', dmg: 3, target: 'todos', price: 12, field: false },
+  vaga_luz: { id: 'vaga_luz', name: 'Pote de Vaga-luz', desc: 'Mire o clarão: 4 de dano e o inimigo voador cai.', icon: 'vagaluz', kind: 'ataque', dmg: 4, target: 'enemy', price: 16, field: false },
   bolinha: { id: 'bolinha', name: 'Bolinha de Papel', desc: 'Arremesse com mira: 3 de dano em um inimigo, voando ou não.', icon: 'bolinha', kind: 'ataque', dmg: 3, target: 'enemy', price: 5, field: false },
 };
 
 /** Key items: story objects, never consumed in battle. */
 export const KEY_ITEMS: Record<string, { name: string; desc: string; icon: string }> = {
   pena: { name: 'Pena de Cartógrafo', desc: 'Caneta-tinteiro da Mestra Odila. Redesenha o que foi apagado do mundo, gastando Nanquim.', icon: 'pena' },
+  retalho_raro: { name: 'Retalho Raro', desc: 'Pedaço de papel antigo e resistente. Na Oficina, faz um parceiro subir de nível.', icon: 'retalho' },
+  envelope: { name: 'Envelope Perdido', desc: 'Um dos envelopes que as traças levaram da Papelaria da Tecla.', icon: 'envelope' },
+  oculos_brochura: { name: 'Óculos de Leitura', desc: 'Meia-lua, armação dourada, corrente de contas. Com certeza da Dona Brochura.', icon: 'oculos' },
+  jornal_dourado: { name: 'Jornal Dourado', desc: 'Uma folha de jornal impressa com tinta dourada. Daria um chapéu e tanto.', icon: 'pagina' },
+  pagina_bosque: { name: 'Página do Bosque', desc: 'A folha do Atlas com o mapa do Bosque das Lanternas, ainda com um grampo.', icon: 'pagina' },
+  selo_bosque: { name: 'Selo do Bosque', desc: 'O primeiro dos oito Selos do Atlas. Morno como uma lanterna.', icon: 'selos' },
   pagina_vila: { name: 'Página da Vila', desc: 'A folha arrancada do Atlas com o mapa da Vila do Compasso.', icon: 'pagina' },
 };

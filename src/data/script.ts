@@ -33,7 +33,15 @@ export type Step =
   | { prop: string; part: string; show: boolean }          // toggle a part on a room prop (monument pages)
   | { chapterEnd: number }
   | { hideRosinha: boolean }
-  | { toast: string };
+  | { toast: string }
+  | { partner: string }                                    // a partner joins and becomes active
+  | { partnerUp: true }                                    // spend a Retalho Raro on the active partner
+  | { badge: string }                                      // receive a badge
+  | { shop: string }
+  | { board: true }                                        // open the Quadro de Pedidos
+  | { quest: string; op: 'start' | 'done' }
+  | { take: string; n?: number }                           // remove an item
+  | { selo: number; atlas?: string };                      // chapter seal obtained (+ unlocks a Técnica de Atlas)
 
 /** Tiny condition language: "a && !b && c>=2". Names are flags; `item:x` checks inventory. */
 export type Cond = string;

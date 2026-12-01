@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4160 1600" data-atlas="border:0;grain:1;scale:0.5">
+<!-- Chão da Aldeia dos Vaga-lumes: praça de tábuas redondas entre o musgo, com desenho de lanterna. -->
+<defs>
+  <pattern id="moss" width="260" height="200" patternUnits="userSpaceOnUse"><rect width="260" height="200" fill="#4f7a40"/><path d="M20 40 l14 -16 l14 16 M150 130 l12 -14 l12 14" fill="none" stroke="#3a6030" stroke-width="7"/></pattern>
+  <pattern id="disc" width="220" height="180" patternUnits="userSpaceOnUse"><rect width="220" height="180" fill="#8a6440"/><ellipse cx="60" cy="50" rx="52" ry="40" fill="#b88a5c" stroke="#5e4430" stroke-width="7"/><ellipse cx="170" cy="130" rx="48" ry="38" fill="#c49660" stroke="#5e4430" stroke-width="7"/><ellipse cx="60" cy="50" rx="24" ry="18" fill="none" stroke="#8a6440" stroke-width="5"/></pattern>
+  <clipPath id="c"><path id="outline" d="M0 0 L4160 0 L4160 1600 L0 1600 Z"/></clipPath>
+</defs>
+<g clip-path="url(#c)">
+  <rect width="4160" height="1600" fill="url(#moss)"/>
+  <ellipse cx="2080" cy="980" rx="1700" ry="560" fill="url(#disc)" stroke="#2a2230" stroke-width="16"/>
+  <g transform="translate(2080 1000) scale(1 0.6)" stroke="#2a2230" stroke-width="14"><path d="M-160 -260 L160 -260 L130 220 L-130 220 Z" fill="#ffd23f" opacity="0.85"/><path d="M-200 -260 L0 -420 L200 -260 Z" fill="#567f45"/></g>
+</g>
+</svg>

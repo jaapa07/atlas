@@ -15,6 +15,10 @@ import { TUTORIALS } from '../src/data/tutorials';
 import { ENEMIES } from '../src/data/enemies';
 import { VFX } from '../src/data/vfx';
 import { ICONS } from '../src/ui/icons';
+import { BADGES } from '../src/data/badges';
+import { QUESTS } from '../src/data/quests';
+import { SHOPS } from '../src/data/shops';
+import { PARTNERS } from '../src/data/partners';
 import type { Step } from '../src/data/script';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -64,6 +68,10 @@ function checkSteps(steps: Step[], where: string, actors: Map<string, string>): 
     else if ('vfx' in s) { if (!VFX[s.vfx]) err(`${where}: vfx ${s.vfx} inexistente`); }
     else if ('tutorial' in s) { if (!TUTORIALS[s.tutorial]) err(`${where}: tutorial ${s.tutorial} inexistente`); }
     else if ('if' in s) { checkSteps(s.then, where, actors); if (s.else) checkSteps(s.else, where, actors); }
+    else if ('badge' in s) { if (!BADGES[s.badge]) err(`${where}: emblema ${s.badge}`); }
+    else if ('shop' in s) { if (!SHOPS[s.shop]) err(`${where}: loja ${s.shop}`); }
+    else if ('quest' in s) { if (!QUESTS[s.quest]) err(`${where}: pedido ${s.quest}`); }
+    else if ('partner' in s) { if (!PARTNERS[s.partner]) err(`${where}: parceiro ${s.partner}`); }
   }
 }
 
@@ -84,8 +92,11 @@ for (const [id, room] of Object.entries(ROOMS)) {
     if (o.kind === 'inspect' || o.kind === 'trigger') referenced.add(o.script);
     if (o.kind === 'door') { if (o.script) referenced.add(o.script); if (o.locked) referenced.add(o.locked); if (o.to && !ROOMS[o.to]) err(`${w}: porta para ${o.to}`); }
     if (o.kind === 'gate' && !ROOMS[o.to]) err(`${w}: portão para ${o.to}`);
-    if (o.kind === 'chest') { if (o.script) referenced.add(o.script); if (o.item && !ITEMS[o.item]) err(`${w}: baú com item ${o.item}`); if (o.technique && !TECHNIQUES[o.technique]) err(`${w}: baú com técnica ${o.technique}`); }
+    if (o.kind === 'chest') { if (o.script) referenced.add(o.script); if (o.item && !ITEMS[o.item] && !KEY_ITEMS[o.item]) err(`${w}: baú com item ${o.item}`); if (o.technique && !TECHNIQUES[o.technique]) err(`${w}: baú com técnica ${o.technique}`); }
     if (o.kind === 'tear' && o.fix === 'escada' && !o.ramp) err(`${w}: rasgo de escada sem rampa`);
+    if (o.kind === 'chest' && o.badge && !BADGES[o.badge]) err(`${w}: baú com emblema ${o.badge}`);
+    if (o.kind === 'pickup') { if (!ITEMS[o.item] && !KEY_ITEMS[o.item]) err(`${w}: coletável ${o.item}`); const [a, pp] = o.sprite.split(':'); need(a, pp, `${w} coletável`); }
+    if ((o.kind === 'latch' || o.kind === 'weight') && o.script) referenced.add(o.script);
   }
   if (room.onEnter) referenced.add(room.onEnter.script);
   if (room.puzzle) { referenced.add(room.puzzle.script); for (const id2 of room.puzzle.order) if (!room.objects.some((o) => o.id === id2)) err(`${w}: placa ${id2} do enigma não existe`); }
@@ -110,6 +121,10 @@ for (const [id, v] of Object.entries(VFX)) for (const sp of v.sprites) { const [
 for (const [id, e] of Object.entries(ENEMIES)) { if (!RIGS[e.rig]) err(`inimigo ${id}: rig ${e.rig}`); for (const [d] of e.drops ?? []) if (!ITEMS[d]) err(`inimigo ${id}: drop ${d}`); }
 for (const [id, it] of Object.entries({ ...ITEMS, ...KEY_ITEMS })) if (!ICONS[it.icon]) err(`item ${id}: ícone ${it.icon}`);
 for (const [id, t] of Object.entries(TECHNIQUES)) if (!ICONS[t.icon]) err(`técnica ${id}: ícone ${t.icon}`);
+
+for (const sh of Object.values(SHOPS)) { for (const i of sh.items) if (!ITEMS[i]) err(`loja ${sh.id}: item ${i}`); for (const b of sh.badges) if (!BADGES[b]) err(`loja ${sh.id}: emblema ${b}`); }
+for (const q of Object.values(QUESTS)) { for (const i of Object.keys(q.reward.items ?? {})) if (!ITEMS[i] && !KEY_ITEMS[i]) err(`pedido ${q.id}: item ${i}`); if (q.reward.badge && !BADGES[q.reward.badge]) err(`pedido ${q.id}: emblema ${q.reward.badge}`); }
+for (const p of Object.values(PARTNERS)) { if (!RIGS[p.rig]) err(`parceiro ${p.id}: rig`); for (const part of Object.values(p.levelPart ?? {})) need(RIGS[p.rig].asset, part, `parceiro ${p.id}`); }
 
 // placeholders are forbidden in delivered content
 for (const f of codeFiles) {

@@ -19,5 +19,6 @@ export const BASIC = {
 
 /** Técnicas de Atlas: paid with the full Margin meter, each with its own minigame. */
 export const ATLAS_TECHNIQUES: Record<string, { id: string; name: string; desc: string; flag: string }> = {
+  clarao: { id: 'clarao', name: 'Clarão das Lanternas', desc: 'Medidor de Margem cheio. Alterne ← → para acender as lanternas e mire o clarão: até 4 de dano em todos e derruba quem voa.', flag: 'atlas_clarao' },
   chuva: { id: 'chuva', name: 'Chuva de Recortes', desc: 'Medidor de Margem cheio. Acerte as cinco estrelas: cada uma corta 1 de todos os inimigos (+1 se acertar todas).', flag: 'atlas_chuva' },
 };

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 560" data-atlas="border:6;grain:1;scale:1.25">
+<!-- Casa-Lanterna dos vaga-lumes: uma lanterna gigante de papel vegetal com porta redonda e varal de folhas. -->
+<g id="p:main" stroke="#2a2230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M60 140 L340 140 L320 520 L80 520 Z" fill="#f6e3a8"/>
+  <path d="M60 140 L340 140 L320 520 L80 520 Z" fill="#ffd23f" opacity="0.35"/>
+  <path d="M120 140 L130 520 M200 140 L200 520 M280 140 L270 520 M70 260 H330 M76 390 H324" stroke="#c9a85a" stroke-width="4"/>
+  <path d="M30 140 L200 30 L370 140 Z" fill="#567f45"/><path d="M40 136 L200 40 L360 136" fill="none" stroke="#3f6a3a" stroke-width="6"/>
+  <path d="M200 30 L200 6" stroke-width="5"/><circle cx="200" cy="6" r="6" fill="#ffd23f"/>
+  <rect x="60" y="520" width="280" height="30" fill="#3d2a1a"/>
+  <path d="M150 520 L150 430 C150 400 250 400 250 430 L250 520 Z" fill="#6a4a2c"/><circle cx="236" cy="470" r="6" fill="#ffd23f"/>
+  <circle cx="200" cy="300" r="40" fill="#fff6d0"/><path d="M200 262 V338 M162 300 H238" stroke-width="3"/>
+  <path d="M60 200 C120 230 280 230 340 200" fill="none" stroke-width="2"/>
+  <path d="M100 212 L96 230 L108 226 Z M160 222 L156 240 L168 236 Z M240 222 L236 240 L248 236 Z M300 212 L296 230 L308 226 Z" fill="#c8693e" stroke-width="2"/>
+</g><!--/p:main-->
+<g id="p:glow" data-border="0"><ellipse cx="200" cy="320" rx="210" ry="240" fill="#ffe27a" opacity="0.18"/></g><!--/p:glow-->
+</svg>

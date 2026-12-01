@@ -13,7 +13,7 @@ export interface CmdResult { grade: Grade; value: number; hits?: number }
 export type ScreenPos = () => { x: number; y: number };
 
 const assisted = (): boolean => game.options.precision === 'assistida';
-const widen = (): number => (game.options.precision === 'ampla' ? 1.8 : 1);
+const widen = (): number => (game.options.precision === 'ampla' ? 1.8 : 1) * (game.state.equipped.includes('olho_coruja') ? 1.25 : 1);
 
 function host(cls: string, at: ScreenPos, html: string): HTMLElement {
   const box = el('div', `cmd ${cls}`, html);
@@ -175,10 +175,10 @@ export function mira(at: ScreenPos, time = 3.6): Promise<CmdResult> {
 }
 
 /** Defense: press A when the hit lands. Pressing too early locks you out for that hit. */
-export function defesa(at: ScreenPos, lead: number): Promise<Grade> {
+export function defesa(at: ScreenPos, lead: number, tight = 1): Promise<Grade> {
   const box = host('cmd-defend', at, `<div class="shield">${icon('defender')}</div><div class="cmd-label">${btnLabels('{a}')}</div>`);
   let t = 0, locked = false;
-  const ex = 0.06 * widen(), ok = 0.14 * widen();
+  const ex = 0.06 * widen() * tight, ok = 0.14 * widen() * tight;
   return runLayer<Grade>(box, at, (dt, done) => {
     t += dt;
     box.classList.toggle('lit', Math.abs(t - lead) < ok);

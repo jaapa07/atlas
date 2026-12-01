@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" data-atlas="border:6;grain:1;scale:2">
+<!-- Besouro Ferrolho: besouro de cartão envernizado, ex-acendedor de lanternas. Chifre em forma de ferrolho, lanterninha nas costas. -->
+<defs>
+  <linearGradient id="shell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a8f4a"/><stop offset="0.55" stop-color="#3f6a3a"/><stop offset="1" stop-color="#2c4a2c"/></linearGradient>
+  <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d98a"/><stop offset="1" stop-color="#b8892c"/></linearGradient>
+</defs>
+<g id="p:legs_back" stroke="#2a2230" stroke-width="3.4" stroke-linecap="round" fill="none">
+  <path d="M84 168 L70 196 L60 200 M120 170 L126 198 L136 202 M150 162 L170 188 L180 190"/>
+</g><!--/p:legs_back-->
+<g id="p:shell" stroke="#2a2230" stroke-width="3.4" stroke-linejoin="round">
+  <!-- varnished shell with two wing-cases and a seam -->
+  <path d="M46 120 C46 70 86 40 128 40 C170 40 196 76 196 116 C196 150 172 172 126 172 C80 172 46 154 46 120 Z" fill="url(#shell)"/>
+  <path d="M126 42 C122 90 122 130 126 172" fill="none" stroke-width="3"/>
+  <path d="M70 80 C86 62 110 54 124 54 M140 56 C160 60 178 76 184 96" fill="none" stroke="#a6c483" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="96" cy="120" r="5" fill="#2c4a2c" stroke="none"/><circle cx="156" cy="128" r="5" fill="#2c4a2c" stroke="none"/><circle cx="104" cy="148" r="4" fill="#2c4a2c" stroke="none"/>
+  <!-- lamplighter's lantern strapped on the back -->
+  <path d="M150 46 L150 30" stroke-width="3"/>
+  <path d="M138 30 L162 30 L166 10 L134 10 Z" fill="url(#brass)"/>
+  <rect x="140" y="12" width="20" height="16" fill="#f6c75a" stroke-width="2"/>
+  <path d="M132 10 L150 0 L168 10 Z" fill="#7a4f33"/>
+</g><!--/p:shell-->
+<g id="p:head" stroke="#2a2230" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+  <ellipse cx="54" cy="128" rx="34" ry="30" fill="#4c3a2a"/>
+  <!-- latch horn: a brass bolt sliding through two rings -->
+  <path d="M30 108 C20 96 18 80 26 66" fill="none" stroke="#2a2230" stroke-width="11"/>
+  <path d="M30 108 C20 96 18 80 26 66" fill="none" stroke="url(#brass)" stroke-width="7"/>
+  <rect x="14" y="56" width="26" height="14" rx="6" fill="url(#brass)"/>
+  <circle cx="27" cy="63" r="3" fill="#2a2230" stroke="none"/>
+  <path d="M22 92 L36 88 M24 80 L36 78" stroke="#8a6a26" stroke-width="2.4"/>
+  <!-- antennae -->
+  <path d="M60 100 C62 84 70 76 80 74 M48 100 C44 86 46 76 50 70" fill="none" stroke-width="2.6"/>
+  <circle cx="80" cy="74" r="4" fill="#f6c75a"/><circle cx="50" cy="70" r="4" fill="#f6c75a"/>
+</g><!--/p:head-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round">
+  <ellipse cx="46" cy="126" rx="9" ry="10" fill="#fff6d8" stroke-width="2.4"/><circle cx="44" cy="128" r="4.4" fill="#2a2230" stroke="none"/>
+  <ellipse cx="68" cy="126" rx="8" ry="9" fill="#fff6d8" stroke-width="2.4"/><circle cx="66" cy="128" r="4" fill="#2a2230" stroke="none"/>
+  <path d="M36 114 L54 118 M60 118 L76 114" stroke-width="3.6"/>
+  <path d="M48 146 C54 150 62 150 68 146" fill="none" stroke-width="3"/>
+  <path d="M40 152 C46 156 52 154 54 150" fill="none" stroke="#9c7a5a" stroke-width="3"/>
+</g><!--/p:face_neutral-->
+<g id="p:face_happy" data-border="0" stroke="#2a2230" stroke-linecap="round">
+  <path d="M38 128 C42 120 50 120 54 128 M60 128 C64 120 72 120 76 128" fill="none" stroke-width="3.2"/>
+  <path d="M36 112 L54 114 M60 114 L76 112" stroke-width="3.6"/>
+  <path d="M46 142 C50 154 66 154 70 142 Z" fill="#8a2f2f" stroke-width="2.6"/>
+</g><!--/p:face_happy-->
+<g id="p:face_worried" data-border="0" stroke="#2a2230" stroke-linecap="round">
+  <ellipse cx="46" cy="128" rx="8" ry="9" fill="#fff6d8" stroke-width="2.4"/><circle cx="46" cy="130" r="3.6" fill="#2a2230" stroke="none"/>
+  <ellipse cx="68" cy="128" rx="7" ry="8" fill="#fff6d8" stroke-width="2.4"/><circle cx="68" cy="130" r="3.4" fill="#2a2230" stroke="none"/>
+  <path d="M36 120 L54 112 M60 112 L76 120" stroke-width="3.4"/>
+  <path d="M50 150 C56 145 62 145 68 150" fill="none" stroke-width="3"/>
+</g><!--/p:face_worried-->
+<g id="p:mouth_talk" data-border="0" stroke="#2a2230" stroke-width="2.6"><ellipse cx="58" cy="148" rx="7" ry="6" fill="#8a2f2f"/></g><!--/p:mouth_talk-->
+<g id="p:legs_front" stroke="#2a2230" stroke-width="3.4" stroke-linecap="round" fill="none">
+  <path d="M74 164 L58 192 L46 194 M108 172 L106 202 L94 206 M142 170 L152 200 L164 204"/>
+</g><!--/p:legs_front-->
+<g id="p:acc_lv2" stroke="#2a2230" stroke-width="3" stroke-linejoin="round">
+  <!-- level 2: brass lamplighter goggles pushed up on the head -->
+  <path d="M30 104 C40 96 76 96 86 104" fill="none" stroke="#7a4f33" stroke-width="6"/>
+  <circle cx="44" cy="102" r="11" fill="#bfe3f2" stroke="#b8892c" stroke-width="5"/><circle cx="70" cy="102" r="11" fill="#bfe3f2" stroke="#b8892c" stroke-width="5"/>
+</g><!--/p:acc_lv2-->
+<g id="p:acc_lv3" stroke="#2a2230" stroke-width="3" stroke-linejoin="round">
+  <!-- level 3: red lamplighter's scarf -->
+  <path d="M70 150 C90 160 110 160 124 150 L130 166 C110 176 88 176 66 166 Z" fill="#c23b2e"/>
+  <path d="M120 160 L150 184 L138 192 L114 170 Z" fill="#c23b2e"/>
+  <path d="M80 160 L82 170 M100 162 L100 172" stroke="#f4ecd6" stroke-width="3"/>
+</g><!--/p:acc_lv3-->
+</svg>

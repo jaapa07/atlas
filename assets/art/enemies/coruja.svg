@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" data-atlas="border:6;grain:1;scale:2">
+<!-- Coruja-Lampião: coruja de papelão com um lampião no peito; o clarão ofusca. Defesa 1. -->
+<g id="p:wing_back" stroke="#2a2230" stroke-width="3" stroke-linejoin="round"><path d="M136 80 C170 70 192 96 186 130 C170 124 150 118 136 112 Z" fill="#6b4a2c"/></g><!--/p:wing_back-->
+<g id="p:body" stroke="#2a2230" stroke-width="3" stroke-linejoin="round">
+  <path d="M56 70 C56 40 80 26 100 26 C120 26 144 40 144 70 L146 150 C146 170 124 184 100 184 C76 184 54 170 54 150 Z" fill="#8a6440"/>
+  <path d="M70 110 C80 120 90 120 100 110 C110 120 120 120 130 110 M70 132 C80 142 90 142 100 132 C110 142 120 142 130 132 M74 154 C84 164 92 164 100 154 C108 164 116 164 126 154" fill="none" stroke="#5e4228" stroke-width="2.4"/>
+  <path d="M62 40 L56 14 L80 32 Z M138 40 L144 14 L120 32 Z" fill="#6b4a2c"/>
+  <path d="M84 184 L80 196 M96 184 L96 198 M116 184 L120 196" stroke-width="3"/>
+</g><!--/p:body-->
+<g id="p:lamp" stroke="#2a2230" stroke-width="3" stroke-linejoin="round">
+  <path d="M84 116 L116 116 L112 150 L88 150 Z" fill="#f6c75a"/><path d="M80 112 L120 112 L100 98 Z" fill="#26386a"/><rect x="86" y="150" width="28" height="7" fill="#26386a"/>
+  <path d="M100 124 C94 132 96 142 100 144 C104 142 106 132 100 124 Z" fill="#fff6d0" stroke-width="1.6"/>
+</g><!--/p:lamp-->
+<g id="p:wing_front" stroke="#2a2230" stroke-width="3" stroke-linejoin="round"><path d="M64 80 C30 70 8 96 14 130 C30 124 50 118 64 112 Z" fill="#7a5634"/><path d="M22 120 C34 110 46 104 60 100" fill="none" stroke="#5e4228" stroke-width="2"/></g><!--/p:wing_front-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round">
+  <circle cx="80" cy="64" r="16" fill="#fff6d8" stroke-width="2.6"/><circle cx="120" cy="64" r="16" fill="#fff6d8" stroke-width="2.6"/>
+  <circle cx="82" cy="66" r="7" fill="#2a2230" stroke="none"/><circle cx="118" cy="66" r="7" fill="#2a2230" stroke="none"/>
+  <path d="M64 46 L92 56 M136 46 L108 56" stroke-width="3.6"/>
+  <path d="M94 80 L100 92 L106 80 Z" fill="#e7b93c" stroke-width="2.4"/>
+</g><!--/p:face_neutral-->
+<g id="p:face_hurt" data-border="0" stroke="#2a2230" stroke-linecap="round" stroke-width="3.4"><path d="M70 56 L90 74 M90 56 L70 74 M110 56 L130 74 M130 56 L110 74"/><path d="M94 82 L100 94 L106 82 Z" fill="#e7b93c" stroke-width="2.4"/></g><!--/p:face_hurt-->
+</svg>

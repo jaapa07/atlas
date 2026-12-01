@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4160 1600" data-atlas="border:0;grain:1;scale:0.5">
+<!-- Chão da Lagoa: margem de musgo e a água da lagoa recortada em papel aquarela verde-azulado. -->
+<defs><pattern id="moss" width="260" height="200" patternUnits="userSpaceOnUse"><rect width="260" height="200" fill="#4f7a40"/><path d="M20 40 l14 -16 l14 16 M150 130 l12 -14 l12 14" fill="none" stroke="#3a6030" stroke-width="7"/></pattern>
+  <clipPath id="c"><path id="outline" d="M0 20 L1200 0 L2600 20 L4160 0 L4160 1600 L0 1600 Z"/></clipPath></defs>
+<g clip-path="url(#c)">
+  <rect width="4160" height="1600" fill="url(#moss)"/>
+  <path d="M1500 120 C2000 40 2900 60 3500 200 C3900 300 3900 620 3500 700 C2900 820 2000 780 1600 640 C1300 540 1200 220 1500 120 Z" fill="#3e7a7a" stroke="#2a2230" stroke-width="16"/>
+  <path d="M1700 240 C2100 200 2600 210 3000 260 M1800 420 C2300 400 2900 420 3300 460 M1900 600 C2300 620 2800 640 3200 600" fill="none" stroke="#7fb3ad" stroke-width="14" stroke-linecap="round"/>
+  <path d="M0 1100 C1000 1040 3000 1160 4160 1080" fill="none" stroke="#9a7a52" stroke-width="140"/>
+</g>
+</svg>

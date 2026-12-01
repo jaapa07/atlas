@@ -140,7 +140,7 @@ export function paperGround(id: string, thickness = 0.28): THREE.Mesh {
   const d = raw.match(/id="outline"\s+d="([^"]+)"/)?.[1] ?? raw.match(/d="([^"]+)"\s+id="outline"/)?.[1];
   if (!d) throw new Error(`chão sem #outline: ${id}`);
   const data = new SVGLoader().parse(`<svg xmlns="http://www.w3.org/2000/svg"><path d="${d}"/></svg>`);
-  const shapes = data.paths.flatMap((p) => p.toShapes(true));
+  const shapes = data.paths.flatMap((p) => p.toShapes());
   const scaled = shapes.map((s) => {
     const pts = s.getPoints(4).map((v) => new THREE.Vector2(v.x / PPU, v.y / PPU));
     return new THREE.Shape(pts);

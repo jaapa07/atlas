@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 360" data-atlas="border:6;grain:1;scale:1.5">
+<!-- Lanterna do Bosque num poste de galho. Partes: poste, vidro apagado, vidro aceso e brilho. -->
+<g id="p:post" stroke="#2a2230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M62 356 L58 120 L82 120 L78 356 Z" fill="#6a4a2c"/>
+  <path d="M66 340 C64 260 64 190 66 130" fill="none" stroke="#4f3520" stroke-width="2.6"/>
+  <path d="M40 356 C50 344 62 344 66 352 M76 352 C82 344 92 344 102 356" fill="none" stroke="#4f3520" stroke-width="6"/>
+  <path d="M30 70 L110 70 L106 120 L34 120 Z" fill="#3d2a1a"/>
+  <path d="M22 70 L70 30 L118 70 Z" fill="#567f45"/>
+  <circle cx="70" cy="26" r="7" fill="#ffd23f"/>
+</g><!--/p:post-->
+<g id="p:off" stroke="#2a2230" stroke-width="3" stroke-linejoin="round"><rect x="40" y="76" width="60" height="40" fill="#6b6a5e"/><path d="M70 76 V116 M40 96 H100" stroke="#3d2a1a" stroke-width="3"/></g><!--/p:off-->
+<g id="p:on" stroke="#2a2230" stroke-width="3" stroke-linejoin="round"><rect x="40" y="76" width="60" height="40" fill="#ffd23f"/><path d="M70 76 V116 M40 96 H100" stroke="#3d2a1a" stroke-width="3"/><path d="M70 82 C62 94 64 108 70 110 C76 108 78 94 70 82 Z" fill="#fff6d0" stroke-width="1.6"/></g><!--/p:on-->
+<g id="p:glow" data-border="0"><circle cx="70" cy="96" r="62" fill="#ffe27a" opacity="0.3"/><circle cx="70" cy="96" r="36" fill="#fff2b0" opacity="0.35"/></g><!--/p:glow-->
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 620" data-atlas="border:6;grain:1;scale:1.25">
+<!-- Árvore do Bosque: tronco marrom-casca alto, copa em camadas de cartolina verde-musgo, lanterna pendurada num galho. -->
+<g stroke="#2a2230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M160 610 C168 480 162 380 150 300 L216 300 C206 380 200 480 210 610 Z" fill="#6a4a2c"/>
+  <path d="M176 600 C178 500 176 400 170 320 M194 600 C196 500 196 400 196 330" fill="none" stroke="#4f3520" stroke-width="3"/>
+  <path d="M140 610 C150 596 160 594 166 600 M204 600 C214 594 226 596 236 610" fill="none" stroke="#4f3520" stroke-width="8"/>
+  <path d="M210 360 C250 350 290 352 310 368" fill="none" stroke="#6a4a2c" stroke-width="14"/>
+  <path d="M210 360 C250 350 290 352 310 368" fill="none" stroke-width="2"/>
+  <path d="M298 366 L298 400" stroke-width="3"/>
+  <path d="M282 400 L314 400 L310 440 L286 440 Z" fill="#ffd23f"/><path d="M278 400 L318 400 L298 384 Z" fill="#3d2a1a"/><rect x="284" y="440" width="28" height="8" fill="#3d2a1a"/>
+  <path d="M40 330 C10 300 20 240 60 226 C40 180 80 130 130 140 C140 80 220 60 260 110 C310 90 360 140 340 200 C380 230 370 300 320 320 C320 360 260 370 230 344 C200 370 130 370 110 340 C80 356 50 350 40 330 Z" fill="#3f6a3a"/>
+  <path d="M80 290 C60 260 70 230 100 222 C90 190 120 166 150 176 C164 138 216 132 236 166 C270 156 300 186 290 220 C320 236 310 280 280 286 C276 312 236 320 216 300 C196 320 150 318 140 296 C116 306 88 304 80 290 Z" fill="#567f45"/>
+  <path d="M120 240 C140 226 160 222 180 226 M210 200 C230 192 250 196 262 206 M150 280 C170 290 194 290 210 282" fill="none" stroke="#2f5030" stroke-width="4"/>
+  <path d="M60 260 L74 252 M300 250 L314 242 M196 150 L208 140 M110 200 L120 190" stroke="#2f5030" stroke-width="4"/>
+  <circle cx="306" cy="420" r="38" fill="#ffe27a" opacity="0.25" stroke="none"/>
+</g>
+</svg>

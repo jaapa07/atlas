@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 170" data-atlas="border:6;grain:1;scale:1.25">
+<!-- Tronco caído coberto de musgo, com toca de vaga-lume. -->
+<g stroke="#2a2230" stroke-width="4" stroke-linejoin="round">
+  <path d="M40 40 L430 30 C460 30 474 70 474 100 C474 130 460 160 430 160 L40 162 Z" fill="#6a4a2c"/>
+  <ellipse cx="42" cy="100" rx="34" ry="62" fill="#d9b98a"/><ellipse cx="42" cy="100" rx="20" ry="38" fill="none" stroke="#a88a5e" stroke-width="3"/>
+  <path d="M90 60 H400 M100 100 H420 M90 140 H400" stroke="#4f3520" stroke-width="3"/>
+  <path d="M80 36 C160 10 300 10 420 32 C320 42 190 46 80 50 Z" fill="#567f45"/>
+  <ellipse cx="300" cy="110" rx="26" ry="20" fill="#1d1a12"/><circle cx="300" cy="110" r="7" fill="#ffd23f"/>
+</g>
+</svg>

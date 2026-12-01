@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 400" data-atlas="border:6;grain:1;scale:1.25">
+<!-- Portão de galhos amarrados com cipó. Partes: moldura e galhos (que se recolhem). -->
+<g id="p:arch" stroke="#2a2230" stroke-width="5" stroke-linejoin="round">
+  <path d="M14 396 L14 110 C14 50 90 14 180 14 C270 14 346 50 346 110 L346 396 L296 396 L296 120 C296 80 250 60 180 60 C110 60 64 80 64 120 L64 396 Z" fill="#6a4a2c"/>
+  <path d="M40 380 L40 130 M320 380 L320 130" stroke="#4f3520" stroke-width="4"/>
+  <path d="M20 160 C60 150 90 170 80 200 M340 170 C300 160 270 180 280 210" fill="none" stroke="#567f45" stroke-width="12"/>
+  <circle cx="180" cy="36" r="16" fill="#ffd23f"/>
+</g><!--/p:arch-->
+<g id="p:bars" stroke="#2a2230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <g fill="#8a6440"><path d="M90 396 L84 110 L104 110 L110 396 Z"/><path d="M150 396 L148 80 L168 80 L170 396 Z"/><path d="M210 396 L212 80 L232 80 L230 396 Z"/><path d="M270 396 L276 110 L296 110 L290 396 Z"/></g>
+  <path d="M70 200 L300 190 M70 300 L300 310" stroke="#567f45" stroke-width="10"/>
+  <path d="M70 200 L300 190 M70 300 L300 310" stroke-width="2"/>
+</g><!--/p:bars-->
+</svg>

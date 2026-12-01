@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 240" data-atlas="border:6;grain:1;scale:2">
+<!-- Lume: vaga-lume criança, cachecol de folha e lanterna de cauda que pisca quando está animado. -->
+<g id="p:body" stroke="#2a2230" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M110 120 C136 104 154 116 150 136 C146 152 126 150 112 140 Z" fill="#e3eedb" fill-opacity="0.95"/>
+  <path d="M56 140 C56 116 68 104 80 104 C92 104 104 116 104 140 L108 200 C108 214 96 220 80 220 C64 220 52 214 52 200 Z" fill="#5f6b3a"/>
+  <path d="M58 196 C62 226 98 226 102 196 C102 214 92 228 80 228 C68 228 58 214 58 196 Z" fill="#ffd23f"/>
+  <circle cx="80" cy="214" r="22" fill="#ffe27a" opacity="0.4" stroke="none"/>
+  <path d="M58 116 C70 108 92 108 104 116 L98 128 C86 122 74 122 62 128 Z" fill="#c8693e"/>
+  <path d="M98 128 L110 150" stroke="#c8693e" stroke-width="7"/>
+  <path d="M68 220 L64 234 M92 220 L96 234" stroke-width="3"/>
+</g><!--/p:body-->
+<g id="p:head" stroke="#2a2230" stroke-width="3" stroke-linecap="round">
+  <path d="M70 56 C64 40 68 28 76 24 M90 56 C96 40 92 28 84 24" fill="none" stroke-width="2.6"/>
+  <circle cx="76" cy="24" r="5" fill="#ffd23f"/><circle cx="84" cy="24" r="5" fill="#ffd23f"/>
+  <circle cx="80" cy="80" r="30" fill="#4a5530"/>
+</g><!--/p:head-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round">
+  <ellipse cx="70" cy="80" rx="7" ry="8" fill="#fff6d8" stroke-width="2.2"/><circle cx="71" cy="82" r="3.6" fill="#2a2230" stroke="none"/>
+  <ellipse cx="90" cy="80" rx="7" ry="8" fill="#fff6d8" stroke-width="2.2"/><circle cx="89" cy="82" r="3.6" fill="#2a2230" stroke="none"/>
+  <path d="M74 96 C78 99 82 99 86 96" fill="none" stroke="#fff6d8" stroke-width="2.6"/>
+</g><!--/p:face_neutral-->
+<g id="p:face_happy" data-border="0" stroke="#fff6d8" stroke-linecap="round">
+  <path d="M64 82 C67 74 73 74 76 82 M84 82 C87 74 93 74 96 82" fill="none" stroke-width="3"/>
+  <path d="M72 92 C75 102 85 102 88 92 Z" fill="#8a2f2f" stroke-width="2.2"/>
+</g><!--/p:face_happy-->
+<g id="p:mouth_talk" data-border="0" stroke="#fff6d8" stroke-width="2.2"><ellipse cx="80" cy="96" rx="5" ry="4.5" fill="#8a2f2f"/></g><!--/p:mouth_talk-->
+</svg>

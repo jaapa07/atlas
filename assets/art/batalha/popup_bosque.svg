@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 700" data-atlas="border:7;grain:1;scale:0.8">
+<!-- Pop-up do Bosque: copas em camadas, lanternas penduradas e uma casa-lanterna. -->
+<g stroke="#2a2230" stroke-width="7" stroke-linejoin="round">
+  <path d="M0 700 L0 300 C120 200 200 300 300 220 C400 140 520 260 620 200 C720 140 820 260 920 210 C1020 160 1120 280 1220 220 C1320 160 1440 280 1540 210 C1640 140 1760 260 1860 220 C1940 190 2000 230 2000 260 L2000 700 Z" fill="#3f6a3a"/>
+  <path d="M120 700 L140 380 L190 380 L210 700 Z M560 700 L580 340 L630 340 L650 700 Z M1380 700 L1400 360 L1450 360 L1470 700 Z M1780 700 L1800 380 L1850 380 L1870 700 Z" fill="#6a4a2c"/>
+  <path d="M700 700 L720 420 L1000 330 L1280 420 L1300 700 Z" fill="#f6e3a8"/><path d="M680 430 L1000 300 L1320 430" fill="#567f45"/>
+  <path d="M900 700 L900 600 C900 560 1100 560 1100 600 L1100 700 Z" fill="#6a4a2c"/><circle cx="1000" cy="480" r="40" fill="#ffd23f"/>
+  <g><path d="M300 260 V320" /><rect x="280" y="320" width="40" height="40" fill="#ffd23f"/><path d="M1600 250 V310"/><rect x="1580" y="310" width="40" height="40" fill="#ffd23f"/></g>
+  <path d="M0 700 C100 620 220 640 300 700 Z M1700 700 C1780 630 1900 630 2000 700 Z" fill="#567f45"/>
+</g>
+</svg>

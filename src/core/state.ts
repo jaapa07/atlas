@@ -18,13 +18,14 @@ export interface GameState {
   items: Record<string, number>;
   badges: string[]; equipped: string[];
   partners: string[]; activePartner: string | null;
+  partnerData: Record<string, { level: number; hp: number }>;
+  quests: Record<string, 'ativa' | 'feita'>;
   techniques: string[];
   flags: Record<string, number>;
   room: string; spawn: { x: number; z: number };
   chapter: number;
   collected: string[];
   bestiary: string[];
-  quests: Record<string, 'ativa' | 'feita'>;
   playTime: number;
   savedAt: number;
 }
@@ -36,7 +37,7 @@ export function newGame(): GameState {
     nanquim: 0, nanquimMax: 3,
     items: { cha: 1 },
     badges: [], equipped: [],
-    partners: [], activePartner: null,
+    partners: [], activePartner: null, partnerData: {},
     techniques: ['rascunho'],
     flags: {},
     room: 'cais', spawn: { x: -9, z: 2 },

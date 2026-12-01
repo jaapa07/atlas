@@ -65,6 +65,95 @@ export const RIGS: Record<string, RigDef> = {
   tecla: npc('characters/tecla', 200, [100, 240], [100, 130], 'tecla'),
   pipoca: { ...npc('characters/pipoca', 160, [80, 182], [80, 126], 'pipoca'), anchor: [80, 234], height: 1.4 },
 
+  ferrolho: {
+    asset: 'characters/ferrolho', anchor: [110, 206], clips: 'ferrolho', height: 1.3, voice: 'ferrolho', flip: -1,
+    parts: [
+      { name: 'legs_back', pivot: [110, 168], z: 0 },
+      { name: 'shell', pivot: [126, 112], z: 1 },
+      { name: 'head', parent: 'shell', pivot: [64, 132], z: 3 },
+      ...face('head', [64, 132], 4, ['face_neutral', 'face_happy', 'face_worried']),
+      { name: 'mouth_talk', parent: 'head', pivot: [64, 132], z: 5, back: false, shadow: false },
+      { name: 'acc_lv2', parent: 'head', pivot: [64, 132], z: 5.5, hidden: true },
+      { name: 'acc_lv3', parent: 'shell', pivot: [100, 160], z: 6.5, hidden: true },
+      { name: 'legs_front', pivot: [110, 168], z: 6 },
+    ],
+  },
+  faisca: npc('characters/faisca', 200, [100, 240], [100, 100], 'faisca'),
+  castanho: npc('characters/castanho', 200, [100, 240], [100, 96], 'castanho'),
+  lume: { ...npc('characters/lume', 160, [80, 182], [80, 84], 'lume'), anchor: [80, 232], height: 1.4 },
+
+  vagalume: {
+    asset: 'enemies/vagalume', anchor: [100, 150], clips: 'voador', height: 1.0, flip: -1, voice: 'rainha',
+    parts: [
+      { name: 'wing_back', pivot: [104, 76], z: 1 },
+      { name: 'body', pivot: [106, 110], z: 2 },
+      { name: 'glow', parent: 'body', pivot: [146, 126], z: 2.5, hidden: true, back: false, shadow: false },
+      { name: 'wing_front', pivot: [90, 80], z: 3 },
+      { name: 'head', parent: 'body', pivot: [72, 96], z: 4 },
+      ...face('head', [72, 96], 5, ['face_neutral', 'face_hurt']),
+    ],
+  },
+  galho: {
+    asset: 'enemies/galho', anchor: [80, 194], clips: 'chao', height: 1.25,
+    parts: [{ name: 'body', pivot: [80, 192], z: 1 }, ...face('body', [80, 192], 2, ['face_neutral', 'face_hurt'])],
+  },
+  lagarta: {
+    asset: 'enemies/lagarta', anchor: [130, 152], clips: 'lagarta', height: 1.0, flip: -1,
+    parts: [
+      { name: 'tail', pivot: [200, 140], z: 1 },
+      { name: 'body', pivot: [130, 140], z: 2 },
+      { name: 'head', parent: 'body', pivot: [70, 110], z: 3 },
+      ...face('head', [70, 110], 4, ['face_neutral', 'face_hurt']),
+    ],
+  },
+  coruja: {
+    asset: 'enemies/coruja', anchor: [100, 196], clips: 'voador', height: 1.25,
+    parts: [
+      { name: 'wing_back', pivot: [136, 90], z: 1 },
+      { name: 'body', pivot: [100, 180], z: 2 },
+      { name: 'lamp', parent: 'body', pivot: [100, 130], z: 3 },
+      { name: 'wing_front', pivot: [64, 90], z: 4 },
+      ...face('body', [100, 180], 5, ['face_neutral', 'face_hurt']),
+    ],
+  },
+  tatu: {
+    asset: 'enemies/tatu', anchor: [100, 162], clips: 'tatu', height: 1.0, flip: -1,
+    parts: [
+      { name: 'body', pivot: [100, 160], z: 1 },
+      { name: 'head', parent: 'body', pivot: [44, 126], z: 2 },
+      ...face('head', [44, 126], 3, ['face_neutral', 'face_hurt']),
+    ],
+  },
+  guilhotina: {
+    asset: 'enemies/guilhotina', anchor: [150, 256], clips: 'guilhotina', height: 2.0, voice: 'gaspar',
+    parts: [
+      { name: 'legs', pivot: [150, 200], z: 1 },
+      { name: 'body', pivot: [150, 206], z: 2 },
+      { name: 'blade', parent: 'body', pivot: [246, 118], z: 3 },
+      ...face('body', [150, 206], 4, ['face_neutral', 'face_angry', 'face_hurt']),
+    ],
+  },
+  mariposa_lampiao: {
+    asset: 'enemies/mariposa_lampiao', anchor: [160, 214], clips: 'mariposa', height: 1.9, voice: 'rainha',
+    parts: [
+      { name: 'wing_back', pivot: [160, 120], z: 1 },
+      { name: 'body', pivot: [160, 200], z: 2 },
+      { name: 'wing_front', pivot: [160, 120], parent: 'body', z: 3 },
+      { name: 'head', parent: 'body', pivot: [160, 70], z: 4 },
+      ...face('head', [160, 70], 5, ['face_neutral', 'face_hurt']),
+    ],
+  },
+  guardiao: {
+    asset: 'enemies/guardiao', anchor: [200, 412], clips: 'guardiao', height: 2.7, voice: 'gaspar',
+    parts: [
+      { name: 'body', pivot: [200, 390], z: 2 },
+      { name: 'arm_l', parent: 'body', pivot: [118, 200], z: 1 },
+      { name: 'armor', parent: 'body', pivot: [200, 240], z: 3 },
+      { name: 'head', parent: 'body', pivot: [200, 130], z: 4 },
+      ...face('body', [200, 390], 5, ['face_neutral', 'face_angry', 'face_hurt']),
+      { name: 'arm_r', parent: 'body', pivot: [282, 200], z: 6 },
+    ],
+  },
   traca: {
     asset: 'enemies/traca', anchor: [110, 156], clips: 'traca', height: 1.1, flip: -1, voice: 'rainha',
     parts: [

@@ -31,6 +31,13 @@ export const ICONS: Record<string, string> = {
   opcoes: wrap('<circle cx="16" cy="16" r="5" fill="#f4ecd6"/><path d="M16 3V8M16 24V29M3 16H8M24 16H29M7 7L10.5 10.5M21.5 21.5L25 25M25 7L21.5 10.5M10.5 21.5L7 25"/>'),
   seta: wrap('<path d="M6 16H26M18 8L26 16L18 24" stroke-width="3.4" stroke="#c23b2e"/>'),
   alvo: wrap('<path d="M16 3L22 14H10Z" fill="#c23b2e"/><path d="M16 14V29" stroke-width="3"/>'),
+  bolo: wrap('<path d="M4 18C4 12 9 9 16 9C23 9 28 12 28 18V24H4Z" fill="#e7b93c"/><path d="M4 18C10 21 22 21 28 18" stroke="#b9772d"/><path d="M10 8C11 5 13 5 14 8M18 7C19 4 21 4 22 7" stroke="#6f8f55"/>'),
+  remendo: wrap('<rect x="5" y="9" width="22" height="14" rx="3" fill="#e9d7a8" transform="rotate(-12 16 16)"/><path d="M10 12L22 20M14 10L24 16" stroke="#c69a5c" stroke-dasharray="2 2"/>'),
+  confete: wrap('<path d="M8 28L12 10L22 14Z" fill="#c23b2e"/><circle cx="22" cy="6" r="2.4" fill="#3f63a8"/><circle cx="27" cy="12" r="2" fill="#e7c77a"/><path d="M18 4L20 6M26 4L25 7" stroke="#6f8f55"/>'),
+  vagaluz: wrap('<rect x="9" y="8" width="14" height="20" rx="4" fill="#fff2b0"/><rect x="10" y="4" width="12" height="5" fill="#7a4f33"/><circle cx="16" cy="18" r="4" fill="#ffd23f"/>'),
+  retalho: wrap('<path d="M5 8L25 5L27 22L18 27L6 24Z" fill="#d8c7a0"/><path d="M8 10L23 8M8 15L24 13M9 20L20 18" stroke="#8d7a58"/><circle cx="22" cy="22" r="3" fill="#c23b2e"/>'),
+  envelope: wrap('<rect x="4" y="8" width="24" height="17" rx="2" fill="#f4ecd6"/><path d="M4 9L16 18L28 9"/><circle cx="16" cy="18" r="2.6" fill="#c23b2e"/>'),
+  oculos: wrap('<path d="M3 15H11L10 21C8 23 5 23 4 21Z M21 15H29L28 21C26 23 23 23 22 21Z" fill="#dff0f2"/><path d="M11 16C13 14 19 14 21 16" stroke="#c9a85a"/>'),
   emblemas: wrap('<circle cx="16" cy="14" r="9" fill="#d8b04a"/><path d="M11 22L9 30L16 27L23 30L21 22" fill="#c23b2e"/><path d="M16 9L18 14L16 19L14 14Z" fill="#f4ecd6"/>'),
 };
 

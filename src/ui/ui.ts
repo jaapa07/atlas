@@ -140,6 +140,7 @@ export const NAMES: Record<string, string> = {
   tomo: 'Tomo', rosinha: 'Rosinha', gaspar: 'Seu Gaspar', tecla: 'Tecla', pipoca: 'Pipoca', brochura: 'Dona Brochura',
   traca_rainha: 'Traça-Rainha', rainha: 'Traça-Rainha', rainha_mini: 'Traça-Rainha', traca: 'Traça', narrador: '',
   ev_tecla: 'Tecla', ev_brochura: 'Dona Brochura', ev_gaspar: 'Seu Gaspar',
+  ferrolho: 'Ferrolho', faisca: 'Dona Faísca', castanho: 'Seu Castanho', lume: 'Lume', mariposa: 'Mariposa-Lampião', guilhotina: 'Mestre Guilhotina', guardiao: 'Guardião de Casca', guardiao_livre: 'Guardião de Casca',
 };
 
 // ------------------------------------------------------------------- speech

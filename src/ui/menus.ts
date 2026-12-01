@@ -10,6 +10,11 @@ import { test } from '../core/cond';
 import { ui, el, menu, markup, toast, type Layer, type MenuItem, confirm, btnLabels } from './ui';
 import { icon } from './icons';
 import { hud } from './hud';
+import { BADGES } from '../data/badges';
+import { SHOPS } from '../data/shops';
+import { QUESTS } from '../data/quests';
+import { PARTNERS } from '../data/partners';
+import { toggleBadge, selosUsed, partner } from '../core/party';
 
 const fmtTime = (s: number): string => { const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60); return `${h}h${String(m).padStart(2, '0')}`; };
 
@@ -52,6 +57,7 @@ export function pauseMenu(onTitle: () => void): Promise<void> {
     const tabs = [
       { id: 'equipe', label: 'Equipe', ic: 'equipe' },
       { id: 'itens', label: 'Itens', ic: 'itens' },
+      ...(game.state.badges.length ? [{ id: 'emblemas', label: 'Emblemas', ic: 'emblemas' }] : []),
       { id: 'atlas', label: 'Atlas', ic: 'atlas' },
       { id: 'diario', label: 'Diário', ic: 'diario' },
       { id: 'opcoes', label: 'Opções', ic: 'opcoes' },
@@ -77,6 +83,7 @@ export function pauseMenu(onTitle: () => void): Promise<void> {
       busy = true;
       const id = tabs[tab].id;
       if (id === 'itens') await useFieldItem();
+      else if (id === 'emblemas') await badgeMenu();
       else if (id === 'opcoes') { const r = await optionsMenu(true); if (r === 'titulo') { close(); onTitle(); return; } }
       render();
       busy = false;
@@ -101,6 +108,16 @@ export function pauseMenu(onTitle: () => void): Promise<void> {
   });
 }
 
+function partnerCard(): string {
+  const p = partner();
+  if (!p) return '';
+  const moves = p.def.moves.filter((m) => m.minLevel <= p.level);
+  return `<div class="bp-card"><h3>${p.def.name}</h3><p class="sub">Parceiro · Nível ${p.level}/3 · ${icon('vigor')} ${p.hp}/${p.max}</p>
+    <p><b>${p.def.verb}</b> (${btnLabels('{y}')}): ${markup(p.def.verbDesc)}</p>
+    ${moves.map((m) => `<p><b>${m.name}</b> <small>${m.cost ? `${m.cost} Tinta` : 'grátis'}</small><br>${markup(m.desc)}</p>`).join('')}
+    <p class="hint">Retalhos Raros: ${game.state.items.retalho_raro ?? 0}. Use na Oficina para subir de nível.</p></div>`;
+}
+
 function renderTab(id: string): string {
   const s = game.state, st = s.stats;
   if (id === 'equipe') {
@@ -111,13 +128,19 @@ function renderTab(id: string): string {
       <li>${icon('selos')} Selos <b>${st.selos}</b></li><li>${icon('marcos')} Marcos <b>${st.marcos}/100</b></li><li>${icon('folhas')} Folhas <b>${st.folhas}</b></li><li>${icon('nanquim')} Nanquim <b>${s.nanquim}/${s.nanquimMax}</b></li></ul></div>
       <div class="bp-card"><h3>Técnicas</h3>${techs.map((t) => `<p><b>${t.name}</b> <small>${t.cost} Tinta</small><br>${markup(t.desc)}</p>`).join('') || '<p>Nenhuma ainda.</p>'}
       ${atlas.length ? `<h3>Técnicas de Atlas</h3>${atlas.map((t) => `<p><b>${t.name}</b><br>${markup(t.desc)}</p>`).join('')}` : ''}
-      ${s.flags.rosinha ? '<h3>Rosinha</h3><p>Bússola do Atlas. Lê fichas de inimigos (<b>Examinar</b>) e dá dicas com o botão de dica.</p>' : ''}</div></div>`;
+      ${s.flags.rosinha ? '<h3>Rosinha</h3><p>Bússola do Atlas. Lê fichas de inimigos (<b>Examinar</b>) e dá dicas com o botão de dica.</p>' : ''}</div>
+      ${partnerCard()}</div>`;
   }
   if (id === 'itens') {
     const its = Object.entries(s.items).filter(([k, n]) => ITEMS[k] && n > 0);
     const keys = Object.entries(s.items).filter(([k, n]) => KEY_ITEMS[k] && n > 0);
     return `<div class="bp-cols"><div class="bp-card"><h3>Bolsa</h3>${its.map(([k, n]) => `<p>${icon(ITEMS[k].icon)} <b>${ITEMS[k].name}</b> ×${n}<br><small>${markup(ITEMS[k].desc)}</small></p>`).join('') || '<p>Vazia.</p>'}<p class="hint">${btnLabels('{a}')} usar um item de cura</p></div>
       <div class="bp-card"><h3>Objetos importantes</h3>${keys.map(([k]) => `<p>${icon(KEY_ITEMS[k].icon)} <b>${KEY_ITEMS[k].name}</b><br><small>${markup(KEY_ITEMS[k].desc)}</small></p>`).join('') || '<p>Nenhum.</p>'}</div></div>`;
+  }
+  if (id === 'emblemas') {
+    return `<div class="bp-card wide"><h3>Emblemas</h3><p class="sub">Selos usados: <b>${selosUsed()}/${st.selos}</b></p>
+      <div class="badge-grid">${s.badges.map((b) => { const d = BADGES[b]; return `<div class="badge ${s.equipped.includes(b) ? 'eq' : ''}"><span class="bdg" style="--c:${d.color}">${icon('emblemas')}</span><b>${d.name}</b><small>${d.cost} selo${d.cost > 1 ? 's' : ''}</small><span>${markup(d.desc)}</span></div>`; }).join('')}</div>
+      <p class="hint">${btnLabels('{a}')} equipar / tirar</p></div>`;
   }
   if (id === 'atlas') {
     const order = ['cais', 'praca', 'rua', 'largo'];
@@ -129,11 +152,63 @@ function renderTab(id: string): string {
   }
   if (id === 'diario') {
     const best = s.bestiary.map((b) => ENEMIES[b]).filter(Boolean);
-    return `<div class="bp-cols"><div class="bp-card"><h3>Objetivo</h3><p class="goal">${markup(objective())}</p><h3>Tempo de jogo</h3><p>${fmtTime(s.playTime)}</p></div>
+    return `<div class="bp-cols"><div class="bp-card"><h3>Objetivo</h3><p class="goal">${markup(objective())}</p><h3>Pedidos</h3>${Object.entries(s.quests).map(([q, st2]) => `<p>${st2 === 'feita' ? '✔' : '•'} <b>${QUESTS[q]?.title ?? q}</b>${st2 === 'feita' ? '' : `<br><small>${markup(QUESTS[q]?.desc ?? '')}</small>`}</p>`).join('') || '<p>Nenhum pedido aceito. Veja o Quadro de Pedidos na Praça.</p>'}<h3>Tempo de jogo</h3><p>${fmtTime(s.playTime)}</p></div>
       <div class="bp-card"><h3>Bestiário</h3>${best.map((e) => `<p><b>${e.name}</b> <small>Vigor ${e.hp} · Ataque ${e.atk} · Defesa ${e.def}</small><br>${markup(e.card)}</p>`).join('') || '<p>Examine inimigos com a Rosinha para preencher.</p>'}</div></div>`;
   }
   return `<div class="bp-card wide"><h3>Opções</h3><p>${btnLabels('{a}')} para abrir áudio, texto, acessibilidade e controles.</p></div>`;
 }
+
+async function badgeMenu(): Promise<void> {
+  let start = 0;
+  for (;;) {
+    const st = game.state.stats;
+    const items: MenuItem<string>[] = game.state.badges.map((b) => ({ label: BADGES[b].name, value: b, icon: 'emblemas', right: `${game.state.equipped.includes(b) ? '✔ ' : ''}${BADGES[b].cost}`, desc: BADGES[b].desc }));
+    const v = await menu(items, { title: `Emblemas · Selos ${selosUsed()}/${st.selos}`, start });
+    if (!v) return;
+    start = items.findIndex((i) => i.value === v);
+    if (toggleBadge(v)) { sfx('carimbo_ui'); hud.refresh(); }
+    else { sfx('erro'); toast('Selos insuficientes. Tire outro emblema ou suba de nível.'); }
+  }
+}
+
+/** Shop: buy items and badges with Folhas. */
+export async function shopMenu(id: string): Promise<void> {
+  const sh = SHOPS[id];
+  let start = 0;
+  for (;;) {
+    const f = game.state.stats.folhas;
+    const items: MenuItem<string>[] = [
+      ...sh.items.map((i) => ({ label: ITEMS[i].name, value: `i:${i}`, icon: ITEMS[i].icon, right: `${ITEMS[i].price} ${icon('folhas')}`, desc: `${ITEMS[i].desc} <i>(tem ${game.state.items[i] ?? 0})</i>`, disabled: f < ITEMS[i].price })),
+      ...sh.badges.filter((b) => !game.state.badges.includes(b)).map((b) => ({ label: `Emblema: ${BADGES[b].name}`, value: `b:${b}`, icon: 'emblemas', right: `${BADGES[b].price} ${icon('folhas')}`, desc: `${BADGES[b].desc} · custa ${BADGES[b].cost} selo(s)`, disabled: f < BADGES[b].price })),
+    ];
+    const v = await menu(items, { title: `${sh.name} · ${icon('folhas')} ${f}`, cls: 'menu-shop', start });
+    if (!v) return;
+    start = items.findIndex((i) => i.value === v);
+    const [kind, key] = v.split(':');
+    if (kind === 'i') { game.state.stats.folhas -= ITEMS[key].price; game.state.items[key] = (game.state.items[key] ?? 0) + 1; toast(`Comprou *${ITEMS[key].name}*.`, ITEMS[key].icon); }
+    else { game.state.stats.folhas -= BADGES[key].price; game.state.badges.push(key); toast(`Comprou o emblema *${BADGES[key].name}*!`, 'emblemas'); }
+    sfx('folha');
+    hud.refresh();
+  }
+}
+
+/** Quadro de Pedidos: read and accept side missions. */
+export async function questBoard(): Promise<void> {
+  const avail = Object.values(QUESTS).filter((q) => q.chapter <= Math.max(1, game.state.chapter));
+  let start = 0;
+  for (;;) {
+    const items: MenuItem<string>[] = avail.map((q) => {
+      const st = game.state.quests[q.id];
+      return { label: q.title, value: q.id, icon: 'diario', right: st === 'feita' ? 'Feito ✔' : st === 'ativa' ? 'Aceito' : 'Novo', desc: `${markup(q.desc)} <br><i>Pedido de ${PARTNER_NAMES[q.giver] ?? q.giver}.</i>` };
+    });
+    const v = await menu(items, { title: 'Quadro de Pedidos', cls: 'menu-board', start });
+    if (!v) return;
+    start = items.findIndex((i) => i.value === v);
+    if (!game.state.quests[v]) { game.state.quests[v] = 'ativa'; sfx('carimbo_ui'); toast(`Pedido aceito: *${QUESTS[v].title}*`, 'diario'); }
+  }
+}
+
+const PARTNER_NAMES: Record<string, string> = { tecla: 'Tecla', brochura: 'Dona Brochura', lume: 'Lume', gaspar: 'Seu Gaspar', ...Object.fromEntries(Object.values(PARTNERS).map((p) => [p.id, p.name])) };
 
 async function useFieldItem(): Promise<void> {
   const its = Object.entries(game.state.items).filter(([k, n]) => ITEMS[k]?.field && n > 0);

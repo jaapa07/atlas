@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 170" data-atlas="border:5;grain:1;scale:1.5">
+<!-- Samambaia de papel recortado em folhas serrilhadas. -->
+<g stroke="#2a2230" stroke-width="3.4" stroke-linejoin="round">
+  <path d="M120 166 C100 120 60 90 14 86 C40 104 60 124 70 150 Z" fill="#567f45"/>
+  <path d="M120 166 C140 120 180 90 226 86 C200 104 180 124 170 150 Z" fill="#567f45"/>
+  <path d="M120 166 C110 110 116 50 140 10 C140 60 136 110 130 166 Z" fill="#6f9a52"/>
+  <path d="M120 166 C96 120 88 70 98 26 C112 70 118 116 124 166 Z" fill="#7da95e"/>
+  <path d="M36 96 L50 92 M54 106 L68 100 M184 92 L198 96 M172 104 L186 108 M128 50 L138 46 M106 60 L98 54 M126 90 L136 86 M110 96 L100 92" stroke="#2f5030" stroke-width="3"/>
+</g>
+</svg>

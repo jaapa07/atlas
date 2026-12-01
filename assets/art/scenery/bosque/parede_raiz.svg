@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5600 1920" data-atlas="border:0;grain:1;scale:0.35">
+<!-- Parede da Raiz Oca: terra escura atravessada por raízes, nichos com lanterninhas e fungos luminosos. -->
+<rect width="5600" height="1920" fill="#3d2a1a"/>
+<g fill="none" stroke-linecap="round">
+  <path d="M0 400 C800 600 1400 200 2200 500 C3000 800 3800 300 5600 600 M0 1200 C900 1000 1700 1400 2600 1150 C3500 900 4400 1300 5600 1100 M800 0 C900 700 600 1300 900 1920 M2800 0 C2600 600 3000 1200 2700 1920 M4600 0 C4800 700 4400 1300 4700 1920" stroke="#6a4a2c" stroke-width="90"/>
+  <path d="M0 400 C800 600 1400 200 2200 500 C3000 800 3800 300 5600 600 M0 1200 C900 1000 1700 1400 2600 1150 C3500 900 4400 1300 5600 1100" stroke="#2a2230" stroke-width="10"/>
+</g>
+<g stroke="#2a2230" stroke-width="10"><path d="M1600 900 C1600 760 1900 760 1900 900 L1900 1100 L1600 1100 Z" fill="#1d1a12"/><path d="M3700 860 C3700 720 4000 720 4000 860 L4000 1060 L3700 1060 Z" fill="#1d1a12"/></g>
+<g fill="#ffd23f" stroke="#2a2230" stroke-width="8"><rect x="1720" y="960" width="60" height="70"/><rect x="3820" y="920" width="60" height="70"/></g>
+<g fill="#a6d4a0" opacity="0.7"><circle cx="500" cy="1500" r="40"/><circle cx="560" cy="1540" r="24"/><circle cx="3300" cy="1600" r="44"/><circle cx="5100" cy="1450" r="36"/></g>
+</svg>

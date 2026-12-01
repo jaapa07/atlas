@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5600 1920" data-atlas="border:0;grain:1;scale:0.35">
+<!-- Céu do Bosque: entardecer âmbar com três camadas de copas recortadas e vaga-lumes. -->
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f4f6a"/><stop offset="0.55" stop-color="#d98a4a"/><stop offset="1" stop-color="#f2c46a"/></linearGradient></defs>
+<rect width="5600" height="1920" fill="url(#sky)"/>
+<circle cx="4200" cy="760" r="180" fill="#ffe7a0" stroke="#2a2230" stroke-width="10"/>
+<path d="M0 1920 L0 1100 C200 900 300 1100 500 950 C700 800 800 1050 1000 900 C1200 760 1300 1000 1500 880 C1700 760 1800 980 2000 860 C2200 740 2300 980 2500 880 C2700 780 2800 1000 3000 880 C3200 760 3300 1000 3500 900 C3700 800 3800 1040 4000 920 C4200 800 4300 1060 4500 940 C4700 820 4800 1060 5000 960 C5200 860 5400 1060 5600 980 L5600 1920 Z" fill="#6e8a5a" stroke="#3f5a38" stroke-width="10"/>
+<path d="M0 1920 L0 1300 C250 1160 350 1340 600 1220 C850 1100 950 1320 1200 1200 C1450 1080 1550 1320 1800 1220 C2050 1120 2150 1340 2400 1240 C2650 1140 2750 1360 3000 1250 C3250 1140 3350 1360 3600 1260 C3850 1160 3950 1380 4200 1270 C4450 1160 4550 1380 4800 1280 C5050 1180 5300 1380 5600 1300 L5600 1920 Z" fill="#4f7a40" stroke="#2f5030" stroke-width="10"/>
+<g fill="#ffe27a"><circle cx="600" cy="1000" r="10"/><circle cx="1500" cy="1120" r="12"/><circle cx="2300" cy="980" r="9"/><circle cx="3100" cy="1150" r="11"/><circle cx="3900" cy="1020" r="10"/><circle cx="4800" cy="1140" r="12"/></g>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 160" data-atlas="border:4;grain:1;scale:1.25">
+<!-- Folha de vitória-régia de papel (deita na água) com flor de papel crepom. -->
+<g stroke="#2a2230" stroke-width="4" stroke-linejoin="round">
+  <path d="M130 80 L250 70 C240 30 190 6 130 6 C60 6 10 40 10 80 C10 120 60 154 130 154 C200 154 250 120 250 90 Z" fill="#567f45"/>
+  <path d="M130 80 L40 40 M130 80 L30 110 M130 80 L120 150 M130 80 L200 140 M130 80 L150 10" stroke="#3f6a3a" stroke-width="3"/>
+  <path d="M110 60 C100 40 116 30 126 44 C130 26 150 28 148 46 C164 40 172 58 156 64 C164 76 148 86 140 76 C134 90 116 86 118 72 C102 76 96 64 110 60 Z" fill="#f2a7a7"/>
+  <circle cx="132" cy="58" r="7" fill="#ffd23f"/>
+</g>
+</svg>

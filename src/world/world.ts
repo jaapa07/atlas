@@ -18,6 +18,11 @@ import { tw, wait, clamp, lerp } from '../core/tween';
 import { ui, say, card, tutorial, toast, fade, el, markup, btnLabels, menu } from '../ui/ui';
 import { icon } from '../ui/icons';
 import { hud } from '../ui/hud';
+import { partner, joinPartner, levelUpPartner, healParty, hasBadge } from '../core/party';
+import { PARTNERS } from '../data/partners';
+import { BADGES } from '../data/badges';
+import { QUESTS } from '../data/quests';
+import { shopMenu, questBoard } from '../ui/menus';
 
 export type BattleResult = 'win' | 'lose' | 'flee';
 export interface BattleReq { party: string[]; stage: string; boss?: boolean; music?: string; tutorial?: boolean; noFlee?: boolean; firstStrike?: boolean; enemyFirst?: boolean }
@@ -52,6 +57,10 @@ export class World {
   private grounded = true;
   rosinha: Puppet | null = null;
   private rosPos = new THREE.Vector3();
+  buddy: Puppet | null = null;               // active partner following on the ground
+  private buddyPos = new THREE.Vector3();
+  private buddyBusy = false;
+  private blocks = new Map<string, { node: THREE.Object3D; x: number; z: number; rect: Rect }>();
   actors = new Map<string, Actor>();
   private enemies: MapEnemy[] = [];
   private objs: ObjRt[] = [];
@@ -99,7 +108,7 @@ export class World {
     this.scene.add(this.roomGroup);
     this.vfx.setScene(this.scene, this.view.camera);
     this.actors.clear(); this.enemies = []; this.objs = []; this.tears = []; this.props.clear(); this.blockers = []; this.sway = []; this.lights = [];
-    this.triggerInside.clear(); this.plateSeq = []; this.idleT = 0; this.hinted = false;
+    this.triggerInside.clear(); this.plateSeq = []; this.idleT = 0; this.hinted = false; this.blocks.clear(); this.buddy = null; this.buddyBusy = false;
 
     // light & atmosphere
     if (room.dark) {
@@ -136,7 +145,7 @@ export class World {
 
     // props
     for (const p of room.props) this.addProp(p);
-    for (const p of room.props) if (p.block) this.blockers.push({ x0: p.x - p.block[0] / 2, x1: p.x + p.block[0] / 2, z0: p.z - p.block[1] / 2, z1: p.z + p.block[1] / 2 });
+    for (const p of room.props) if (p.block) this.blockers.push({ x0: p.x - p.block[0] / 2, x1: p.x + p.block[0] / 2, z0: p.z - p.block[1] / 2, z1: p.z + p.block[1] / 2, ...(p.blockIf ? { while: p.blockIf } : {}) } as Rect);
 
     // platforms: cardboard boxes with plank tops
     for (const pf of room.platforms ?? []) {
@@ -191,6 +200,7 @@ export class World {
     // rosinha
     this.rosinha = null;
     if (flag('rosinha')) this.spawnRosinha();
+    this.spawnBuddy();
 
     // candle lights
     if (room.dark) {
@@ -309,7 +319,61 @@ export class World {
         this.tears.push(tr);
         break;
       }
-      case 'gate': case 'door': case 'inspect': case 'trigger':
+      case 'block': {
+        const px = flag(`pos:${o.id}:x`) ? flag(`pos:${o.id}:x`) / 100 : o.x;
+        const g = paperSprite('scenery/bosque/bloco', 'main');
+        g.position.set(px, 0, o.z);
+        this.roomGroup.add(g); rt.node = g;
+        const rect = { x0: px - 0.55, x1: px + 0.55, z0: o.z - 0.5, z1: o.z + 0.5 };
+        this.blockers.push(rect);
+        this.blocks.set(o.id, { node: g, x: px, z: o.z, rect });
+        this.popIn(g, 0.3);
+        break;
+      }
+      case 'weight': {
+        const g = new THREE.Group();
+        const base = paperDecal('scenery/objetos/placa_pressao', 'base', 1.3);
+        const up = paperDecal('scenery/objetos/placa_pressao', 'up', 1.3);
+        const down = paperDecal('scenery/objetos/placa_pressao', 'down', 1.3);
+        base.position.y = 0.012; up.position.y = 0.06; down.position.y = 0.025;
+        const on = flag(o.done) > 0;
+        up.visible = !on; down.visible = on;
+        g.add(base, up, down);
+        g.position.set(o.x, 0, o.z);
+        this.roomGroup.add(g); rt.node = g; rt.extra = { up, down };
+        break;
+      }
+      case 'latch': {
+        const g = new THREE.Group();
+        const base = paperSprite('scenery/bosque/alavanca', 'base');
+        const closed = paperSprite('scenery/bosque/alavanca', 'closed');
+        const open = paperSprite('scenery/bosque/alavanca', 'open');
+        const on = flag(o.done) > 0;
+        rt.done = on;
+        closed.visible = !on; open.visible = on;
+        g.add(base, closed, open);
+        g.scale.setScalar(0.8);
+        g.position.set(o.x, this.groundAt(o.x, o.z), o.z);
+        this.roomGroup.add(g); rt.node = g; rt.extra = { closed, open };
+        this.blockers.push({ x0: o.x - 0.5, x1: o.x + 0.5, z0: o.z - 0.3, z1: o.z + 0.3 });
+        this.popIn(g, 0.3);
+        break;
+      }
+      case 'pickup': {
+        if (done || !test(o.cond)) { rt.done = true; break; }
+        const [aid, part] = o.sprite.split(':');
+        const g = paperSprite(aid, part ?? 'main');
+        g.scale.setScalar(0.6);
+        g.position.set(o.x, (o.y ?? 0) + 0.3, o.z);
+        this.roomGroup.add(g); rt.node = g;
+        this.sway.push({ node: g, kind: 'pickup', ph: Math.random() * 6, base: g.position.clone() });
+        break;
+      }
+      case 'gate': {
+        if (!flag(o.open)) { const r = { x0: o.x - 1.2, x1: o.x + 1.2, z0: o.z - 0.4, z1: o.z + 0.4, gateOf: o.open }; this.blockers.push(r); }
+        break;
+      }
+      case 'door': case 'inspect': case 'trigger':
         break;
     }
     this.objs.push(rt);
@@ -333,6 +397,122 @@ export class World {
     this.roomGroup.add(g);
     if (animate) this.popIn(g, 0);
     return g;
+  }
+
+  spawnBuddy(): void {
+    const p = partner();
+    if (!p || this.buddy) return;
+    const pup = new Puppet(p.def.rig);
+    for (const [lv, part] of Object.entries(p.def.levelPart ?? {})) pup.showProp(part, p.level >= Number(lv));
+    pup.root.scale.setScalar(0.85);
+    this.buddyPos.set(this.pos.x - this.player.facing * 1.2, this.pos.y, this.pos.z + 0.35);
+    pup.root.position.copy(this.buddyPos);
+    pup.face(this.player.facing, true);
+    this.roomGroup.add(pup.root);
+    this.buddy = pup;
+    this.actors.set(p.def.id, { id: p.def.id, puppet: pup, rig: p.def.rig, x: this.buddyPos.x, z: this.buddyPos.z });
+  }
+
+  private updateBuddy(dt: number): void {
+    if (!this.buddy || this.buddyBusy || this.buddy.root.userData.scripted) return;
+    const tx = this.pos.x - this.player.facing * 1.25, tz = this.pos.z + 0.35;
+    const dx = tx - this.buddyPos.x, dz = tz - this.buddyPos.z, d = Math.hypot(dx, dz);
+    if (d > 0.25) {
+      const sp = Math.min(d * 3, 7);
+      this.buddyPos.x += (dx / d) * sp * dt; this.buddyPos.z += (dz / d) * sp * dt;
+      this.buddy.play(sp > 4.5 ? 'run' : 'walk');
+      if (Math.abs(dx) > 0.15) this.buddy.face(dx);
+    } else this.buddy.play('idle');
+    this.buddyPos.y = lerp(this.buddyPos.y, this.groundAt(this.buddyPos.x, this.buddyPos.z), Math.min(1, dt * 10));
+    this.buddy.root.position.copy(this.buddyPos);
+  }
+
+  /** Partner verb: Ferrolho charges ahead, pushing blocks and tripping latches across gaps. */
+  private async partnerAction(): Promise<boolean> {
+    const p = partner();
+    if (!p || !this.buddy || p.def.id !== 'ferrolho') return false;
+    const dir = this.player.facing;
+    // latch within reach in front (can be across a gap)
+    const latch = this.objs.find((o) => o.def.kind === 'latch' && !o.done && Math.sign(o.def.x - this.pos.x) === dir && Math.abs(o.def.x - this.pos.x) < 6.5 && Math.abs(o.def.z - this.pos.z) < 1.1);
+    const block = [...this.blocks.entries()].find(([, b]) => Math.sign(b.x - this.pos.x) === dir && Math.abs(b.x - this.pos.x) < 2.2 && Math.abs(b.z - this.pos.z) < 0.9);
+    if (!latch && !block) return false;
+    this.busy = true; this.buddyBusy = true;
+    const bud = this.buddy;
+    bud.face(dir);
+    const start = this.pos.clone().setX(this.pos.x + dir * 0.6);
+    bud.root.position.copy(start); this.buddyPos.copy(start);
+    await bud.once('windup');
+    sfx('investida');
+    bud.play('charge');
+    if (block) {
+      const [id, b] = block;
+      const contact = b.x - dir * 0.95;
+      await tw.run(Math.abs(contact - start.x) / 9, (k) => { this.buddyPos.x = start.x + (contact - start.x) * k; bud.root.position.x = this.buddyPos.x; });
+      // slide the block up to 2 units until something blocks it
+      let nx = b.x;
+      for (let i = 0; i < 8; i++) {
+        const tx2 = nx + dir * 0.25;
+        const others = this.blockers.filter((r) => r !== b.rect);
+        const free = this.room.walk.some((r) => this.inRect(r, tx2, b.z, -0.5)) && !others.some((r) => this.inRect(r, tx2, b.z, 0.45)) && !this.tears.some((t) => !t.fixed && Math.abs(t.def.x - tx2) < t.def.w / 2 + 0.4 && Math.abs(t.def.z - b.z) < t.def.d / 2);
+        if (!free) break;
+        nx = tx2;
+      }
+      bud.play('hit', { restart: true });
+      sfx('bloco');
+      this.view.shake(0.1, 0.2);
+      const x0 = b.x;
+      await tw.run(0.35, (k) => { b.x = x0 + (nx - x0) * k; b.node.position.x = b.x; b.rect.x0 = b.x - 0.55; b.rect.x1 = b.x + 0.55; }, 'outQuad');
+      setFlag(`pos:${id}:x`, Math.round(b.x * 100));
+      this.vfx.spawn('poeira', new THREE.Vector3(b.x, 0.2, b.z));
+      await this.checkWeights();
+    } else if (latch) {
+      const d = latch.def as Extract<ObjDef, { kind: 'latch' }>;
+      const stop = d.x - dir * 0.9;
+      // charge leaps across gaps when needed
+      await tw.run(Math.abs(stop - start.x) / 8, (k) => { this.buddyPos.x = start.x + (stop - start.x) * k; this.buddyPos.y = Math.sin(k * Math.PI) * 0.8; bud.root.position.copy(this.buddyPos); });
+      bud.play('hit', { restart: true });
+      sfx('ferrolho_trava');
+      this.view.shake(0.12, 0.2);
+      latch.done = true;
+      game.state.collected.push(`obj:${d.id}`);
+      const ex = latch.extra as { closed: THREE.Object3D; open: THREE.Object3D };
+      ex.closed.visible = false; ex.open.visible = true;
+      setFlag(d.done);
+      this.refreshProps();
+      await wait(0.4);
+      if (d.script) await this.run(SCRIPTS[d.script]);
+      // hop back
+      await tw.run(0.5, (k) => { this.buddyPos.x = stop + (start.x - dir * 0.6 - stop) * k; this.buddyPos.y = Math.sin(k * Math.PI) * 0.8; bud.root.position.copy(this.buddyPos); });
+    }
+    bud.play('idle');
+    this.buddyBusy = false; this.busy = false;
+    return true;
+  }
+
+  private async checkWeights(): Promise<void> {
+    for (const o of this.objs) {
+      const d = o.def;
+      if (d.kind !== 'weight' || flag(d.done)) continue;
+      if ([...this.blocks.values()].some((b) => Math.hypot(b.x - d.x, b.z - d.z) < 0.7)) {
+        setFlag(d.done);
+        sfx('placa'); sfx('acerto_puzzle');
+        const ex = o.extra as { up: THREE.Object3D; down: THREE.Object3D };
+        ex.up.visible = false; ex.down.visible = true;
+        this.refreshProps();
+        if (d.script) await this.run(SCRIPTS[d.script]);
+      }
+    }
+  }
+
+  /** Re-evaluate conditional prop parts (lanterns lighting up, gates opening…). */
+  refreshProps(): void {
+    for (const p of this.room.props) {
+      if (!p.id || !p.partIf) continue;
+      const g = this.props.get(p.id);
+      for (const [part, cond] of Object.entries(p.partIf)) { const n = g?.getObjectByName(part); if (n) n.visible = test(cond); }
+    }
+    // gate blockers follow their flags
+    this.blockers = this.blockers.filter((b) => !(b as Rect & { gateOf?: string }).gateOf || !flag((b as Rect & { gateOf?: string }).gateOf!));
   }
 
   spawnRosinha(): void {
@@ -361,7 +541,7 @@ export class World {
 
   private walkable(x: number, z: number, y: number): boolean {
     if (!this.room.walk.some((r) => this.inRect(r, x, z, -RADIUS * 0.5))) return false;
-    for (const b of this.blockers) if (this.inRect(b, x, z, RADIUS)) return false;
+    for (const b of this.blockers) if (this.inRect(b, x, z, RADIUS) && (!(b as Rect & { while?: string }).while || test((b as Rect & { while?: string }).while))) return false;
     for (const t of this.tears) {
       if (t.fixed || t.def.fix !== 'ponte') continue;
       const o = t.def;
@@ -380,6 +560,7 @@ export class World {
     this.physics(dt);
     this.updateEnemies(dt, ctl);
     this.updateRosinha(dt);
+    this.updateBuddy(dt);
     for (const a of this.actors.values()) a.puppet.update(dt);
     for (const e of this.enemies) e.puppet.update(dt);
     this.player.update(dt);
@@ -414,7 +595,7 @@ export class World {
     }
     if (this.stampCd > 0) this.stampCd -= dt;
     if (input.pressed('x') && this.grounded && this.stampCd <= 0) this.interactOrStamp();
-    if (input.pressed('y')) { void this.hint(); }
+    if (input.pressed('y')) { void this.guard(this.partnerAction().then((ok) => { if (!ok) return this.hint(); })); }
     this.penaControl(dt);
     this.updatePrompt();
     if (this.idleT > 60 && !this.hinted) { this.hinted = true; void this.hint(); }
@@ -466,6 +647,13 @@ export class World {
     let label = '';
     let ic = '';
     if (n) { label = n.label; ic = n.kind === 'talk' ? 'examinar' : n.kind === 'save' ? 'salvar' : 'seta'; }
+    const p = partner();
+    if (!n && p && this.buddy && !label) {
+      const dir = this.player.facing;
+      const near = this.objs.some((o) => (o.def.kind === 'latch' && !o.done && Math.sign(o.def.x - this.pos.x) === dir && Math.abs(o.def.x - this.pos.x) < 6.5 && Math.abs(o.def.z - this.pos.z) < 1.1))
+        || [...this.blocks.values()].some((b) => Math.sign(b.x - this.pos.x) === dir && Math.abs(b.x - this.pos.x) < 2.2 && Math.abs(b.z - this.pos.z) < 0.9);
+      if (near) { label = `${btnLabels('{y}')} ${p.def.name}: ${p.def.verb}`; ic = 'equipe'; }
+    }
     const tear = this.nearTear();
     if (!n && tear && flag('pena')) { label = `Segure ${btnLabels('{b}')} · Pena (${tear.def.cost} Nanquim)`; ic = 'pena'; }
     if (label) {
@@ -606,6 +794,7 @@ export class World {
     sfx('item_raro');
     if (d.item) this.giveItem(d.item, d.n ?? 1);
     if (d.technique) this.learn(d.technique);
+    if (d.badge) { if (!game.state.badges.includes(d.badge)) game.state.badges.push(d.badge); toast(`Emblema: *${BADGES[d.badge]?.name ?? d.badge}*!`, 'emblemas'); }
     await wait(0.9);
     this.player.play('idle');
     if (d.script) await this.run(SCRIPTS[d.script]);
@@ -615,8 +804,7 @@ export class World {
   private async bookmark(): Promise<void> {
     this.busy = true;
     sfx('marcador');
-    const st = game.state.stats;
-    st.vigor = st.vigorMax; st.tinta = st.tintaMax;
+    healParty();
     game.state.nanquim = Math.min(game.state.nanquimMax, game.state.nanquim + 1);
     hud.refresh();
     this.vfx.spawn('coracao', this.pos.clone().setY(this.pos.y + 1.8));
@@ -672,6 +860,12 @@ export class World {
   private checkPickups(): void {
     for (const o of this.objs) {
       const d = o.def;
+      if (!o.done && d.kind === 'pickup' && Math.hypot(d.x - this.pos.x, d.z - this.pos.z) < 0.75 && Math.abs((d.y ?? 0) - this.pos.y) < 1) {
+        o.done = true; game.state.collected.push(`obj:${d.id}`); o.node?.removeFromParent();
+        sfx('item_raro'); this.vfx.spawn('brilho', new THREE.Vector3(d.x, (d.y ?? 0) + 0.8, d.z));
+        this.giveItem(d.item, 1);
+        continue;
+      }
       if (o.done || (d.kind !== 'leaf' && d.kind !== 'ink')) continue;
       if (Math.hypot(d.x - this.pos.x, d.z - this.pos.z) < 0.7 && Math.abs((d.y ?? 0) - this.pos.y) < 1) {
         o.done = true;
@@ -706,6 +900,14 @@ export class World {
     const m = 0.6; // exits reach slightly into the walkable area so the collision margin never blocks them
     for (const e of this.room.exits) {
       if (this.pos.x >= e.x0 - m && this.pos.x <= e.x1 + m && this.pos.z >= e.z0 - m && this.pos.z <= e.z1 + m) {
+        if (e.cond && !test(e.cond)) {
+          // bounce back and explain
+          const cx = (e.x0 + e.x1) / 2, cz = (e.z0 + e.z1) / 2;
+          const vx = -cx, vz = 1.6 - cz, vl = Math.hypot(vx, vz) || 1;
+          this.pos.x += (vx / vl) * 1.0; this.pos.z += (vz / vl) * 1.0;
+          if (e.locked) void this.guard(this.run(SCRIPTS[e.locked]));
+          return;
+        }
         void this.guard(this.goTo(e.to, e.spawn, e.face ?? 1));
         return;
       }
@@ -739,7 +941,7 @@ export class World {
       const dx = this.pos.x - e.x, dz = this.pos.z - e.z;
       const dist = Math.hypot(dx, dz);
       let tx = e.x, tz = e.z, sp = 1.3;
-      if (ctl && dist < 3.6) { e.chasing = true; tx = this.pos.x; tz = this.pos.z; sp = 2.7; }
+      if (ctl && dist < (hasBadge('pe_leve') ? 2.2 : 3.6)) { e.chasing = true; tx = this.pos.x; tz = this.pos.z; sp = 2.7; }
       else if (e.spawn.patrol?.length) {
         e.chasing = false;
         const p = e.spawn.patrol[e.leg % e.spawn.patrol.length];
@@ -955,6 +1157,48 @@ export class World {
     } else if ('chapterEnd' in s) await this.onChapterEnd(s.chapterEnd);
     else if ('hideRosinha' in s) { if (s.hideRosinha && this.rosinha) { this.rosinha.dispose(); this.actors.delete('rosinha'); this.rosinha = null; } }
     else if ('toast' in s) toast(s.toast, 'pena');
+    else if ('partner' in s) {
+      joinPartner(s.partner);
+      const a = this.actors.get(s.partner);
+      if (a) { a.puppet.dispose(); this.actors.delete(s.partner); }
+      this.buddy = null;
+      this.spawnBuddy();
+      toast(`*${PARTNERS[s.partner].name}* entrou para o grupo!`, 'equipe');
+      sfx('item_raro');
+    } else if ('partnerUp' in s) {
+      const p = partner();
+      if (p && (game.state.items.retalho_raro ?? 0) > 0 && levelUpPartner(p.def.id)) {
+        game.state.items.retalho_raro--;
+        toast(`*${p.def.name}* subiu para o nível ${p.level + 1}!`, 'equipe');
+        sfx('margem_cheia');
+        if (this.buddy) { this.buddy.dispose(); this.actors.delete(p.def.id); this.buddy = null; this.spawnBuddy(); }
+      }
+    } else if ('badge' in s) {
+      if (!game.state.badges.includes(s.badge)) game.state.badges.push(s.badge);
+      toast(`Emblema: *${BADGES[s.badge]?.name ?? s.badge}*!`, 'emblemas');
+      sfx('item_raro');
+    } else if ('shop' in s) await shopMenu(s.shop);
+    else if ('board' in s) await questBoard();
+    else if ('quest' in s) {
+      const q = QUESTS[s.quest];
+      if (s.op === 'start' && !game.state.quests[s.quest]) { game.state.quests[s.quest] = 'ativa'; toast(`Pedido aceito: *${q.title}*`, 'diario'); }
+      if (s.op === 'done' && game.state.quests[s.quest] !== 'feita') {
+        game.state.quests[s.quest] = 'feita';
+        sfx('acerto_puzzle');
+        toast(`Pedido concluído: *${q.title}*`, 'diario');
+        if (q.reward.folhas) { game.state.stats.folhas += q.reward.folhas; toast(`+${q.reward.folhas} Folhas`, 'folhas'); }
+        for (const [it, n] of Object.entries(q.reward.items ?? {})) this.giveItem(it, n);
+        if (q.reward.badge) { if (!game.state.badges.includes(q.reward.badge)) game.state.badges.push(q.reward.badge); toast(`Emblema: *${BADGES[q.reward.badge].name}*!`, 'emblemas'); }
+        hud.refresh();
+      }
+    } else if ('take' in s) { game.state.items[s.take] = Math.max(0, (game.state.items[s.take] ?? 0) - (s.n ?? 1)); hud.refresh(); }
+    else if ('selo' in s) {
+      setFlag(`selo_${s.selo}`);
+      if (s.atlas) setFlag(s.atlas);
+      this.giveItem(['', 'selo_bosque'][s.selo] ?? 'selo_bosque', 1, true);
+      sfx('margem_cheia');
+      await card(`Selo do Atlas obtido! (${s.selo}/8)`, s.atlas ? 'A plateia aprendeu uma nova *Técnica de Atlas*: *Clarão das Lanternas*.' : undefined);
+    }
   }
 }
 

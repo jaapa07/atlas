@@ -1,0 +1,17 @@
+/** Emblemas: equipped with Selos; effects are read by battle/world via `hasBadge`. */
+export interface BadgeDef { id: string; name: string; desc: string; cost: number; price: number; color: string }
+
+export const BADGES: Record<string, BadgeDef> = {
+  ponta_fina: { id: 'ponta_fina', name: 'Ponta Fina', desc: '+1 de dano com a Pena.', cost: 1, price: 30, color: '#24315c' },
+  dobra_dupla: { id: 'dobra_dupla', name: 'Dobra Dupla', desc: 'Se os dois pulos do Carimbo forem EXATO, ele carimba uma terceira vez.', cost: 2, price: 40, color: '#c23b2e' },
+  papel_encerado: { id: 'papel_encerado', name: 'Papel Encerado', desc: 'Respingos, pó e clarões causam 1 de dano a menos.', cost: 1, price: 25, color: '#e7c77a' },
+  casca_grossa: { id: 'casca_grossa', name: 'Casca Grossa', desc: 'Todo dano recebido por Tomo cai em 1.', cost: 3, price: 60, color: '#6a4a2c' },
+  tinteiro_extra: { id: 'tinteiro_extra', name: 'Tinteiro Extra', desc: '+3 de Tinta máxima.', cost: 1, price: 30, color: '#3f63a8' },
+  coracao_extra: { id: 'coracao_extra', name: 'Coração de Papel', desc: '+5 de Vigor máximo.', cost: 2, price: 40, color: '#e2483a' },
+  margem_larga: { id: 'margem_larga', name: 'Margem Larga', desc: 'O Medidor de Margem enche 50% mais rápido.', cost: 1, price: 35, color: '#f0c33c' },
+  olho_coruja: { id: 'olho_coruja', name: 'Olho de Coruja', desc: 'Janelas de comando e de defesa 25% maiores.', cost: 1, price: 35, color: '#8a6440' },
+  primeiro_traco: { id: 'primeiro_traco', name: 'Primeiro Traço', desc: 'Começa toda batalha com 30% do Medidor de Margem.', cost: 1, price: 25, color: '#4d8a7a' },
+  folha_dourada: { id: 'folha_dourada', name: 'Folha Dourada', desc: '+50% de Folhas nas vitórias.', cost: 1, price: 30, color: '#cf9a24' },
+  pe_leve: { id: 'pe_leve', name: 'Pé Leve', desc: 'Inimigos no mapa demoram mais para perceber você.', cost: 1, price: 20, color: '#6f8f55' },
+  sola_grossa: { id: 'sola_grossa', name: 'Sola Grossa', desc: 'O Carimbo não se machuca em inimigos com espinhos.', cost: 2, price: 45, color: '#5a3726' },
+};

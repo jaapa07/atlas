@@ -22,6 +22,7 @@ import { ROOMS } from './data/rooms';
 import { CREDITS } from './data/credits';
 
 type Mode = 'loading' | 'title' | 'world' | 'battle';
+const TIME_SCALE = Math.max(1, Math.min(6, Number(new URLSearchParams(location.search).get('ts')) || 1));
 
 class Game {
   view: View;
@@ -241,20 +242,19 @@ class Game {
     if (n === 0) {
       game.state.chapter = 1;
       audio.play('fim_prologo');
-      await card('Fim do Prólogo', 'A Página da Vila voltou ao Atlas. Próximo capítulo: *Bosque das Lanternas*.');
+      await card('Fim do Prólogo', 'A Página da Vila voltou ao Atlas. Próximo capítulo: *Bosque das Lanternas* — a estrada começa no Largo da Biblioteca.');
+      await saveSlots();
+    } else if (n === 1) {
+      game.state.chapter = 2;
+      audio.play('fim_prologo');
+      await card('Fim do Capítulo 1', 'O Bosque das Lanternas voltou a brilhar. Selos do Atlas: *1/8*. Próximo: *Deserto dos Relógios*.');
       await saveSlots();
     }
   }
 
   // ------------------------------------------------------------------ loop
 
-  private frame(t: number): void {
-    const real = (t - this.last) / 1000;
-    const dt = Math.min(0.05, real);
-    this.last = t;
-    this.fpsAcc += real; this.fpsN++;
-    if (this.fpsAcc >= 1) { this.fps = this.fpsN / this.fpsAcc; this.fpsAcc = 0; this.fpsN = 0; }
-    input.poll();
+  private step(dt: number, t: number): void {
     tw.update(dt);
     ui.update(dt);
     this.view.reduceShake = game.options.reduceShake;
@@ -267,6 +267,21 @@ class Game {
     } else if (this.mode === 'battle') this.battle.update(dt);
     else if (this.mode === 'title' && this.titleCover) {
       this.titleCover.position.y = Math.sin(t / 1400) * 0.02;
+    }
+  }
+
+  private frame(t: number): void {
+    const real = (t - this.last) / 1000;
+    const dt = Math.min(0.05, real);
+    this.last = t;
+    this.fpsAcc += real; this.fpsN++;
+    if (this.fpsAcc >= 1) { this.fps = this.fpsN / this.fpsAcc; this.fpsAcc = 0; this.fpsN = 0; }
+    // ?ts=N runs N logic sub-steps per rendered frame (test tooling for slow software-GL machines);
+    // input edges are only seen on the first sub-step so presses never repeat.
+    const steps = TIME_SCALE;
+    for (let i = 0; i < steps; i++) {
+      if (i === 0) input.poll(); else input.consume();
+      this.step(dt, t);
     }
     this.view.render(dt);
     requestAnimationFrame((tt) => this.frame(tt));

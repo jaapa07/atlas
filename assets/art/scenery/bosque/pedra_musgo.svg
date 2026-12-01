@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 150" data-atlas="border:5;grain:1;scale:1.5">
+<!-- Pedra de papelão com tampo de musgo. -->
+<g stroke="#2a2230" stroke-width="4" stroke-linejoin="round">
+  <path d="M12 146 C6 100 30 50 80 40 C140 26 200 60 210 110 C212 130 206 146 196 146 Z" fill="#9a9588"/>
+  <path d="M40 60 C70 30 160 26 196 80 C170 64 120 56 70 66 Z" fill="#567f45"/>
+  <path d="M70 100 L100 110 M140 120 L170 112" stroke="#7a7568" stroke-width="3"/>
+</g>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" data-atlas="border:6;grain:1;scale:1">
+<!-- Arco de raízes: entrada da Raiz Oca. -->
+<g stroke="#2a2230" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M20 470 C30 300 120 120 320 100 C520 120 610 300 620 470 L530 470 C520 330 440 200 320 196 C200 200 120 330 110 470 Z" fill="#6a4a2c"/>
+  <path d="M60 460 C70 320 150 170 300 150 M580 460 C570 320 490 170 340 150" fill="none" stroke="#4f3520" stroke-width="6"/>
+  <path d="M110 470 C120 330 200 200 320 196 C440 200 520 330 530 470 Z" fill="#1d1a12"/>
+  <path d="M150 140 C120 80 80 60 40 70 M490 140 C520 80 560 60 600 70 M320 100 C320 60 340 30 370 20" fill="none" stroke="#6a4a2c" stroke-width="18"/>
+  <path d="M150 140 C120 80 80 60 40 70 M490 140 C520 80 560 60 600 70 M320 100 C320 60 340 30 370 20" fill="none" stroke-width="3"/>
+  <path d="M100 300 C90 260 110 230 140 226 M520 280 C540 250 530 230 500 220" fill="none" stroke="#567f45" stroke-width="16"/>
+  <circle cx="320" cy="330" r="60" fill="#ffd23f" opacity="0.18" stroke="none"/>
+</g>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 190" data-atlas="border:5;grain:1;scale:1.5">
+<!-- Toco de árvore com anéis de papel e cogumelo-orelha de pau. -->
+<g stroke="#2a2230" stroke-width="4" stroke-linejoin="round">
+  <path d="M30 180 C36 130 34 90 40 60 L180 60 C186 90 184 130 190 180 C170 188 150 186 140 176 C120 188 96 188 80 176 C64 188 46 188 30 180 Z" fill="#6a4a2c"/>
+  <path d="M70 80 C66 120 70 150 74 176 M120 80 C118 120 120 150 120 176 M160 80 C164 120 160 150 158 176" fill="none" stroke="#4f3520" stroke-width="3"/>
+  <ellipse cx="110" cy="60" rx="72" ry="20" fill="#d9b98a"/>
+  <ellipse cx="110" cy="60" rx="50" ry="13" fill="none" stroke="#a88a5e" stroke-width="3"/><ellipse cx="110" cy="60" rx="26" ry="7" fill="none" stroke="#a88a5e" stroke-width="3"/>
+  <path d="M184 110 C206 108 214 120 206 128 C196 132 186 128 182 122 Z" fill="#e2b04f"/>
+  <path d="M30 140 C20 120 26 100 38 96" fill="none" stroke="#567f45" stroke-width="10"/>
+</g>
+</svg>

@@ -1,5 +1,6 @@
 /** Rooms are hand-placed data: authored pieces, walkable areas, NPCs, enemies, objects and exits. */
 import type { Cond, Vec2 } from './script';
+import { ROOMS_BOSQUE } from './rooms_bosque';
 
 export interface Rect { x0: number; x1: number; z0: number; z1: number }
 
@@ -12,13 +13,14 @@ export interface PropDef {
   parts?: string[];                // multi-part sprite parts to build
   partIf?: Record<string, Cond>;    // part visible only while condition holds
   lie?: boolean;                   // lies flat on the ground
+  blockIf?: Cond;                  // the footprint only blocks while this holds (gates)
 }
 
 export interface NpcDef { id: string; rig: string; x: number; z: number; talk: string; face?: number; cond?: Cond }
 export interface EnemySpawn { id: string; party: string[]; x: number; z: number; patrol?: Vec2[]; cond?: Cond; first?: string }
 
 export type ObjDef =
-  | { kind: 'chest'; id: string; x: number; z: number; y?: number; item?: string; n?: number; technique?: string; script?: string }
+  | { kind: 'chest'; id: string; x: number; z: number; y?: number; item?: string; n?: number; technique?: string; badge?: string; script?: string }
   | { kind: 'bookmark'; id: string; x: number; z: number }
   | { kind: 'ink'; id: string; x: number; z: number; y?: number; n: number }
   | { kind: 'leaf'; id: string; x: number; z: number; y?: number; n: number }
@@ -28,14 +30,18 @@ export type ObjDef =
   | { kind: 'gate'; id: string; x: number; z: number; open: Cond; to: string; spawn: Vec2 }
   | { kind: 'door'; id: string; x: number; z: number; w?: number; script?: string; to?: string; spawn?: Vec2; cond?: Cond; locked?: string }
   | { kind: 'inspect'; id: string; x: number; z: number; r?: number; script: string; cond?: Cond }
-  | { kind: 'trigger'; id: string; area: Rect; script: string; cond?: Cond; once?: boolean };
+  | { kind: 'trigger'; id: string; area: Rect; script: string; cond?: Cond; once?: boolean }
+  | { kind: 'block'; id: string; x: number; z: number }                                   // pushed by the partner
+  | { kind: 'weight'; id: string; x: number; z: number; done: string; script?: string }    // plate held down by a block
+  | { kind: 'latch'; id: string; x: number; z: number; done: string; script?: string }     // mechanism a partner charge triggers
+  | { kind: 'pickup'; id: string; x: number; z: number; y?: number; item: string; sprite: string; cond?: Cond };
 
 export interface Platform extends Rect { h: number }
-export interface Exit extends Rect { to: string; spawn: Vec2; face?: number }
+export interface Exit extends Rect { to: string; spawn: Vec2; face?: number; cond?: Cond; locked?: string }
 
 export interface RoomDef {
-  id: string; name: string; region: 'vila' | 'porao';
-  music: string; stage: 'vila' | 'porao';
+  id: string; name: string; region: 'vila' | 'porao' | 'bosque';
+  music: string; stage: 'vila' | 'porao' | 'bosque' | 'raiz';
   ground: string; backdrop: { id: string; z: number; w: number; y: number };
   sea?: boolean;
   walk: Rect[];
@@ -99,7 +105,7 @@ export const ROOMS: Record<string, RoomDef> = {
     walk: [MAIN],
     props: [
       { sprite: `${V}papelaria`, x: -7.6, z: -3.3, s: 1.35, block: [5.2, 1.6], pop: 0.05 },
-      { sprite: `${S}vila/monumento`, id: 'monumento', x: 0.2, z: -2.6, s: 1.1, block: [4, 1.6], pop: 0.15, parts: ['base', 'pages_torn', 'page_vila'], partIf: { page_vila: 'prologo_fim' } },
+      { sprite: `${S}vila/monumento`, id: 'monumento', x: 0.2, z: -2.6, s: 1.1, block: [4, 1.6], pop: 0.15, parts: ['base', 'pages_torn', 'page_vila', 'page_bosque'], partIf: { page_vila: 'prologo_fim', page_bosque: 'cap1_fim' } },
       { sprite: `${V}casa_a`, x: 7.8, z: -3.4, s: 1.35, block: [4.2, 1.6], pop: 0.25 },
       { sprite: `${V}arvore`, x: -12.6, z: -2.2, s: 1.3, sway: 'folha', pop: 0.3 },
       { sprite: `${V}arvore`, x: 12.8, z: -2.1, s: 1.25, sway: 'folha', pop: 0.35, flip: true },
@@ -109,12 +115,14 @@ export const ROOMS: Record<string, RoomDef> = {
       { sprite: `${V}poste`, x: 2.6, z: -1.1, block: [0.3, 0.3], pop: 0.4 },
       { sprite: `${V}vaso`, x: -10.6, z: -1.2, pop: 0.45 },
       { sprite: `${V}vaso`, x: 10.8, z: -1.2, pop: 0.45 },
+      { sprite: `${V}quadro`, id: 'quadro', x: -2.2, z: 3.6, s: 0.9, parts: ['main'], partIf: { main: 'prologo_fim' }, block: [1.4, 0.4], blockIf: 'prologo_fim', pop: 0.45 },
       { sprite: `${V}arbusto`, x: -11.8, z: 4.6, pop: 0.5 },
       { sprite: `${V}arbusto`, x: 12, z: 4.7, pop: 0.5, flip: true },
     ],
     npcs: [
       { id: 'tecla', rig: 'tecla', x: -6.4, z: -0.4, talk: 'tecla' },
       { id: 'pipoca', rig: 'pipoca', x: 6.6, z: 2.4, talk: 'pipoca' },
+      { id: 'lume', rig: 'lume', x: 3.2, z: 0.4, talk: 'lume', cond: 'cap1_fim' },
     ],
     enemies: [],
     objects: [
@@ -123,6 +131,7 @@ export const ROOMS: Record<string, RoomDef> = {
       { kind: 'leaf', id: 'praca_f1', x: -1.8, z: 3.9, n: 1 },
       { kind: 'leaf', id: 'praca_f2', x: 5.8, z: -0.5, n: 1 },
       { kind: 'door', id: 'papelaria_porta', x: -5.3, z: -1.2, w: 1.2, script: 'papelaria_porta' },
+      { kind: 'inspect', id: 'quadro_pedidos', x: -2.2, z: 3.0, r: 1.3, script: 'quadro', cond: 'prologo_fim' },
     ],
     exits: [
       { x0: -14, x1: -12.4, z0: -1, z1: 4.5, to: 'cais', spawn: [11.3, 2], face: -1 },
@@ -196,9 +205,13 @@ export const ROOMS: Record<string, RoomDef> = {
       { kind: 'leaf', id: 'largo_f1', x: 11.6, z: 0.8, n: 2 },
       { kind: 'ink', id: 'largo_nanquim', x: -11.2, z: 4, n: 1 },
     ],
-    exits: [{ x0: -14, x1: -12.4, z0: -1, z1: 4.5, to: 'rua', spawn: [11.3, 2], face: -1 }],
+    exits: [
+      { x0: -14, x1: -12.4, z0: -1, z1: 4.5, to: 'rua', spawn: [11.3, 2], face: -1 },
+      { x0: 12.4, x1: 14, z0: -1, z1: 4.5, to: 'trilha', spawn: [-11.3, 2], face: 1, cond: 'prologo_fim', locked: 'bosque_fechado' },
+    ],
     cam: [-5.2, 5.2],
     hints: [
+      { cond: 'prologo_fim && !cap1_fim', text: 'A estrada para o *Bosque das Lanternas* começa aqui, à *direita*.' },
       { cond: '!porao_liberado', text: 'Dona Brochura parece aflita. Vamos falar com ela!' },
       { text: 'O *Marcador de Página* vermelho salva o jogo e recupera Vigor e Tinta.' },
     ],
@@ -311,3 +324,5 @@ export const ROOMS: Record<string, RoomDef> = {
     hints: [{ text: 'Esse casulo… está *respirando*?' }],
   },
 };
+
+Object.assign(ROOMS, ROOMS_BOSQUE);

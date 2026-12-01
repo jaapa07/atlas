@@ -5,5 +5,7 @@ export const TUTORIALS: Record<string, { title: string; lines: string[] }> = {
   carimbo: { title: 'Carimbo', lines: ['Aperte {x} longe de pessoas para *carimbar* o chão.', 'Carimbe placas, caixotes e inimigos: acertar um inimigo antes da luta dá o *primeiro golpe*.'] },
   salvar: { title: 'Marcador de Página', lines: ['Toque um *Marcador* com {x} para salvar.', 'Ele também restaura todo o seu *Vigor* e *Tinta*, e reabastece 1 Nanquim.'] },
   sanfona: { title: 'Técnica: Dobra Sanfona', lines: ['Custa 3 de *Tinta*. Alterne *← →* o mais rápido que puder.', 'Atinge *todos* os inimigos no chão.'] },
+  parceiro: { title: 'Parceiro: Besouro Ferrolho', lines: ['Ferrolho anda com você e luta no Atlas: depois do seu turno, *ele* age, com ataque, técnica ou suporte.', 'No mapa, aperte {y} de frente para um *bloco* ou um *ferrolho de mecanismo*: ele investe e empurra ou aciona — até do outro lado de um vão.', 'Sem nada por perto, {y} ainda pede uma dica para a Rosinha.'] },
+  empurrar: { title: 'Empurrar blocos', lines: ['Fique *atrás* do bloco, virado para ele, e aperte {y}.', 'O bloco desliza até bater em algo. Placas de peso seguram portões abertos.'] },
   rumo: { title: 'Técnica: Rumo Certeiro', lines: ['Custa 2 de *Tinta*. Mova a mira e confirme com {a} quando ela cruzar o alvo.', 'Fura a *defesa* e acerta *voadores*. No centro do alvo, +1 de dano.'] },
 };

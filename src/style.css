@@ -281,3 +281,13 @@ button { font: inherit; color: inherit; }
   .rcard.on { transform: translate(calc(var(--i) * 72px), calc(var(--i) * var(--i) * 10px - 16px)) scale(1.1); }
   .hud-strip { font-size: .9em; padding: 3px 8px; }
 }
+
+/* M2: emblemas, loja, quadro */
+.badge-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+.badge { display: grid; grid-template-columns: auto 1fr auto; gap: 2px 8px; align-items: center; border: 2px dashed var(--kraft); padding: 8px; background: rgba(255,255,255,.5); }
+.badge.eq { border: 2px solid var(--stamp); background: #fff3c0; }
+.badge span:last-child { grid-column: 1 / -1; font-size: .8em; }
+.bdg .ico path:first-child, .bdg .ico circle:first-child { fill: var(--c); }
+.menu-shop, .menu-board { min-width: min(92vw, 520px); }
+.partner-hud { position: absolute; left: 14px; bottom: 14px; display: flex; gap: 6px; align-items: center; padding: 4px 10px; background: var(--paper); border: 2px solid var(--ink); font-family: var(--display); font-weight: 700; box-shadow: 2px 3px 0 var(--shadow); }
+.partner-hud.ko { background: #ddd; color: #777; }
