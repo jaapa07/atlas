@@ -30,6 +30,18 @@ npm run e2e       # playtest com Playwright: sobe o preview em :4180 e joga do t
 
 O `dist/` é estático: funciona em qualquer servidor de arquivos.
 
+### PC e celular
+
+O mesmo `dist/` é a versão de PC e a de celular, e pode ser instalado como app (PWA):
+
+- **PC** (Chrome/Edge): abra o endereço do jogo e use *Instalar app* na barra de endereço. Roda em janela própria, em tela cheia.
+- **Android** (Chrome): menu ⋮ → *Instalar app* / *Adicionar à tela inicial*. Abre em tela cheia e na horizontal.
+- **iPhone/iPad** (Safari): Compartilhar → *Adicionar à Tela de Início*. O Safari não permite travar a orientação; em retrato o jogo pede para girar o aparelho.
+
+No celular aparecem o analógico e os botões A/B/X/Y, correr (»), pausa (☰) e tela cheia (⛶). A opção *Qualidade gráfica* fica em *Automática*: *Leve* (resolução nativa 1×, sem sombras) em telas de toque e *Alta* no PC. O service worker guarda o app e todas as texturas na primeira visita; músicas e sons ficam guardados conforme tocam, ou todos de uma vez em *Opções → Baixar para jogar offline*. É preciso servir por HTTPS (ou `localhost`) para instalar e para o modo offline.
+
+Parâmetros de URL para testes: `?nointro` pula a abertura, `?noenc` desliga encontros no mapa, `?ts=N` roda N passos de lógica por quadro.
+
 ### Regenerar áudio (opcional)
 
 A música e os efeitos já estão no repositório (`assets/music/out`, `assets/sfx`). Para recriá-los:

@@ -70,12 +70,20 @@ export interface Options {
   precision: Precision;
   keys: KeyMap;
   textSpeed: number;
+  quality: Quality;
+}
+
+/** Graphics: 'auto' picks 'leve' on phones/tablets (coarse pointer), 'alta' elsewhere. */
+export type Quality = 'auto' | 'alta' | 'leve';
+export function effectiveQuality(q: Quality): 'alta' | 'leve' {
+  if (q !== 'auto') return q;
+  try { return matchMedia('(pointer: coarse)').matches ? 'leve' : 'alta'; } catch { return 'alta'; }
 }
 
 export const DEFAULT_OPTIONS: Options = {
   music: 0.7, sfx: 0.8, voice: 0.7,
   textSize: 'normal', contrast: false, reduceShake: false,
-  precision: 'normal', keys: structuredClone(DEFAULT_KEYS), textSpeed: 1,
+  precision: 'normal', keys: structuredClone(DEFAULT_KEYS), textSpeed: 1, quality: 'auto',
 };
 
 // ---------------------------------------------------------------- storage

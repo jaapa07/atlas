@@ -1,6 +1,7 @@
 /** Renderer, desk-lamp lighting and the page-turn transition (a curled paper sheet in a shader). */
 import * as THREE from 'three';
 import { tw } from '../core/tween';
+import { game, effectiveQuality } from '../core/state';
 
 export class View {
   readonly renderer: THREE.WebGLRenderer;
@@ -15,10 +16,19 @@ export class View {
   private shakeAmp = 0;
   reduceShake = false;
 
+  /** Render resolution for a quality level (shadows are decided once, at start-up). */
+  setQuality(q: 'alta' | 'leve'): void {
+    const dpr = window.devicePixelRatio || 1;
+    this.renderer.setPixelRatio(q === 'leve' ? Math.min(1, dpr) : Math.min(2, dpr));
+    window.dispatchEvent(new Event('resize'));
+  }
+
   constructor(canvas: HTMLCanvasElement) {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: false });
-    this.renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
-    this.renderer.shadowMap.enabled = true;
+    // 'leve' (phones): native-ish resolution and no shadow maps; changing it later only updates the resolution live
+    const q = effectiveQuality(game.options.quality);
+    this.setQuality(q);
+    this.renderer.shadowMap.enabled = q === 'alta';
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;

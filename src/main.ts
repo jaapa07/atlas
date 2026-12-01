@@ -17,7 +17,7 @@ import { tw, wait } from './core/tween';
 import { game, newGame, readSlot, SLOTS, lastSlot } from './core/state';
 import { ui, el, menu, card, confirm, fade, markup } from './ui/ui';
 import { hud } from './ui/hud';
-import { pauseMenu, optionsMenu, saveSlots, slotLabel, applyOptions, initTouch } from './ui/menus';
+import { pauseMenu, optionsMenu, saveSlots, slotLabel, applyOptions, initTouch, display } from './ui/menus';
 import { ROOMS } from './data/rooms';
 import { CREDITS } from './data/credits';
 import { galleryMenu } from './ui/gallery';
@@ -45,6 +45,7 @@ class Game {
     document.documentElement.style.setProperty('--grain', `url(${grainUrl})`);
     const canvas = document.getElementById('scene') as HTMLCanvasElement;
     this.view = new View(canvas);
+    display.setQuality = (q) => this.view.setQuality(q);
     ui.init(document.getElementById('ui')!);
     input.attach();
     applyOptions();
@@ -75,6 +76,8 @@ class Game {
     this.world.onChapterEnd = (n) => this.chapterEnd(n);
     this.world.onGameOver = () => this.gameOver();
     (window as unknown as { atlas: Game }).atlas = this;
+    // installable app (PC and phone): offline shell + cache-as-you-play
+    if (import.meta.env.PROD && 'serviceWorker' in navigator && location.protocol.startsWith('http')) void navigator.serviceWorker.register('./sw.js').catch(() => undefined);
     if (NO_INTRO) { await this.title(); return; }
     this.mode = 'opening';
     this.opening = new Opening(this.view);

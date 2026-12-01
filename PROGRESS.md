@@ -177,6 +177,41 @@ Medido **só** no ambiente desta sessão: Chromium headless com **renderização
 | Acessibilidade | ✅ remapeamento, gamepad e toque, precisão Normal/Ampla/Assistida (também afrouxa os holofotes), tamanho e velocidade do texto, alto contraste, reduzir tremor; sem flashes de tela cheia |
 | Créditos finais | ✅ após o chefe final |
 
+## Pedido extra — visual, animação, PC e celular (situação)
+- **Tomo**: cabelo dourado arrepiado, com desenho próprio. Não copiei a bandana, as marcas no rosto nem o macacão laranja de um personagem existente.
+- **Moradores animais**: os 13 humanos viraram morsa, texugo, ovelha, filhote, cabra, sapo, lontra, girafa, foca, buldogue, urso-polar, lebre e loba. Roupas, pivôs e falas continuam iguais. Conferido em prancha de revisão e na praça.
+- **Cenário** (`src/data/dressing.ts`):
+  - toda saída ganhou placa (com fita e cadeado quando está fechada), setas no chão e o nome do destino ao se aproximar;
+  - trens nas salas da ferrovia: chegam, param, apitam e partem;
+  - castelo na praça, no largo, no cais, no sopé e no portal;
+  - mais árvores, escadarias e o quadro-mapa da vila (pode ser examinado).
+  - Conferido em screenshots de praça, rua, largo, estação, plataforma, pátio e cais.
+- **Animação**:
+  - transição de 0,12 s entre clipes;
+  - inclinação na direção do movimento;
+  - squash & stretch no pulo e na aterrissagem;
+  - cabeça que balança na fala.
+  - Abertura antes do título: a praça monta-se em pop-up, o trem passa, o Tomo entra e a câmera recua; dá para pular.
+- **PC/celular**:
+  - PWA instalável (manifesto, ícones, service worker);
+  - qualidade *Automática*/*Alta*/*Leve*;
+  - tela cheia com trava em paisagem;
+  - aviso para girar o aparelho em retrato;
+  - controles de toque com margens de notch;
+  - layout para telas baixas.
+- **Verificado neste pedido**:
+  - e2e 10/10 (agora passando pela abertura);
+  - pular a abertura leva ao título;
+  - service worker ativo (813 arquivos no cache);
+  - título carrega sem rede;
+  - emulação de Pixel 7 em paisagem (controles visíveis, pixel ratio 1, sem sombras) e em retrato (aviso de girar);
+  - praça jogável no celular emulado sem erros.
+- **Não validado**:
+  - instalação real em Android/iPhone/PC;
+  - a trava de orientação (exige aparelho real);
+  - desempenho em celular real;
+  - "Baixar para jogar offline" até 100%: só o código, sem teste ponta a ponta.
+
 ## Pendências e próximos passos
 1. **Jogar de ponta a ponta** os capítulos 2, 3 e 5 a 8 e a Torre no navegador (roteiros prontos para o Deserto e a Cidade; faltam os dos capítulos 5 a 8 e da Torre). As lutas foram jogadas com precisão *Assistida* porque a renderização por software (5–9 fps) não permite acertar as janelas de tempo; com comandos reais só a batalha tutorial foi vencida pelo robô.
 2. **60 fps em notebook comum**: não validado; esta sessão só tem renderização por software (SwiftShader).

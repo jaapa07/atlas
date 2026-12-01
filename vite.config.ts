@@ -1,7 +1,54 @@
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
+import { createHash } from 'node:crypto';
+import { readdirSync, statSync, writeFileSync } from 'node:fs';
+import { join, relative } from 'node:path';
+
+/**
+ * Writes dist/sw.js after the build: the app shell and every texture (the boot loads them all) are cached on install, everything else (art, music, sfx)
+ * is cached as it is first used, and "Baixar para jogar offline" fetches the whole list on demand.
+ */
+function serviceWorker(): Plugin {
+  let outDir = 'dist';
+  return {
+    name: 'atlas-sw',
+    apply: 'build',
+    configResolved(c) { outDir = c.build.outDir; },
+    closeBundle() {
+      const files: string[] = [];
+      const walk = (d: string): void => { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) walk(p); else files.push(relative(outDir, p).split('\\').join('/')); } };
+      walk(outDir);
+      const all = files.filter((f) => f !== 'sw.js').sort();
+      const hash = createHash('sha1');
+      for (const f of all) hash.update(f + statSync(join(outDir, f)).size);
+      const version = hash.digest('hex').slice(0, 10);
+      const shell = ['./', ...all.filter((f) => /^(index\.html|manifest\.webmanifest|icons\/|gen\/)|^assets\/.*\.(js|css|woff2)$/.test(f))];
+      writeFileSync(join(outDir, 'sw.js'), `/* Atlas das Dobras — service worker (gerado no build) */
+const VERSION = ${JSON.stringify(version)};
+const CACHE = 'atlas-' + VERSION;
+const SHELL = ${JSON.stringify(shell)};
+const ALL = ${JSON.stringify(all)};
+self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
+self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('atlas-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener('fetch', (e) => {
+  const r = e.request;
+  if (r.method !== 'GET' || new URL(r.url).origin !== location.origin) return;
+  if (r.mode === 'navigate') { e.respondWith(fetch(r).catch(() => caches.match('./', { ignoreSearch: true, ignoreVary: true }))); return; }
+  e.respondWith(caches.match(r, { ignoreSearch: true, ignoreVary: true }).then((hit) => hit || fetch(r).then((res) => { if (res.ok && res.status === 200) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(r, copy)); } return res; })));
+});
+self.addEventListener('message', async (e) => {
+  if (!e.data || e.data.type !== 'cache-all') return;
+  const c = await caches.open(CACHE);
+  let done = 0;
+  for (const f of ALL) { try { if (!(await c.match(f))) await c.add(f); } catch (_) { /* skip */ } done++; if (done % 50 === 0 || done === ALL.length) e.source && e.source.postMessage({ type: 'cache-progress', done, total: ALL.length }); }
+});
+`);
+    },
+  };
+}
 
 export default defineConfig({
   base: './',
+  plugins: [serviceWorker()],
   build: {
     target: 'es2022',
     chunkSizeWarningLimit: 1500,

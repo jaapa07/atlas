@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "assets": "tsx tools/rasterize.ts",
+    "assets": "tsx tools/rasterize.ts && tsx tools/make-icons.ts",
     "music": "tsx tools/render-music.ts",
     "sfx": "tsx tools/make-sfx.ts",
     "validate": "tsx tools/validate-content.ts",

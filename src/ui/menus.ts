@@ -1,7 +1,36 @@
 /** Pause binder (fichário), options with key remapping, save slots, touch controls. */
 import { input, BUTTONS, keyName, DEFAULT_KEYS, type Btn } from '../core/input';
 import { audio, sfx } from '../core/audio';
-import { game, saveOptions, readSlot, writeSlot, SLOTS, type GameState } from '../core/state';
+import { game, saveOptions, readSlot, writeSlot, SLOTS, effectiveQuality, type GameState } from '../core/state';
+
+/** Display hooks the boot code fills in (the view lives in main). */
+export const display = { setQuality: (_q: 'alta' | 'leve'): void => undefined };
+
+const canFullscreen = (): boolean => !!document.documentElement.requestFullscreen;
+/** Asks the service worker to store every file; progress shows as toasts. */
+function cacheAll(): void {
+  const sw = navigator.serviceWorker;
+  if (!sw?.controller) return;
+  const onMsg = (e: MessageEvent): void => {
+    const d = e.data as { type?: string; done?: number; total?: number };
+    if (d?.type !== 'cache-progress') return;
+    if (d.done === d.total) { toast('Pronto: o Atlas funciona offline.'); sw.removeEventListener('message', onMsg); }
+    else if ((d.done ?? 0) % 250 === 0) toast(`Baixando… ${Math.round(((d.done ?? 0) / (d.total ?? 1)) * 100)}%`);
+  };
+  sw.addEventListener('message', onMsg);
+  sw.controller.postMessage({ type: 'cache-all' });
+  toast('Baixando o Atlas para jogar offline…');
+}
+
+/** Full screen, and on phones lock to landscape where the browser allows it. */
+export async function toggleFullscreen(): Promise<void> {
+  try {
+    if (document.fullscreenElement) { await document.exitFullscreen(); return; }
+    await document.documentElement.requestFullscreen({ navigationUI: 'hide' });
+    const o = screen.orientation as ScreenOrientation & { lock?: (o: string) => Promise<void> };
+    await o.lock?.('landscape').catch(() => undefined);
+  } catch { /* not allowed here (iOS Safari, iframes) */ }
+}
 import { ROOMS } from '../data/rooms';
 import { ITEMS, KEY_ITEMS } from '../data/items';
 import { TECHNIQUES, ATLAS_TECHNIQUES } from '../data/techniques';
@@ -260,6 +289,9 @@ export async function optionsMenu(inGame: boolean): Promise<string | null> {
       { label: 'Velocidade do texto', value: 'speed', right: o.textSpeed >= 2 ? 'Rápida' : o.textSpeed <= 0.6 ? 'Lenta' : 'Normal' },
       { label: 'Alto contraste', value: 'contrast', right: o.contrast ? 'Ligado' : 'Desligado' },
       { label: 'Reduzir tremor de câmera', value: 'shake', right: o.reduceShake ? 'Ligado' : 'Desligado' },
+      { label: 'Qualidade gráfica', value: 'quality', right: { auto: `Automática (${effectiveQuality('auto') === 'leve' ? 'leve' : 'alta'})`, alta: 'Alta', leve: 'Leve' }[o.quality], desc: '*Leve* desenha em resolução menor e sem sombras: mais fluido em celulares. As sombras mudam ao recarregar a página.' },
+      ...(canFullscreen() ? [{ label: 'Tela cheia', value: 'fullscreen', right: document.fullscreenElement ? 'Ligada' : 'Desligada', desc: 'No celular, também trava a tela na horizontal.' }] : []),
+      ...(navigator.serviceWorker?.controller ? [{ label: 'Baixar para jogar offline', value: 'offline', desc: 'Guarda todas as artes, músicas e sons no aparelho (cerca de 40 MB).' }] : []),
       { label: 'Remapear teclado', value: 'keys', desc: 'Escolha a tecla principal de cada ação.' },
       ...(inGame ? [{ label: 'Voltar ao título', value: 'titulo', desc: 'O progresso desde o último Marcador será perdido.' }] : []),
     ];
@@ -290,6 +322,9 @@ export async function optionsMenu(inGame: boolean): Promise<string | null> {
     else if (res === 'speed') o.textSpeed = o.textSpeed >= 2 ? 0.6 : o.textSpeed <= 0.6 ? 1 : 2;
     else if (res === 'contrast') o.contrast = !o.contrast;
     else if (res === 'shake') o.reduceShake = !o.reduceShake;
+    else if (res === 'quality') { o.quality = o.quality === 'auto' ? 'alta' : o.quality === 'alta' ? 'leve' : 'auto'; display.setQuality(effectiveQuality(o.quality)); }
+    else if (res === 'fullscreen') await toggleFullscreen();
+    else if (res === 'offline') cacheAll();
     else if (res === 'keys') await remapMenu();
     else if (res === 'titulo') { if (await confirm('Voltar à tela de título?')) return 'titulo'; }
     applyOptions();
@@ -344,13 +379,17 @@ export function initTouch(root: HTMLElement): void {
       <button class="tb tb-b" data-b="b">B</button><button class="tb tb-a" data-b="a">A</button>
     </div>
     <button class="tb tb-start" data-b="start">☰</button>
-    <button class="tb tb-run" data-b="run">»</button>`);
+    <button class="tb tb-run" data-b="run">»</button>
+    <button class="tb tb-full" aria-label="Tela cheia">⛶</button>`);
   root.appendChild(pad);
   const show = (): void => { pad.classList.add('on'); };
+  const full = pad.querySelector('.tb-full') as HTMLButtonElement;
+  if (!canFullscreen()) full.remove();
+  else full.addEventListener('pointerdown', (e) => { e.preventDefault(); void toggleFullscreen(); });
   window.addEventListener('touchstart', show, { passive: true, once: true });
   if (matchMedia('(pointer: coarse)').matches) show();
   input.onDevice((d) => pad.classList.toggle('dim', d !== 'touch'));
-  pad.querySelectorAll<HTMLButtonElement>('.tb').forEach((b) => {
+  pad.querySelectorAll<HTMLButtonElement>('.tb[data-b]').forEach((b) => {
     const btn = b.dataset.b as Btn;
     const on = (e: Event): void => { e.preventDefault(); input.setVirtual(btn, true); b.classList.add('down'); };
     const off = (e: Event): void => { e.preventDefault(); input.setVirtual(btn, false); b.classList.remove('down'); };
