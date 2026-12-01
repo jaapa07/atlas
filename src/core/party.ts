@@ -69,8 +69,8 @@ export function healParty(): void {
 /** Technique cost after badges. */
 export const techCost = (c: number): number => (hasBadge('lupa_cobre') ? Math.max(1, c - 1) : c);
 
-/** Atlas Seals sharpen Tomo's tools: Pena +1 at 3 and 6 seals, Carimbo +1 per stomp at 4 and 8. */
+/** Atlas Seals sharpen Tomo's tools: Pena +1 at 2, 4 and 6 seals; Carimbo +1 per stomp at 3 and 6. */
 export function sealCount(): number { let n = 0; for (let i = 1; i <= 8; i++) if (game.state.flags[`selo_${i}`]) n++; return n; }
 export function tomoPower(seals = sealCount()): { pena: number; carimbo: number } {
-  return { pena: (seals >= 3 ? 1 : 0) + (seals >= 6 ? 1 : 0), carimbo: (seals >= 4 ? 1 : 0) + (seals >= 8 ? 1 : 0) };
+  return { pena: (seals >= 2 ? 1 : 0) + (seals >= 4 ? 1 : 0) + (seals >= 6 ? 1 : 0), carimbo: (seals >= 3 ? 1 : 0) + (seals >= 6 ? 1 : 0) };
 }

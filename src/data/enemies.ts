@@ -286,7 +286,7 @@ export const ENEMIES: Record<string, EnemyDef> = {
     examine: 'Ele *copia o seu último golpe* e devolve. E se você repetir o mesmo golpe, ele já *decorou*: alterne Carimbo e Pena!',
   },
   contrarregra: {
-    id: 'contrarregra', name: 'Contrarregra Marionete', rig: 'contrarregra', hp: 28, atk: 3, def: 2, tier: 5, miniboss: true, minion: 'fantoche',
+    id: 'contrarregra', name: 'Contrarregra Marionete', rig: 'contrarregra', hp: 28, atk: 3, def: 1, tier: 5, miniboss: true, minion: 'fantoche',
     marcos: 60, folhas: 45, drops: [['bolo_fuba', 1]],
     attacks: [
       { id: 'clava', name: 'Martelada de Cenário', kind: 'clava', dmg: 4, weight: 1 },
@@ -294,7 +294,7 @@ export const ENEMIES: Record<string, EnemyDef> = {
       { id: 'raizes', name: 'Chamar Figurantes', kind: 'raizes', dmg: 0, weight: 0 },
     ],
     card: 'O maquinista do teatro virou marionete do Encadernador. Os fios sobem até o urdimento.',
-    examine: '*Defesa 2*. Ele chama *figurantes* (fantoches). Virados pelo Carimbo, eles param de morder.',
+    examine: '*Defesa 1*. Ele chama *figurantes* (fantoches). Virados pelo Carimbo, eles param de morder.',
   },
   mascara_dupla: {
     id: 'mascara_dupla', name: 'Máscara Dupla', rig: 'mascara_dupla', hp: 38, atk: 3, def: 1, tier: 5, boss: true, stage: 'teatro', minion: 'mascara_riso',

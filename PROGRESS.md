@@ -158,7 +158,7 @@ Medido **só** no ambiente desta sessão: Chromium headless com **renderização
 | Combinação de verbos | ✅ Ferrolho + Fennec (Estantes I), Pinça + Véu (II), Pipa + Turfa (III), Prisma (Sala de Costura); troca de parceiro pela aba *Equipe* |
 | Chefe final | ✅ O Encadernador em 3 fases: Capa (armadura rasgada por defesas perfeitas), Costura (costura Técnicas ou Itens a cada rodada e o parceiro), Página em Branco (técnicas apagadas, plateia enche a Margem); Técnica de Atlas final *Atlas das Dobras* (um carimbo por parceiro) |
 | Final | ✅ Mestra Odila resgatada, página do Arquivo no monumento, créditos, pós-jogo |
-| Equilíbrio | ✅ Selos afiam Pena e Carimbo (sem isso os golpes básicos não feriam Defesa 2 nos capítulos finais) |
+| Equilíbrio | ✅ Selos afiam Pena (+1 com 2, 4 e 6 Selos) e Carimbo (+1 com 3 e 6); sem isso os golpes básicos não feriam Defesa 2 nos capítulos finais e lutas como a do Contrarregra se arrastavam por dezenas de turnos |
 
 ## M10 — Conteúdo opcional e polimento (situação)
 
