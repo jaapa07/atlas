@@ -32,4 +32,9 @@ export const BADGES: Record<string, BadgeDef> = {
   sal_grosso: { id: 'sal_grosso', name: 'Sal Grosso', desc: 'O Carimbo causa +1 de dano em inimigos virados.', cost: 1, price: 35, color: '#f2e6c8' },
   mata_borrao: { id: 'mata_borrao', name: 'Mata-Borrão', desc: 'Inimigos não conseguem roubar a sua Tinta.', cost: 1, price: 30, color: '#e8b4b0' },
   bussola_mar: { id: 'bussola_mar', name: 'Bússola do Mar', desc: 'Vitórias rendem 20% mais Folhas.', cost: 1, price: 40, color: '#2f4f7a' },
+  // Capítulo 6
+  bilhete_ida: { id: 'bilhete_ida', name: 'Bilhete de Ida', desc: 'O primeiro golpe de cada batalha vale +2 de dano.', cost: 1, price: 40, color: '#9fd8e0' },
+  capacete: { id: 'capacete', name: 'Capacete de Mina', desc: 'Pisões e ataques pesados (Porta, Freio, Onda) causam 1 de dano a menos.', cost: 1, price: 35, color: '#c7ccd4' },
+  trilho_duplo: { id: 'trilho_duplo', name: 'Trilho Duplo', desc: 'O Carimbo acerta também o inimigo ao lado com 1 de dano.', cost: 2, price: 60, color: '#5a6470' },
+  relogio_corda: { id: 'relogio_corda', name: 'Relógio de Corda', desc: 'Começa cada batalha com +3 de Tinta (até o máximo).', cost: 1, price: 40, color: '#e0bf62' },
 };

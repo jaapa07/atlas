@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4160 1600" data-atlas="border:0;grain:1;scale:0.5">
+<!-- Plataforma da Estação de Cristal: ladrilhos de cartão cinza com faixa de segurança ciano e trilhos de papel metalizado na borda do fundo. -->
+<defs><pattern id="t" width="200" height="200" patternUnits="userSpaceOnUse"><rect width="200" height="200" fill="#8a929c"/><path d="M0 0 H200 V200" fill="none" stroke="#6a7480" stroke-width="6"/><circle cx="100" cy="100" r="5" fill="#aab2bc"/></pattern>
+  <clipPath id="c"><path id="outline" d="M0 20 L4160 20 L4160 1600 L0 1600 Z"/></clipPath></defs>
+<g clip-path="url(#c)">
+  <rect width="4160" height="1600" fill="url(#t)"/>
+  <rect y="0" width="4160" height="560" fill="#3a4048"/>
+  <path d="M0 160 H4160 M0 400 H4160" stroke="#c7ccd4" stroke-width="26"/>
+  <path d="M0 160 H4160 M0 400 H4160" stroke="#2a2230" stroke-width="6"/>
+  <g stroke="#5a4028" stroke-width="36"><path d="M80 120 V440 M320 120 V440 M560 120 V440 M800 120 V440 M1040 120 V440 M1280 120 V440 M1520 120 V440 M1760 120 V440 M2000 120 V440 M2240 120 V440 M2480 120 V440 M2720 120 V440 M2960 120 V440 M3200 120 V440 M3440 120 V440 M3680 120 V440 M3920 120 V440"/></g>
+  <path d="M0 160 H4160 M0 400 H4160" stroke="#c7ccd4" stroke-width="20"/>
+  <path d="M0 600 H4160" stroke="#9fd8e0" stroke-width="40"/><path d="M0 600 H4160" stroke="#2a2230" stroke-width="8" stroke-dasharray="60 40"/>
+  <path d="M0 570 H4160" stroke="#2a2230" stroke-width="14"/>
+</g>
+</svg>

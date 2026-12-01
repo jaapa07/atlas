@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" data-atlas="border:6;grain:1;scale:2">
+<!-- Bitoca: guaxinim de papel-cartão com máscara de carvão, dono do quiosque da estação; avental de lona e uma bandeja de pipocas de papel de seda. -->
+<g id="p:body" stroke="#2a2230" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M136 236 C170 240 180 210 168 190" fill="none" stroke="#9aa4ae" stroke-width="14"/><path d="M146 236 L152 220 M160 230 L166 212 M168 214 L176 202" stroke="#33393f" stroke-width="6"/>
+  <path d="M84 262 L82 292 L98 292 L98 262 Z M104 262 L104 292 L120 292 L118 262 Z" fill="#33393f"/>
+  <path d="M60 180 C60 148 80 136 100 136 C120 136 140 148 140 180 L144 266 L56 266 Z" fill="#9aa4ae"/>
+  <path d="M74 176 L126 176 L132 262 L68 262 Z" fill="#c69a5c"/><path d="M84 200 H116" stroke="#a87c48" stroke-width="3"/>
+  <path d="M60 186 C48 200 46 218 52 232 L64 230 C62 218 64 204 70 196 Z" fill="#9aa4ae"/>
+  <path d="M140 186 C156 192 164 200 166 210 L152 214 C150 206 144 200 136 196 Z" fill="#9aa4ae"/>
+  <path d="M132 206 L184 196 L186 210 L136 220 Z" fill="#c7ccd4"/>
+  <g fill="#f4ecd6" stroke-width="2"><circle cx="146" cy="196" r="6"/><circle cx="158" cy="192" r="6"/><circle cx="170" cy="190" r="6"/><circle cx="152" cy="186" r="5"/><circle cx="164" cy="182" r="5"/></g>
+</g><!--/p:body-->
+<g id="p:head" stroke="#2a2230" stroke-width="3" stroke-linejoin="round">
+  <path d="M66 64 L72 38 L90 56 Z M134 64 L128 38 L110 56 Z" fill="#9aa4ae"/>
+  <path d="M100 50 C130 50 146 70 146 94 C146 116 128 134 100 138 C72 134 54 116 54 94 C54 70 70 50 100 50 Z" fill="#c7ccd4"/>
+  <path d="M58 86 C70 74 86 78 96 90 C104 78 120 74 142 86 C138 100 120 104 104 98 L100 102 L96 98 C80 104 62 100 58 86 Z" fill="#33393f"/>
+  <path d="M90 118 L100 128 L110 118 Z" fill="#2a2230"/>
+</g><!--/p:head-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round"><circle cx="80" cy="90" r="5" fill="#f4ecd6" stroke="none"/><circle cx="120" cy="90" r="5" fill="#f4ecd6" stroke="none"/><circle cx="80" cy="91" r="2.6" fill="#2a2230" stroke="none"/><circle cx="120" cy="91" r="2.6" fill="#2a2230" stroke="none"/></g><!--/p:face_neutral-->
+<g id="p:face_happy" data-border="0" stroke="#f4ecd6" stroke-linecap="round"><path d="M74 92 C77 86 83 86 86 92 M114 92 C117 86 123 86 126 92" fill="none" stroke-width="3"/><path d="M92 128 C96 134 104 134 108 128" fill="none" stroke="#2a2230" stroke-width="2.4"/></g><!--/p:face_happy-->
+<g id="p:mouth_talk" data-border="0" stroke="#2a2230" stroke-width="2.2"><ellipse cx="100" cy="131" rx="5" ry="4" fill="#8a2f2f"/></g><!--/p:mouth_talk-->
+</svg>

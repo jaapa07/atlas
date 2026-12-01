@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" data-atlas="border:6;grain:1;scale:0.9">
+<!-- Cristal da ferrovia: aglomerado de prismas de papel metalizado ciano e prata; brotam pelos trilhos e iluminam o túnel. -->
+<g stroke="#2a2230" stroke-width="5" stroke-linejoin="round">
+  <path d="M120 330 L100 120 L140 40 L180 120 L170 330 Z" fill="#9fd8e0"/><path d="M140 40 L140 330 M100 120 H180" fill="none" stroke="#e8f8fa" stroke-width="4"/>
+  <path d="M60 330 L40 200 L70 150 L100 200 L100 330 Z" fill="#7fc4d0"/><path d="M70 150 L70 330" stroke="#e8f8fa" stroke-width="3"/>
+  <path d="M190 330 L200 190 L240 130 L270 200 L250 330 Z" fill="#c7e8ee"/><path d="M240 130 L230 330" stroke="#ffffff" stroke-width="3"/>
+  <path d="M20 330 H290" stroke-width="8"/>
+  <path d="M128 70 L136 56" stroke="#ffffff" stroke-width="5"/>
+</g>
+</svg>

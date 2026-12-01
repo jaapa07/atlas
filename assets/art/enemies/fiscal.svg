@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" data-atlas="border:6;grain:1;scale:2">
+<!-- Fiscal de Papelão: inspetor de bilhetes feito de caixa de papelão carimbada, quepe de lata e um alicate de picotar gigante; aplica multas em quem não tem bilhete. -->
+<g id="p:arm_l" stroke="#2a2230" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><path d="M96 180 C76 206 68 240 72 274 L94 274 C92 244 98 216 112 196 Z" fill="#b08a5a"/><rect x="50" y="270" width="52" height="68" rx="3" fill="#f4ecd6" transform="rotate(-8 76 304)"/><path d="M60 288 H92 M60 302 H92 M60 316 H84" stroke="#c23b2e" stroke-width="3" transform="rotate(-8 76 304)"/></g><!--/p:arm_l-->
+<g id="p:body" stroke="#2a2230" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M110 320 L106 392 L138 392 L140 320 Z M160 320 L162 392 L194 392 L190 320 Z" fill="#33393f"/>
+  <path d="M90 170 H210 V326 H90 Z" fill="#c69a5c"/>
+  <path d="M90 170 L110 150 H230 L210 170 Z M210 170 L230 150 V306 L210 326 Z" fill="#a87c48"/>
+  <path d="M120 200 C130 190 150 190 160 200 C150 214 130 214 120 200 Z" fill="none" stroke="#c23b2e" stroke-width="4"/><path d="M124 230 H186 M124 246 H170" stroke="#c23b2e" stroke-width="4"/>
+  <path d="M150 170 V326" stroke="#8a6440" stroke-width="3"/>
+  <rect x="164" y="190" width="34" height="18" rx="3" fill="#c7ccd4"/>
+</g><!--/p:body-->
+<g id="p:head" stroke="#2a2230" stroke-width="3.4" stroke-linejoin="round">
+  <rect x="106" y="62" width="100" height="100" rx="8" fill="#d9b27a"/>
+  <path d="M100 62 C100 34 212 34 212 62 Z" fill="#33393f"/><path d="M92 62 H220 L212 74 H100 Z" fill="#22272c"/><rect x="142" y="42" width="28" height="12" rx="2" fill="#9fd8e0"/>
+  <path d="M124 136 C140 128 172 128 188 136" fill="none" stroke="#5a4028" stroke-width="6"/>
+</g><!--/p:head-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round"><rect x="124" y="98" width="20" height="8" fill="#2a2230" stroke="none"/><rect x="168" y="98" width="20" height="8" fill="#2a2230" stroke="none"/><path d="M144 146 H168" stroke-width="3"/></g><!--/p:face_neutral-->
+<g id="p:face_angry" data-border="0" stroke="#2a2230" stroke-linecap="round"><path d="M122 92 L146 102 M190 92 L166 102" stroke-width="5"/><rect x="128" y="104" width="14" height="8" fill="#2a2230" stroke="none"/><rect x="170" y="104" width="14" height="8" fill="#2a2230" stroke="none"/><path d="M140 150 C150 142 162 142 172 150" fill="none" stroke-width="3"/></g><!--/p:face_angry-->
+<g id="p:face_hurt" data-border="0" stroke="#2a2230" stroke-linecap="round" stroke-width="3.4"><path d="M124 94 L142 110 M142 94 L124 110 M170 94 L188 110 M188 94 L170 110"/><ellipse cx="156" cy="148" rx="8" ry="6" fill="#5b2a3a"/></g><!--/p:face_hurt-->
+<g id="p:arm_r" stroke="#2a2230" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><path d="M204 180 C224 206 232 240 228 274 L206 274 C208 244 202 216 188 196 Z" fill="#b08a5a"/><path d="M218 276 L252 216 L264 222 L232 282 Z M226 280 L282 240 L288 252 L236 288 Z" fill="#aab2bc"/><circle cx="232" cy="282" r="9" fill="#c23b2e"/></g><!--/p:arm_r-->
+</svg>

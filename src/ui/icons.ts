@@ -41,6 +41,7 @@ export const ICONS: Record<string, string> = {
   bala: wrap('<path d="M4 10L9 13L4 16Z M28 16L23 19L28 22Z" fill="#b49ad0"/><ellipse cx="16" cy="16" rx="8" ry="6" fill="#9c2a44" transform="rotate(20 16 16)"/><path d="M12 13C14 12 16 12 18 13" stroke="#f2c4cf"/>'),
   po: wrap('<path d="M8 20H24V27C24 28 23 29 22 29H10C9 29 8 28 8 27Z" fill="#f2c4cf"/><path d="M7 20H25" /><path d="M10 15C10 11 13 9 16 9C19 9 22 11 22 15" fill="#f4ecd6"/><circle cx="9" cy="6" r="1.6" fill="#f4ecd6"/><circle cx="23" cy="5" r="1.4" fill="#f4ecd6"/><circle cx="16" cy="4" r="1.2" fill="#f4ecd6"/>'),
   ancora: wrap('<circle cx="16" cy="6" r="3"/><path d="M16 9V27" /><path d="M10 14H22"/><path d="M5 19C6 25 11 28 16 28C21 28 26 25 27 19" fill="none"/><path d="M5 19L3 22M5 19L8 21M27 19L29 22M27 19L24 21" stroke="#2f4f7a"/>'),
+  apito: wrap('<path d="M4 14H18C22 14 26 17 26 21C26 25 22 28 18 28C14 28 11 25 11 21H4Z" fill="#c7ccd4"/><circle cx="18" cy="21" r="3" fill="#2a2230"/><path d="M24 10L28 6M20 9L21 4M27 15L31 14" stroke="#3fa8b8"/>'),
   emblemas: wrap('<circle cx="16" cy="14" r="9" fill="#d8b04a"/><path d="M11 22L9 30L16 27L23 30L21 22" fill="#c23b2e"/><path d="M16 9L18 14L16 19L14 14Z" fill="#f4ecd6"/>'),
 };
 

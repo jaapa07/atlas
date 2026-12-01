@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4160 1600" data-atlas="border:0;grain:1;scale:0.5">
+<!-- Chão do túnel: terra de papelão ondulado marrom com cristais ciano brotando e um trilho velho enferrujado. -->
+<defs><pattern id="e" width="160" height="80" patternUnits="userSpaceOnUse"><rect width="160" height="80" fill="#6a5440"/><path d="M0 40 C40 20 80 60 120 40 C140 30 150 40 160 40" stroke="#5a4634" stroke-width="8" fill="none"/></pattern>
+  <clipPath id="c"><path id="outline" d="M0 40 C1000 0 3000 0 4160 40 L4160 1600 L0 1600 Z"/></clipPath></defs>
+<g clip-path="url(#c)">
+  <rect width="4160" height="1600" fill="url(#e)"/>
+  <path d="M0 900 H4160 M0 1100 H4160" stroke="#8a5a3b" stroke-width="18"/>
+  <g stroke="#4a3220" stroke-width="28"><path d="M100 860 V1140 M400 860 V1140 M700 860 V1140 M1000 860 V1140 M1300 860 V1140 M1600 860 V1140 M1900 860 V1140 M2200 860 V1140 M2500 860 V1140 M2800 860 V1140 M3100 860 V1140 M3400 860 V1140 M3700 860 V1140 M4000 860 V1140"/></g>
+  <path d="M0 900 H4160 M0 1100 H4160" stroke="#a87c48" stroke-width="12"/>
+  <g fill="#9fd8e0" stroke="#2a2230" stroke-width="8"><path d="M600 400 L640 260 L680 400 Z M660 400 L700 300 L730 400 Z"/><path d="M2600 300 L2640 160 L2680 300 Z"/><path d="M2900 1400 L2940 1260 L2980 1400 Z M2960 1400 L3000 1300 L3030 1400 Z"/></g>
+</g>
+</svg>

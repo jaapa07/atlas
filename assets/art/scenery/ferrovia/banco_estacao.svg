@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" data-atlas="border:6;grain:1;scale:0.9">
+<!-- Banco de espera: ripas de cartão marrom sobre pés de ferro prateado, com uma mala esquecida e um jornal dobrado. -->
+<g stroke="#2a2230" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M40 250 L60 140 M440 250 L420 140 M60 250 L80 160 M420 250 L400 160" stroke="#aab2bc" stroke-width="12"/>
+  <path d="M40 250 L60 140 M440 250 L420 140" stroke-width="3"/>
+  <rect x="30" y="140" width="420" height="24" rx="4" fill="#8a5a3b"/><rect x="30" y="60" width="420" height="20" rx="4" fill="#8a5a3b"/><rect x="30" y="92" width="420" height="20" rx="4" fill="#8a5a3b"/>
+  <rect x="300" y="90" width="110" height="50" rx="8" fill="#7a2f2a"/><path d="M330 90 C330 74 380 74 380 90" fill="none" stroke-width="5"/><path d="M300 114 H410" stroke="#c9a043" stroke-width="4"/>
+  <path d="M90 140 L130 118 L190 126 L150 146 Z" fill="#f4ecd6"/><path d="M110 132 L160 132 M120 138 L160 138" stroke="#9c8f7a" stroke-width="3"/>
+</g>
+</svg>

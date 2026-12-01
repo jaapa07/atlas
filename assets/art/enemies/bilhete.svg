@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200" data-atlas="border:6;grain:1;scale:2">
+<!-- Bilhete Picotado: passagem de trem de cartão ciano que voa batendo as bordas picotadas; morde em dois picotes. -->
+<g id="p:wing_back" stroke="#2a2230" stroke-width="3" stroke-linejoin="round"><path d="M130 80 L180 40 L196 60 L150 96 Z" fill="#7fc4d0"/></g><!--/p:wing_back-->
+<g id="p:body" stroke="#2a2230" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M40 70 H180 V150 H40 Z" fill="#9fd8e0"/>
+  <path d="M150 70 V150" stroke-dasharray="6 6" stroke-width="3"/>
+  <path d="M40 80 C46 84 46 92 40 96 M40 110 C46 114 46 122 40 126 M40 134 C46 138 46 146 40 150" fill="#f4ecd6"/>
+  <path d="M160 90 H172 M160 104 H172 M160 118 H172 M160 132 H172" stroke="#33393f" stroke-width="3"/>
+  <path d="M60 136 H120" stroke="#33393f" stroke-width="3"/><path d="M58 96 V82 L68 96 V82 M74 86 C74 80 82 80 82 86 C82 92 74 92 74 86 M92 96 C86 96 86 82 92 82 C98 82 98 96 92 96 M106 82 C100 82 100 96 106 96 C112 96 112 88 106 88 L100 90" fill="none" stroke="#33393f" stroke-width="2.6"/>
+</g><!--/p:body-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round"><ellipse cx="88" cy="112" rx="5" ry="7" fill="#2a2230" stroke="none"/><ellipse cx="116" cy="112" rx="5" ry="7" fill="#2a2230" stroke="none"/><path d="M78 100 L94 104 M126 100 L110 104" stroke-width="3"/><path d="M92 128 L96 124 L100 128 L104 124 L108 128" fill="none" stroke-width="2.4"/></g><!--/p:face_neutral-->
+<g id="p:face_hurt" data-border="0" stroke="#2a2230" stroke-linecap="round" stroke-width="3"><path d="M82 106 L94 118 M94 106 L82 118 M110 106 L122 118 M122 106 L110 118"/></g><!--/p:face_hurt-->
+<g id="p:wing_front" stroke="#2a2230" stroke-width="3" stroke-linejoin="round"><path d="M70 150 L40 196 L66 190 L90 150 Z" fill="#7fc4d0"/></g><!--/p:wing_front-->
+</svg>

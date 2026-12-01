@@ -1,8 +1,9 @@
-/** Evaluates the tiny condition language used by data: "a && !b && c>=2 && item:cha". */
+/** Evaluates the tiny condition language used by data: "a && !b && c>=2 && item:cha || d" (|| binds looser than &&, no parentheses). */
 import { game } from './state';
 
 export function test(cond: string | undefined): boolean {
   if (!cond) return true;
+  if (cond.includes('||')) return cond.split('||').some((alt) => test(alt));
   return cond.split('&&').every((raw) => {
     let t = raw.trim();
     let neg = false;

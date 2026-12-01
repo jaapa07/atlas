@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 420" data-atlas="border:7;grain:1;scale:2">
+<!-- Locomotiva Viva: locomotiva de cartão carvão e papel metalizado, chaminé que solta fumaça de algodão, olhos de farol ciano e o Selo da Ferrovia aparafusado na frente. -->
+<g id="p:arm_l" stroke="#2a2230" stroke-width="3.6" stroke-linejoin="round"><circle cx="110" cy="360" r="46" fill="#33393f"/><circle cx="110" cy="360" r="20" fill="#aab2bc"/><path d="M110 314 V406 M64 360 H156" stroke="#5a6470" stroke-width="5"/></g><!--/p:arm_l-->
+<g id="p:body" stroke="#2a2230" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="60" y="180" width="320" height="170" rx="16" fill="#3a4048"/>
+  <path d="M60 230 H380 M60 300 H380" stroke="#c7ccd4" stroke-width="8"/>
+  <rect x="270" y="110" width="110" height="120" rx="8" fill="#4a525c"/><rect x="290" y="130" width="70" height="56" rx="4" fill="#9fd8e0"/>
+  <path d="M260 110 H392 V96 H260 Z" fill="#22272c"/>
+  <circle cx="230" cy="360" r="46" fill="#33393f"/><circle cx="230" cy="360" r="20" fill="#aab2bc"/><path d="M230 314 V406 M184 360 H276" stroke="#5a6470" stroke-width="5"/>
+  <circle cx="340" cy="370" r="36" fill="#33393f"/><circle cx="340" cy="370" r="14" fill="#aab2bc"/>
+  <path d="M110 360 H340" stroke="#c7ccd4" stroke-width="10"/><path d="M110 360 H340" stroke-width="2"/>
+  <path d="M20 330 L60 300 V350 Z" fill="#c23b2e"/><path d="M28 330 H56 M36 322 V338" stroke="#22272c" stroke-width="3"/>
+</g><!--/p:body-->
+<g id="p:head" stroke="#2a2230" stroke-width="3.6" stroke-linejoin="round">
+  <path d="M40 150 C40 100 80 80 140 80 L220 80 C250 80 262 100 262 130 L262 240 L40 240 Z" fill="#4a525c"/>
+  <rect x="110" y="20" width="44" height="64" rx="6" fill="#22272c"/><path d="M100 20 H164 V8 H100 Z" fill="#33393f"/>
+  <path d="M116 20 C108 10 124 2 134 10 C144 2 160 10 152 20 Z" fill="#f4ecd6"/>
+  <circle cx="60" cy="200" r="22" fill="#e0bf62"/><path d="M60 186 L64 196 L74 200 L64 204 L60 214 L56 204 L46 200 L56 196 Z" fill="#c23b2e" stroke-width="2"/>
+  <path d="M60 110 C100 96 160 96 200 104" fill="none" stroke="#6a7480" stroke-width="8"/>
+</g><!--/p:head-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round"><circle cx="110" cy="150" r="24" fill="#e8f8fa" stroke-width="3"/><circle cx="190" cy="150" r="24" fill="#e8f8fa" stroke-width="3"/><circle cx="108" cy="152" r="10" fill="#3fa8b8" stroke="none"/><circle cx="188" cy="152" r="10" fill="#3fa8b8" stroke="none"/><path d="M110 206 H190" stroke-width="5"/></g><!--/p:face_neutral-->
+<g id="p:face_angry" data-border="0" stroke="#2a2230" stroke-linecap="round"><circle cx="110" cy="152" r="22" fill="#e8f8fa" stroke-width="3"/><circle cx="190" cy="152" r="22" fill="#e8f8fa" stroke-width="3"/><circle cx="112" cy="156" r="9" fill="#e2483a" stroke="none"/><circle cx="188" cy="156" r="9" fill="#e2483a" stroke="none"/><path d="M80 124 L136 138 M220 124 L164 138" stroke-width="7"/><path d="M104 212 L120 200 L136 212 L152 200 L168 212 L184 200 L198 212" fill="none" stroke="#e8f8fa" stroke-width="4"/></g><!--/p:face_angry-->
+<g id="p:face_hurt" data-border="0" stroke="#2a2230" stroke-linecap="round" stroke-width="5"><path d="M94 134 L126 166 M126 134 L94 166 M174 134 L206 166 M206 134 L174 166"/><ellipse cx="150" cy="208" rx="14" ry="9" fill="#22272c"/></g><!--/p:face_hurt-->
+<g id="p:arm_r" stroke="#2a2230" stroke-width="3.6" stroke-linejoin="round"><path d="M380 220 L430 200 L436 280 L380 270 Z" fill="#c7ccd4"/><path d="M390 230 L424 220 M390 250 L428 244" stroke="#5a6470" stroke-width="4"/></g><!--/p:arm_r-->
+</svg>

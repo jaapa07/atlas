@@ -123,6 +123,28 @@ export const PARTNERS: Record<string, PartnerDef> = {
       leviata: 'O Leviatã! A *maré troca de lado a cada duas rodadas*. Do nosso lado, eu faço *bolha*. Do lado dele, ele afunda e fica sem defesa: aí é tudo!',
     },
   },
+  turfa: {
+    id: 'turfa', name: 'Turfa Toupeira', rig: 'turfa', region: 6,
+    verb: 'Perfurar', verbDesc: 'Diante de uma parede de papelão, Turfa cava um túnel: abre passagens, atalhos e esconderijos.',
+    hp: [15, 19, 23],
+    moves: [
+      { id: 'garra', name: 'Garra de Alumínio', desc: 'Corre e arranha. Aperte no impacto para 2 de dano. Só no chão.', cost: 0, command: 'momento', kind: 'ataque', target: 'enemy', minLevel: 1, hitsFlying: false },
+      { id: 'tunel', name: 'Túnel Surpresa', desc: 'Segure e solte na faixa: Turfa some no chão e sobe debaixo do inimigo. 3 de dano que *ignora Defesa e armadura*; vira quem pode ser virado.', cost: 2, command: 'segurar', kind: 'tecnica', target: 'enemy', minLevel: 1, hitsFlying: false },
+      { id: 'torrao', name: 'Chuva de Torrões', desc: 'Alterne ← → para cavar e arremessar: 1 de dano em todos (2 e derruba voadores, se for perfeito).', cost: 2, command: 'alternar', kind: 'tecnica', target: 'todos', minLevel: 1, hitsFlying: true },
+      { id: 'lanterna_mina', name: 'Lanterna de Mina', desc: 'Siga os carimbos: o capacete acende, todos os inimigos erram o próximo ataque e o Tomo recupera até 3 de Vigor.', cost: 3, command: 'sequencia', kind: 'suporte', target: 'todos', minLevel: 2, hitsFlying: true },
+    ],
+    levelPart: { 2: 'acc_lv2', 3: 'acc_lv3' },
+    examine: {
+      bilhete: 'Bilhete Picotado. Morde em *dois picotes*. Eu não alcanço lá em cima; jogo torrão.',
+      parafuso: 'Parafuso Solto, *Defesa 2*. Meu túnel passa por baixo da rosca, viu?',
+      faisca_trilho: 'Faísca! *Dá choque*. Não carimba, não. Torrão nela.',
+      carvao: 'Carvãozinho. Quando a *brasa acende*, o próximo golpe dobra. Apaga ele antes.',
+      lanterna_sinal: 'Lanterna de Sinal. O *clarão* deixa a sua defesa curtinha. Fecha o olho.',
+      fiscal: 'O Fiscal! Ele *confere o bilhete* e depois vem a *multa de 6*. Prepara a defesa perfeita.',
+      cofre: 'O Cofre tem *porta de 3*. Defesas perfeitas acertam a combinação. Ou… eu cavo por baixo! *Túnel Surpresa* ignora a porta.',
+      locomotiva: 'A Locomotiva! Cada *pista* que a gente achou tirou um vagão dela. Depois do *apito longo*, o Expresso vem dobrado!',
+    },
+  },
 };
 
 /** Partner state saved per partner. */

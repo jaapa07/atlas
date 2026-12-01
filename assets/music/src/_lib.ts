@@ -14,6 +14,7 @@ export const CH: Record<string, string[]> = {
   C: ['C3', 'E3', 'G3'], Cm: ['C3', 'Eb3', 'G3'], D: ['D3', 'F#3', 'A3'], Dm: ['D3', 'F3', 'A3'], E: ['E3', 'G#3', 'B3'], Em: ['E3', 'G3', 'B3'],
   F: ['F3', 'A3', 'C4'], G: ['G3', 'B3', 'D4'], Gm: ['G3', 'Bb3', 'D4'], A: ['A3', 'C#4', 'E4'], Am: ['A3', 'C4', 'E4'], B: ['B2', 'D#3', 'F#3'],
   Bb: ['Bb2', 'D3', 'F3'], Bm: ['B2', 'D3', 'F#3'],
+  Eb: ['Eb3', 'G3', 'Bb3'], Ab: ['Ab2', 'C3', 'Eb3'], Fm: ['F3', 'Ab3', 'C4'], Fsm: ['F#3', 'A3', 'C#4'],
 };
 
 const up = (p: string, oct: number): string => p.replace(/(-?\d)$/, (d) => String(Number(d) + oct));

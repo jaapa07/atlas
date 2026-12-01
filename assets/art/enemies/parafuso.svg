@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 240" data-atlas="border:6;grain:1;scale:2">
+<!-- Parafuso Solto: parafuso de papel-alumínio que gira e rola pelos trilhos; cabeça sextavada dura (Defesa 2). -->
+<g id="p:body" stroke="#2a2230" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M62 110 H118 V200 L90 236 L62 200 Z" fill="#aab2bc"/>
+  <path d="M62 124 L118 136 M62 144 L118 156 M62 164 L118 176 M62 184 L118 196" stroke="#6a7480" stroke-width="4"/>
+  <path d="M30 70 L60 40 H120 L150 70 L150 110 H30 Z" fill="#c7ccd4"/>
+  <path d="M60 40 L66 70 L114 70 L120 40 M30 70 H150" fill="none" stroke="#8a929c" stroke-width="3"/>
+  <path d="M74 56 H106" stroke="#33393f" stroke-width="8"/>
+</g><!--/p:body-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round"><ellipse cx="74" cy="90" rx="5" ry="7" fill="#2a2230" stroke="none"/><ellipse cx="106" cy="90" rx="5" ry="7" fill="#2a2230" stroke="none"/><path d="M64 78 L80 82 M116 78 L100 82" stroke-width="3"/></g><!--/p:face_neutral-->
+<g id="p:face_hurt" data-border="0" stroke="#2a2230" stroke-linecap="round" stroke-width="3"><path d="M68 84 L80 96 M80 84 L68 96 M100 84 L112 96 M112 84 L100 96"/></g><!--/p:face_hurt-->
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 700" data-atlas="border:7;grain:1;scale:0.8">
+<!-- Pop-up da Ferrovia de Cristal: arco de ferro prateado com vitrais ciano, um vagão iluminado e o relógio da plataforma. -->
+<g stroke="#2a2230" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M200 700 V320 C200 120 600 40 1000 40 C1400 40 1800 120 1800 320 V700 H1720 V330 C1720 180 1400 120 1000 120 C600 120 280 180 280 330 V700 Z" fill="#aab2bc"/>
+  <path d="M280 700 V330 C280 180 600 120 1000 120 C1400 120 1720 180 1720 330 V700 Z" fill="#3fa8b8" fill-opacity="0.35"/>
+  <path d="M1000 120 V700 M640 150 V700 M1360 150 V700 M280 420 H1720" stroke="#aab2bc" stroke-width="12"/>
+  <rect x="420" y="480" width="760" height="190" rx="20" fill="#33393f"/><g fill="#fff3c0"><rect x="470" y="520" width="110" height="70"/><rect x="620" y="520" width="110" height="70"/><rect x="770" y="520" width="110" height="70"/><rect x="920" y="520" width="110" height="70"/><rect x="1070" y="520" width="80" height="70"/></g>
+  <circle cx="1450" cy="300" r="80" fill="#f4ecd6"/><path d="M1450 300 V250 M1450 300 L1486 318" stroke-width="9"/>
+</g>
+</svg>

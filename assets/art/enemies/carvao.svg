@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" data-atlas="border:6;grain:1;scale:2">
+<!-- Carvãozinho: pedra de carvão de papel crepom preto amassado com brasas laranja; solta fuligem em todo mundo. -->
+<g id="p:body" stroke="#2a2230" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M30 170 L20 110 L50 60 L100 40 L150 56 L180 104 L170 170 Z" fill="#2c3036"/>
+  <path d="M50 60 L80 100 L100 40 M80 100 L150 56 M80 100 L60 170 M150 56 L130 120 L180 104 M130 120 L140 170" fill="none" stroke="#454a52" stroke-width="3"/>
+  <path d="M110 140 L120 128 L128 142 Z M44 128 L54 118 L58 132 Z" fill="#e8742c" stroke-width="2"/>
+  <path d="M90 30 C86 18 96 10 92 0 M120 34 C126 22 118 14 124 4" fill="none" stroke="#9aa4ae" stroke-width="4"/>
+</g><!--/p:body-->
+<g id="p:face_neutral" data-border="0" stroke="#e8742c" stroke-linecap="round"><ellipse cx="82" cy="110" rx="6" ry="8" fill="#e8742c" stroke="none"/><ellipse cx="118" cy="110" rx="6" ry="8" fill="#e8742c" stroke="none"/><path d="M90 136 C96 132 104 132 110 136" fill="none" stroke-width="3"/></g><!--/p:face_neutral-->
+<g id="p:face_hurt" data-border="0" stroke="#e8742c" stroke-linecap="round" stroke-width="3.2"><path d="M76 104 L88 116 M88 104 L76 116 M112 104 L124 116 M124 104 L112 116"/></g><!--/p:face_hurt-->
+</svg>

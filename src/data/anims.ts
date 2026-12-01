@@ -435,4 +435,11 @@ const pinca: ClipSet = {
   read: L(0.8, { head: [[0, 0, 0, 6], [0.4, 0, 0, 10], [0.8, 0, 0, 6]], arm_front: [[0, -20], [0.4, -26], [0.8, -20]] }),
 };
 
-export const CLIPS: Record<string, ClipSet> = { humano, npc, rosinha, traca, clipe, borrao, rainha, ferrolho, voador, chao, lagarta, tatu, guilhotina, mariposa, guardiao, fennec, cuco, andorinha, pinca };
+/** Turfa Toupeira: the crab set without legs/back claw, plus a wagging tail and a digging loop. */
+const turfa: ClipSet = Object.fromEntries(Object.entries(pinca).map(([k, c]) => {
+  const tracks = Object.fromEntries(Object.entries(c.tracks).filter(([part]) => part !== 'arm_back' && part !== 'legs'));
+  if (k === 'idle' || k === 'walk' || k === 'run') tracks.tail = [[0, -6], [c.len / 2, 8], [c.len, -6]];
+  return [k, { ...c, tracks }];
+}));
+
+export const CLIPS: Record<string, ClipSet> = { humano, npc, rosinha, traca, clipe, borrao, rainha, ferrolho, voador, chao, lagarta, tatu, guilhotina, mariposa, guardiao, fennec, cuco, andorinha, pinca, turfa };

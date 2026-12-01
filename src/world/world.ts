@@ -384,6 +384,21 @@ export class World {
         this.roomGroup.add(g); rt.node = g; rt.extra = { hidden, shown };
         break;
       }
+      case 'dig': {
+        const g = new THREE.Group();
+        const whole = paperSprite('scenery/ferrovia/parede_papelao', 'inteira');
+        const holed = paperSprite('scenery/ferrovia/parede_papelao', 'furada');
+        g.add(whole, holed);
+        const on = flag(o.done) > 0;
+        whole.visible = !on; holed.visible = on; rt.done = on;
+        const w = o.w ?? 2.4;
+        g.scale.setScalar(w / 2.1);
+        g.position.set(o.x, this.groundAt(o.x, o.z), o.z);
+        this.roomGroup.add(g); rt.node = g; rt.extra = { whole, holed };
+        this.blockers.push({ x0: o.x - w / 2, x1: o.x + w / 2, z0: o.z - 0.35, z1: o.z + 0.35, while: `!${o.done}` } as Rect & { while: string });
+        this.popIn(g, 0.25);
+        break;
+      }
       case 'ferry': {
         const g = paperSprite('scenery/arquipelago/poste_cais', 'main');
         g.scale.setScalar(0.55);
@@ -486,6 +501,10 @@ export class World {
       });
       return g ? g.def.id : null;
     }
+    if (p.def.id === 'turfa') {
+      const d = this.objs.find((o) => o.def.kind === 'dig' && !o.done && Math.abs(o.def.x - this.pos.x) < 2.4 && Math.abs(o.def.z - this.pos.z) < 1.6);
+      return d ? d.def.id : null;
+    }
     if (p.def.id === 'pinca') {
       const f = this.objs.find((o) => o.def.kind === 'ferry' && test(o.def.cond) && Math.hypot(o.def.x - this.pos.x, o.def.z - this.pos.z) < 1.6);
       return f ? f.def.id : null;
@@ -532,6 +551,35 @@ export class World {
     this.refreshProps();
     bud.play('victory');
     await wait(0.6);
+    if (d.script) await this.run(SCRIPTS[d.script]);
+    bud.play('idle');
+    this.buddyBusy = false; this.busy = false;
+    return true;
+  }
+
+  /** Turfa tunnels through a cardboard wall. */
+  private async dig(): Promise<boolean> {
+    const id = this.partnerTarget();
+    const o = this.objs.find((x) => x.def.id === id);
+    if (!o || !this.buddy) return false;
+    const d = o.def as Extract<ObjDef, { kind: 'dig' }>;
+    this.busy = true; this.buddyBusy = true;
+    const bud = this.buddy;
+    const side = Math.sign(this.pos.z - d.z) || 1;
+    const to = new THREE.Vector3(d.x, 0, d.z + side * 0.7);
+    bud.play('run');
+    const from = bud.root.position.clone();
+    await tw.run(0.4, (k) => { this.buddyPos.lerpVectors(from, to, k); bud.root.position.copy(this.buddyPos); });
+    bud.play('charge');
+    for (let i = 0; i < 4; i++) { sfx('baque', { rate: 0.9 + i * 0.08 }); this.vfx.spawn('poeira', new THREE.Vector3(d.x + (Math.random() - 0.5), 0.6, d.z + side * 0.3), { scale: 1.2 }); this.view.shake(0.08, 0.15); await wait(0.22); }
+    const ex = o.extra as { whole: THREE.Object3D; holed: THREE.Object3D };
+    ex.whole.visible = false; ex.holed.visible = true;
+    o.done = true;
+    game.state.collected.push(`obj:${d.id}`);
+    setFlag(d.done);
+    sfx('restaura');
+    bud.play('victory');
+    await wait(0.5);
     if (d.script) await this.run(SCRIPTS[d.script]);
     bud.play('idle');
     this.buddyBusy = false; this.busy = false;
@@ -663,6 +711,7 @@ export class World {
     if (p?.def.id === 'fennec') return this.fennecRead();
     if (p?.def.id === 'veu') return this.veil();
     if (p?.def.id === 'pinca') return this.ferry();
+    if (p?.def.id === 'turfa') return this.dig();
     if (!p || !this.buddy || p.def.id !== 'ferrolho') return false;
     const dir = this.player.facing;
     // latch within reach in front (can be across a gap)

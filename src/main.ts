@@ -269,6 +269,11 @@ class Game {
       audio.play('fim_prologo');
       await card('Fim do Capítulo 5', 'O mar do Arquipélago voltou a ser azul (com um pouco de nanquim nas ondas). Selos do Atlas: *5/8*. Próximo: *Ferrovia de Cristal* — a estação abre no fim da Rua das Oficinas.');
       await saveSlots();
+    } else if (n === 6) {
+      game.state.chapter = 7;
+      audio.play('fim_prologo');
+      await card('Fim do Capítulo 6', 'O trem noturno voltou a parar nas estações. Selos do Atlas: *6/8*. A Mestra Odila foi levada ao Arquivo do Mundo. Próximo: *Montanha dos Espelhos* — toque a página dela no Atlas da Praça.');
+      await saveSlots();
     }
   }
 

@@ -21,6 +21,8 @@ export const ITEMS: Record<string, ItemDef> = {
   po_arroz: { id: 'po_arroz', name: 'Pó-de-Arroz', desc: 'Uma nuvem de maquiagem: todos os inimigos erram o próximo ataque.', icon: 'po', kind: 'cegar', target: 'todos', price: 15, field: false },
   agua_coco: { id: 'agua_coco', name: 'Água de Coco de Papel', desc: 'Recupera 10 de Vigor. Vem num coco dobrado com canudinho.', icon: 'cha', kind: 'cura', heal: 10, target: 'self', price: 18, field: true },
   ancora: { id: 'ancora', name: 'Âncora de Bolso', desc: 'Mire e solte: 6 de dano em um inimigo no chão. Pesada, mas cabe na bolsa.', icon: 'ancora', kind: 'ataque', dmg: 6, target: 'enemy', price: 22, field: false },
+  cafe_trem: { id: 'cafe_trem', name: 'Café do Vagão-Restaurante', desc: 'Recupera 6 de Vigor e 6 de Tinta. Servido em xícara de papel com pires de lata.', icon: 'cha', kind: 'misto', heal: 6, tinta: 6, target: 'self', price: 22, field: true },
+  apito_lata: { id: 'apito_lata', name: 'Apito de Lata', desc: 'Um silvo agudo: todos os inimigos erram o próximo ataque e quem voa cai.', icon: 'apito', kind: 'cegar', target: 'todos', price: 20, field: false },
   bolinha: { id: 'bolinha', name: 'Bolinha de Papel', desc: 'Arremesse com mira: 3 de dano em um inimigo, voando ou não.', icon: 'bolinha', kind: 'ataque', dmg: 3, target: 'enemy', price: 5, field: false },
 };
 
@@ -50,5 +52,10 @@ export const KEY_ITEMS: Record<string, { name: string; desc: string; icon: strin
   concha_mapa: { name: 'Concha-Mapa', desc: 'Uma concha com um mapinha pintado por dentro. Pertence a alguém do porto.', icon: 'selos' },
   pagina_arquipelago: { name: 'Página do Arquipélago', desc: 'A folha do Atlas com o mapa do Arquipélago de Tinta. Ainda úmida nas bordas.', icon: 'pagina' },
   selo_arquipelago: { name: 'Selo do Arquipélago', desc: 'O quinto Selo do Atlas. Cheira a maresia e nanquim.', icon: 'selos' },
+  bilhete_rasgado: { name: 'Bilhete Rasgado', desc: 'Metade de um bilhete do trem noturno. No verso, uma rosa-dos-ventos desenhada a lápis.', icon: 'envelope' },
+  bilhete_dourado: { name: 'Bilhete Dourado', desc: 'Passe livre para todos os trens da ferrovia. O Seu Apito guarda um para quem merece.', icon: 'envelope' },
+  carta_odila2: { name: 'Bilhete da Mestra Odila', desc: '"Tomo: o Encadernador me levou para o Arquivo do Mundo. Não venha sozinho. — O."', icon: 'envelope' },
+  pagina_ferrovia: { name: 'Página da Ferrovia', desc: 'A folha do Atlas com o mapa da Ferrovia de Cristal. Tem cheiro de fumaça e chá.', icon: 'pagina' },
+  selo_ferrovia: { name: 'Selo da Ferrovia', desc: 'O sexto Selo do Atlas. Apita baixinho quando está perto de uma estação.', icon: 'selos' },
   pagina_vila: { name: 'Página da Vila', desc: 'A folha arrancada do Atlas com o mapa da Vila do Compasso.', icon: 'pagina' },
 };

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5600 1920" data-atlas="border:0;grain:1;scale:0.35">
+<!-- Interior do vagão-dormitório: parede de lambri de cartão, janelas com a noite passando e bagageiros de arame prateado. -->
+<rect width="5600" height="1920" fill="#7a5a3a"/>
+<g stroke="#2a2230" stroke-width="10" stroke-linejoin="round">
+  <path d="M0 300 H5600" stroke="#aab2bc" stroke-width="40"/><path d="M0 360 H5600" stroke="#aab2bc" stroke-width="10"/>
+  <g fill="#22303e"><rect x="300" y="520" width="800" height="560" rx="60"/><rect x="1700" y="520" width="800" height="560" rx="60"/><rect x="3100" y="520" width="800" height="560" rx="60"/><rect x="4500" y="520" width="800" height="560" rx="60"/></g>
+  <g fill="#9fd8e0" fill-opacity="0.8"><path d="M420 980 L560 760 L700 980 Z"/><path d="M1900 980 L2040 700 L2180 980 Z"/><path d="M3200 980 L3380 780 L3520 980 Z"/><path d="M4700 980 L4840 720 L4980 980 Z"/></g>
+  <g fill="#e8f8fa" stroke="none"><circle cx="900" cy="640" r="10"/><circle cx="2300" cy="620" r="8"/><circle cx="3700" cy="660" r="10"/><circle cx="5100" cy="620" r="8"/></g>
+  <path d="M0 1200 H5600" stroke="#5a4028" stroke-width="30"/>
+  <g fill="none" stroke="#5a4028" stroke-width="8"><path d="M0 1300 H5600 M0 1450 H5600 M0 1600 H5600 M0 1750 H5600"/></g>
+</g>
+</svg>

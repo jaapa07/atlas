@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4160 1600" data-atlas="border:0;grain:1;scale:0.5">
+<!-- Piso do vagão: tábuas de cartão marrom-escuro com tapete de corredor azul-carvão de franjas prateadas. -->
+<defs><pattern id="w" width="480" height="100" patternUnits="userSpaceOnUse"><rect width="480" height="100" fill="#6a4a30"/><path d="M0 0 H480 M0 50 H480 M120 0 V50 M360 50 V100" stroke="#4a3220" stroke-width="5"/></pattern>
+  <clipPath id="c"><path id="outline" d="M0 20 L4160 20 L4160 1600 L0 1600 Z"/></clipPath></defs>
+<g clip-path="url(#c)">
+  <rect width="4160" height="1600" fill="url(#w)"/>
+  <rect x="0" y="720" width="4160" height="420" fill="#33393f"/>
+  <path d="M0 740 H4160 M0 1120 H4160" stroke="#c7ccd4" stroke-width="12" stroke-dasharray="30 18"/>
+  <g fill="none" stroke="#3a4f6a" stroke-width="10"><path d="M200 930 C300 880 400 980 500 930 M1200 930 C1300 880 1400 980 1500 930 M2200 930 C2300 880 2400 980 2500 930 M3200 930 C3300 880 3400 980 3500 930"/></g>
+  <path d="M0 20 H4160" stroke="#2a2230" stroke-width="14"/>
+</g>
+</svg>

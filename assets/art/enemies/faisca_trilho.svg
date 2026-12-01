@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" data-atlas="border:6;grain:1;scale:2">
+<!-- Faísca de Trilho: estrela de papel laminado ciano e branco que salta das rodas; espeta e dá choque. -->
+<g id="p:wing_back" stroke="#2a2230" stroke-width="3" stroke-linejoin="round"><path d="M120 90 L176 70 L150 100 L190 110 L130 118 Z" fill="#e8f8fa"/></g><!--/p:wing_back-->
+<g id="p:body" stroke="#2a2230" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M100 20 L116 70 L170 60 L130 98 L170 140 L114 128 L100 180 L86 128 L30 140 L70 98 L30 60 L84 70 Z" fill="#9fd8e0"/>
+  <path d="M100 46 L108 78 L140 74 L116 98 L140 122 L108 116 L100 150 L92 116 L60 122 L84 98 L60 74 L92 78 Z" fill="#e8f8fa" stroke-width="2"/>
+</g><!--/p:body-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round"><ellipse cx="90" cy="98" rx="4" ry="6" fill="#2a2230" stroke="none"/><ellipse cx="110" cy="98" rx="4" ry="6" fill="#2a2230" stroke="none"/><path d="M92 114 C96 118 104 118 108 114" fill="none" stroke-width="2.4"/></g><!--/p:face_neutral-->
+<g id="p:face_hurt" data-border="0" stroke="#2a2230" stroke-linecap="round" stroke-width="3"><path d="M84 92 L96 104 M96 92 L84 104 M104 92 L116 104 M116 92 L104 104"/></g><!--/p:face_hurt-->
+<g id="p:wing_front" stroke="#2a2230" stroke-width="3" stroke-linejoin="round"><path d="M80 110 L24 130 L50 100 L10 90 L70 82 Z" fill="#e8f8fa"/></g><!--/p:wing_front-->
+</svg>

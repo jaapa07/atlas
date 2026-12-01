@@ -38,4 +38,10 @@ export const SHOPS: Record<string, ShopDef> = {
     badges: ['casco_firme', 'sal_grosso', 'bussola_mar', 'tinteiro_extra'],
     greet: 'Tudo fresquinho, direto do papo! Bom, quase tudo. Não pergunte do que está no fundo.', bye: 'Bons ventos e pouca tinta!',
   },
+  bitoca: {
+    id: 'bitoca', name: 'Quiosque da Bitoca', owner: 'bitoca',
+    items: ['cafe_trem', 'apito_lata', 'agua_coco', 'ancora', 'tinta_dupla', 'remendo'],
+    badges: ['bilhete_ida', 'capacete', 'relogio_corda', 'trilho_duplo'],
+    greet: 'Pipoca, café, apito, emblema… e fofoca de graça. A fofoca é a melhor parte.', bye: 'Boa viagem! Cuidado com o fiscal.',
+  },
 };

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" data-atlas="border:6;grain:1;scale:2">
+<!-- Dona Prata: gata de papel-alumínio amassado, condutora do trem noturno; quepe azul-carvão, alicate de picotar bilhetes e um relógio de corrente. -->
+<g id="p:body" stroke="#2a2230" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M132 250 C160 250 172 230 166 210" fill="none" stroke="#c7ccd4" stroke-width="10"/><path d="M132 250 C160 250 172 230 166 210" fill="none" stroke-width="2.4"/>
+  <path d="M82 262 L80 292 L98 292 L98 262 Z M104 262 L104 292 L122 292 L120 262 Z" fill="#33393f"/>
+  <path d="M66 150 C72 140 128 140 134 150 L142 266 L58 266 Z" fill="#33393f"/>
+  <path d="M100 148 V266" stroke="#9fd8e0" stroke-width="3"/><circle cx="92" cy="176" r="4" fill="#c7ccd4"/><circle cx="92" cy="206" r="4" fill="#c7ccd4"/><circle cx="92" cy="236" r="4" fill="#c7ccd4"/>
+  <path d="M108 190 C120 196 126 206 122 216" fill="none" stroke="#c9a043" stroke-width="2.4"/><circle cx="122" cy="222" r="8" fill="#e0bf62"/>
+  <path d="M66 156 C52 174 50 198 56 214 L68 212 C66 198 70 180 78 168 Z" fill="#33393f"/><ellipse cx="62" cy="218" rx="8" ry="8" fill="#c7ccd4"/>
+  <path d="M134 156 C148 168 152 182 150 196 L138 196 C138 186 134 176 126 168 Z" fill="#33393f"/>
+  <path d="M142 196 L160 176 L166 182 L150 202 Z" fill="#9aa4ae"/><path d="M160 176 L172 168 M166 182 L178 176" stroke-width="3"/>
+</g><!--/p:body-->
+<g id="p:head" stroke="#2a2230" stroke-width="3" stroke-linejoin="round">
+  <path d="M62 56 L72 24 L92 50 Z M138 56 L128 24 L108 50 Z" fill="#c7ccd4"/>
+  <path d="M100 46 C128 46 142 66 142 90 C142 116 124 132 100 132 C76 132 58 116 58 90 C58 66 72 46 100 46 Z" fill="#d9dde3"/>
+  <path d="M70 64 L84 76 M118 60 L128 72 M66 104 L78 98" stroke="#aab2bc" stroke-width="2.4"/>
+  <path d="M70 52 C72 38 128 38 130 52 L132 62 H68 Z" fill="#33393f"/><path d="M64 62 H136 L130 70 H70 Z" fill="#22272c"/><circle cx="100" cy="52" r="5" fill="#9fd8e0"/>
+</g><!--/p:head-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round"><ellipse cx="84" cy="92" rx="5" ry="7" fill="#3fa8b8" stroke-width="2"/><ellipse cx="116" cy="92" rx="5" ry="7" fill="#3fa8b8" stroke-width="2"/><path d="M84 88 V96 M116 88 V96" stroke-width="2"/><path d="M96 108 L100 112 L104 108" fill="none" stroke-width="2.4"/><path d="M70 110 L52 106 M70 114 L52 116 M130 110 L148 106 M130 114 L148 116" stroke-width="1.6"/></g><!--/p:face_neutral-->
+<g id="p:face_happy" data-border="0" stroke="#2a2230" stroke-linecap="round"><path d="M78 94 C81 87 87 87 90 94 M110 94 C113 87 119 87 122 94" fill="none" stroke-width="3"/><path d="M92 108 C96 116 104 116 108 108" fill="none" stroke-width="2.6"/><path d="M70 110 L52 106 M70 114 L52 116 M130 110 L148 106 M130 114 L148 116" stroke-width="1.6"/></g><!--/p:face_happy-->
+<g id="p:mouth_talk" data-border="0" stroke="#2a2230" stroke-width="2.2"><ellipse cx="100" cy="114" rx="5" ry="4.5" fill="#8a2f2f"/></g><!--/p:mouth_talk-->
+</svg>

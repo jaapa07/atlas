@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 220" data-atlas="border:6;grain:1;scale:2">
+<!-- Turfa Toupeira: toupeira de papelão ondulado cinza-carvão, focinho rosa estrelado, capacete de mineiro de lata com lanterna ciano e garras de papel-alumínio. -->
+<g id="p:tail" stroke="#2a2230" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M176 150 C196 150 206 160 212 174" fill="none" stroke="#e8a8b8" stroke-width="6"/><path d="M176 150 C196 150 206 160 212 174" fill="none" stroke-width="2"/></g><!--/p:tail-->
+<g id="p:body" stroke="#2a2230" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M60 140 C56 100 88 80 124 80 C160 80 184 104 182 140 C180 170 156 190 120 190 C84 190 64 170 60 140 Z" fill="#5a6470"/>
+  <path d="M74 110 L174 110 M66 130 L182 130 M68 150 L180 150 M78 170 L170 170" stroke="#4a525c" stroke-width="3" fill="none"/>
+  <path d="M88 186 C84 200 96 208 108 204 M140 186 C140 200 152 208 162 202" fill="#e8a8b8" stroke-width="3"/>
+  <path d="M90 196 L86 206 M98 198 L96 208 M150 196 L150 206 M158 194 L160 204" stroke-width="2"/>
+</g><!--/p:body-->
+<g id="p:head" stroke="#2a2230" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M60 96 C56 66 78 48 104 50 C124 52 134 66 132 86 C130 108 112 118 90 118 C72 118 62 110 60 96 Z" fill="#6a7480"/>
+  <path d="M60 96 C48 96 36 100 30 106 C38 112 50 114 62 108 Z" fill="#6a7480"/>
+  <path d="M24 106 L30 98 L32 106 L40 104 L34 110 L38 118 L30 114 L24 120 L24 112 L16 110 Z" fill="#e8a8b8"/>
+  <path d="M68 58 C72 36 120 32 130 54 L134 64 C110 56 86 56 64 66 Z" fill="#c7ccd4"/><path d="M64 66 C88 56 112 56 134 64" fill="none" stroke-width="4"/>
+  <rect x="88" y="34" width="22" height="18" rx="4" fill="#9fd8e0"/><circle cx="99" cy="43" r="5" fill="#e8f8fa"/>
+</g><!--/p:head-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round"><path d="M80 86 L90 86" stroke-width="3.4"/><path d="M48 116 C52 120 58 120 62 116" fill="none" stroke-width="2.4"/><path d="M46 100 L30 94 M48 104 L30 104" stroke-width="1.6"/></g><!--/p:face_neutral-->
+<g id="p:face_happy" data-border="0" stroke="#2a2230" stroke-linecap="round"><path d="M78 88 C81 82 87 82 90 88" fill="none" stroke-width="3"/><path d="M44 114 C48 124 60 124 64 114 Z" fill="#8a2f2f" stroke-width="2.2"/><path d="M46 100 L30 94 M48 104 L30 104" stroke-width="1.6"/></g><!--/p:face_happy-->
+<g id="p:face_worried" data-border="0" stroke="#2a2230" stroke-linecap="round"><path d="M78 84 L90 88" stroke-width="3.4"/><path d="M48 120 C52 116 58 116 62 120" fill="none" stroke-width="2.4"/><path d="M46 100 L30 94 M48 104 L30 104" stroke-width="1.6"/></g><!--/p:face_worried-->
+<g id="p:mouth_talk" data-border="0" stroke="#2a2230" stroke-width="2.2"><ellipse cx="54" cy="118" rx="5" ry="4" fill="#8a2f2f"/></g><!--/p:mouth_talk-->
+<g id="p:arm_front" stroke="#2a2230" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M86 140 C70 150 58 160 54 172" fill="none" stroke="#5a6470" stroke-width="12"/><path d="M86 140 C70 150 58 160 54 172" fill="none" stroke-width="2"/><path d="M40 168 C38 186 52 194 66 186 L70 178 Z" fill="#e8a8b8"/><path d="M42 186 L34 196 M50 190 L46 202 M58 190 L58 202" stroke="#c7ccd4" stroke-width="4"/></g><!--/p:arm_front-->
+<g id="p:acc_lv2" stroke="#2a2230" stroke-width="3" stroke-linejoin="round"><path d="M100 50 L104 28 L114 48 Z" fill="#9fd8e0"/><circle cx="104" cy="28" r="4" fill="#e8f8fa"/></g><!--/p:acc_lv2-->
+<g id="p:acc_lv3" stroke="#2a2230" stroke-width="3" stroke-linejoin="round"><path d="M90 120 C110 130 140 130 160 118 L164 132 C140 146 110 146 86 134 Z" fill="#c23b2e"/><path d="M110 128 L112 140 M130 128 L130 140" stroke="#f4ecd6" stroke-width="3"/></g><!--/p:acc_lv3-->
+</svg>

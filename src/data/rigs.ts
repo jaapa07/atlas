@@ -399,4 +399,63 @@ export const RIGS: Record<string, RigDef> = {
       { name: 'arm_r', parent: 'body', pivot: [280, 270], z: 5 },
     ],
   },
+  // ---- Capítulo 6: Ferrovia de Cristal
+  turfa: {
+    asset: 'characters/turfa', anchor: [120, 206], clips: 'turfa', height: 1.05, voice: 'turfa',
+    parts: [
+      { name: 'tail', pivot: [176, 150], z: 0 },
+      { name: 'body', pivot: [120, 190], z: 1 },
+      { name: 'acc_lv3', parent: 'body', pivot: [124, 130], z: 1.5, hidden: true },
+      { name: 'head', parent: 'body', pivot: [96, 110], z: 2 },
+      ...face('head', [96, 110], 3, ['face_neutral', 'face_happy', 'face_worried']),
+      { name: 'mouth_talk', parent: 'head', pivot: [96, 110], z: 4, back: false, shadow: false },
+      { name: 'acc_lv2', parent: 'head', pivot: [96, 110], z: 4.5, hidden: true },
+      { name: 'arm_front', parent: 'body', pivot: [86, 140], z: 5 },
+    ],
+  },
+  prata: npc('characters/prata', 200, [100, 240], [100, 130], 'prata'),
+  apito: npc('characters/apito', 200, [100, 240], [100, 128], 'apito'),
+  bitoca: npc('characters/bitoca', 200, [100, 240], [100, 134], 'bitoca'),
+  bilhete: {
+    asset: 'enemies/bilhete', anchor: [110, 190], clips: 'mariposa', height: 1.0,
+    parts: [{ name: 'wing_back', pivot: [140, 88], z: 1 }, { name: 'body', pivot: [110, 160], z: 2 }, ...face('body', [110, 160], 3, ['face_neutral', 'face_hurt']), { name: 'wing_front', pivot: [80, 150], parent: 'body', z: 4 }],
+  },
+  faisca_trilho: {
+    asset: 'enemies/faisca_trilho', anchor: [100, 190], clips: 'mariposa', height: 1.0,
+    parts: [{ name: 'wing_back', pivot: [130, 100], z: 1 }, { name: 'body', pivot: [100, 180], z: 2 }, ...face('body', [100, 180], 3, ['face_neutral', 'face_hurt']), { name: 'wing_front', pivot: [70, 100], parent: 'body', z: 4 }],
+  },
+  parafuso: { asset: 'enemies/parafuso', anchor: [90, 236], clips: 'chao', height: 1.3, parts: [{ name: 'body', pivot: [90, 234], z: 1 }, ...face('body', [90, 234], 2, ['face_neutral', 'face_hurt'])] },
+  carvao: { asset: 'enemies/carvao', anchor: [100, 174], clips: 'chao', height: 1.0, parts: [{ name: 'body', pivot: [100, 172], z: 1 }, ...face('body', [100, 172], 2, ['face_neutral', 'face_hurt'])] },
+  lanterna_sinal: { asset: 'enemies/lanterna_sinal', anchor: [90, 254], clips: 'chao', height: 1.4, parts: [{ name: 'body', pivot: [90, 252], z: 1 }, ...face('body', [90, 252], 2, ['face_neutral', 'face_hurt'])] },
+  fiscal: {
+    asset: 'enemies/fiscal', anchor: [150, 396], clips: 'guardiao', height: 2.4, voice: 'apito',
+    parts: [
+      { name: 'body', pivot: [150, 380], z: 2 },
+      { name: 'arm_l', parent: 'body', pivot: [100, 184], z: 1 },
+      { name: 'head', parent: 'body', pivot: [156, 160], z: 3 },
+      ...face('head', [156, 160], 4, ['face_neutral', 'face_angry', 'face_hurt']),
+      { name: 'arm_r', parent: 'body', pivot: [200, 184], z: 5 },
+    ],
+  },
+  cofre: {
+    asset: 'enemies/cofre', anchor: [160, 372], clips: 'guardiao', height: 2.3, voice: 'gaspar',
+    parts: [
+      { name: 'body', pivot: [160, 360], z: 2 },
+      { name: 'arm_l', parent: 'body', pivot: [74, 210], z: 1 },
+      { name: 'head', parent: 'body', pivot: [160, 80], z: 3 },
+      ...face('body', [160, 360], 4, ['face_neutral', 'face_angry', 'face_hurt']),
+      { name: 'armor', parent: 'body', pivot: [160, 210], z: 5, hidden: true },
+      { name: 'arm_r', parent: 'body', pivot: [246, 210], z: 6 },
+    ],
+  },
+  locomotiva: {
+    asset: 'enemies/locomotiva', anchor: [220, 410], clips: 'guardiao', height: 2.8, voice: 'locomotiva',
+    parts: [
+      { name: 'body', pivot: [220, 400], z: 2 },
+      { name: 'arm_l', parent: 'body', pivot: [110, 360], z: 3 },
+      { name: 'head', parent: 'body', pivot: [150, 240], z: 4 },
+      ...face('head', [150, 240], 5, ['face_neutral', 'face_angry', 'face_hurt']),
+      { name: 'arm_r', parent: 'body', pivot: [380, 240], z: 1 },
+    ],
+  },
 };

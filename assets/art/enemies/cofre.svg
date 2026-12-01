@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 380" data-atlas="border:6;grain:1;scale:2">
+<!-- Cofre-Mímico: cofre de papelão metalizado prata com dial de combinação ciano; abre a porta como boca cheia de moedas de papel. Partes: porta (armadura) que se abre. -->
+<g id="p:arm_l" stroke="#2a2230" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><path d="M70 200 C40 210 26 240 30 270 L50 270 C50 248 60 230 80 222 Z" fill="#8a929c"/><rect x="18" y="268" width="46" height="22" rx="4" fill="#5a6470"/></g><!--/p:arm_l-->
+<g id="p:body" stroke="#2a2230" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="60" y="80" width="200" height="260" rx="14" fill="#aab2bc"/>
+  <rect x="78" y="98" width="164" height="224" rx="8" fill="#22272c"/>
+  <g fill="#e0bf62" stroke-width="2.4"><circle cx="130" cy="290" r="14"/><circle cx="160" cy="300" r="14"/><circle cx="190" cy="286" r="14"/><circle cx="146" cy="270" r="12"/><circle cx="176" cy="266" r="12"/></g>
+  <path d="M100 340 V370 M220 340 V370" stroke="#5a6470" stroke-width="16"/>
+</g><!--/p:body-->
+<g id="p:head" stroke="#2a2230" stroke-width="3.4" stroke-linejoin="round">
+  <path d="M160 40 L170 60 H150 Z" fill="#9fd8e0"/>
+  <rect x="120" y="54" width="80" height="34" rx="6" fill="#c7ccd4"/>
+</g><!--/p:head-->
+<g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round"><circle cx="134" cy="160" r="14" fill="#f4ecd6" stroke-width="2.6"/><circle cx="186" cy="160" r="14" fill="#f4ecd6" stroke-width="2.6"/><circle cx="134" cy="162" r="6" fill="#2a2230" stroke="none"/><circle cx="186" cy="162" r="6" fill="#2a2230" stroke="none"/><path d="M110 210 L130 230 L150 210 L170 230 L190 210 L210 230" fill="none" stroke="#f4ecd6" stroke-width="5"/></g><!--/p:face_neutral-->
+<g id="p:face_angry" data-border="0" stroke="#2a2230" stroke-linecap="round"><circle cx="134" cy="162" r="13" fill="#f4ecd6" stroke-width="2.6"/><circle cx="186" cy="162" r="13" fill="#f4ecd6" stroke-width="2.6"/><circle cx="136" cy="164" r="6" fill="#e2483a" stroke="none"/><circle cx="184" cy="164" r="6" fill="#e2483a" stroke="none"/><path d="M114 138 L150 150 M206 138 L170 150" stroke="#f4ecd6" stroke-width="5"/><path d="M110 210 L130 230 L150 210 L170 230 L190 210 L210 230" fill="none" stroke="#f4ecd6" stroke-width="5"/></g><!--/p:face_angry-->
+<g id="p:face_hurt" data-border="0" stroke="#f4ecd6" stroke-linecap="round" stroke-width="4"><path d="M122 150 L146 172 M146 150 L122 172 M174 150 L198 172 M198 150 L174 172"/></g><!--/p:face_hurt-->
+<g id="p:armor" stroke="#2a2230" stroke-width="3.4" stroke-linejoin="round"><rect x="74" y="94" width="172" height="232" rx="10" fill="#c7ccd4"/><path d="M90 110 H230 M90 310 H230" stroke="#8a929c" stroke-width="4"/><circle cx="160" cy="200" r="46" fill="#9aa4ae"/><circle cx="160" cy="200" r="34" fill="#9fd8e0"/><path d="M160 166 V180 M160 220 V234 M126 200 H140 M180 200 H194" stroke-width="4"/><path d="M160 200 L176 184" stroke-width="5"/><rect x="214" y="180" width="20" height="40" rx="4" fill="#5a6470"/></g><!--/p:armor-->
+<g id="p:arm_r" stroke="#2a2230" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"><path d="M250 200 C280 210 294 240 290 270 L270 270 C270 248 260 230 240 222 Z" fill="#8a929c"/><rect x="256" y="268" width="46" height="22" rx="4" fill="#5a6470"/></g><!--/p:arm_r-->
+</svg>

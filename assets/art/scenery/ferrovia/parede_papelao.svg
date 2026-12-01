@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 420" data-atlas="border:6;grain:1;scale:1.0">
+<!-- Parede de papelão ondulado escorada com tábuas: a Turfa cava através dela. Partes: inteira e furada (com o túnel aberto). -->
+<g id="p:inteira" stroke="#2a2230" stroke-width="5" stroke-linejoin="round">
+  <rect x="20" y="40" width="300" height="370" fill="#b08a5a"/>
+  <path d="M20 80 H320 M20 130 H320 M20 180 H320 M20 230 H320 M20 280 H320 M20 330 H320 M20 380 H320" stroke="#946e42" stroke-width="6"/>
+  <path d="M40 40 L300 410 M300 40 L40 410" stroke="#7a5a3a" stroke-width="22"/><path d="M40 40 L300 410 M300 40 L40 410" stroke-width="3"/>
+  <path d="M10 30 H330 V50 H10 Z" fill="#7a5a3a"/>
+  <g fill="#c7ccd4"><circle cx="60" cy="80" r="6"/><circle cx="280" cy="80" r="6"/><circle cx="60" cy="370" r="6"/><circle cx="280" cy="370" r="6"/></g>
+  <path d="M150 200 L170 230 L160 250" fill="none" stroke-width="3"/>
+</g><!--/p:inteira-->
+<g id="p:furada" stroke="#2a2230" stroke-width="5" stroke-linejoin="round">
+  <path d="M20 40 H320 V410 H250 C250 300 220 250 170 250 C120 250 90 300 90 410 H20 Z" fill="#b08a5a"/>
+  <path d="M20 80 H320 M20 130 H320 M20 180 H320 M20 230 H130 M210 230 H320 M20 280 H100 M240 280 H320" stroke="#946e42" stroke-width="6"/>
+  <path d="M90 410 C90 300 120 250 170 250 C220 250 250 300 250 410 Z" fill="#2a1e16"/>
+  <path d="M90 410 C80 380 70 390 60 410 M250 410 C262 386 272 394 282 410" fill="#6a5440"/>
+  <path d="M10 30 H330 V50 H10 Z" fill="#7a5a3a"/>
+</g><!--/p:furada-->
+</svg>

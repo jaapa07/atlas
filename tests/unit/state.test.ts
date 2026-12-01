@@ -37,3 +37,16 @@ describe('estado e salvamento', () => {
     expect(cond('tec:rascunho')).toBe(true);
   });
 });
+
+describe('condições', () => {
+  it('|| tem precedência menor que &&', () => {
+    const test = cond;
+    game.state = newGame();
+    game.state.flags.a = 1; game.state.flags.b = 0; game.state.flags.c = 1;
+    expect(test('a && b || c')).toBe(true);
+    expect(test('b || !c')).toBe(false);
+    expect(test('a && !b')).toBe(true);
+    game.state.items.cha = 2;
+    expect(test('item:cha>=2 && !b || b')).toBe(true);
+  });
+});

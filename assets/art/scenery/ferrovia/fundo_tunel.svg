@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5600 1920" data-atlas="border:0;grain:1;scale:0.35">
+<!-- Parede do túnel: terra de papelão ondulado com vigas de escora e veios de cristal ciano que brilham no escuro. -->
+<rect width="5600" height="1920" fill="#4a3a2c"/>
+<g stroke="#2a2230" stroke-width="10" stroke-linejoin="round">
+  <path d="M0 200 C500 140 1000 260 1500 200 C2000 140 2500 260 3000 200 C3500 140 4000 260 4500 200 C5000 140 5300 220 5600 200" fill="none" stroke="#5a4634" stroke-width="40"/>
+  <path d="M0 700 C500 640 1000 760 1500 700 C2000 640 2500 760 3000 700 C3500 640 4000 760 4500 700 C5000 640 5300 720 5600 700" fill="none" stroke="#5a4634" stroke-width="40"/>
+  <g fill="#7a5a3a"><path d="M600 1920 V500 H720 V1920 Z M500 440 H820 V520 H500 Z"/><path d="M2700 1920 V500 H2820 V1920 Z M2600 440 H2920 V520 H2600 Z"/><path d="M4800 1920 V500 H4920 V1920 Z M4700 440 H5020 V520 H4700 Z"/></g>
+  <g fill="#9fd8e0"><path d="M1400 1100 L1460 880 L1520 1100 Z M1500 1100 L1540 960 L1580 1100 Z"/><path d="M3600 900 L3660 700 L3720 900 Z"/><path d="M2000 1500 L2050 1340 L2100 1500 Z"/><path d="M4200 1400 L4250 1220 L4300 1400 Z M4290 1400 L4330 1280 L4370 1400 Z"/></g>
+</g>
+</svg>

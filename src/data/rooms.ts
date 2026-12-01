@@ -5,6 +5,7 @@ import { ROOMS_DESERTO } from './rooms_deserto';
 import { ROOMS_CIDADE } from './rooms_cidade';
 import { ROOMS_TEATRO } from './rooms_teatro';
 import { ROOMS_ARQUIPELAGO } from './rooms_arquipelago';
+import { ROOMS_FERROVIA } from './rooms_ferrovia';
 
 export interface Rect { x0: number; x1: number; z0: number; z1: number }
 
@@ -42,6 +43,7 @@ export type ObjDef =
   | { kind: 'gap'; id: string; x0: number; x1: number; z0: number; z1: number }          // a drop between islands; a gliding partner carries Tomo over
   | { kind: 'spot'; id: string; x: number; z: number; w: number; dz?: number; speed?: number; r?: number; phase?: number; reset: Vec2; until?: Cond } // sweeping stage light: caught unveiled → back to reset
   | { kind: 'ferry'; id: string; x: number; z: number; to: Vec2; cond?: Cond }               // dock post: Pinça carries the group across the ink to `to`
+  | { kind: 'dig'; id: string; x: number; z: number; done: string; w?: number; script?: string }   // cardboard wall: Turfa digs through it
   | { kind: 'pickup'; id: string; x: number; z: number; y?: number; item: string; sprite: string; cond?: Cond };
 
 export interface Platform extends Rect { h: number }
@@ -161,13 +163,14 @@ export const ROOMS: Record<string, RoomDef> = {
   rua: {
     id: 'rua', name: 'Rua da Oficina', region: 'vila', music: 'vila', stage: 'vila',
     ground: `${V}chao_rua`, backdrop: { id: `${V}ceu`, z: -9, w: 46, y: -1.2 },
-    walk: [MAIN],
+    walk: [MAIN, { x0: 2.8, x1: 4.8, z0: -2.6, z1: -1 }],
     props: [
       { sprite: `${V}oficina`, x: -6.4, z: -3.3, s: 1.35, block: [5, 1.6], pop: 0.05 },
       { sprite: `${V}casa_b`, x: 0.6, z: -3.4, s: 1.3, block: [3.4, 1.6], pop: 0.15 },
       { sprite: `${V}cerca`, x: 6.9, z: -1.9, s: 1.1, block: [3.3, 0.4], pop: 0.25 },
       { sprite: `${V}arvore`, x: 11.4, z: -2.6, s: 1.25, sway: 'folha', pop: 0.3 },
-      { sprite: `${V}arbusto`, x: 3.6, z: -1.3, pop: 0.3 },
+      { sprite: `${V}arbusto`, x: 5.2, z: -1.3, pop: 0.3 },
+      { sprite: 'scenery/ferrovia/relogio_estacao', id: 'rua_estacao', x: 3.8, z: -3.6, s: 0.55, pop: 0.3, parts: ['main'], partIf: { main: 'cap5_fim' } },
       { sprite: `${V}poste`, x: -2.6, z: -1.1, block: [0.3, 0.3], pop: 0.35 },
       { sprite: `${V}barril`, x: -11.4, z: -0.6, block: [0.8, 0.6], pop: 0.4 },
       { sprite: `${V}caixote`, x: -10.4, z: -0.7, block: [0.95, 0.9], pop: 0.4 },
@@ -187,6 +190,7 @@ export const ROOMS: Record<string, RoomDef> = {
     exits: [
       { x0: -14, x1: -12.4, z0: -1, z1: 4.5, to: 'praca', spawn: [11.3, 2], face: -1 },
       { x0: 12.4, x1: 14, z0: -1, z1: 4.5, to: 'largo', spawn: [-11.3, 2], face: 1 },
+      { x0: 2.8, x1: 4.8, z0: -3.2, z1: -2.6, to: 'estacao', spawn: [-10.6, 2], face: 1, cond: 'cap5_fim', locked: 'estacao_fechada' },
     ],
     cam: [-5.2, 5.2],
     hints: [
@@ -338,4 +342,4 @@ export const ROOMS: Record<string, RoomDef> = {
   },
 };
 
-Object.assign(ROOMS, ROOMS_BOSQUE, ROOMS_DESERTO, ROOMS_CIDADE, ROOMS_TEATRO, ROOMS_ARQUIPELAGO);
+Object.assign(ROOMS, ROOMS_BOSQUE, ROOMS_DESERTO, ROOMS_CIDADE, ROOMS_TEATRO, ROOMS_ARQUIPELAGO, ROOMS_FERROVIA);

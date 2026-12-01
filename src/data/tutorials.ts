@@ -11,5 +11,6 @@ export const TUTORIALS: Record<string, { title: string; lines: string[] }> = {
   planar: { title: 'Parceira: Pipa Andorinha', lines: ['Na *beirada de um vão*, de frente para o outro lado, aperte {y}: Pipa segura o cachecol e plana com você.', 'Na batalha, a *Rajada* derruba quem voa e quem está no alto do palco.'] },
   ocultar: { title: 'Parceira: Véu Mariposa', lines: ['Perto de um *holofote*, aperte {y}: a Véu cobre vocês com as asas e ninguém os vê por alguns segundos, nem holofotes, nem inimigos do mapa.', 'Na batalha, o *Pó de Sombra* faz todos errarem e o *Casulo* esconde o grupo do próximo golpe.'] },
   navegar: { title: 'Parceira: Pinça Maré', lines: ['Perto de um *poste de atracação*, aperte {y}: a Pinça vira jangada e leva o grupo por cima do nanquim até o outro poste.', 'Na batalha, o *Beliscão Duplo* bate duas vezes e a *Bolha de Maré* protege o Tomo.'] },
+  perfurar: { title: 'Parceira: Turfa Toupeira', lines: ['Perto de uma *parede de papelão*, aperte {y}: a Turfa cava um túnel e abre a passagem.', 'Na batalha, o *Túnel Surpresa* sobe debaixo do inimigo e ignora Defesa e armadura.'] },
   rumo: { title: 'Técnica: Rumo Certeiro', lines: ['Custa 2 de *Tinta*. Mova a mira e confirme com {a} quando ela cruzar o alvo.', 'Fura a *defesa* e acerta *voadores*. No centro do alvo, +1 de dano.'] },
 };
