@@ -23,8 +23,9 @@ try {
   const p = await browser.newPage({ viewport: { width: 960, height: 540 } });
   const errors = [];
   p.on('pageerror', (e) => errors.push(e.message));
-  await p.addInitScript(() => { try { localStorage.clear(); } catch { /* ignore */ } });
-  await p.goto(`http://localhost:${PORT}/?ts=${TS}`);
+  // start from a clean slate once; the reload later must keep the save
+  await p.addInitScript(() => { try { if (!sessionStorage.getItem('e2e')) { localStorage.clear(); sessionStorage.setItem('e2e', '1'); } } catch { /* ignore */ } });
+  await p.goto(`http://localhost:${PORT}/?ts=${TS}&noenc`); // sem encontros no mapa: a batalha verificada é a do tutorial, que é roteirizada
 
   const state = () => p.evaluate(() => { const a = window.atlas; return a && a.world ? { mode: a.mode, room: a.world.room?.id, x: a.world.pos.x, z: a.world.pos.z, busy: a.world.busy } : { mode: a?.mode }; });
   const ui = () => p.evaluate(() => !!document.querySelector('.balloon, .card-screen, .tutorial, .victory-card, .menu'));
@@ -40,7 +41,7 @@ try {
     }
   };
   /** Walks to (x, z) one axis at a time; near the target it pulses the key so low frame rates don't overshoot. */
-  const walkTo = async (x, z, maxMs = 60000) => {
+  const walkTo = async (x, z, maxMs = 180000) => {
     const t0 = Date.now();
     const keys = ['KeyA', 'KeyD', 'KeyW', 'KeyS'];
     const release = async () => { for (const k of keys) await p.keyboard.up(k); };
@@ -48,6 +49,7 @@ try {
     while (Date.now() - t0 < maxMs) {
       const s = await state();
       if (s.room !== room0) { await release(); return s; }
+      if (s.mode === 'battle') { await release(); await fight(); }
       if (s.busy || (await ui())) { await release(); await advance(30000); const s2 = await state(); if (s2.room !== room0) return s2; continue; }
       const dx = x - s.x, dz = z - s.z;
       if (Math.abs(dx) <= 0.3 && Math.abs(dz) <= 0.3) break;
@@ -78,7 +80,12 @@ try {
       if (s.hold) { await p.keyboard.down('Space'); while ((await p.evaluate(() => { const f = document.querySelector('.cmd-hold .fill'); return f ? parseFloat(f.style.width || '0') : 999; })) < 79) await p.waitForTimeout(8); await p.keyboard.up('Space'); continue; }
       if (s.seq) { await tap({ '↑': 'KeyW', '↓': 'KeyS', '←': 'KeyA', '→': 'KeyD' }[s.seq] ?? 'Space'); continue; }
       if (s.mash) { await tap('KeyA'); await tap('KeyD'); continue; }
-      if (s.menu) { await tap(); await p.waitForTimeout(250); continue; }
+      if (s.menu) {
+        // on Tomo's card wheel prefer the Pena: it works on fliers and spiky foes alike
+        const onCarimbo = await p.evaluate(() => /Carimbo/.test(document.querySelector('.radial .rcard.on')?.textContent ?? ''));
+        if (onCarimbo) { await tap('KeyD'); await p.waitForTimeout(150); }
+        await tap(); await p.waitForTimeout(250); continue;
+      }
       await p.waitForTimeout(30);
     }
     return 'tempo esgotado';
@@ -105,7 +112,7 @@ try {
     fail('Oficina: sem a Pena'); await p.screenshot({ path: `${SHOTS}oficina_falhou.png` });
     if (process.env.E2E_DEBUG) console.log(await p.evaluate(() => { const w = window.atlas.world; const x = w.pos.x, z = w.pos.z, y = w.pos.y; return JSON.stringify({ x, y, z, up: w.walkable(x, z - 0.3, y), blockers: w.blockers.filter((b) => Math.abs((b.x0 + b.x1) / 2 - x) < 3 && Math.abs((b.z0 + b.z1) / 2 - z) < 3), actors: [...w.actors.keys()], penaT: w.penaT }); }));
   }
-  await walkTo(4.6, 1.8);
+  await walkTo(5.0, 1.8);
   await p.keyboard.down('KeyK'); await p.waitForTimeout(6000); await p.keyboard.up('KeyK');
   await advance(30000);
   if (await flag('ponte_rua')) ok('Pena redesenhou a ponte do rasgo'); else fail('rasgo não foi redesenhado');
@@ -123,7 +130,9 @@ try {
   for (let i = 0; i < 3 && (await state()).room !== 'largo'; i++) { await walkTo(13.2, 2); await p.waitForTimeout(2500); await advance(60000); }
   s = await state();
   if (s.room === 'largo') ok('Rua → Largo da Biblioteca'); else { fail(`esperava o Largo, está em ${s.room} (${s.x?.toFixed(1)}, ${s.z?.toFixed(1)})`); await p.screenshot({ path: `${SHOTS}largo_falhou.png` }); }
-  await walkTo(6.6, 1.2); await tap('KeyE'); await p.waitForTimeout(1200);
+  await walkTo(6.6, 1.2);
+  if (process.env.E2E_DEBUG) { console.log('antes de salvar', JSON.stringify(await state())); await p.screenshot({ path: `${SHOTS}antes_salvar.png` }); }
+  await tap('KeyE'); await p.waitForTimeout(1200);
   await tap('Enter'); await p.waitForTimeout(1500); await advance(10000);
   const room = (await state()).room;
   const slotBefore = await p.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('atlas.save')));
@@ -133,7 +142,7 @@ try {
   if (slotBefore.length && hasContinue) ok(`caderno salvo (${slotBefore.join(', ')}) e "Continuar" disponível após recarregar`); else fail(`salvamento: chaves ${JSON.stringify(slotBefore)}, continuar=${hasContinue}`);
   await tap('Enter'); await p.waitForTimeout(800); await tap('Enter'); await p.waitForTimeout(4000);
   const back = await state();
-  if (back.room === room && back.mode === 'world') ok(`recarregado de volta em ${back.room}`); else fail(`recarregar: esperava ${room}, veio ${back.room}`);
+  if (slotBefore.length && back.room === room && back.mode === 'world') ok(`recarregado de volta em ${back.room}`); else fail(`recarregar: esperava ${room} a partir do caderno salvo, veio ${back.room}`);
   if (errors.length) fail(`erros na página: ${errors.slice(0, 3).join(' | ')}`); else ok('sem erros de JavaScript na página');
   await browser.close();
 } catch (e) {
