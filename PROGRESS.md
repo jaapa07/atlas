@@ -5,14 +5,15 @@
 ## Milestone atual
 
 Todo o conteúdo do documento está **implementado** (M1 a M10): prólogo, 8 capítulos, 7 parceiros, pós-jogo.
-A **verificação jogável no navegador** cobre o prólogo até a batalha tutorial e o Capítulo 1 inteiro (até a cena final e o monumento); os capítulos 2 a 8 foram verificados por build, validador, testes unitários e uma visita automática sala a sala (ver abaixo), **não** jogados de ponta a ponta.
+A **verificação jogável no navegador** cobre o prólogo até o primeiro salvamento (e2e do repositório), o Capítulo 1 inteiro e o Capítulo 4 inteiro; os capítulos 2, 3 e 5 a 8 foram verificados por build, validador, testes unitários e uma visita automática sala a sala, **não** jogados de ponta a ponta.
 
 | Milestone | Conteúdo | Verificação |
 |---|---|---|
 | M1 Prólogo | ✅ | navegador: título → intro → Oficina → Pena → batalha tutorial; derrota/retorno |
 | M2 Bosque | ✅ | navegador: trilha, aldeia, loja, bloco/placa, ferrolho, escada, Guilhotina e Guardião (precisão *Assistida*), cena final e página no monumento |
 | M3 Deserto, M4 Cidade | ✅ | roteiros escritos, não executados |
-| M5 Teatro, M6 Arquipélago, M7 Ferrovia, M8 Montanha, M9 Arquivo | ✅ | build + validador + visita sala a sala |
+| M5 Teatro | ✅ | navegador: capítulo inteiro (precisão *Assistida*), ver tabela abaixo |
+| M6 Arquipélago, M7 Ferrovia, M8 Montanha, M9 Arquivo | ✅ | build + validador + visita sala a sala |
 | M10 Torre, galerias, Ateliê, acessibilidade | ✅ | build + validador (torre, receitas, galeria de som) |
 
 ## M1 — requisitos e situação
@@ -57,9 +58,15 @@ A **verificação jogável no navegador** cobre o prólogo até a batalha tutori
 | `npm run e2e` (tests/e2e/play.mjs, Playwright, 960×540, `?ts=3&noenc`) | ✅ 10/10: título → intro → Praça → Rua → Oficina (Pena) → rasgo redesenhado → batalha tutorial com comandos reais → Largo → salvar no Marcador → recarregar → continuar no Largo; sem erros de página |
 | Visita automática às 41 salas dos capítulos 4–8 e da Torre (carrega um caderno em cada sala, espera, captura) | ✅ 41/41 carregaram na sala certa, sem erros de página; único aviso (clipe *walk* das criaturas voadoras do conjunto *mariposa*) corrigido; vagões com o fundo alto demais corrigidos |
 | Capítulo 1 até o fim (precisão *Assistida*) | ✅ Mestre Guilhotina e Guardião de Casca vencidos (a casca abriu com defesa perfeita), cena final, página no monumento, volta à Praça |
+| Capítulo 4 (Teatro) de ponta a ponta (precisão *Assistida*, `?noenc`) | ✅ viagem pelo Atlas da Praça → Bilheteria → Plateia (resgate da Véu e luta) → holofote **pega** o Tomo e devolve ao começo → com o **véu** atravessa os dois holofotes → Palco (Eco vencido) → Coxias: chegar ao fim **sem véu repete a coxia**, **com véu** passa → Contrarregra vencido → Urdimento (Máscara Dupla vencida) → `cap4_fim`, Selo 4, *Cortina Final*, capítulo 5, de volta à Praça |
 | Capturas inspecionadas | título, cais, praça, rua, oficina, batalha tutorial, aldeia, loja, musgo (bloco e placa), Raiz Oca (portão aberto, escada), batalhas no bosque; folhas de contato da arte dos capítulos 4, 5 e 6 |
 
 ### Bugs encontrados pelos playtests e corrigidos
+- Holofotes sem condição de desligamento nasciam apagados (o teste de condição vazia retorna verdadeiro): o verbo da Véu não era necessário. Corrigido.
+- Portões abertos por história (painéis do Palco e das Coxias) só sumiam ao reentrar na sala: o passo `set` agora atualiza os cenários condicionais.
+- Páginas do Atlas da Praça podiam ficar atrás da página rasgada (partes no mesmo plano).
+- Lutas longas demais no fim do jogo (golpes básicos sem progressão): curva dos Selos.
+- Clipes faltando em tipos de corpo (fala dos chefes, caminhada/salto dos voadores, mergulho dos gigantes): clipes novos e substituto mais próximo.
 - Escadas redesenhadas pela Pena não eram alcançáveis (rampa fora da área caminhável) — afetava Porão, Raiz Oca, Pirâmide e Torre.
 - Turno do parceiro podia travar (todas as fichas desativadas sem Tinta contra voadores): nova ficha *Fôlego*.
 - Patrulha da Trilha do Musgo pegava o jogador no ponto do quebra-cabeça; spawn do Mirante caía no vão; Remendo usado no mapa curava o Tomo em vez do parceiro.
@@ -171,7 +178,7 @@ Medido **só** no ambiente desta sessão: Chromium headless com **renderização
 | Créditos finais | ✅ após o chefe final |
 
 ## Pendências e próximos passos
-1. **Jogar de ponta a ponta** os capítulos 2 a 8 no navegador (roteiros prontos para o Deserto, a Cidade e o Teatro; faltam os dos capítulos 5 a 8 e da Torre).
+1. **Jogar de ponta a ponta** os capítulos 2, 3 e 5 a 8 e a Torre no navegador (roteiros prontos para o Deserto e a Cidade; faltam os dos capítulos 5 a 8 e da Torre). As lutas foram jogadas com precisão *Assistida* porque a renderização por software (5–9 fps) não permite acertar as janelas de tempo; com comandos reais só a batalha tutorial foi vencida pelo robô.
 2. **60 fps em notebook comum**: não validado; esta sessão só tem renderização por software (SwiftShader).
 3. Balanceamento fino (números de dano e Vigor por capítulo) depende de jogo humano; hoje só há a regra de progressão dos Selos e o antifarm de Marcos.
 

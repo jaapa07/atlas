@@ -1504,7 +1504,7 @@ export class World {
       if (p) { if (s.once) await p.once(s.clip); else p.play(s.clip, { restart: true }); if (s.once) p.play('idle'); }
     } else if ('expr' in s) this.actor(s.expr)?.setExpression(s.e);
     else if ('wait' in s) await wait(s.wait);
-    else if ('set' in s) setFlag(s.set, s.v ?? 1);
+    else if ('set' in s) { setFlag(s.set, s.v ?? 1); this.refreshProps(); }
     else if ('give' in s) this.giveItem(s.give, s.n ?? 1, s.quiet);
     else if ('gain' in s) {
       if (s.gain === 'nanquim') game.state.nanquim = Math.min(game.state.nanquimMax, game.state.nanquim + s.n);
