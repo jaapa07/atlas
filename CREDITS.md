@@ -2,6 +2,7 @@
 
 ## Conteúdo autoral do projeto
 - **Arte**: todos os personagens, inimigos, cenários, objetos, efeitos, telas e ícones são SVGs escritos à mão neste repositório (`assets/art`, `src/ui/icons.ts`). A rasterização acontece no build (`tools/rasterize.ts`).
+- **Modelos 3D** (castelo, arco, salão, torre, trono e árvores): montados com primitivas do three.js em `src/render/models.ts`, com texturas repetíveis desenhadas em SVG (`assets/art/textures`: pedra, pedra clara, telhado, madeira, casca).
 - **Animação**: clipes por keyframes em `src/data/anims.ts`.
 - **Roteiro e textos**: `src/data/dialogue`, `src/data/tutorials.ts`.
 - **Música**: composta nota a nota em `assets/music/src/*.ts`.

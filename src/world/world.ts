@@ -7,6 +7,7 @@ import { paperSprite, paperGround, paperBackdrop, paperDecal, asset, PPU, part }
 import { ROOMS, type RoomDef, type ObjDef, type PropDef, type Rect } from '../data/rooms';
 import { SCRIPTS } from '../data/scripts';
 import { DRESSING } from '../data/dressing';
+import { propNode, animatedParts, animateParts, stoneBlock } from '../render/models';
 import type { Exit } from '../data/rooms';
 import type { Step } from '../data/script';
 import { RIGS } from '../data/rigs';
@@ -80,6 +81,7 @@ export class World {
   private drives: { node: THREE.Object3D; d: NonNullable<PropDef['drive']>; x: number; y: number; t: number; stopped: boolean }[] = [];
   private exitMarks: { e: Exit; sign?: THREE.Group; arrows: THREE.Group }[] = [];
   private trees: { p: PropDef; node: THREE.Group; key: string }[] = [];
+  private animParts: THREE.Object3D[] = [];
   private treeT = new Map<string, number>(); // last shake (play time), survives room changes
   busy = false;
   active = false;
@@ -123,7 +125,7 @@ export class World {
     this.scene.clear();
     this.scene.add(this.roomGroup);
     this.vfx.setScene(this.scene, this.view.camera);
-    this.actors.clear(); this.enemies = []; this.objs = []; this.tears = []; this.props.clear(); this.blockers = []; this.sway = []; this.lights = []; this.drives = []; this.exitMarks = []; this.trees = [];
+    this.actors.clear(); this.enemies = []; this.objs = []; this.tears = []; this.props.clear(); this.blockers = []; this.sway = []; this.lights = []; this.drives = []; this.exitMarks = []; this.trees = []; this.animParts = [];
     this.triggerInside.clear(); this.plateSeq = []; this.idleT = 0; this.hinted = false; this.blocks.clear(); this.buddy = null; this.buddyBusy = false; if (this.veilT > 0) { this.veilT = 0; this.setVeiled(false); } setFlag('veu_ativo', 0);
 
     // light & atmosphere
@@ -174,6 +176,7 @@ export class World {
 
     // platforms: cardboard boxes with plank tops
     for (const pf of room.platforms ?? []) {
+      if (room.platformMat === 'pedra') { this.roomGroup.add(stoneBlock(pf.x1 - pf.x0, pf.h, pf.z1 - pf.z0, (pf.x0 + pf.x1) / 2, pf.h / 2, (pf.z0 + pf.z1) / 2)); continue; }
       const geo = new THREE.BoxGeometry(pf.x1 - pf.x0, pf.h, pf.z1 - pf.z0);
       const top = part(room.ground);
       const tex = top.tex.clone(); tex.needsUpdate = true;
@@ -244,18 +247,8 @@ export class World {
   }
 
   private addProp(p: PropDef): void {
-    const s = p.s ?? 1;
-    const g = new THREE.Group();
-    const parts = p.parts ?? ['main'];
-    parts.forEach((name, i) => {
-      const spr = paperSprite(p.sprite, name, { back: true });
-      spr.name = name;
-      spr.position.z = i * 0.006; // later parts sit a hair in front: coplanar layers never fight
-      spr.visible = !p.partIf?.[name] || test(p.partIf[name]);
-      g.add(spr);
-    });
-    g.scale.set(p.flip ? -s : s, s, s);
-    g.position.set(p.x, p.y ?? 0, p.z);
+    const g = propNode(p, (name) => !p.partIf?.[name] || test(p.partIf[name]));
+    this.animParts.push(...animatedParts(g));
     if (p.lie) g.rotation.x = -Math.PI / 2;
     if (p.rot) g.rotation.z = p.rot;
     this.roomGroup.add(g);
@@ -1518,6 +1511,7 @@ export class World {
         case 'marcador': n.rotation.z = Math.sin(t * 1.4) * 0.03; break;
       }
     }
+    animateParts(this.animParts, t);
     for (const l of this.lights) l.intensity = 9 + Math.sin(t * 11 + l.position.x) * 0.8 + Math.sin(t * 23) * 0.4;
     void dt;
   }

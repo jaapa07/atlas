@@ -230,6 +230,35 @@ Medido **só** no ambiente desta sessão: Chromium headless com **renderização
   - Precisa de *Settings → Pages → Source: GitHub Actions*.
   - Não verificado: deste ambiente não há acesso ao github.io nem à API de Pages.
 
+## Pedido extra 3 — papel + 3D, castelo de verdade, história maior (situação)
+- **Dois modos visuais**: o mundo continua de papel. Castelo, arco do Largo, Salão do Trono, Torre, trono e as árvores da vila (árvore, carvalho, pinheiro) agora são **modelos 3D** (`src/render/models.ts`). Eles usam:
+  - sombreamento cartoon em 4 faixas;
+  - contorno de tinta;
+  - texturas autorais repetíveis (pedra, pedra clara, telhado, madeira, casca);
+  - chamas e bandeiras animadas.
+  - As salas continuam citando os sprites antigos; `MODEL_FOR_SPRITE` troca pelo modelo.
+- **Castelo 3D**:
+  - Pátio: muralha com ameias, duas torres com telhado cônico, torre de menagem, portão em arco aberto (grade levantada, portas abertas, luz do salão no fundo), janelas, flâmulas e tochas com luz.
+  - Salão: colunas, vitrais, nicho com cortina e rosa-dos-ventos, lustre com luz, trono 3D em estrado.
+  - Torre: janela redonda com a vila lá embaixo, vigas, tochas e mezanino de pedra.
+  - Largo: arco de pedra 3D na entrada.
+  - Praça, Largo, Sopé e Portal: castelo na colina em 3D ao fundo.
+- **Desempenho**: cada modelo é "assado" (uma malha por material, repetição da textura nos UVs, cópias compartilhando geometria). Medido no navegador: Pátio de 570 para 144 chamadas de desenho por quadro, Largo de 799 para 186, Praça de 652 para 184 (uma sala só de papel tem ~95–110).
+- **História — Crônicas do Compasso** (`dialogue/castelo.ts`):
+  - oito páginas sobre a escola do castelo, onde a Odila e o Cólofon (o Encadernador) foram aprendizes;
+  - a promessa de fazer o Atlas juntos, a Grande Mancha que criou o Arquipélago de Tinta, a capa de couro, os Selos costurados por ele, a carta que não chegou, a página em branco;
+  - cada Selo devolvido libera uma página (com recompensa); missão *As Crônicas do Compasso*;
+  - epílogo depois do capítulo 8: Cólofon e Odila voltam à escola, e Tomo recebe o título de Cartógrafo do Compasso e o emblema Ex-Líbris.
+- **Verificado no navegador**:
+  - screenshots de Pátio, Salão, Torre, Largo, Praça e Rua;
+  - contagem de chamadas de desenho;
+  - Crônicas I a III abrindo na ordem certa e com recompensas (Chá-Mate, Tinteiro);
+  - epílogo com Cólofon e Odila (diálogo completo, emblema recebido);
+  - 18 testes unitários e e2e 10/10 (ver o commit).
+- **Não verificado**:
+  - Crônicas IV a VIII uma a uma: mesmo código, só muda o texto;
+  - desempenho em celular real.
+
 ## Pendências e próximos passos
 1. **Jogar de ponta a ponta** os capítulos 2, 3 e 5 a 8 e a Torre no navegador (roteiros prontos para o Deserto e a Cidade; faltam os dos capítulos 5 a 8 e da Torre). As lutas foram jogadas com precisão *Assistida* porque a renderização por software (5–9 fps) não permite acertar as janelas de tempo; com comandos reais só a batalha tutorial foi vencida pelo robô.
 2. **60 fps em notebook comum**: não validado; esta sessão só tem renderização por software (SwiftShader).

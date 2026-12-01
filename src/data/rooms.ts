@@ -14,6 +14,7 @@ export interface Rect { x0: number; x1: number; z0: number; z1: number }
 
 export interface PropDef {
   sprite: string; x: number; z: number; s?: number; flip?: boolean; y?: number;
+  model?: string;                  // a 3D set piece (src/render/models.ts) instead of the sprite; sprite may then be ''
   block?: [number, number];       // footprint w×d centred on (x,z)
   pop?: number;                    // pop-up delay on room entry
   sway?: 'folha' | 'onda' | 'barco' | 'chama';
@@ -72,6 +73,7 @@ export interface RoomDef {
   hints: { cond?: Cond; text: string }[];
   puzzle?: { order: string[]; solved: string; script: string };
   dark?: boolean;
+  platformMat?: 'pedra';           // platforms drawn as stone blocks instead of cardboard boxes
 }
 
 const S = 'scenery/';
@@ -211,9 +213,9 @@ export const ROOMS: Record<string, RoomDef> = {
     ground: `${V}chao_largo`, backdrop: { id: `${V}ceu`, z: -9, w: 46, y: -1.2 },
     walk: [MAIN, { x0: -7.2, x1: -5.6, z0: -3, z1: -0.4 }],
     props: [
-      { sprite: 'scenery/castelo/arco', x: -6.4, z: -3.2, s: 0.85, pop: 0.1 },
+      { sprite: 'scenery/castelo/arco', x: -6.4, z: -3.1, s: 1, pop: 0.1 }, // 3D stone arch (models.ts)
       { sprite: `${V}biblioteca`, x: 0, z: -3.3, s: 1.35, block: [7, 1.6], pop: 0.05 },
-      { sprite: `${V}arvore`, x: -8.6, z: -2.4, s: 1.3, sway: 'folha', pop: 0.25 },
+      { sprite: `${V}arvore`, x: -10.3, z: -2.2, s: 1.2, sway: 'folha', pop: 0.25 },
       { sprite: `${V}arvore`, x: 8.8, z: -2.3, s: 1.35, sway: 'folha', pop: 0.3, flip: true },
       { sprite: `${V}arbusto`, x: -11.2, z: -1.4, pop: 0.3 },
       { sprite: `${V}arbusto`, x: 11.4, z: -1.4, pop: 0.35, flip: true },

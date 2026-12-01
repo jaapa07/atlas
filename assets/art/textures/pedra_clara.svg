@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" data-atlas="border:0;grain:1;scale:1;tile:1">
+<!-- Textura de pedra clara (repetível), para arcos e molduras: blocos grandes cor de areia com juntas finas. -->
+<rect width="512" height="512" fill="#a8977a"/>
+<g stroke="#7d6e56" stroke-width="3">
+  <path d="M3 3 H253 V169 H3 Z M259 3 H509 V169 H259 Z" fill="#eadfc6"/>
+  <path d="M-125 175 H125 V337 H-125 Z M131 175 H381 V337 H131 Z M387 175 H637 V337 H387 Z" fill="#e3d6ba"/>
+  <path d="M3 343 H253 V509 H3 Z M259 343 H509 V509 H259 Z" fill="#e7dbc1"/>
+</g>
+<path d="M60 60 L90 80 M330 110 L360 96 M200 240 L230 260 M450 270 L470 292 M120 420 L150 404 M380 430 L404 452" stroke="#c4b391" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+</svg>

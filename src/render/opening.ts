@@ -6,7 +6,8 @@
 import * as THREE from 'three';
 import { View } from './view';
 import { Puppet } from './puppet';
-import { paperSprite, paperGround, paperBackdrop, part } from './paper';
+import { paperGround, paperBackdrop, part } from './paper';
+import { propNode, animatedParts, animateParts } from './models';
 import { ROOMS, type PropDef } from '../data/rooms';
 import { DRESSING } from '../data/dressing';
 import { tw, type EaseName } from '../core/tween';
@@ -22,6 +23,8 @@ export class Opening {
   private cap: HTMLElement;
   private trem: THREE.Object3D | null = null;
   private tremX = -30;
+  private anim: THREE.Object3D[] = [];
+  private t = 0;
 
   constructor(private view: View) {
     this.cap = el('div', 'opening-cap');
@@ -29,6 +32,7 @@ export class Opening {
 
   update(dt: number): void {
     for (const p of this.puppets) p.update(dt);
+    this.t += dt; animateParts(this.anim, this.t);
     if (this.trem && this.tremX < 34) { this.tremX += dt * 7; this.trem.position.x = this.tremX; this.trem.position.y = Math.abs(Math.sin(this.tremX * 2)) * 0.03; }
   }
 
@@ -54,16 +58,8 @@ export class Opening {
   }
 
   private prop(p: PropDef): THREE.Group {
-    const g = new THREE.Group();
-    (p.parts ?? ['main']).forEach((n, i) => {
-      if (p.partIf?.[n]) return; // conditional pages stay folded
-      const spr = paperSprite(p.sprite, n, { back: true });
-      spr.position.z = i * 0.006;
-      g.add(spr);
-    });
-    const sc = p.s ?? 1;
-    g.scale.set(p.flip ? -sc : sc, sc, sc);
-    g.position.set(p.x, p.y ?? 0, p.z);
+    const g = propNode(p, (n) => !p.partIf?.[n]); // conditional pages stay folded
+    this.anim.push(...animatedParts(g));
     g.rotation.x = -Math.PI / 2;
     g.visible = false;
     this.scene.add(g);

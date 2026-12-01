@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" data-atlas="border:0;grain:1;scale:1;tile:1">
+<!-- Textura de pedra do castelo (repetível): blocos de cantaria creme-acinzentados com juntas escuras e lascas desenhadas à mão. -->
+<rect width="512" height="512" fill="#8d8170"/>
+<g stroke="#5f5548" stroke-width="3" stroke-linejoin="round">
+  <path d="M4 4 H164 V124 H4 Z" fill="#d9ccb2"/><path d="M172 4 H340 V124 H172 Z" fill="#cfc1a6"/><path d="M348 4 H508 V124 H348 Z" fill="#d4c7ac"/>
+  <path d="M-80 132 H84 V252 H-80 Z M432 132 H596 V252 H432 Z" fill="#cbbd9f"/><path d="M92 132 H256 V252 H92 Z" fill="#d7cab0"/><path d="M264 132 H424 V252 H264 Z" fill="#d0c3a8"/>
+  <path d="M4 260 H170 V380 H4 Z" fill="#d2c5aa"/><path d="M178 260 H332 V380 H178 Z" fill="#dacdb3"/><path d="M340 260 H508 V380 H340 Z" fill="#cdbfa3"/>
+  <path d="M-80 388 H90 V508 H-80 Z M432 388 H596 V508 H432 Z" fill="#d6c9ae"/><path d="M98 388 H250 V508 H98 Z" fill="#cec0a4"/><path d="M258 388 H424 V508 H258 Z" fill="#d9ccb1"/>
+</g>
+<g fill="none" stroke="#a89a80" stroke-width="2.4" stroke-linecap="round">
+  <path d="M30 40 L52 58 M210 80 L236 70 M400 30 L420 52 M130 180 L150 200 M300 220 L330 210 M40 300 L62 330 M240 330 L270 320 M380 300 L396 326 M150 440 L176 460 M330 420 L350 446"/>
+</g>
+</svg>

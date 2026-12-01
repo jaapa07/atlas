@@ -28,7 +28,7 @@ export interface PartEntry { file: string; x: number; y: number; w: number; h: n
 export interface AssetEntry { w: number; h: number; hash: string; parts: Record<string, PartEntry> }
 export interface Manifest { version: number; assets: Record<string, AssetEntry> }
 
-interface Opts { border: number; grain: number; scale: number; pad: number }
+interface Opts { border: number; grain: number; scale: number; pad: number; tile: number }
 
 function walk(dir: string): string[] {
   const out: string[] = [];
@@ -41,7 +41,7 @@ function walk(dir: string): string[] {
 }
 
 function parseOpts(svg: string): Opts {
-  const o: Opts = { border: 6, grain: 1, scale: 2, pad: 0 };
+  const o: Opts = { border: 6, grain: 1, scale: 2, pad: 0, tile: 0 };
   const m = svg.match(/data-atlas="([^"]*)"/);
   if (m) for (const kv of m[1].split(';')) {
     const [k, v] = kv.split(':').map((s) => s.trim());
@@ -142,7 +142,7 @@ async function renderPart(svg: string, o: Opts, outFile: string): Promise<{ x: n
     if (px[(y * W + x) * 4 + 3] > 6) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
   }
   if (x1 < 0) return null;
-  const pad = o.border + 3 + o.pad;
+  const pad = o.tile ? 0 : o.border + 3 + o.pad; // tile:1 → exact edges for repeating 3D textures
   const cx0 = x0 - pad, cy0 = y0 - pad;
   const cw = x1 - x0 + 1 + pad * 2, ch = y1 - y0 + 1 + pad * 2;
   const src = Buffer.alloc(cw * ch * 4);

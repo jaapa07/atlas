@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" data-atlas="border:0;grain:1;scale:1;tile:1">
+<!-- Textura de telhas de ardósia azul-marinho (repetível), em escamas arredondadas sobrepostas. -->
+<rect width="512" height="512" fill="#1c2648"/>
+<g stroke="#121a33" stroke-width="3" fill="#2c3b6e">
+  <path d="M0 0 h64 v40 a32 32 0 0 1 -64 0 Z M64 0 h64 v40 a32 32 0 0 1 -64 0 Z M128 0 h64 v40 a32 32 0 0 1 -64 0 Z M192 0 h64 v40 a32 32 0 0 1 -64 0 Z M256 0 h64 v40 a32 32 0 0 1 -64 0 Z M320 0 h64 v40 a32 32 0 0 1 -64 0 Z M384 0 h64 v40 a32 32 0 0 1 -64 0 Z M448 0 h64 v40 a32 32 0 0 1 -64 0 Z"/>
+  <path d="M-32 64 h64 v40 a32 32 0 0 1 -64 0 Z M32 64 h64 v40 a32 32 0 0 1 -64 0 Z M96 64 h64 v40 a32 32 0 0 1 -64 0 Z M160 64 h64 v40 a32 32 0 0 1 -64 0 Z M224 64 h64 v40 a32 32 0 0 1 -64 0 Z M288 64 h64 v40 a32 32 0 0 1 -64 0 Z M352 64 h64 v40 a32 32 0 0 1 -64 0 Z M416 64 h64 v40 a32 32 0 0 1 -64 0 Z M480 64 h64 v40 a32 32 0 0 1 -64 0 Z" fill="#33457e"/>
+</g>
+<g stroke="#121a33" stroke-width="3" fill="#2c3b6e" transform="translate(0 128)">
+  <path d="M0 0 h64 v40 a32 32 0 0 1 -64 0 Z M64 0 h64 v40 a32 32 0 0 1 -64 0 Z M128 0 h64 v40 a32 32 0 0 1 -64 0 Z M192 0 h64 v40 a32 32 0 0 1 -64 0 Z M256 0 h64 v40 a32 32 0 0 1 -64 0 Z M320 0 h64 v40 a32 32 0 0 1 -64 0 Z M384 0 h64 v40 a32 32 0 0 1 -64 0 Z M448 0 h64 v40 a32 32 0 0 1 -64 0 Z"/>
+  <path d="M-32 64 h64 v40 a32 32 0 0 1 -64 0 Z M32 64 h64 v40 a32 32 0 0 1 -64 0 Z M96 64 h64 v40 a32 32 0 0 1 -64 0 Z M160 64 h64 v40 a32 32 0 0 1 -64 0 Z M224 64 h64 v40 a32 32 0 0 1 -64 0 Z M288 64 h64 v40 a32 32 0 0 1 -64 0 Z M352 64 h64 v40 a32 32 0 0 1 -64 0 Z M416 64 h64 v40 a32 32 0 0 1 -64 0 Z M480 64 h64 v40 a32 32 0 0 1 -64 0 Z" fill="#33457e"/>
+</g>
+<g stroke="#121a33" stroke-width="3" fill="#2c3b6e" transform="translate(0 256)">
+  <path d="M0 0 h64 v40 a32 32 0 0 1 -64 0 Z M64 0 h64 v40 a32 32 0 0 1 -64 0 Z M128 0 h64 v40 a32 32 0 0 1 -64 0 Z M192 0 h64 v40 a32 32 0 0 1 -64 0 Z M256 0 h64 v40 a32 32 0 0 1 -64 0 Z M320 0 h64 v40 a32 32 0 0 1 -64 0 Z M384 0 h64 v40 a32 32 0 0 1 -64 0 Z M448 0 h64 v40 a32 32 0 0 1 -64 0 Z"/>
+  <path d="M-32 64 h64 v40 a32 32 0 0 1 -64 0 Z M32 64 h64 v40 a32 32 0 0 1 -64 0 Z M96 64 h64 v40 a32 32 0 0 1 -64 0 Z M160 64 h64 v40 a32 32 0 0 1 -64 0 Z M224 64 h64 v40 a32 32 0 0 1 -64 0 Z M288 64 h64 v40 a32 32 0 0 1 -64 0 Z M352 64 h64 v40 a32 32 0 0 1 -64 0 Z M416 64 h64 v40 a32 32 0 0 1 -64 0 Z M480 64 h64 v40 a32 32 0 0 1 -64 0 Z" fill="#33457e"/>
+</g>
+<g stroke="#121a33" stroke-width="3" fill="#2c3b6e" transform="translate(0 384)">
+  <path d="M0 0 h64 v40 a32 32 0 0 1 -64 0 Z M64 0 h64 v40 a32 32 0 0 1 -64 0 Z M128 0 h64 v40 a32 32 0 0 1 -64 0 Z M192 0 h64 v40 a32 32 0 0 1 -64 0 Z M256 0 h64 v40 a32 32 0 0 1 -64 0 Z M320 0 h64 v40 a32 32 0 0 1 -64 0 Z M384 0 h64 v40 a32 32 0 0 1 -64 0 Z M448 0 h64 v40 a32 32 0 0 1 -64 0 Z"/>
+  <path d="M-32 64 h64 v40 a32 32 0 0 1 -64 0 Z M32 64 h64 v40 a32 32 0 0 1 -64 0 Z M96 64 h64 v40 a32 32 0 0 1 -64 0 Z M160 64 h64 v40 a32 32 0 0 1 -64 0 Z M224 64 h64 v40 a32 32 0 0 1 -64 0 Z M288 64 h64 v40 a32 32 0 0 1 -64 0 Z M352 64 h64 v40 a32 32 0 0 1 -64 0 Z M416 64 h64 v40 a32 32 0 0 1 -64 0 Z M480 64 h64 v40 a32 32 0 0 1 -64 0 Z" fill="#33457e"/>
+</g>
+</svg>

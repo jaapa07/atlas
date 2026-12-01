@@ -11,13 +11,13 @@ export const ROOMS_CASTELO: Record<string, RoomDef> = {
     ground: `${V}chao_praca`, backdrop: { id: `${V}ceu`, z: -9, w: 46, y: -1.2 },
     walk: [MAIN, { x0: -1, x1: 1, z0: -2.6, z1: -0.4 }],
     props: [
-      { sprite: `${C}fachada`, x: 0, z: -3.3, s: 1, pop: 0.05 },
+      { sprite: `${C}fachada`, x: 0, z: -2.4, s: 1, pop: 0.05 }, // 3D (models.ts)
       { sprite: `${C}armadura`, x: -2.3, z: -1.5, s: 1, block: [0.9, 0.5], pop: 0.2 },
       { sprite: `${C}armadura`, x: 2.3, z: -1.5, s: 1, block: [0.9, 0.5], pop: 0.22, flip: true },
-      { sprite: `${V}arvore`, x: -10.4, z: -2.1, s: 1.2, sway: 'folha', pop: 0.25 },
-      { sprite: `${V}arvore_b`, x: -6.6, z: -2.3, s: 1.05, sway: 'folha', pop: 0.27 },
-      { sprite: `${V}arvore_b`, x: 7, z: -2.2, s: 1.1, sway: 'folha', pop: 0.29, flip: true },
-      { sprite: `${V}pinheiro`, x: 10.8, z: -2.1, s: 1.1, sway: 'folha', pop: 0.31 },
+      { sprite: `${V}arvore`, x: -11.8, z: -1.9, s: 1.15, sway: 'folha', pop: 0.25 },
+      { sprite: `${V}arvore_b`, x: -5.5, z: -1.9, s: 1, sway: 'folha', pop: 0.27 },
+      { sprite: `${V}arvore_b`, x: 5.5, z: -1.9, s: 1, sway: 'folha', pop: 0.29, flip: true },
+      { sprite: `${V}pinheiro`, x: 11.8, z: -1.9, s: 1.1, sway: 'folha', pop: 0.31 },
       { sprite: `${V}banco`, x: -4.4, z: 4.1, pop: 0.35 },
       { sprite: `${V}vaso`, x: 4.6, z: -1.3, pop: 0.35 },
       { sprite: `${V}vaso`, x: -4.6, z: -1.3, pop: 0.35 },
@@ -49,9 +49,11 @@ export const ROOMS_CASTELO: Record<string, RoomDef> = {
     ground: `${C}chao_castelo`, backdrop: salaoWall,
     walk: [MAIN],
     props: [
+      { sprite: '', model: 'salao_castelo', x: 0, z: 0, pop: 0.02 },
       { sprite: `${C}trono`, x: 0, z: -2.6, s: 1.1, block: [2.6, 1.2], pop: 0.05 },
       { sprite: `${C}armadura`, x: -5.2, z: -2.2, s: 1.1, block: [0.9, 0.6], pop: 0.15 },
       { sprite: `${C}armadura`, x: 5.2, z: -2.2, s: 1.1, block: [0.9, 0.6], pop: 0.17, flip: true },
+      { sprite: 'scenery/arquivo/estante', x: 7.6, z: -2.1, s: 0.75, block: [2, 0.6], pop: 0.18 },
       { sprite: `${C}armadura`, x: -9.6, z: -2.2, s: 1.1, block: [0.9, 0.6], pop: 0.19 },
       { sprite: `${C}armadura`, x: 9.6, z: -2.2, s: 1.1, block: [0.9, 0.6], pop: 0.21, flip: true },
       { sprite: `${P}vela`, x: -2.8, z: -1.3, sway: 'chama', pop: 0.3 },
@@ -59,10 +61,15 @@ export const ROOMS_CASTELO: Record<string, RoomDef> = {
       { sprite: `${V}vaso`, x: -11.6, z: 4.2, pop: 0.35 },
       { sprite: `${V}vaso`, x: 11.6, z: 4.2, pop: 0.35 },
     ],
-    npcs: [{ id: 'capivara', rig: 'capivara', x: 0, z: -0.5, talk: 'capivara' }],
+    npcs: [
+      { id: 'capivara', rig: 'capivara', x: 0, z: -0.5, talk: 'capivara' },
+      { id: 'colofon', rig: 'encadernador', x: -3.4, z: 1.2, talk: 'colofon', face: 1, cond: 'cap8_fim' },
+      { id: 'odila_castelo', rig: 'odila', x: 3.4, z: 1.2, talk: 'odila_castelo', face: -1, cond: 'cap8_fim' },
+    ],
     enemies: [],
     objects: [
       { kind: 'chest', id: 'bau_salao', x: -11, z: 0.2, item: 'tinta_dupla', n: 1 },
+      { kind: 'inspect', id: 'estante_cronicas', x: 7.6, z: -1, r: 1.3, script: 'estante_cronicas', cond: 'capivara_presente' },
       { kind: 'leaf', id: 'salao_f1', x: 7.4, z: 3.4, n: 2 },
     ],
     exits: [
@@ -70,7 +77,10 @@ export const ROOMS_CASTELO: Record<string, RoomDef> = {
       { x0: 12.4, x1: 14, z0: -1, z1: 4.5, to: 'castelo_torre', spawn: [-11.3, 2], face: 1 },
     ],
     cam: [-5.2, 5.2],
-    hints: [{ text: 'A porta da direita sobe para a *Torre*. Dizem que o baú lá de cima guarda o chá da Mestra Odila.' }],
+    hints: [
+      { cond: 'capivara_presente', text: 'Cada Selo que volta ao Atlas solta uma página das *Crônicas*. Fale com a Duquesa ou examine a estante.' },
+      { text: 'A porta da direita sobe para a *Torre*. Dizem que o baú lá de cima guarda o chá da Mestra Odila.' },
+    ],
   },
 
   castelo_torre: {
@@ -78,7 +88,9 @@ export const ROOMS_CASTELO: Record<string, RoomDef> = {
     ground: `${C}chao_castelo`, backdrop: { id: `${C}fundo_torre`, z: -5, w: 44, y: -0.4 },
     walk: [MAIN, { x0: 7.6, x1: 12.4, z0: -3.2, z1: -1.1 }],
     platforms: [{ x0: 7.6, x1: 12.4, z0: -3.2, z1: -1.1, h: 1.3 }],
+    platformMat: 'pedra',
     props: [
+      { sprite: '', model: 'torre_castelo', x: 0, z: 0, pop: 0.02 },
       { sprite: `${C}armadura`, x: -10.6, z: -2.2, s: 1.05, block: [0.9, 0.6], pop: 0.1 },
       { sprite: `${P}vela`, x: -6.4, z: -1.3, sway: 'chama', pop: 0.25 },
       { sprite: `${P}vela`, x: 3.4, z: -1.3, sway: 'chama', pop: 0.25 },

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" data-atlas="border:0;grain:1;scale:1;tile:1">
+<!-- Textura de madeira (repetível): tábuas verticais castanhas com veios e pregos. -->
+<rect width="512" height="512" fill="#5a3a24"/>
+<g stroke="#3e2818" stroke-width="3">
+  <rect x="2" y="0" width="124" height="512" fill="#8a5a34"/><rect x="130" y="0" width="124" height="512" fill="#7e5230"/>
+  <rect x="258" y="0" width="124" height="512" fill="#8f5f38"/><rect x="386" y="0" width="124" height="512" fill="#83552f"/>
+</g>
+<g fill="none" stroke="#6a4226" stroke-width="2.6" stroke-linecap="round">
+  <path d="M30 0 C40 120 20 260 34 512 M90 0 C80 140 100 300 86 512 M170 0 C180 160 160 320 176 512 M220 0 C214 200 230 340 218 512 M300 0 C310 140 290 300 304 512 M350 0 C344 180 360 360 346 512 M420 0 C430 150 410 330 424 512 M480 0 C474 200 490 360 476 512"/>
+</g>
+<g fill="#c7ccd4" stroke="#3e2818" stroke-width="2"><circle cx="64" cy="40" r="6"/><circle cx="192" cy="40" r="6"/><circle cx="320" cy="40" r="6"/><circle cx="448" cy="40" r="6"/><circle cx="64" cy="470" r="6"/><circle cx="192" cy="470" r="6"/><circle cx="320" cy="470" r="6"/><circle cx="448" cy="470" r="6"/></g>
+</svg>

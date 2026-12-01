@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 512" data-atlas="border:0;grain:1;scale:1;tile:1">
+<!-- Textura de casca de árvore (repetível na vertical): sulcos ondulados castanhos. -->
+<rect width="256" height="512" fill="#7a4f2c"/>
+<g fill="none" stroke="#553419" stroke-width="7" stroke-linecap="round">
+  <path d="M20 0 C34 80 10 160 26 256 C40 340 14 430 20 512"/><path d="M84 0 C70 90 96 170 80 256 C66 350 92 430 84 512"/>
+  <path d="M150 0 C164 100 138 180 152 256 C166 330 140 420 150 512"/><path d="M214 0 C200 80 226 170 212 256 C198 350 224 440 214 512"/>
+</g>
+<g fill="none" stroke="#9a6a3c" stroke-width="3" stroke-linecap="round">
+  <path d="M50 60 C56 90 46 120 52 150 M118 200 C124 240 112 270 118 300 M182 340 C188 380 178 410 184 440 M240 100 C246 140 236 170 242 200"/>
+</g>
+</svg>
