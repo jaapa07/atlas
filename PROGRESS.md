@@ -273,6 +273,34 @@ Medido **só** no ambiente desta sessão: Chromium headless com **renderização
   - Rua → Cabana do Gaspar;
   - sem erros.
 
+## Pedido extra 5 — jogo mais longo e interativo (situação)
+- **Tudo revistável** (`data/search.ts`): barris, caixotes, vasos, malas, estantes, pilhas de livros, araras, armaduras, poltronas, tocos, tendas, corais, bancos de estação… (cerca de 150 objetos).
+  - *Revistar* uma vez por save.
+  - Resultado fixo por objeto: vazio, com frase própria do objeto (~50%); Folhas; item comum; item forte (melhor nas regiões finais); ou uma Estrela escondida.
+- **Estrelas de Papel** (`data/stars.ts`): 30 no total.
+  - 18 à vista, em cantos e no alto das pedras da Serra; 12 escondidas dentro de objetos.
+  - São os pedaços da memória da **Rosinha**, a Rosa-dos-Ventos do primeiro Atlas.
+- **Serra das Dobras** (`rooms_serra.ts`, `dialogue/serra.ts`): entrada pela Trilha das Lanternas, depois do capítulo 1. Três salas:
+  - Sopé: escalada pulando em pedras 3D;
+  - Paredão das Constelações: prova com 4 placas em ordem, com pista na pedra, e um vão para pular correndo;
+  - Cume: Observatório 3D e o **Mago Jabuti**, astrônomo da escola do castelo.
+  - A cada 5 estrelas, o Mago devolve uma memória da Rosinha (6 cenas), com melhorias permanentes: Vigor máx. +10, Tinta máx. +7, Nanquim máx. +1, itens e 200 Folhas.
+- **Missões novas**:
+  - A Subida da Serra;
+  - As Estrelas da Rosinha;
+  - Correio do Compasso: corrente Tecla → Brochura → Biscoita → Duquesa → Gaspar → Tecla;
+  - A Pipa do Pipoca: buscar no alto do Paredão.
+  - (Do pedido anterior: A Receita na Chaminé e O Baú do Capitão.)
+- **Controle**: tolerância de pulo de 0,12 s ao sair da beirada (coyote time).
+- **Correção**: áreas andáveis das pedras agora se sobrepõem ao chão; antes não dava para subir pulando.
+- **Estimativa de duração**: não medida. Os acréscimos (Serra, 30 estrelas com idas e voltas, 4 missões de entrega e revistar objetos pelo mundo) somam algumas horas à estimativa anterior de 8–12 h.
+- **Verificado no navegador**:
+  - escalada do Sopé (0,9 → 1,8 → 2,7) com a estrela;
+  - prova das constelações abrindo o portão;
+  - pulo do vão com a tolerância, até a terceira pedra e a estrela;
+  - revistar na Rua;
+  - QA automatizado (abaixo).
+
 ## Pendências e próximos passos
 1. **Jogar de ponta a ponta** os capítulos 2, 3 e 5 a 8 e a Torre no navegador (roteiros prontos para o Deserto e a Cidade; faltam os dos capítulos 5 a 8 e da Torre). As lutas foram jogadas com precisão *Assistida* porque a renderização por software (5–9 fps) não permite acertar as janelas de tempo; com comandos reais só a batalha tutorial foi vencida pelo robô.
 2. **60 fps em notebook comum**: não validado; esta sessão só tem renderização por software (SwiftShader).
