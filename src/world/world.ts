@@ -66,6 +66,7 @@ export class World {
   pos = new THREE.Vector3();
   private vy = 0;
   private grounded = true;
+  private coyote = 0; // a jump still counts for a moment after walking off a ledge
   rosinha: Puppet | null = null;
   private rosPos = new THREE.Vector3();
   buddy: Puppet | null = null;               // active partner following on the ground
@@ -1002,8 +1003,9 @@ export class World {
       if (this.grounded && Math.random() < dt * (run ? 4 : 1.6)) sfx(this.room.region === 'porao' || this.room.region === 'teatro' || this.room.region === 'ferrovia' ? 'passo_madeira' : 'passo', { vol: 0.35 });
     } else if (this.grounded && !['land', 'stamp_hit', 'surprise'].includes(this.player.name)) { this.player.play('idle'); this.idleT += dt; }
 
-    if (input.pressed('a') && this.grounded && this.penaT === 0) {
-      this.vy = JUMP_V; this.grounded = false;
+    this.coyote = this.grounded ? 0.12 : Math.max(0, this.coyote - dt);
+    if (input.pressed('a') && this.coyote > 0 && this.vy <= 0.01 && this.penaT === 0) {
+      this.vy = JUMP_V; this.grounded = false; this.coyote = 0;
       this.player.play('jump', { restart: true, onEnd: () => this.player.play('fall') }); this.player.squash(-0.16);
       sfx('pulo');
     }
