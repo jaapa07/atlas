@@ -33,6 +33,13 @@ export const ITEMS: Record<string, ItemDef> = {
 
 /** Key items: story objects, never consumed in battle. */
 export const KEY_ITEMS: Record<string, { name: string; desc: string; icon: string }> = {
+  pacote_tecla: { name: 'Pacote da Tecla', desc: 'Embrulhado em papel kraft e barbante. Para a Dona Brochura, na Biblioteca.', icon: 'envelope' },
+  livro_receitas: { name: 'Livro de Receitas', desc: 'Emprestado pela Dona Biscoita há muito tempo. Volta para a casa azul da Praça.', icon: 'pagina' },
+  cesta_biscoitos: { name: 'Cesta de Biscoitos', desc: 'Quentinha. Para a Duquesa Capivara, no castelo. Não coma no caminho.', icon: 'bolo' },
+  carta_lacrada: { name: 'Carta Lacrada', desc: 'Lacre de cera com a rosa-dos-ventos do castelo. Para o Seu Gaspar, no Cais.', icon: 'envelope' },
+  selo_postal: { name: 'Selo do Castelo', desc: 'Selo postal dourado. A Tecla vai carimbar a resposta do Gaspar.', icon: 'selos' },
+  pipa_pipoca: { name: 'Pipa do Pipoca', desc: 'Pipa de papel de seda com rabiola colorida. Enroscou no alto da Serra das Dobras.', icon: 'confete' },
+  estrela: { name: 'Estrela de Papel', desc: 'Um pedacinho dobrado de luz. Brilha mais perto da Rosinha. O Mago Jabuti, no alto da Serra das Dobras, sabe o que fazer com elas.', icon: 'atlas' },
   balde: { name: 'Balde d\'Água do Mar', desc: 'Da cabana do Seu Gaspar. Cheio até a boca, com uma estrela-do-mar de brinde. Apaga qualquer lareira.', icon: 'cha' },
   receita_vo: { name: 'Receita da Vó Quindim', desc: 'Cartão chamuscado com a receita secreta do Bolo de Fubá. Estava preso na chaminé da Dona Biscoita.', icon: 'pagina' },
   chave_latao: { name: 'Chave de Latão', desc: 'Grande, com uma âncora na argola. Caiu dentro da chaminé da Dona Biscoita… mas tem cara de ser de algum capitão.', icon: 'ancora' },

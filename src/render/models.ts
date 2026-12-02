@@ -605,6 +605,60 @@ function houseGaspar(): THREE.Group {
   return g;
 }
 
+// ------------------------------------------------------------------ Serra das Dobras
+
+/** Rock ledge for climbing rooms: layered stone block with a grass cap (one per platform). */
+export function rockBlock(w: number, h: number, d: number, x: number, y: number, z: number): THREE.Group {
+  const g = new THREE.Group();
+  g.add(stoneBox(w, h, d, x, y, z, 'rocha', 1.6));
+  const cap = mesh(new THREE.BoxGeometry(w + 0.12, 0.14, d + 0.12), toon('#7fa86a'), x, y + h / 2 + 0.05, z, 0.025);
+  g.add(cap);
+  for (let i = 0; i < Math.floor(w / 0.9); i++) {
+    const tuft = new THREE.Mesh(facet(new THREE.ConeGeometry(0.12, 0.3, 5)), toon('#5f8a40'));
+    tuft.position.set(x - w / 2 + 0.4 + i * 0.9, y + h / 2 + 0.25, z + d / 2 - 0.05);
+    g.add(inked(tuft, 0.015));
+  }
+  return bake(g);
+}
+
+function boulder(): THREE.Group {
+  const g = new THREE.Group();
+  const a = blob(0.9, 21, '#9a9080'); a.position.set(0, 0.6, 0); a.scale.set(1.3, 0.8, 1); g.add(a);
+  const b = blob(0.55, 22, '#8a8070'); b.position.set(0.95, 0.35, 0.2); g.add(b);
+  const moss = blob(0.35, 23, '#7fa86a'); moss.position.set(-0.4, 1.15, 0.2); moss.scale.y = 0.45; g.add(moss);
+  return g;
+}
+
+/** The Mago Jabuti's observatory on the summit: round stone tower, copper dome with a slit and a brass telescope. */
+function observatory(): THREE.Group {
+  const g = new THREE.Group();
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 2.6, 3.4, 24), toon('#ffffff', tiled('pedra', 7, 1.6)));
+  base.position.y = 1.7; g.add(inked(base));
+  const ring = new THREE.Mesh(new THREE.CylinderGeometry(2.62, 2.62, 0.3, 24), toon('#ffffff', tiled('pedra_clara', 6, 0.3)));
+  ring.position.y = 3.5; g.add(inked(ring, 0.025));
+  const dome = new THREE.Mesh(new THREE.SphereGeometry(2.4, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), toon('#5f9e8f'));
+  dome.position.y = 3.6; g.add(inked(dome));
+  const slit = new THREE.Mesh(new THREE.BoxGeometry(0.7, 2.6, 0.3), toon('#1c2648'));
+  slit.position.set(0, 4.6, 2.0); slit.rotation.x = -0.75; g.add(slit);
+  const tube = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.32, 2.6, 14), toon('#c9a043'));
+  tube.position.set(0, 5.4, 1.4); tube.rotation.x = -0.9; g.add(inked(tube, 0.025));
+  const door = new THREE.Mesh(archGeo(1.6, 2.3, 1.1, 2.0, 0.2), toon('#ffffff', tiled('pedra_clara', 0.5, 0.5)));
+  door.position.set(0, 0, 2.55); g.add(inked(door, 0.02));
+  const inside = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 2.0), glow('#3a3a6a')); inside.position.set(0, 1.0, 2.4); g.add(inside);
+  for (const [x, y] of [[-1.4, 2.2], [1.4, 2.2]]) { const w = archWindow(0.45, 0.8, '#fbe27a'); w.position.set(x, y, 2.45); w.rotation.y = x < 0 ? -0.5 : 0.5; g.add(w); }
+  const vane = flag('#f0c33c'); vane.position.set(0.9, 5.7, -0.4); g.add(vane);
+  return g;
+}
+
+/** A big faceted mountain for the Serra backdrops, with a snow cap. */
+function mountain(): THREE.Group {
+  const g = new THREE.Group();
+  const m = new THREE.Mesh(facet(new THREE.ConeGeometry(6, 9, 7, 2)), toon('#8f8574')); m.position.y = 4.5; g.add(inked(m, 0.05));
+  const snow = new THREE.Mesh(facet(new THREE.ConeGeometry(2.3, 3.4, 7)), toon('#f4f8fb')); snow.position.y = 7.3; g.add(inked(snow, 0.03));
+  const m2 = new THREE.Mesh(facet(new THREE.ConeGeometry(4, 6, 6)), toon('#9a9080')); m2.position.set(5.5, 3, -1.5); g.add(inked(m2, 0.04));
+  return g;
+}
+
 // ------------------------------------------------------------------ baking (few draw calls on phones)
 
 const canonMats = new Map<string, THREE.Material>();
@@ -688,6 +742,7 @@ const BUILDERS: Record<string, () => THREE.Group> = {
   castelo_fachada: () => castleFront(), castelo_colina: castleHill, arco_castelo: castleArch, trono: throne,
   salao_castelo: hall, torre_castelo: towerRoom,
   casa_biscoita: houseBiscoita, casa_gaspar: houseGaspar,
+  pedregulho: boulder, observatorio: observatory, montanha: mountain,
 };
 
 const baked = new Map<string, THREE.Group>();

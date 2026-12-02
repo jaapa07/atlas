@@ -1,3 +1,3 @@
 /** Ids of the 3D set pieces built in src/render/models.ts (kept here so data tools can check them without three.js). */
-export const MODEL_IDS = ['arvore', 'arvore_b', 'pinheiro', 'castelo_fachada', 'castelo_colina', 'arco_castelo', 'trono', 'salao_castelo', 'torre_castelo', 'casa_biscoita', 'casa_gaspar'] as const;
+export const MODEL_IDS = ['arvore', 'arvore_b', 'pinheiro', 'castelo_fachada', 'castelo_colina', 'arco_castelo', 'trono', 'salao_castelo', 'torre_castelo', 'casa_biscoita', 'casa_gaspar', 'pedregulho', 'observatorio', 'montanha'] as const;
 export const hasModelId = (id: string): boolean => (MODEL_IDS as readonly string[]).includes(id);

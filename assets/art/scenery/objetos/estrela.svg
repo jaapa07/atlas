@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" data-atlas="border:5;grain:1;scale:1.5">
+<!-- Estrela de Papel: estrela de cinco pontas dobrada em origami, dourada com vincos e um brilho no centro. -->
+<g stroke="#2a2230" stroke-width="5" stroke-linejoin="round">
+  <path d="M80 8 L98 58 L152 60 L110 92 L124 146 L80 116 L36 146 L50 92 L8 60 L62 58 Z" fill="#f0c33c"/>
+  <path d="M80 8 L80 82 M152 60 L80 82 M124 146 L80 82 M36 146 L80 82 M8 60 L80 82" fill="none" stroke="#c9963a" stroke-width="3"/>
+  <path d="M80 8 L98 58 L80 82 Z M152 60 L110 92 L80 82 Z M124 146 L80 116 L80 82 Z" fill="#fbe27a" stroke="none"/>
+  <circle cx="80" cy="82" r="9" fill="#fff8d6" stroke-width="3"/>
+</g>
+</svg>

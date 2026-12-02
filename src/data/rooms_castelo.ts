@@ -53,7 +53,7 @@ export const ROOMS_CASTELO: Record<string, RoomDef> = {
       { sprite: `${C}trono`, x: 0, z: -2.6, s: 1.1, block: [2.6, 1.2], pop: 0.05 },
       { sprite: `${C}armadura`, x: -5.2, z: -2.2, s: 1.1, block: [0.9, 0.6], pop: 0.15 },
       { sprite: `${C}armadura`, x: 5.2, z: -2.2, s: 1.1, block: [0.9, 0.6], pop: 0.17, flip: true },
-      { sprite: 'scenery/arquivo/estante', x: 7.6, z: -2.1, s: 0.75, block: [2, 0.6], pop: 0.18 },
+      { sprite: 'scenery/arquivo/estante', id: 'estante_cronicas_prop', x: 7.6, z: -2.1, s: 0.75, block: [2, 0.6], pop: 0.18 },
       { sprite: `${C}armadura`, x: -9.6, z: -2.2, s: 1.1, block: [0.9, 0.6], pop: 0.19 },
       { sprite: `${C}armadura`, x: 9.6, z: -2.2, s: 1.1, block: [0.9, 0.6], pop: 0.21, flip: true },
       { sprite: `${P}vela`, x: -2.8, z: -1.3, sway: 'chama', pop: 0.3 },

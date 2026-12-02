@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" data-atlas="border:0;grain:1;scale:2;tile:1">
+<!-- Textura de rocha da serra (repetível): camadas de pedra cinza-castanha com fendas e manchas de líquen. -->
+<rect width="256" height="256" fill="#8f8574"/>
+<g stroke="#5c5446" stroke-width="3" stroke-linejoin="round">
+  <path d="M0 4 L90 0 L130 10 L256 4 L256 60 L170 66 L100 58 L0 64 Z" fill="#a49a86"/>
+  <path d="M0 70 L60 74 L140 66 L256 72 L256 130 L190 124 L80 132 L0 126 Z" fill="#978d79"/>
+  <path d="M0 132 L100 138 L180 130 L256 136 L256 196 L150 190 L60 198 L0 192 Z" fill="#a8a08c"/>
+  <path d="M0 198 L70 204 L170 196 L256 202 L256 256 L0 256 Z" fill="#91877a"/>
+</g>
+<g fill="none" stroke="#6b6253" stroke-width="2.4" stroke-linecap="round"><path d="M40 20 L52 44 M180 90 L170 112 M120 150 L134 176 M210 214 L200 240 M30 220 L46 236"/></g>
+<g fill="#9fb070" opacity="0.8"><circle cx="210" cy="30" r="8"/><circle cx="70" cy="100" r="6"/><circle cx="160" cy="170" r="7"/></g>
+</svg>

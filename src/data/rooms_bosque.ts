@@ -19,8 +19,9 @@ export const ROOMS_BOSQUE: Record<string, RoomDef> = {
   trilha: {
     id: 'trilha', name: 'Trilha das Lanternas', region: 'bosque', music: 'bosque', stage: 'bosque',
     ground: `${B}chao_trilha`, backdrop: sky,
-    walk: [MAIN],
+    walk: [MAIN, { x0: 2.6, x1: 4.2, z0: -3, z1: -0.4 }],
     props: [
+      { sprite: 'scenery/vila/escadaria', x: 4.2, z: -3.7, s: 0.75, pop: 0.1 },
       { sprite: `${B}arvore_musgo`, x: -10.5, z: -3.4, s: 1.2, sway: 'folha', pop: 0.05 },
       { sprite: `${B}arvore_musgo`, x: -4.2, z: -3.7, s: 1.35, sway: 'folha', pop: 0.1, flip: true },
       { sprite: `${B}arvore_musgo`, x: 5.6, z: -3.5, s: 1.25, sway: 'folha', pop: 0.15 },
@@ -42,11 +43,13 @@ export const ROOMS_BOSQUE: Record<string, RoomDef> = {
     ],
     exits: [
       { x0: -14, x1: -12.4, z0: -1, z1: 4.5, to: 'largo', spawn: [11.3, 2], face: -1 },
+      { x0: 2.6, x1: 4.2, z0: -3.6, z1: -3.0, to: 'serra_1', spawn: [-11, 2], face: 1, cond: 'cap1_fim', locked: 'serra_fechada' },
       { x0: 12.4, x1: 14, z0: -1, z1: 4.5, to: 'aldeia', spawn: [-11.3, 2], face: 1, cond: 'ferrolho', locked: 'trilha_tronco' },
     ],
     onEnter: { script: 'ferrolho_resgate', cond: '!ferrolho' },
     cam: [-5.2, 5.2],
-    hints: [{ cond: '!ferrolho', text: 'Tem alguém gemendo debaixo daquele tronco!' }, { text: 'Essas lanternas eram acesas todo fim de tarde. Agora… nada.' }],
+    hints: [
+      { cond: 'cap1_fim && !serra_chegou', text: 'Atrás das lanternas tem uma *escadinha de pedra* subindo a *Serra das Dobras*. Dizem que lá no alto mora um mago.' },{ cond: '!ferrolho', text: 'Tem alguém gemendo debaixo daquele tronco!' }, { text: 'Essas lanternas eram acesas todo fim de tarde. Agora… nada.' }],
   },
 
   aldeia: {

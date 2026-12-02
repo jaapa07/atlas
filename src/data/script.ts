@@ -13,7 +13,7 @@ export type Step =
   | { wait: number }
   | { set: string; v?: number }
   | { give: string; n?: number; quiet?: boolean }
-  | { gain: 'nanquim' | 'folhas' | 'marcos' | 'nanquimMax'; n: number }
+  | { gain: 'nanquim' | 'folhas' | 'marcos' | 'nanquimMax' | 'vigorMax' | 'tintaMax'; n: number }
   | { technique: string }
   | { music: string | null }
   | { sfx: string }

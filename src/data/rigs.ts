@@ -64,6 +64,7 @@ export const RIGS: Record<string, RigDef> = {
   gaspar: npc('characters/gaspar', 200, [100, 240], [100, 134], 'gaspar'),
   capivara: npc('characters/capivara', 200, [100, 240], [100, 134], 'capivara'),
   biscoita: npc('characters/biscoita', 200, [100, 240], [100, 134], 'biscoita'),
+  jabuti: npc('characters/jabuti', 200, [100, 240], [100, 134], 'jabuti'),
   tecla: npc('characters/tecla', 200, [100, 240], [100, 130], 'tecla'),
   pipoca: { ...npc('characters/pipoca', 160, [80, 182], [80, 126], 'pipoca'), anchor: [80, 234], height: 1.4 },
 

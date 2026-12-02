@@ -7,7 +7,9 @@ import { paperSprite, paperGround, paperBackdrop, paperDecal, asset, PPU, part }
 import { ROOMS, type RoomDef, type ObjDef, type PropDef, type Rect } from '../data/rooms';
 import { SCRIPTS } from '../data/scripts';
 import { DRESSING } from '../data/dressing';
-import { propNode, animatedParts, animateParts, stoneBlock } from '../render/models';
+import { SEARCHABLE, EMPTY_LINES, lootFor, REGION_TIER } from '../data/search';
+import { STAR_HIDDEN, STAR_TOTAL, STAR_PICKUPS } from '../data/stars';
+import { propNode, animatedParts, animateParts, stoneBlock, rockBlock } from '../render/models';
 import type { Exit } from '../data/rooms';
 import type { Step } from '../data/script';
 import { RIGS } from '../data/rigs';
@@ -82,6 +84,7 @@ export class World {
   private exitMarks: { e: Exit; sign?: THREE.Group; arrows: THREE.Group }[] = [];
   private trees: { p: PropDef; node: THREE.Group; key: string }[] = [];
   private animParts: THREE.Object3D[] = [];
+  private searchables: { p: PropDef; node: THREE.Group; key: string; k: number; kind: string }[] = [];
   private treeT = new Map<string, number>(); // last shake (play time), survives room changes
   busy = false;
   active = false;
@@ -125,7 +128,7 @@ export class World {
     this.scene.clear();
     this.scene.add(this.roomGroup);
     this.vfx.setScene(this.scene, this.view.camera);
-    this.actors.clear(); this.enemies = []; this.objs = []; this.tears = []; this.props.clear(); this.blockers = []; this.sway = []; this.lights = []; this.drives = []; this.exitMarks = []; this.trees = []; this.animParts = [];
+    this.actors.clear(); this.enemies = []; this.objs = []; this.tears = []; this.props.clear(); this.blockers = []; this.sway = []; this.lights = []; this.drives = []; this.exitMarks = []; this.trees = []; this.animParts = []; this.searchables = [];
     this.triggerInside.clear(); this.plateSeq = []; this.idleT = 0; this.hinted = false; this.blocks.clear(); this.buddy = null; this.buddyBusy = false; if (this.veilT > 0) { this.veilT = 0; this.setVeiled(false); } setFlag('veu_ativo', 0);
 
     // light & atmosphere
@@ -176,6 +179,7 @@ export class World {
 
     // platforms: cardboard boxes with plank tops
     for (const pf of room.platforms ?? []) {
+      if (room.platformMat === 'rocha') { this.roomGroup.add(rockBlock(pf.x1 - pf.x0, pf.h, pf.z1 - pf.z0, (pf.x0 + pf.x1) / 2, pf.h / 2, (pf.z0 + pf.z1) / 2)); continue; }
       if (room.platformMat === 'pedra') { this.roomGroup.add(stoneBlock(pf.x1 - pf.x0, pf.h, pf.z1 - pf.z0, (pf.x0 + pf.x1) / 2, pf.h / 2, (pf.z0 + pf.z1) / 2)); continue; }
       const geo = new THREE.BoxGeometry(pf.x1 - pf.x0, pf.h, pf.z1 - pf.z0);
       const top = part(room.ground);
@@ -195,7 +199,7 @@ export class World {
     }
 
     // objects
-    for (const o of [...room.objects, ...(dress?.objects ?? [])]) this.addObject(o);
+    for (const o of [...room.objects, ...(dress?.objects ?? []), ...(STAR_PICKUPS[room.id] ?? [])]) this.addObject(o);
     this.addExitMarks();
 
     // npcs
@@ -259,6 +263,7 @@ export class World {
       this.drives.push({ node: g, d: p.drive, x: g.position.x, y: g.position.y, t: 0, stopped: false });
     }
     if (p.id) this.props.set(p.id, g);
+    if (SEARCHABLE.test(p.sprite) && !p.id) { const k = this.searchables.length; this.searchables.push({ p, node: g, key: `busca:${this.room.id}:${k}`, k, kind: p.sprite.split('/').pop()! }); }
     if (TREE_SPRITES.test(p.sprite) && !p.y) this.trees.push({ p, node: g, key: `arvore:${this.room.id}:${this.trees.length}` });
     if (p.sway) this.sway.push({ node: g, kind: p.sway, ph: Math.random() * 6, base: g.position.clone() });
     this.popIn(g, p.pop ?? 0.2);
@@ -1048,11 +1053,44 @@ export class World {
       if (d.kind === 'door') consider(Math.hypot((d.x - px) / Math.max(1, (d.w ?? 1)), d.z - pz), 1.2, 'door', 'Entrar', () => this.useDoor(d));
       if (d.kind === 'gate') consider(dist, 1.6, 'door', flag(d.open) ? 'Passar' : 'Examinar', () => this.useGate(d));
     }
+    for (const s of this.searchables) {
+      if (game.state.collected.includes(s.key) || Math.abs((s.p.y ?? 0) - this.pos.y) > 0.8) continue;
+      const reach = Math.max(0, Math.abs(pz - s.p.z) - 0.8 * (s.p.s ?? 1));
+      consider(Math.hypot((s.p.x - px) / Math.max(1, (s.p.s ?? 1) * 0.9), reach), 1.25, 'search', 'Revistar', () => this.searchProp(s));
+    }
     for (const t of this.trees) {
       const dz = Math.max(0, pz - t.p.z - 0.9); // trees stand at the back edge: reach them from the floor in front
       if (pz > t.p.z) consider(Math.hypot(t.p.x - px, dz), 1.9, 'tree', 'Bater na árvore', () => this.shakeTree(t));
     }
     return best;
+  }
+
+  /** Rummage through a barrel, crate, shelf…: once per save, fixed outcome per prop. */
+  private async searchProp(s: { p: PropDef; node: THREE.Group; key: string; k: number; kind: string }): Promise<void> {
+    this.busy = true;
+    this.player.face(s.p.x - this.pos.x);
+    this.player.play('stamp_hit', { restart: true, onEnd: () => this.player.play('idle') });
+    sfx(s.kind === 'estante' || s.kind.includes('livro') || s.kind === 'arquivo' ? 'pagina' : 'caixote', { vol: 0.6 });
+    const n0 = s.node.rotation.z;
+    await tw.run(0.45, (k) => { s.node.rotation.z = n0 + Math.sin(k * Math.PI * 5) * 0.05 * (1 - k); });
+    game.state.collected.push(s.key);
+    const at = new THREE.Vector3(s.p.x, (s.p.y ?? 0) + 1.0, s.p.z + 0.4);
+    const star = STAR_HIDDEN.find((h) => h.room === this.room.id && h.k === s.k);
+    const loot = star ? { kind: 'estrela' as const } : lootFor(this.room.id, s.k, REGION_TIER[this.room.region] ?? 1);
+    if (loot.kind === 'estrela') {
+      sfx('item_raro'); this.vfx.spawn('dourados', at, { scale: 1.1 });
+      this.giveItem('estrela', 1, true);
+      toast(`Uma *Estrela de Papel*! (${game.state.items.estrela ?? 0}/${STAR_TOTAL})`, 'atlas');
+    } else if (loot.kind === 'folhas') {
+      game.state.stats.folhas += loot.n; sfx('folha'); this.vfx.spawn('folha', at);
+      toast(`Achou ${loot.n} Folhas!`, 'folhas'); hud.refresh();
+    } else if (loot.kind === 'item' && ITEMS[loot.id]) {
+      this.vfx.spawn('brilho', at); this.giveItem(loot.id, 1);
+    } else {
+      const lines = EMPTY_LINES[s.kind] ?? ['Nada aqui.'];
+      toast(lines[s.k % lines.length]);
+    }
+    this.busy = false;
   }
 
   /** Shake a tree: leaves fall, and Folhas or a small item drop. First shake of each tree always pays; afterwards it refills every 90 s. */
@@ -1089,7 +1127,7 @@ export class World {
     const n = this.nearest();
     let label = '';
     let ic = '';
-    if (n) { label = n.label; ic = n.kind === 'talk' ? 'examinar' : n.kind === 'save' ? 'salvar' : n.kind === 'tree' ? 'folhas' : 'seta'; }
+    if (n) { label = n.label; ic = n.kind === 'talk' ? 'examinar' : n.kind === 'save' ? 'salvar' : n.kind === 'tree' ? 'folhas' : n.kind === 'search' ? 'examinar' : 'seta'; }
     const p = partner();
     if (!n && p && this.buddy && !label) {
       if (this.partnerTarget()) { label = `${btnLabels('{y}')} ${p.def.name}: ${p.def.verb}`; ic = 'equipe'; }
@@ -1317,7 +1355,8 @@ export class World {
       if (!o.done && d.kind === 'pickup' && Math.hypot(d.x - this.pos.x, d.z - this.pos.z) < 0.75 && Math.abs((d.y ?? 0) - this.pos.y) < 1) {
         o.done = true; game.state.collected.push(`obj:${d.id}`); o.node?.removeFromParent();
         sfx('item_raro'); this.vfx.spawn('brilho', new THREE.Vector3(d.x, (d.y ?? 0) + 0.8, d.z));
-        this.giveItem(d.item, 1);
+        if (d.item === 'estrela') { this.giveItem('estrela', 1, true); this.vfx.spawn('dourados', new THREE.Vector3(d.x, (d.y ?? 0) + 0.8, d.z)); toast(`Uma *Estrela de Papel*! (${game.state.items.estrela ?? 0}/${STAR_TOTAL})`, 'atlas'); }
+        else this.giveItem(d.item, 1);
         continue;
       }
       if (o.done || (d.kind !== 'leaf' && d.kind !== 'ink')) continue;
@@ -1630,8 +1669,11 @@ export class World {
       if (s.gain === 'nanquim') game.state.nanquim = Math.min(game.state.nanquimMax, game.state.nanquim + s.n);
       else if (s.gain === 'nanquimMax') game.state.nanquimMax += s.n;
       else if (s.gain === 'folhas') game.state.stats.folhas += s.n;
+      else if (s.gain === 'vigorMax') { game.state.stats.vigorMax += s.n; game.state.stats.vigor = game.state.stats.vigorMax; }
+      else if (s.gain === 'tintaMax') { game.state.stats.tintaMax += s.n; game.state.stats.tinta = game.state.stats.tintaMax; }
       else game.state.stats.marcos += s.n;
-      toast(`+${s.n} ${s.gain === 'nanquim' ? 'Nanquim' : s.gain}`, s.gain === 'nanquim' ? 'nanquim' : 'folhas');
+      const label = { nanquim: 'Nanquim', nanquimMax: 'Nanquim máximo', folhas: 'Folhas', marcos: 'Marcos', vigorMax: 'Vigor máximo', tintaMax: 'Tinta máxima' }[s.gain];
+      toast(`+${s.n} ${label}`, s.gain === 'vigorMax' ? 'vigor' : s.gain === 'tintaMax' ? 'tinta' : s.gain.startsWith('nanquim') ? 'nanquim' : 'folhas');
       hud.refresh();
     } else if ('technique' in s) this.learn(s.technique);
     else if ('music' in s) audio.play(s.music);

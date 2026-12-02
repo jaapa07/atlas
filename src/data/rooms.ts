@@ -10,6 +10,7 @@ import { ROOMS_ESPELHOS } from './rooms_espelhos';
 import { ROOMS_ARQUIVO } from './rooms_arquivo';
 import { ROOMS_CASTELO } from './rooms_castelo';
 import { ROOMS_CASAS } from './rooms_casas';
+import { ROOMS_SERRA } from './rooms_serra';
 
 export interface Rect { x0: number; x1: number; z0: number; z1: number }
 
@@ -75,7 +76,7 @@ export interface RoomDef {
   hints: { cond?: Cond; text: string }[];
   puzzle?: { order: string[]; solved: string; script: string };
   dark?: boolean;
-  platformMat?: 'pedra';           // platforms drawn as stone blocks instead of cardboard boxes
+  platformMat?: 'pedra' | 'rocha';           // platforms drawn as stone blocks instead of cardboard boxes
 }
 
 const S = 'scenery/';
@@ -356,4 +357,4 @@ export const ROOMS: Record<string, RoomDef> = {
   },
 };
 
-Object.assign(ROOMS, ROOMS_BOSQUE, ROOMS_DESERTO, ROOMS_CIDADE, ROOMS_TEATRO, ROOMS_ARQUIPELAGO, ROOMS_FERROVIA, ROOMS_ESPELHOS, ROOMS_ARQUIVO, ROOMS_CASTELO, ROOMS_CASAS);
+Object.assign(ROOMS, ROOMS_BOSQUE, ROOMS_DESERTO, ROOMS_CIDADE, ROOMS_TEATRO, ROOMS_ARQUIPELAGO, ROOMS_FERROVIA, ROOMS_ESPELHOS, ROOMS_ARQUIVO, ROOMS_CASTELO, ROOMS_CASAS, ROOMS_SERRA);

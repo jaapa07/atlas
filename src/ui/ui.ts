@@ -137,7 +137,7 @@ export function portrait(rigId: string, expr = 'neutral'): HTMLElement {
 }
 
 export const NAMES: Record<string, string> = {
-  tomo: 'Tomo', rosinha: 'Rosinha', gaspar: 'Seu Gaspar', capivara: 'Duquesa Capivara', biscoita: 'Dona Biscoita', tecla: 'Tecla', pipoca: 'Pipoca', brochura: 'Dona Brochura',
+  tomo: 'Tomo', rosinha: 'Rosinha', gaspar: 'Seu Gaspar', capivara: 'Duquesa Capivara', biscoita: 'Dona Biscoita', jabuti: 'Mago Jabuti', tecla: 'Tecla', pipoca: 'Pipoca', brochura: 'Dona Brochura',
   traca_rainha: 'Traça-Rainha', rainha: 'Traça-Rainha', rainha_mini: 'Traça-Rainha', traca: 'Traça', narrador: '',
   ev_tecla: 'Tecla', ev_brochura: 'Dona Brochura', ev_gaspar: 'Seu Gaspar',
   ferrolho: 'Ferrolho', faisca: 'Dona Faísca', castanho: 'Seu Castanho', lume: 'Lume', mariposa: 'Mariposa-Lampião', guilhotina: 'Mestre Guilhotina', guardiao: 'Guardião de Casca', guardiao_livre: 'Guardião de Casca', fennec: 'Fennec', clepsidra: 'Dona Clepsidra', dromo: 'Seu Dromo', tique: 'Tique', cuco: 'Cuco Desregulado', colosso: 'Colosso de Areia', colosso_livre: 'Colosso de Areia', amp1: 'Ampulheta', andorinha: 'Pipa', rabiola: 'Dona Rabiola', fole: 'Prefeito Fole', bri: 'Bri', gaivota: 'Gaivota-Tesoura', maestro: 'Maestro dos Ventos', maestro_livre: 'Maestro dos Ventos', guilhotina_fim: 'Mestre Guilhotina',
