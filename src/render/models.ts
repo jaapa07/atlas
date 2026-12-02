@@ -476,8 +476,8 @@ function fireplace(lights: boolean): THREE.Group {
   const log = toon('#ffffff', tiled('casca', 1, 0.5));
   for (const [x, r] of [[-0.25, 0.4], [0.25, -0.4]] as const) { const l = mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.9, 8), log, x, 0.18, -0.05, 0.02); l.rotation.set(0, r, Math.PI / 2); g.add(l); }
   const fire = [['#ffb24a', 0.28, 0.75, 0], ['#ff7a2a', 0.2, 0.55, -0.25], ['#ffd56a', 0.15, 0.45, 0.25]] as const;
-  for (const [c, r, h, x] of fire) { const f = new THREE.Mesh(new THREE.ConeGeometry(r, h, 8), glow(c)); f.position.set(x, 0.25 + h / 2, 0); f.name = 'flame'; g.add(f); }
-  if (lights) { const l = new THREE.PointLight('#ff9a4a', 9, 9, 1.6); l.position.set(0, 0.9, 0.9); g.add(l); }
+  for (const [c, r, h, x] of fire) { const f = new THREE.Mesh(new THREE.ConeGeometry(r, h, 8), glow(c)); f.position.set(x, 0.25 + h / 2, 0); f.name = 'fire'; g.add(f); }
+  if (lights) { const l = new THREE.PointLight('#ff9a4a', 9, 9, 1.6); l.position.set(0, 0.9, 0.9); l.name = 'fire'; g.add(l); }
   // on the mantel: a clock and two cups
   g.add(mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.12, 20), toon('#f4ecd6'), 0, 3.3, 0.05).rotateX(Math.PI / 2));
   g.add(mesh(new THREE.BoxGeometry(0.03, 0.2, 0.02), toon('#2a2230'), 0, 3.36, 0.13, 0));
@@ -639,7 +639,7 @@ function scaleUv(g: THREE.BufferGeometry, from: number, count: number, rx: numbe
   for (let i = from; i < from + count; i++) uv.setXY(i, uv.getX(i) * rx, uv.getY(i) * ry);
 }
 
-const isLive = (o: THREE.Object3D): boolean => o.name === 'flame' || o.name === 'flagcloth' || (o as THREE.Light).isLight === true;
+const isLive = (o: THREE.Object3D): boolean => o.name === 'flame' || o.name === 'fire' || o.name === 'flagcloth' || (o as THREE.Light).isLight === true;
 
 /** Merges every static mesh of a model into one mesh per material; flames, flags and lights stay live. */
 function bake(root: THREE.Group): THREE.Group {
@@ -729,12 +729,12 @@ export function propNode(p: PropDef, visiblePart: (name: string) => boolean = ()
 /** Flames and flags inside a model, collected once so the per-frame animation stays cheap. */
 export function animatedParts(root: THREE.Object3D): THREE.Object3D[] {
   const out: THREE.Object3D[] = [];
-  root.traverse((o) => { if (o.name === 'flame' || o.name === 'flagcloth') out.push(o); });
+  root.traverse((o) => { if (o.name === 'flame' || o.name === 'fire' || o.name === 'flagcloth') out.push(o); });
   return out;
 }
 export function animateParts(list: THREE.Object3D[], t: number): void {
   for (const o of list) {
-    if (o.name === 'flame') o.scale.set(1 + Math.sin(t * 17 + o.id) * 0.08, 1 + Math.sin(t * 13 + o.id * 1.7) * 0.14, 1);
+    if (o.name === 'flame' || o.name === 'fire') o.scale.set(1 + Math.sin(t * 17 + o.id) * 0.08, 1 + Math.sin(t * 13 + o.id * 1.7) * 0.14, 1);
     else o.rotation.y = Math.sin(t * 3 + o.id) * 0.25;
   }
 }

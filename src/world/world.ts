@@ -248,6 +248,7 @@ export class World {
 
   private addProp(p: PropDef): void {
     const g = propNode(p, (name) => !p.partIf?.[name] || test(p.partIf[name]));
+    if (p.fireIf) g.traverse((o) => { if (o.name === 'fire') o.visible = test(p.fireIf); });
     this.animParts.push(...animatedParts(g));
     if (p.lie) g.rotation.x = -Math.PI / 2;
     if (p.rot) g.rotation.z = p.rot;
@@ -911,6 +912,7 @@ export class World {
   refreshProps(): void {
     this.refreshExitMarks();
     for (const p of this.room.props) {
+      if (p.id && p.fireIf) this.props.get(p.id)?.traverse((o) => { if (o.name === 'fire') o.visible = test(p.fireIf); });
       if (!p.id || !p.partIf) continue;
       const g = this.props.get(p.id);
       for (const [part, cond] of Object.entries(p.partIf)) { const n = g?.getObjectByName(part); if (n) n.visible = test(cond); }

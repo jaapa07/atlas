@@ -25,6 +25,7 @@ export interface PropDef {
   lie?: boolean;                   // lies flat on the ground
   blockIf?: Cond;                  // the footprint only blocks while this holds (gates)
   rot?: number;                    // spin around the facing axis (flat decals)
+  fireIf?: Cond;                   // 3D models: the fire (flames named 'fire' and its light) burns only while this holds
   drive?: { x0: number; x1: number; speed: number; stop?: number; wait?: number }; // loops from x0 to x1 (trains), pausing `wait` s at `stop`
 }
 

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 90" data-atlas="border:5;grain:1;scale:1.5">
+<!-- Chave grande de latão com argola em forma de âncora e dentes quadrados. -->
+<g stroke="#2a2230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <circle cx="34" cy="45" r="26" fill="#e0bf62"/>
+  <circle cx="34" cy="45" r="12" fill="#fbf6e8"/>
+  <path d="M34 30 V60 M24 52 C26 60 42 60 44 52 M28 36 H40" fill="none" stroke-width="3"/>
+  <path d="M58 39 H168 V51 H58 Z" fill="#e0bf62"/>
+  <path d="M140 51 V70 H152 V51 M160 51 V64 H168 V51" fill="#e0bf62"/>
+</g>
+</svg>

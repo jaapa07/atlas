@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 150" data-atlas="border:5;grain:1;scale:1.5">
+<!-- Bule de chá de louça azul com bolinhas brancas e um fio de vapor. -->
+<g stroke="#2a2230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M40 140 C20 120 22 70 50 58 L120 58 C148 70 150 120 130 140 Z" fill="#3f63a8"/>
+  <path d="M130 80 C160 72 164 104 140 116" fill="none" stroke-width="7"/>
+  <path d="M40 84 L10 64 L16 58 L46 74" fill="#3f63a8"/>
+  <path d="M56 58 C56 40 114 40 114 58 Z" fill="#2c4a86"/>
+  <circle cx="85" cy="36" r="8" fill="#f0c33c"/>
+  <g fill="#f4ecd6" stroke="none"><circle cx="62" cy="90" r="6"/><circle cx="92" cy="104" r="6"/><circle cx="112" cy="84" r="6"/><circle cx="70" cy="122" r="6"/><circle cx="112" cy="124" r="5"/></g>
+  <path d="M14 50 C6 40 18 32 10 20" fill="none" stroke="#c7ccd4" stroke-width="3"/>
+</g>
+</svg>

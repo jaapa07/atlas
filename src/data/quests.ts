@@ -6,6 +6,8 @@ export interface QuestDef {
 }
 
 export const QUESTS: Record<string, QuestDef> = {
+  receita: { id: 'receita', title: 'A Receita na Chaminé', giver: 'biscoita', chapter: 1, desc: 'O vento levou a *receita da Vó Quindim* chaminé acima, na casa da Dona Biscoita. Apague a lareira com o *balde d\'água* da cabana do Seu Gaspar e procure lá dentro.', need: 'receita_ok', reward: { folhas: 30, items: { bolo_fuba: 3 } } },
+  bau_capitao: { id: 'bau_capitao', title: 'O Baú do Capitão', giver: 'gaspar', chapter: 1, desc: 'Uma *chave de latão* com âncora saiu da chaminé da Dona Biscoita. Na *Cabana do Seu Gaspar* tem um baú trancado do mesmo jeitinho.', need: 'bau_capitao_aberto', reward: { folhas: 40, items: { ancora: 1, agua_coco: 2 } } },
   cronicas: { id: 'cronicas', title: 'As Crônicas do Compasso', giver: 'capivara', chapter: 1, desc: 'A Duquesa Capivara guarda oito páginas sobre a escola do castelo. Cada *Selo* devolvido ao Atlas solta uma página nova: volte ao *Salão do Trono* para ouvi-las.', need: 'cron_8', reward: { folhas: 60 } },
   envelopes: { id: 'envelopes', title: 'Envelopes da Tecla', giver: 'tecla', chapter: 1, desc: 'As traças espalharam os envelopes da Papelaria pelo Bosque das Lanternas. Traga *3 Envelopes Perdidos* para a Tecla.', need: 'item:envelope>=3', reward: { folhas: 20, badge: 'folha_dourada' } },
   oculos: { id: 'oculos', title: 'Os Óculos da Bibliotecária', giver: 'brochura', chapter: 1, desc: 'Dona Brochura perdeu os óculos de leitura ao fugir do porão… e alguém viu algo brilhando na *Raiz Oca*.', need: 'item:oculos_brochura>=1', reward: { items: { bolo_fuba: 2 }, badge: 'olho_coruja' } },

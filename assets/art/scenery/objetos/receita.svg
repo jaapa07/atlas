@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 140" data-atlas="border:5;grain:1;scale:1.5">
+<!-- Cartão de receita amarelado e chamuscado nas pontas, com o desenho de um bolo e linhas de anotação à mão. -->
+<g stroke="#2a2230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M12 16 L168 8 L172 124 L16 132 Z" fill="#f4e3b8"/>
+  <path d="M12 16 L30 14 L24 28 Z M168 8 L172 30 L158 22 Z" fill="#5a4636" stroke-width="2"/>
+  <path d="M30 96 L74 96 L70 70 L34 70 Z" fill="#e8b45a" stroke-width="3"/>
+  <path d="M34 70 C34 56 70 56 70 70" fill="#fbf6e8" stroke-width="3"/>
+  <circle cx="52" cy="54" r="5" fill="#c23b2e" stroke-width="2"/>
+  <path d="M90 40 H150 M90 58 H144 M90 76 H152 M90 94 H136 M34 112 H150" stroke="#8a6a50" stroke-width="3"/>
+</g>
+</svg>

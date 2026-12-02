@@ -33,6 +33,9 @@ export const ITEMS: Record<string, ItemDef> = {
 
 /** Key items: story objects, never consumed in battle. */
 export const KEY_ITEMS: Record<string, { name: string; desc: string; icon: string }> = {
+  balde: { name: 'Balde d\'Água do Mar', desc: 'Da cabana do Seu Gaspar. Cheio até a boca, com uma estrela-do-mar de brinde. Apaga qualquer lareira.', icon: 'cha' },
+  receita_vo: { name: 'Receita da Vó Quindim', desc: 'Cartão chamuscado com a receita secreta do Bolo de Fubá. Estava preso na chaminé da Dona Biscoita.', icon: 'pagina' },
+  chave_latao: { name: 'Chave de Latão', desc: 'Grande, com uma âncora na argola. Caiu dentro da chaminé da Dona Biscoita… mas tem cara de ser de algum capitão.', icon: 'ancora' },
   pena: { name: 'Pena de Cartógrafo', desc: 'Caneta-tinteiro da Mestra Odila. Redesenha o que foi apagado do mundo, gastando Nanquim.', icon: 'pena' },
   retalho_raro: { name: 'Retalho Raro', desc: 'Pedaço de papel antigo e resistente. Na Oficina, faz um parceiro subir de nível.', icon: 'retalho' },
   envelope: { name: 'Envelope Perdido', desc: 'Um dos envelopes que as traças levaram da Papelaria da Tecla.', icon: 'envelope' },

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 170" data-atlas="border:5;grain:1;scale:1.5">
+<!-- Balde de lata com água do mar, alça de arame e uma estrela-do-mar grudada na borda. -->
+<g stroke="#2a2230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M30 40 C30 0 130 0 130 40" fill="none" stroke-width="5"/>
+  <path d="M24 44 L136 44 L122 160 L38 160 Z" fill="#9aa3ad"/>
+  <path d="M28 70 L132 70 M32 110 L128 110" stroke="#7a838c" stroke-width="3"/>
+  <ellipse cx="80" cy="44" rx="56" ry="12" fill="#4f86c6"/>
+  <path d="M50 44 C60 38 70 50 80 44 C90 38 100 50 110 44" fill="none" stroke="#bfe0f2" stroke-width="3"/>
+  <path d="M120 60 L126 74 L140 76 L128 84 L132 98 L120 90 L108 98 L112 84 L100 76 L114 74 Z" fill="#f08a2a" stroke-width="3"/>
+</g>
+</svg>
