@@ -86,6 +86,7 @@ export class World {
   private trees: { p: PropDef; node: THREE.Group; key: string }[] = [];
   private animParts: THREE.Object3D[] = [];
   private searchables: { p: PropDef; node: THREE.Group; key: string; k: number; kind: string }[] = [];
+  private searchK = 0;
   private treeT = new Map<string, number>(); // last shake (play time), survives room changes
   busy = false;
   active = false;
@@ -129,7 +130,7 @@ export class World {
     this.scene.clear();
     this.scene.add(this.roomGroup);
     this.vfx.setScene(this.scene, this.view.camera);
-    this.actors.clear(); this.enemies = []; this.objs = []; this.tears = []; this.props.clear(); this.blockers = []; this.sway = []; this.lights = []; this.drives = []; this.exitMarks = []; this.trees = []; this.animParts = []; this.searchables = [];
+    this.actors.clear(); this.enemies = []; this.objs = []; this.tears = []; this.props.clear(); this.blockers = []; this.sway = []; this.lights = []; this.drives = []; this.exitMarks = []; this.trees = []; this.animParts = []; this.searchables = []; this.searchK = 0;
     this.triggerInside.clear(); this.plateSeq = []; this.idleT = 0; this.hinted = false; this.blocks.clear(); this.buddy = null; this.buddyBusy = false; if (this.veilT > 0) { this.veilT = 0; this.setVeiled(false); } setFlag('veu_ativo', 0);
 
     // light & atmosphere
@@ -264,10 +265,15 @@ export class World {
       this.drives.push({ node: g, d: p.drive, x: g.position.x, y: g.position.y, t: 0, stopped: false });
     }
     if (p.id) this.props.set(p.id, g);
-    if (SEARCHABLE.test(p.sprite) && !p.id) { const k = this.searchables.length; this.searchables.push({ p, node: g, key: `busca:${this.room.id}:${k}`, k, kind: p.sprite.split('/').pop()! }); }
-    if (TREE_SPRITES.test(p.sprite) && !p.y) this.trees.push({ p, node: g, key: `arvore:${this.room.id}:${this.trees.length}` });
+    // things standing inside an exit would make you leave the room to reach them: they stay decoration
+    if (SEARCHABLE.test(p.sprite) && !p.id) { const k = this.searchK++; if (!this.nearExit(p.x, p.z)) this.searchables.push({ p, node: g, key: `busca:${this.room.id}:${k}`, k, kind: p.sprite.split('/').pop()! }); }
+    if (TREE_SPRITES.test(p.sprite) && !p.y && p.z > -4 && !this.nearExit(p.x, p.z)) this.trees.push({ p, node: g, key: `arvore:${this.room.id}:${this.trees.length}` });
     if (p.sway) this.sway.push({ node: g, kind: p.sway, ph: Math.random() * 6, base: g.position.clone() });
     this.popIn(g, p.pop ?? 0.2);
+  }
+
+  private nearExit(x: number, z: number): boolean {
+    return this.room.exits.some((e) => x >= e.x0 - 0.7 && x <= e.x1 + 0.7 && z >= e.z0 - 0.7 && z <= e.z1 + 0.7);
   }
 
   /** Paper pop-up: pieces stand up from the page when a room opens. */

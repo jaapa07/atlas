@@ -4,7 +4,7 @@ import { unlockBeast } from '../core/gallery';
 import { View } from '../render/view';
 import { Puppet } from '../render/puppet';
 import { Vfx } from '../render/vfx';
-import { paperSprite, paperBackdrop, paperDecal, part, asset, PPU } from '../render/paper';
+import { paperSprite, paperBackdrop, paperDecal, part, asset, hasAsset, PPU } from '../render/paper';
 import { ENEMIES, type EnemyDef, type AttackDef } from '../data/enemies';
 import { ITEMS } from '../data/items';
 import { TECHNIQUES, ATLAS_TECHNIQUES, BASIC } from '../data/techniques';
@@ -159,7 +159,13 @@ export class Battle {
       raiz: [['scenery/bosque/samambaia', -5.4, -1.4, 0.9], ['scenery/bosque/pedra_musgo', 5.5, -1.6, 0.8], ['scenery/bosque/toco', 4.6, -2.0, 0.7]],
     };
     const side = sides[req.stage] ?? sides.vila;
-    for (const [id, x, z, s] of side) { const g = paperSprite(id, 'main'); g.scale.setScalar(s); g.position.set(x, 0.05, z); pop(g); }
+    for (const [id, x, z, s] of side) {
+      // multi-part pieces (the sundial has base/stuck/moving) are assembled from their parts
+      const parts = hasAsset(id, 'main') ? ['main'] : Object.keys(asset(id).parts).filter((n) => n !== 'stuck');
+      const g = new THREE.Group();
+      parts.forEach((n, i) => { const sp = paperSprite(id, n); sp.position.z = i * 0.006; g.add(sp); });
+      g.scale.setScalar(s); g.position.set(x, 0.05, z); pop(g);
+    }
 
     // marginalia: drawings lying in the margins that stand up as the crowd warms up
     this.doodles = [];
