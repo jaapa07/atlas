@@ -36,7 +36,7 @@ import { ITEMS, KEY_ITEMS } from '../data/items';
 import { TECHNIQUES, ATLAS_TECHNIQUES } from '../data/techniques';
 import { ENEMIES } from '../data/enemies';
 import { test } from '../core/cond';
-import { ui, el, menu, markup, toast, type Layer, type MenuItem, confirm, btnLabels } from './ui';
+import { ui, el, menu, markup, toast, type Layer, type MenuItem, confirm, btnLabels, NAMES } from './ui';
 import { icon } from './icons';
 import { hud } from './hud';
 import { BADGES } from '../data/badges';
@@ -236,7 +236,8 @@ export async function shopMenu(id: string): Promise<void> {
 
 /** Quadro de Pedidos: read and accept side missions. */
 export async function questBoard(): Promise<void> {
-  const avail = Object.values(QUESTS).filter((q) => q.chapter <= Math.max(1, game.state.chapter));
+  // quests that begin in a scene (talk: true) only show up once started there
+  const avail = Object.values(QUESTS).filter((q) => q.chapter <= Math.max(1, game.state.chapter) && (!q.talk || game.state.quests[q.id]));
   let start = 0;
   for (;;) {
     const items: MenuItem<string>[] = avail.map((q) => {
@@ -250,7 +251,7 @@ export async function questBoard(): Promise<void> {
   }
 }
 
-const PARTNER_NAMES: Record<string, string> = { tecla: 'Tecla', brochura: 'Dona Brochura', lume: 'Lume', gaspar: 'Seu Gaspar', ...Object.fromEntries(Object.values(PARTNERS).map((p) => [p.id, p.name])) };
+const PARTNER_NAMES: Record<string, string> = { ...NAMES, tecla: 'Tecla', brochura: 'Dona Brochura', lume: 'Lume', gaspar: 'Seu Gaspar', ...Object.fromEntries(Object.values(PARTNERS).map((p) => [p.id, p.name])) };
 
 async function useFieldItem(): Promise<void> {
   const its = Object.entries(game.state.items).filter(([k, n]) => ITEMS[k]?.field && n > 0);

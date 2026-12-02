@@ -7,7 +7,7 @@ import { paperSprite, paperGround, paperBackdrop, paperDecal, asset, PPU, part }
 import { ROOMS, type RoomDef, type ObjDef, type PropDef, type Rect } from '../data/rooms';
 import { SCRIPTS } from '../data/scripts';
 import { DRESSING } from '../data/dressing';
-import { SEARCHABLE, EMPTY_LINES, lootFor, REGION_TIER } from '../data/search';
+import { SEARCHABLE, EMPTY_LINES, lootFor, REGION_TIER, searchReach, SEARCH_RADIUS, searchKey, legacySearchKey } from '../data/search';
 import { STAR_HIDDEN, STAR_TOTAL, STAR_PICKUPS } from '../data/stars';
 import { propNode, animatedParts, animateParts, stoneBlock, rockBlock } from '../render/models';
 import type { Exit } from '../data/rooms';
@@ -266,10 +266,16 @@ export class World {
     }
     if (p.id) this.props.set(p.id, g);
     // things standing inside an exit would make you leave the room to reach them: they stay decoration
-    if (SEARCHABLE.test(p.sprite) && !p.id) { const k = this.searchK++; if (!this.nearExit(p.x, p.z)) this.searchables.push({ p, node: g, key: `busca:${this.room.id}:${k}`, k, kind: p.sprite.split('/').pop()! }); }
+    if (SEARCHABLE.test(p.sprite) && !p.id) { const k = this.searchK++; if (!this.nearExit(p.x, p.z)) this.searchables.push({ p, node: g, key: searchKey(this.room.id, p), k, kind: p.sprite.split('/').pop()! }); }
     if (TREE_SPRITES.test(p.sprite) && !p.y && p.z > -4 && !this.nearExit(p.x, p.z)) this.trees.push({ p, node: g, key: `arvore:${this.room.id}:${this.trees.length}` });
     if (p.sway) this.sway.push({ node: g, kind: p.sway, ph: Math.random() * 6, base: g.position.clone() });
     this.popIn(g, p.pop ?? 0.2);
+  }
+
+  /** Already searched: the stable key, or the index key older saves used. */
+  private searched(s: { key: string; k: number }): boolean {
+    const legacy = legacySearchKey(this.room.id, s.k);
+    return game.state.collected.includes(s.key) || (!!legacy && game.state.collected.includes(legacy));
   }
 
   private nearExit(x: number, z: number): boolean {
@@ -1062,9 +1068,8 @@ export class World {
       if (d.kind === 'gate') consider(dist, 1.6, 'door', flag(d.open) ? 'Passar' : 'Examinar', () => this.useGate(d));
     }
     for (const s of this.searchables) {
-      if (game.state.collected.includes(s.key) || Math.abs((s.p.y ?? 0) - this.pos.y) > 0.8) continue;
-      const reach = Math.max(0, Math.abs(pz - s.p.z) - 0.8 * (s.p.s ?? 1));
-      consider(Math.hypot((s.p.x - px) / Math.max(1, (s.p.s ?? 1) * 0.9), reach), 1.25, 'search', 'Revistar', () => this.searchProp(s));
+      if (this.searched(s) || Math.abs((s.p.y ?? 0) - this.pos.y) > 1.2) continue;
+      consider(searchReach(s.p, px, pz, this.room.walk), SEARCH_RADIUS, 'search', 'Revistar', () => this.searchProp(s));
     }
     for (const t of this.trees) {
       const dz = Math.max(0, pz - t.p.z - 0.9); // trees stand at the back edge: reach them from the floor in front
@@ -1117,7 +1122,7 @@ export class World {
     const first = !st.collected.includes(t.key);
     const last = this.treeT.get(t.key);
     const ready = first || last === undefined || st.playTime - last > 90;
-    this.treeT.set(t.key, st.playTime);
+    if (ready) this.treeT.set(t.key, st.playTime); // shaking while it refills doesn't restart the wait
     const drop = this.pos.clone().setY(this.pos.y + 0.8);
     if (!ready) { toast('A árvore ainda está balançando. Volte daqui a pouco.'); this.busy = false; return; }
     if (first) st.collected.push(t.key);
@@ -1170,20 +1175,22 @@ export class World {
     sfx('carimbo');
     const front = new THREE.Vector3(this.pos.x + this.player.facing * 0.55, this.pos.y + 0.05, this.pos.z + 0.1);
     this.vfx.spawn('poeira', front, { scale: 0.8 });
-    // a stamp next to a tree hits it too
-    const tree = this.trees.find((t) => this.pos.z > t.p.z && Math.hypot(t.p.x - front.x, Math.max(0, front.z - t.p.z - 0.9)) < 2.3);
-    if (tree) { void this.guard(this.shakeTree(tree)); return; }
-    // plates
+    // plates and crates
+    let hit = false;
     for (const o of this.objs) {
       const d = o.def;
-      if (d.kind === 'plate' && Math.hypot(d.x - front.x, d.z - front.z) < 0.9) void this.pressPlate(o);
-      if (d.kind === 'crate' && !o.done && Math.hypot(d.x - front.x, d.z - front.z) < 1.1) this.breakCrate(o);
+      if (d.kind === 'plate' && Math.hypot(d.x - front.x, d.z - front.z) < 0.9) { void this.pressPlate(o); hit = true; }
+      if (d.kind === 'crate' && !o.done && Math.hypot(d.x - front.x, d.z - front.z) < 1.1) { this.breakCrate(o); hit = true; }
     }
     // enemies: first strike
     for (const e of this.enemies) {
       if (e.stun > 0) continue;
-      if (Math.hypot(e.x - front.x, e.z - front.z) < 1.2) { void this.guard(this.startEncounter(e, true)); break; }
+      if (Math.hypot(e.x - front.x, e.z - front.z) < 1.2) { void this.guard(this.startEncounter(e, true)); return; }
     }
+    // otherwise, a stamp right next to a tree hits it
+    if (hit) return;
+    const tree = this.trees.find((t) => this.pos.z > t.p.z && Math.hypot(t.p.x - front.x, Math.max(0, front.z - t.p.z - 0.9)) < 1.8);
+    if (tree) void this.guard(this.shakeTree(tree));
   }
 
   private nearTear(): TearRt | null {
@@ -1403,9 +1410,14 @@ export class World {
       if (this.pos.x >= e.x0 - m && this.pos.x <= e.x1 + m && this.pos.z >= e.z0 - m && this.pos.z <= e.z1 + m) {
         if (e.cond && !test(e.cond)) {
           // bounce back and explain
+          // push back onto walkable floor: towards the room centre, else straight back along the exit's axis
           const cx = (e.x0 + e.x1) / 2, cz = (e.z0 + e.z1) / 2;
           const vx = -cx, vz = 1.6 - cz, vl = Math.hypot(vx, vz) || 1;
-          this.pos.x += (vx / vl) * 1.0; this.pos.z += (vz / vl) * 1.0;
+          const side = Math.abs(cx) > 10.5 && cz > -1.5 && cz < 4.5;
+          const ax = side ? -Math.sign(cx) : 0, az = side ? 0 : Math.sign(1.6 - cz) || 1;
+          const tries: [number, number][] = [[vx / vl, vz / vl], [ax, az]].flatMap(([dx, dz]) => [1.0, 1.6, 2.4].map((k) => [this.pos.x + dx * k, this.pos.z + dz * k] as [number, number]));
+          const ok = tries.find(([x, z]) => this.walkable(x, z, this.pos.y) && !(x >= e.x0 - m && x <= e.x1 + m && z >= e.z0 - m && z <= e.z1 + m));
+          if (ok) { this.pos.x = ok[0]; this.pos.z = ok[1]; }
           if (e.locked) void this.guard(this.run(SCRIPTS[e.locked]));
           return;
         }

@@ -47,5 +47,31 @@ export function lootFor(room: string, k: number, tier: number): SearchLoot {
   return { kind: 'item', id: (tier >= 2 ? RARE : MID)[Math.floor(r2 * (tier >= 2 ? 6 : 5))] };
 }
 
+/**
+ * Distance used for the "Revistar" prompt. Props standing behind the walkable floor (against a back wall) are
+ * measured from the floor's back edge at that x, so shelves and racks on the wall stay reachable.
+ */
+export function searchReach(p: { x: number; z: number; y?: number; s?: number }, px: number, pz: number, walk: { x0: number; x1: number; z0: number }[]): number {
+  const s = p.s ?? 1;
+  const edges = walk.filter((w) => p.x >= w.x0 - 0.6 && p.x <= w.x1 + 0.6).map((w) => w.z0);
+  const back = edges.length ? Math.min(...edges) + 0.17 : p.z;
+  const z = Math.max(p.z, Math.min(back, pz));
+  const reach = Math.max(0, Math.abs(pz - z) - 0.8 * s);
+  return Math.hypot((p.x - px) / Math.max(1, s * 0.9), reach);
+}
+export const SEARCH_RADIUS = 1.25;
+
+/** Save key of a searchable prop: by sprite and position, so reordering room data never moves it. */
+export const searchKey = (room: string, p: { sprite: string; x: number; z: number }): string => `busca:${room}:${p.sprite.split('/').pop()}@${p.x.toFixed(1)},${p.z.toFixed(1)}`;
+
+/**
+ * Index key written by earlier builds ("busca:room:k"). Tents used to be searchable and were numbered first in
+ * the Acampamento (k 0,1) and Oásis (k 0): their old numbers are shifted or retired here.
+ */
+export function legacySearchKey(room: string, k: number): string | null {
+  if (room === 'oasis') return null;
+  return `busca:${room}:${room === 'acampamento' ? k + 2 : k}`;
+}
+
 /** Rough reward tier by region. */
 export const REGION_TIER: Record<string, number> = { vila: 0, porao: 0, bosque: 1, deserto: 1, cidade: 1, teatro: 2, arquipelago: 2, ferrovia: 2, espelhos: 3, arquivo: 3 };

@@ -20,7 +20,7 @@ const WRAPS: Wrap[] = [
     ],
   },
   {
-    npc: 'tecla', cond: 'prologo_fim && !correio_pedido',
+    npc: 'tecla', cond: 'cap1_fim && !correio_pedido',
     steps: [
       { say: 'tecla', text: 'Tomo! Preciso de um favor de cartógrafo: a Papelaria virou agência do *Correio do Compasso*, e eu não posso largar o balcão.', expr: 'neutral' },
       { say: 'tecla', text: 'Leve este *pacote* pra Dona Brochura, na Biblioteca. Ela sempre manda alguma coisa de volta pra alguém… é uma corrente. Siga a corrente!', expr: 'happy' },
