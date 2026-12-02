@@ -3,7 +3,7 @@
  * The outcome is fixed per room+prop (a hash), so the same barrel always holds the same thing:
  * usually nothing (with a line that fits the object), sometimes Folhas, an item, a stronger item — or a Paper Star.
  */
-export const SEARCHABLE = /\/(barril|caixote|vaso|mala|pilha_livros|livros|estante|arara|arquivo|poltronas|armadura|toco|caixa_ponto|mesa_costura|tenda|coral_prop|banco_estacao)$/;
+export const SEARCHABLE = /\/(barril|caixote|vaso|mala|pilha_livros|livros|estante|arara|arquivo|poltronas|armadura|toco|caixa_ponto|mesa_costura|coral_prop|banco_estacao)$/;
 
 /** Line shown when there is nothing inside, by object. */
 export const EMPTY_LINES: Record<string, string[]> = {

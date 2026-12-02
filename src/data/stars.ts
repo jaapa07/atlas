@@ -20,6 +20,6 @@ export const STAR_PICKUPS: Record<string, ObjDef[]> = Object.fromEntries([
 /** Stars hidden in the k-th searchable object of a room (see data/search.ts). */
 export const STAR_HIDDEN: { room: string; k: number }[] = [
   { room: 'cais', k: 2 }, { room: 'rua', k: 0 }, { room: 'porao_2', k: 3 }, { room: 'clareira', k: 0 },
-  { room: 'acampamento', k: 2 }, { room: 'plateia', k: 6 }, { room: 'naufragio', k: 1 }, { room: 'vagao_cofre', k: 1 },
+  { room: 'acampamento', k: 0 }, { room: 'plateia', k: 6 }, { room: 'naufragio', k: 1 }, { room: 'vagao_cofre', k: 1 },
   { room: 'estantes_2', k: 1 }, { room: 'castelo_torre', k: 2 }, { room: 'casa_gaspar', k: 0 }, { room: 'camarins', k: 0 },
 ];

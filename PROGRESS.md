@@ -301,6 +301,20 @@ Medido **só** no ambiente desta sessão: Chromium headless com **renderização
   - revistar na Rua;
   - QA automatizado (abaixo).
 
+## QA geral automatizado (resultados reais)
+- **Varredura das 80 salas** (save de fim de jogo, precisão assistida): em cada sala, o Tomo é posicionado diante de cada baú, caixote, objeto revistável, placa, NPC, porta e árvore, aperta interagir, e o teste confere se o controle volta.
+  - As 80 salas carregaram.
+  - **Bug encontrado e corrigido**: toda batalha com cenário de deserto dava erro (`parte ausente: relogio_sol:main`), inclusive nos andares da Torre das 50 Páginas, e travava o jogo. Depois da correção, batalhas reais em Dunas, Ruínas, Serra e Trilha entram, terminam e devolvem o controle, sem erros nem 404.
+  - **Problema de jogabilidade corrigido**: objetos e árvores dentro da área de uma saída (corais no Porto e nas Grutas, a tenda que é a porta da Torre do Cuco) deixaram de ser interativos, porque alcançá-los tirava o jogador da sala.
+  - **Falsos positivos do teste** (não são bugs):
+    - Monumento e alçapão levam a outra sala (é a função deles);
+    - lojas ficavam abertas porque o teste só apertava Espaço;
+    - a corrida da Torre das 50 Páginas é mais longa que o limite do teste;
+    - teleportes do teste caindo sobre saídas.
+- **Missões: 22/22**. Receita na chaminé (do pedido até o fogo 3D apagar e o baú abrir), Correio do Compasso (6 trechos), Pipa do Pipoca, Estrelas (6 memórias com 30 estrelas; só a 1ª com 7), revistar (estrela escondida, resultado sem travar, objeto já revistado sem prompt).
+- **Menus: 14/14**. Título (Opções, Galerias, Créditos), todas as abas do Fichário, fechar devolve o controle, salvar no Marcador, reabrir sem travar.
+- **Erros de JavaScript**: nenhum nas rodadas de missões, menus e batalhas.
+
 ## Pendências e próximos passos
 1. **Jogar de ponta a ponta** os capítulos 2, 3 e 5 a 8 e a Torre no navegador (roteiros prontos para o Deserto e a Cidade; faltam os dos capítulos 5 a 8 e da Torre). As lutas foram jogadas com precisão *Assistida* porque a renderização por software (5–9 fps) não permite acertar as janelas de tempo; com comandos reais só a batalha tutorial foi vencida pelo robô.
 2. **60 fps em notebook comum**: não validado; esta sessão só tem renderização por software (SwiftShader).
