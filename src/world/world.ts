@@ -26,6 +26,7 @@ import { atelieMenu } from '../ui/menus';
 import { TOWER } from '../data/tower';
 import { RESPAWN_ROOMS } from '../data/hunts';
 import { Ambient, ambientFor, PaperClouds } from '../render/ambient';
+import { ForestDressing, wantsForest } from '../render/forest';
 import { newHunts } from '../core/hunts';
 import { icon } from '../ui/icons';
 import { hud } from '../ui/hud';
@@ -97,6 +98,7 @@ export class World {
   private searchK = 0;
   private ambient: Ambient | null = null;
   private clouds: PaperClouds | null = null;
+  private forest: ForestDressing | null = null;
   private breeze: { node: THREE.Object3D; rot: number; x: number; s: number }[] = [];
   private shaking = new Set<THREE.Object3D>();
   private treeT = new Map<string, number>(); // last shake (play time), survives room changes
@@ -143,7 +145,7 @@ export class World {
     this.scene.clear();
     this.scene.add(this.roomGroup);
     this.vfx.setScene(this.scene, this.view.camera);
-    this.ambient?.dispose(); this.ambient = null; this.clouds?.dispose(); this.clouds = null; this.breeze = []; this.shaking.clear();
+    this.ambient?.dispose(); this.ambient = null; this.clouds?.dispose(); this.clouds = null; this.forest?.dispose(); this.forest = null; this.breeze = []; this.shaking.clear();
     const amb = ambientFor(room.ground);
     if (amb) { this.ambient = new Ambient(amb, room.cam, effectiveQuality(game.options.quality) === 'leve'); this.scene.add(this.ambient.mesh); }
     this.actors.clear(); this.enemies = []; this.objs = []; this.tears = []; this.props.clear(); this.blockers = []; this.sway = []; this.lights = []; this.drives = []; this.exitMarks = []; this.trees = []; this.animParts = []; this.searchables = []; this.searchK = 0;
@@ -277,6 +279,7 @@ export class World {
         this.lights.push(l);
       }
     }
+    if (wantsForest(room)) { this.forest = new ForestDressing(room, effectiveQuality(game.options.quality) === 'leve'); this.roomGroup.add(this.forest.group); }
     this.snapCamera();
     // open-air rooms get paper clouds drifting in front of the sky, placed where the camera sees the top band
     if (!room.dark && OPEN_AIR.has(amb ?? '')) {
@@ -1644,6 +1647,7 @@ export class World {
     const ts = Math.floor(t * 12) / 12;
     this.ambient?.update(dt);
     this.clouds?.update(dt);
+    this.forest?.update(ts);
     for (const b of this.breeze) {
       if (this.shaking.has(b.node)) continue;
       // a gust rolls across the room from left to right; big trees lean a little less
