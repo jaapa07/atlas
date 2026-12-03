@@ -112,6 +112,8 @@ export class Puppet {
       for (const g of [this.body, ...[...this.joints.values()].map((j) => j.group)]) this.from.set(g, [g.rotation.z, g.position.x, g.position.y, g.scale.x, g.scale.y]);
       this.blendT = Puppet.BLEND;
     }
+    const sq = Puppet.SQUASH[name];
+    if (sq) this.squash(sq);
     this.clip = clip;
     this.clipName = name;
     this.t = 0;
@@ -120,6 +122,12 @@ export class Puppet {
   }
 
   static readonly BLEND = 0.12;
+  /** Automatic cartoon secondary motion per clip: crouch before, stretch into, flatten on impact. */
+  static readonly SQUASH: Record<string, number> = {
+    windup: 0.16, stamp_windup: 0.16, summon: 0.12,
+    charge: -0.16, dive: -0.18, pounce: -0.18, swing: -0.12, throw: -0.12, mash: -0.1, spin: -0.1, stamp_air: -0.14,
+    hit: 0.12, stamp_hit: 0.2, hurt: 0.26, hurt_ground: 0.26, ko: 0.22, flip: -0.14,
+  };
 
   /** Spring impulse: positive squashes (landing), negative stretches (take-off). */
   squash(amount: number): void { this.sqV += amount * 14; }

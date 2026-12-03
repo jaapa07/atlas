@@ -1126,6 +1126,11 @@ export class Battle {
     if (dmg > 0) this.vfx.spawn('pof', at.clone().add(new THREE.Vector3(0.3, 0.6, 0)), { scale: 0.8 });
     sfx(dmg > 0 ? 'acerto' : 'bloqueio');
     this.view.shake(dmg > 1 ? 0.16 : 0.08, 0.2);
+    if (dmg > 0 && !f.def.boss) {
+      // little paper recoil away from the hit
+      const rp = f.p.root.position, rx = rp.x;
+      void tw.run(0.28, (k) => { rp.x = rx + Math.sin(k * Math.PI) * 0.18 * (1 - k * 0.5); }, 'outQuad').then(() => { rp.x = rx; });
+    }
     f.hp = Math.max(0, f.hp - dmg);
     this.number(f, dmg > 0 ? String(dmg) : (f.armor ? 'Armadura!' : 'Defesa!'), dmg > 0 ? '' : 'miss');
     if (o.flip && f.def.flippable && !f.flipped && grade !== 'falha') {
@@ -1169,6 +1174,15 @@ export class Battle {
     this.vfx.spawn('recortes', f.p.root.position.clone().add(new THREE.Vector3(0, 0.8, 0.3)), { scale: f.def.boss ? 2 : 1 });
     this.vfx.spawn('fumaca', f.p.root.position.clone().add(new THREE.Vector3(0, 0.6, 0.2)), { scale: f.def.boss ? 1.8 : 0.9 });
     await f.p.once('ko');
+    // the cut-out tips over backwards and flutters down flat, like a paper doll losing its stand
+    const r = f.p.root, y0 = r.position.y, x0 = r.position.x, side = Math.random() < 0.5 ? -1 : 1;
+    await tw.run(0.5, (k) => {
+      r.rotation.x = -1.45 * k;
+      r.rotation.z = Math.sin(k * Math.PI * 2.5) * 0.18 * (1 - k) * side;
+      r.position.set(x0 + Math.sin(k * Math.PI * 2) * 0.15 * side, y0 + Math.sin(k * Math.PI) * 0.25, r.position.z);
+    }, 'inQuad');
+    this.vfx.spawn('poeira', r.position.clone().setY(0.1), { scale: f.def.boss ? 1.6 : 0.8 });
+    await wait(0.15);
     f.p.root.visible = false;
     f.tag.remove();
   }
