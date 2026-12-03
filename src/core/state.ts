@@ -70,6 +70,7 @@ export interface Options {
   precision: Precision;
   keys: KeyMap;
   textSpeed: number;
+  lang?: 'pt' | 'en';
   quality: Quality;
 }
 

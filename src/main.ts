@@ -22,6 +22,8 @@ import { ROOMS } from './data/rooms';
 import { CREDITS } from './data/credits';
 import { galleryMenu } from './ui/gallery';
 import { Opening } from './render/opening';
+import { setLang, getLang, defaultLang, watchDom } from './core/i18n';
+import { saveOptions } from './core/state';
 
 type Mode = 'loading' | 'opening' | 'title' | 'world' | 'battle';
 const NO_INTRO = new URLSearchParams(location.search).has('nointro');
@@ -49,6 +51,8 @@ class Game {
     ui.init(document.getElementById('ui')!);
     input.attach();
     applyOptions();
+    setLang(game.options.lang ?? defaultLang());
+    watchDom(document.getElementById('ui')!);
     this.logo = el('div', 'logo', this.logoHtml());
     window.addEventListener('pointerdown', () => audio.unlock(), { once: false });
     window.addEventListener('keydown', () => audio.unlock());
@@ -57,7 +61,7 @@ class Game {
 
   private logoHtml(): string {
     const word = (w: string, cls: string): string => `<span class="lw ${cls}">${[...w].map((c, i) => `<span class="lc" style="--r:${((i * 37) % 9) - 4}deg;--d:${i * 0.04}s">${c}</span>`).join('')}</span>`;
-    return `${word('Atlas', 'big')}${word('das', 'small')}${word('Dobras', 'big alt')}`;
+    return getLang() === 'en' ? `${word('Atlas', 'big')}${word('of', 'small')}${word('Folds', 'big alt')}` : `${word('Atlas', 'big')}${word('das', 'small')}${word('Dobras', 'big alt')}`;
   }
 
   async boot(): Promise<void> {
@@ -150,12 +154,14 @@ class Game {
         { label: 'Opções', value: 'opcoes', icon: 'opcoes' },
         { label: 'Galerias', value: 'galerias', icon: 'atlas' },
         { label: 'Créditos', value: 'creditos', icon: 'diario' },
+        { label: getLang() === 'en' ? 'Language: English' : 'Idioma: Português', value: 'idioma', icon: 'opcoes', desc: 'Português · English' },
       ], { cls: 'menu-title-screen', cancel: false });
       if (choice === 'novo') { if (await this.newGame()) return; }
       else if (choice === 'continuar') { if (await this.continueGame()) return; }
       else if (choice === 'opcoes') await optionsMenu(false);
       else if (choice === 'galerias') await galleryMenu(() => this.credits());
       else if (choice === 'creditos') await this.credits();
+      else if (choice === 'idioma') { game.options.lang = getLang() === 'en' ? 'pt' : 'en'; saveOptions(game.options); location.reload(); return; }
     }
   }
 

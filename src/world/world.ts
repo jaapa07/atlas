@@ -441,7 +441,7 @@ export class World {
         g.position.set(o.x, this.groundAt(o.x, o.z), o.z);
         this.roomGroup.add(g); rt.node = g;
         this.blockers.push({ x0: o.x - 0.35, x1: o.x + 0.35, z0: o.z - 0.25, z1: o.z + 0.25 });
-        this.sway.push({ node: g, kind: 'pickup', ph: 0, base: g.position.clone() });
+        this.sway.push({ node: g, kind: 'marcador', ph: 0, base: g.position.clone() });
         this.popIn(g, 0.3);
         break;
       }
@@ -1572,7 +1572,8 @@ export class World {
         case 'onda': n.position.x = s.base.x + Math.sin(t * 0.8 + s.ph) * 0.35; n.position.y = s.base.y + Math.sin(t * 1.6 + s.ph) * 0.06; break;
         case 'barco': n.rotation.z = Math.sin(t * 0.9 + s.ph) * 0.05; n.position.y = s.base.y + Math.sin(t * 1.3 + s.ph) * 0.1; break;
         case 'chama': n.scale.y = (n.scale.x < 0 ? 1 : 1) * Math.abs(n.scale.x) * (1 + Math.sin(t * 13 + s.ph) * 0.02); break;
-        case 'pickup': n.rotation.y = t * 2 + s.ph; n.position.y = s.base.y + Math.sin(t * 3 + s.ph) * 0.08; break;
+        // items on the floor stay put, facing the camera: only a slow, small float so they read as collectable
+        case 'pickup': n.rotation.y = 0; n.position.y = s.base.y + 0.04 + Math.sin(t * 1.6 + s.ph) * 0.035; break;
         case 'marcador': n.rotation.z = Math.sin(t * 1.4) * 0.03; break;
       }
     }

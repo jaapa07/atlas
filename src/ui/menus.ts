@@ -2,6 +2,7 @@
 import { input, BUTTONS, keyName, DEFAULT_KEYS, type Btn } from '../core/input';
 import { audio, sfx } from '../core/audio';
 import { game, saveOptions, readSlot, writeSlot, SLOTS, effectiveQuality, type GameState } from '../core/state';
+import { getLang } from '../core/i18n';
 
 /** Display hooks the boot code fills in (the view lives in main). */
 export const display = { setQuality: (_q: 'alta' | 'leve'): void => undefined };
@@ -293,6 +294,7 @@ export async function optionsMenu(inGame: boolean): Promise<string | null> {
       { label: 'Qualidade gráfica', value: 'quality', right: { auto: `Automática (${effectiveQuality('auto') === 'leve' ? 'leve' : 'alta'})`, alta: 'Alta', leve: 'Leve' }[o.quality], desc: '*Leve* desenha em resolução menor (até 1,5×) e sem sombras: mais fluido em celulares. As sombras mudam ao recarregar a página.' },
       ...(canFullscreen() ? [{ label: 'Tela cheia', value: 'fullscreen', right: document.fullscreenElement ? 'Ligada' : 'Desligada', desc: 'No celular, também trava a tela na horizontal.' }] : []),
       ...(navigator.serviceWorker?.controller ? [{ label: 'Baixar para jogar offline', value: 'offline', desc: 'Guarda todas as artes, músicas e sons no aparelho (cerca de 40 MB).' }] : []),
+      { label: 'Idioma / Language', value: 'lang', right: getLang() === 'en' ? 'English' : 'Português', desc: 'Português ou English. O jogo recarrega a tela (o progresso salvo no Marcador continua).' },
       { label: 'Remapear teclado', value: 'keys', desc: 'Escolha a tecla principal de cada ação.' },
       ...(inGame ? [{ label: 'Voltar ao título', value: 'titulo', desc: 'O progresso desde o último Marcador será perdido.' }] : []),
     ];
@@ -326,6 +328,7 @@ export async function optionsMenu(inGame: boolean): Promise<string | null> {
     else if (res === 'quality') { o.quality = o.quality === 'auto' ? 'alta' : o.quality === 'alta' ? 'leve' : 'auto'; display.setQuality(effectiveQuality(o.quality)); }
     else if (res === 'fullscreen') await toggleFullscreen();
     else if (res === 'offline') cacheAll();
+    else if (res === 'lang') { if (await confirm(getLang() === 'en' ? 'Switch to Português? The screen reloads (progress since the last Bookmark is lost).' : 'Mudar para English? A tela recarrega (o progresso desde o último Marcador se perde).')) { o.lang = getLang() === 'en' ? 'pt' : 'en'; saveOptions(o); location.reload(); return null; } }
     else if (res === 'keys') await remapMenu();
     else if (res === 'titulo') { if (await confirm('Voltar à tela de título?')) return 'titulo'; }
     applyOptions();

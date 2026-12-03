@@ -3,6 +3,7 @@ import { input } from '../core/input';
 import { audio, sfx } from '../core/audio';
 import { game } from '../core/state';
 import { icon } from './icons';
+import { tr } from '../core/i18n';
 import { part, hasAsset } from '../render/paper';
 import { RIGS } from '../data/rigs';
 import { TUTORIALS } from '../data/tutorials';
@@ -20,7 +21,7 @@ const esc = (s: string): string => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '
 
 /** *destaque* · ~tremido~ · ^recortado^ → spans. {a} etc → button labels. */
 export function markup(text: string): string {
-  return esc(btnLabels(text))
+  return esc(btnLabels(tr(text)))
     .replace(/\*([^*]+)\*/g, '<b class="mk-stamp">$1</b>')
     .replace(/~([^~]+)~/g, '<span class="mk-shake">$1</span>')
     .replace(/\^([^^]+)\^/g, '<span class="mk-cut">$1</span>')
@@ -164,7 +165,7 @@ export function say(who: string, rigId: string | null, text: string, expr: strin
     const box = el('div', `balloon ${narr ? 'narr' : ''} ${text.includes('^') ? 'threat' : ''} ${text.includes('~') ? 'shaky' : ''}`);
     if (!narr && rigId) box.appendChild(portrait(rigId, expr));
     const body = el('div', 'balloon-body');
-    const name = NAMES[who] ?? who;
+    const name = tr(NAMES[who] ?? who);
     if (name) body.appendChild(el('div', 'balloon-name', name));
     const txt = el('div', 'balloon-text', markup(text));
     body.appendChild(txt);
