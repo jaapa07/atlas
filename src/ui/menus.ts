@@ -2,7 +2,7 @@
 import { input, BUTTONS, keyName, DEFAULT_KEYS, type Btn } from '../core/input';
 import { audio, sfx } from '../core/audio';
 import { game, saveOptions, readSlot, writeSlot, SLOTS, effectiveQuality, type GameState } from '../core/state';
-import { getLang } from '../core/i18n';
+import { getLang, tr } from '../core/i18n';
 
 /** Display hooks the boot code fills in (the view lives in main). */
 export const display = { setQuality: (_q: 'alta' | 'leve'): void => undefined };
@@ -147,7 +147,7 @@ function partnerCard(): string {
   return `<div class="bp-card"><h3>${p.def.name}</h3><p class="sub">Parceiro · Nível ${p.level}/3 · ${icon('vigor')} ${p.hp}/${p.max}</p>
     <p><b>${p.def.verb}</b> (${btnLabels('{y}')}): ${markup(p.def.verbDesc)}</p>
     ${moves.map((m) => `<p><b>${m.name}</b> <small>${m.cost ? `${m.cost} Tinta` : 'grátis'}</small><br>${markup(m.desc)}</p>`).join('')}
-    <p class="hint">Retalhos Raros: ${game.state.items.retalho_raro ?? 0}. Use na Oficina para subir de nível.${game.state.partners.length > 1 ? ` ${btnLabels('{a}')} trocar parceiro.` : ''}</p></div>`;
+    <p class="hint">${tr('Retalhos Raros')}: ${game.state.items.retalho_raro ?? 0}. ${tr('Use na Oficina para subir de nível.')}${game.state.partners.length > 1 ? ` ${btnLabels('{a}')} ${tr('trocar parceiro.')}` : ''}</p></div>`;
 }
 
 function renderTab(id: string): string {
@@ -172,12 +172,12 @@ function renderTab(id: string): string {
   if (id === 'emblemas') {
     return `<div class="bp-card wide"><h3>Emblemas</h3><p class="sub">Selos usados: <b>${selosUsed()}/${st.selos}</b></p>
       <div class="badge-grid">${s.badges.map((b) => { const d = BADGES[b]; return `<div class="badge ${s.equipped.includes(b) ? 'eq' : ''}"><span class="bdg" style="--c:${d.color}">${icon('emblemas')}</span><b>${d.name}</b><small>${d.cost} selo${d.cost > 1 ? 's' : ''}</small><span>${markup(d.desc)}</span></div>`; }).join('')}</div>
-      <p class="hint">${btnLabels('{a}')} equipar / tirar</p></div>`;
+      <p class="hint">${btnLabels('{a}')} ${tr('equipar / tirar')}</p></div>`;
   }
   if (id === 'atlas') {
     const order = ['cais', 'praca', 'rua', 'largo'];
     const under = ['porao_1', 'porao_2', 'porao_3'];
-    const cell = (r: string): string => `<div class="map-room ${s.room === r ? 'here' : ''}">${ROOMS[r].name.replace('Porão — ', '')}${s.room === r ? `<span class="you">${icon('tatica')}</span>` : ''}</div>`;
+    const cell = (r: string): string => `<div class="map-room ${s.room === r ? 'here' : ''}">${tr(ROOMS[r].name).replace(/^(Porão|Basement) — /, '')}${s.room === r ? `<span class="you">${icon('tatica')}</span>` : ''}</div>`;
     return `<div class="bp-card wide"><h3>Vila do Compasso</h3><div class="map-row">${order.map(cell).join('<span class="map-link">—</span>')}</div>
       <div class="map-down">│ porta da biblioteca</div><div class="map-row under">${under.map(cell).join('<span class="map-link">—</span>')}</div>
       <p class="sub">Páginas do Atlas restauradas: <b>${s.flags.prologo_fim ? 1 : 0}</b> · Selos: <b>0/8</b></p></div>`;
@@ -221,7 +221,7 @@ export async function shopMenu(id: string): Promise<void> {
   for (;;) {
     const f = game.state.stats.folhas;
     const items: MenuItem<string>[] = [
-      ...sh.items.map((i) => ({ label: ITEMS[i].name, value: `i:${i}`, icon: ITEMS[i].icon, right: `${ITEMS[i].price}`, rightIcon: 'folhas', desc: `${ITEMS[i].desc} <i>(tem ${game.state.items[i] ?? 0})</i>`, disabled: f < ITEMS[i].price })),
+      ...sh.items.map((i) => ({ label: ITEMS[i].name, value: `i:${i}`, icon: ITEMS[i].icon, right: `${ITEMS[i].price}`, rightIcon: 'folhas', desc: `${tr(ITEMS[i].desc)} <i>(${tr('tem')} ${game.state.items[i] ?? 0})</i>`, disabled: f < ITEMS[i].price })),
       ...sh.badges.filter((b) => !game.state.badges.includes(b)).map((b) => ({ label: `Emblema: ${BADGES[b].name}`, value: `b:${b}`, icon: 'emblemas', right: `${BADGES[b].price}`, rightIcon: 'folhas', desc: `${BADGES[b].desc} · custa ${BADGES[b].cost} selo(s)`, disabled: f < BADGES[b].price })),
     ];
     const v = await menu(items, { title: `${sh.name} · [[ic:folhas]] ${f}`, cls: 'menu-shop', start });

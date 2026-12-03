@@ -256,7 +256,7 @@ export function tutorial(id: string): Promise<void> {
   const t = TUTORIALS[id];
   if (!t) return Promise.resolve();
   return new Promise((resolve) => {
-    const box = el('div', 'tutorial', `<div class="tut-paper"><div class="tut-pin"></div><div class="tut-title">${markup(t.title)}</div>${t.lines.map((l) => `<p>${markup(l)}</p>`).join('')}<div class="tut-ok">${btnLabels('{a}')} entendi</div></div>`);
+    const box = el('div', 'tutorial', `<div class="tut-paper"><div class="tut-pin"></div><div class="tut-title">${markup(t.title)}</div>${t.lines.map((l) => `<p>${markup(l)}</p>`).join('')}<div class="tut-ok">${btnLabels('{a}')} ${tr('entendi')}</div></div>`);
     let t0 = 0;
     const close = (): void => { ui.pop(layer); resolve(); };
     const layer: Layer = { blocking: true, el: box, update: (dt) => { t0 += dt; if (t0 > 0.4 && input.pressed('a')) { sfx('ui_ok'); close(); } } };

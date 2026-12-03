@@ -1,4 +1,5 @@
 /** Unified input: keyboard, gamepad and on-screen touch controls mapped to logical buttons. Remappable. */
+import { getLang } from './i18n';
 
 export const BUTTONS = ['up', 'down', 'left', 'right', 'a', 'b', 'x', 'y', 'start', 'run'] as const;
 export type Btn = (typeof BUTTONS)[number];
@@ -120,7 +121,7 @@ class Input {
 export function keyName(code: string): string {
   if (code.startsWith('Key')) return code.slice(3);
   if (code.startsWith('Digit')) return code.slice(5);
-  return ({ Space: 'Espaço', Enter: 'Enter', Escape: 'Esc', Backspace: '⌫', ShiftLeft: 'Shift', ShiftRight: 'Shift', ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→', Tab: 'Tab' } as Record<string, string>)[code] ?? code;
+  return ({ Space: getLang() === 'en' ? 'Space' : 'Espaço', Enter: 'Enter', Escape: 'Esc', Backspace: '⌫', ShiftLeft: 'Shift', ShiftRight: 'Shift', ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→', Tab: 'Tab' } as Record<string, string>)[code] ?? code;
 }
 
 export const input = new Input();

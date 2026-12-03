@@ -51,6 +51,8 @@ function translate(s: string): string {
     p.order.forEach((n, i) => vals.set(n, m[i + 1]));
     return lead + p.out.replace(/\{(\d+)\}/g, (_, n: string) => { const v = vals.get(Number(n)) ?? ''; return /^[\d\s+−×.,%/-]*$/.test(v) ? v : tr(v); }) + trail;
   }
+  const keys = /^(?:\[[^\]]+\]\s*)+/.exec(core); // "[Space] usar um item…": key labels, then words
+  if (keys && keys[0].length < core.length) { const rest = translate(core.slice(keys[0].length)); if (rest !== core.slice(keys[0].length)) return lead + keys[0].replace(/Espaço/g, 'Space') + rest + trail; }
   return s;
 }
 
