@@ -81,6 +81,13 @@ export function menu<T>(items: MenuItem<T>[], o: MenuOpts = {}): Promise<T | nul
       list.appendChild(r);
       return r;
     });
+    if (o.cancel !== false) {
+      // a tap target for "back": on phones the touch B button can sit under the menu
+      const x = el('button', 'menu-x', '✕');
+      x.type = 'button'; x.setAttribute('aria-label', 'Voltar');
+      x.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); sfx('ui_back'); done(null); });
+      box.appendChild(x);
+    }
     if (o.anchor) { box.style.left = `${o.anchor.x}px`; box.style.top = `${o.anchor.y}px`; box.classList.add('anchored'); }
     const render = (): void => {
       rows.forEach((r, i) => r.classList.toggle('on', i === idx));

@@ -97,17 +97,31 @@ export function pauseMenu(onTitle: () => void): Promise<void> {
     const box = el('div', 'binder');
     const tabBar = el('div', 'binder-tabs');
     const page = el('div', 'binder-page');
-    const foot = el('div', 'binder-foot', `${btnLabels('{left}')}/${btnLabels('{right}')} trocar aba · ${btnLabels('{a}')} abrir · ${btnLabels('{b}')} fechar`.replace('{left}', '←').replace('{right}', '→'));
+    // footer: tappable buttons (the touch A/B pad is covered by the binder), plus the key hint on keyboards
+    const foot = el('div', 'binder-foot');
+    const keyHint = el('span', 'bf-keys', `${btnLabels('{left}')}/${btnLabels('{right}')} trocar aba · `.replace('{left}', '←').replace('{right}', '→'));
+    const actBtn = el('button', 'bf-btn bf-act', '');
+    const closeBtn = el('button', 'bf-btn', '');
+    actBtn.type = 'button'; closeBtn.type = 'button';
+    foot.append(keyHint, actBtn, closeBtn);
+    const xBtn = el('button', 'binder-x', '✕');
+    xBtn.type = 'button'; xBtn.setAttribute('aria-label', 'Fechar');
+    const ACTION: Record<string, string> = { itens: 'Usar item', emblemas: 'Equipar emblemas', opcoes: 'Abrir opções' };
     tabs.forEach((t, i) => {
       const b = el('button', 'tab', `${icon(t.ic)}<span>${t.label}</span>`);
       b.type = 'button';
       b.addEventListener('click', () => { tab = i; render(); });
       tabBar.appendChild(b);
     });
-    box.append(tabBar, page, foot);
+    box.append(tabBar, page, foot, xBtn);
     const render = (): void => {
       [...tabBar.children].forEach((c, i) => c.classList.toggle('on', i === tab));
       page.innerHTML = renderTab(tabs[tab].id);
+      const id = tabs[tab].id;
+      const act = id === 'equipe' && game.state.partners.length > 1 ? 'Trocar parceiro' : ACTION[id];
+      actBtn.innerHTML = act ? `<span>${btnLabels('{a}')} ${act}</span>` : '';
+      actBtn.style.display = act ? '' : 'none';
+      closeBtn.innerHTML = `<span>${btnLabels('{b}')} Fechar</span>`;
     };
     let busy = false;
     const open = async (): Promise<void> => {
@@ -132,6 +146,9 @@ export function pauseMenu(onTitle: () => void): Promise<void> {
       },
     };
     page.addEventListener('click', () => { if (!busy) void open(); });
+    actBtn.addEventListener('click', (e) => { e.stopPropagation(); if (!busy) { sfx('ui_ok'); void open(); } });
+    const tapClose = (e: Event): void => { e.stopPropagation(); if (!busy) { sfx('ui_back'); close(); } };
+    closeBtn.addEventListener('click', tapClose); xBtn.addEventListener('click', tapClose);
     audio.setDuck(0.5);
     sfx('fichario');
     ui.push(layer);

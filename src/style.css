@@ -155,7 +155,15 @@ button { font: inherit; color: inherit; }
 .tab.on { transform: translateY(2px); background: var(--paper); z-index: 2; }
 .binder-page { flex: 1; overflow: auto; padding: 22px; border-radius: 4px 10px 10px 10px; position: relative; background-image: var(--grain), repeating-linear-gradient(transparent 0 31px, #c9d6e0 31px 32px); }
 .binder-page::before { content: ''; position: absolute; left: 0; top: 10%; bottom: 10%; width: 22px; background: radial-gradient(circle, #24180f 6px, transparent 7px) 0 0 / 22px 60px repeat-y; }
-.binder-foot { text-align: center; color: var(--paper); font-size: .8em; margin-top: 6px; }
+.binder-foot { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; color: var(--paper); font-size: .8em; margin-top: 6px; }
+.bf-btn { font: inherit; font-weight: 800; font-size: 1.05em; color: var(--ink); background: var(--paper); border: 3px solid var(--ink); border-radius: 12px; padding: 6px 16px; box-shadow: 0 3px 0 rgba(0,0,0,.35); cursor: pointer; pointer-events: auto; }
+.bf-btn.bf-act { background: var(--gold); }
+.bf-btn:active { transform: translateY(2px); box-shadow: none; }
+.binder { position: absolute; }
+.binder-x, .menu-x { position: absolute; top: -12px; right: -12px; width: 40px; height: 40px; border-radius: 50%; border: 3px solid var(--ink); background: var(--stamp, #c0392b); color: #fff; font-weight: 900; font-size: 18px; line-height: 1; display: grid; place-items: center; cursor: pointer; z-index: 3; box-shadow: 0 3px 0 rgba(0,0,0,.35); pointer-events: auto; }
+.binder-x { top: 34px; right: -6px; }
+@media (pointer: fine) { .menu-x { width: 30px; height: 30px; font-size: 14px; top: -10px; right: -10px; } }
+@media (pointer: coarse) { .bf-keys { display: none; } }
 .bp-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; padding-left: 18px; }
 .bp-card { background: rgba(255,255,255,.55); border: 2px solid var(--ink); padding: 14px 16px; border-radius: 4px; box-shadow: 2px 3px 0 var(--shadow); }
 .bp-card.wide { margin-left: 18px; }
