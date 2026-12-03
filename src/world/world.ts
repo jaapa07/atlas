@@ -1131,7 +1131,7 @@ export class World {
     const folhas = first ? 2 + Math.floor(Math.random() * 3) : r < 0.5 ? 1 + Math.floor(Math.random() * 2) : 0;
     const pool = st.chapter >= 4 ? ['cha', 'tinteiro', 'bolinha', 'bolo_fuba', 'cha_mate', 'confete'] : ['cha', 'borracha', 'bolinha', 'tinteiro', 'bolo_fuba'];
     const item = (first ? Math.random() < 0.45 : Math.random() < 0.15) ? pool[Math.floor(Math.random() * pool.length)] : null;
-    if (folhas) { st.stats.folhas += folhas; sfx('folha'); this.vfx.spawn('folha', drop); toast(`+${folhas} Folha${folhas > 1 ? 's' : ''}`, 'folhas'); hud.refresh(); }
+    if (folhas) { st.stats.folhas += folhas; sfx('folha'); this.vfx.spawn('folha', drop); toast(folhas > 1 ? `+${folhas} Folhas` : `+${folhas} Folha`, 'folhas'); hud.refresh(); }
     if (item && ITEMS[item]) { this.vfx.spawn('brilho', drop); this.giveItem(item, 1); }
     if (!folhas && !item) toast('Só caíram folhas secas.');
     this.busy = false;
@@ -1380,7 +1380,7 @@ export class World {
         o.done = true;
         game.state.collected.push(`obj:${d.id}`);
         o.node?.removeFromParent();
-        if (d.kind === 'leaf') { game.state.stats.folhas += d.n; sfx('folha'); this.vfx.spawn('folha', new THREE.Vector3(d.x, (d.y ?? 0) + 0.6, d.z)); toast(`+${d.n} Folha${d.n > 1 ? 's' : ''}`, 'folhas'); }
+        if (d.kind === 'leaf') { game.state.stats.folhas += d.n; sfx('folha'); this.vfx.spawn('folha', new THREE.Vector3(d.x, (d.y ?? 0) + 0.6, d.z)); toast(d.n > 1 ? `+${d.n} Folhas` : `+${d.n} Folha`, 'folhas'); }
         else { game.state.nanquimMax = Math.max(game.state.nanquimMax, 3); game.state.nanquim = Math.min(game.state.nanquimMax, game.state.nanquim + d.n); sfx('nanquim'); this.vfx.spawn('respingo', new THREE.Vector3(d.x, 0.5, d.z), { scale: 0.5 }); toast(`+${d.n} Nanquim`, 'nanquim'); }
         hud.refresh();
       }

@@ -10,6 +10,15 @@ export type Lang = 'pt' | 'en';
 let lang: Lang = 'pt';
 
 const exact = new Map<string, string>(Object.entries(EN as Record<string, string>));
+// a placeholder at the very start/end of a template is often an icon (an element, not text): the DOM then holds
+// only the words, so also index "{1} Tinta" → "Tinta" (when the translation keeps the placeholder at the same edge)
+for (const [k, v] of [...exact]) {
+  const lk = /^\{\d+\}\s+/.exec(k), lv = /^\{\d+\}\s+/.exec(v), rk = /\s+\{\d+\}$/.exec(k), rv = /\s+\{\d+\}$/.exec(v);
+  let k2 = k, v2 = v;
+  if (lk && lv) { k2 = k2.slice(lk[0].length); v2 = v2.slice(lv[0].length); }
+  if (rk && rv) { k2 = k2.slice(0, k2.length - rk[0].length); v2 = v2.slice(0, v2.length - rv[0].length); }
+  if (k2 !== k && k2.trim() && !exact.has(k2)) exact.set(k2, v2);
+}
 interface Pat { re: RegExp; order: number[]; out: string; weight: number }
 const patterns: Pat[] = [];
 for (const [k, v] of exact) {
