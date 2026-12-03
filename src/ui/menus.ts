@@ -220,10 +220,10 @@ export async function shopMenu(id: string): Promise<void> {
   for (;;) {
     const f = game.state.stats.folhas;
     const items: MenuItem<string>[] = [
-      ...sh.items.map((i) => ({ label: ITEMS[i].name, value: `i:${i}`, icon: ITEMS[i].icon, right: `${ITEMS[i].price} ${icon('folhas')}`, desc: `${ITEMS[i].desc} <i>(tem ${game.state.items[i] ?? 0})</i>`, disabled: f < ITEMS[i].price })),
-      ...sh.badges.filter((b) => !game.state.badges.includes(b)).map((b) => ({ label: `Emblema: ${BADGES[b].name}`, value: `b:${b}`, icon: 'emblemas', right: `${BADGES[b].price} ${icon('folhas')}`, desc: `${BADGES[b].desc} · custa ${BADGES[b].cost} selo(s)`, disabled: f < BADGES[b].price })),
+      ...sh.items.map((i) => ({ label: ITEMS[i].name, value: `i:${i}`, icon: ITEMS[i].icon, right: `${ITEMS[i].price}`, rightIcon: 'folhas', desc: `${ITEMS[i].desc} <i>(tem ${game.state.items[i] ?? 0})</i>`, disabled: f < ITEMS[i].price })),
+      ...sh.badges.filter((b) => !game.state.badges.includes(b)).map((b) => ({ label: `Emblema: ${BADGES[b].name}`, value: `b:${b}`, icon: 'emblemas', right: `${BADGES[b].price}`, rightIcon: 'folhas', desc: `${BADGES[b].desc} · custa ${BADGES[b].cost} selo(s)`, disabled: f < BADGES[b].price })),
     ];
-    const v = await menu(items, { title: `${sh.name} · ${icon('folhas')} ${f}`, cls: 'menu-shop', start });
+    const v = await menu(items, { title: `${sh.name} · [[ic:folhas]] ${f}`, cls: 'menu-shop', start });
     if (!v) return;
     start = items.findIndex((i) => i.value === v);
     const [kind, key] = v.split(':');

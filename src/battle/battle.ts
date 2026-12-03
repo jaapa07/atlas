@@ -575,7 +575,7 @@ export class Battle {
     if (key === 'pena') { const t = await this.target(this.foes.filter((f) => f.alive), 'pena'); return t ? { kind: 'pena', target: t } : null; }
     if (key === 'tecnicas') {
       const list: MenuItem<string>[] = [
-        ...techs.map((id) => { const t = TECHNIQUES[id]; return { label: t.name, value: id, icon: t.icon, right: `${techCost(t.cost)} ${icon('tinta')}`, desc: t.desc, disabled: st.tinta < techCost(t.cost) }; }),
+        ...techs.map((id) => { const t = TECHNIQUES[id]; return { label: t.name, value: id, icon: t.icon, right: `${techCost(t.cost)}`, rightIcon: 'tinta', desc: t.desc, disabled: st.tinta < techCost(t.cost) }; }),
         ...atlas.map((t) => ({ label: t.name, value: `atlas:${t.id}`, icon: 'selos', right: 'Margem', desc: t.desc, disabled: this.meter < 100 })),
       ];
       const id = await menu(list, { title: 'Técnicas', cls: 'menu-battle' });

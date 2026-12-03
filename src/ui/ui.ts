@@ -23,7 +23,8 @@ export function markup(text: string): string {
   return esc(btnLabels(text))
     .replace(/\*([^*]+)\*/g, '<b class="mk-stamp">$1</b>')
     .replace(/~([^~]+)~/g, '<span class="mk-shake">$1</span>')
-    .replace(/\^([^^]+)\^/g, '<span class="mk-cut">$1</span>');
+    .replace(/\^([^^]+)\^/g, '<span class="mk-cut">$1</span>')
+    .replace(/\[\[ic:([a-z_]+)\]\]/g, (_, n: string) => icon(n)); // safe icon token: [[ic:folhas]]
 }
 
 export function btnLabels(text: string): string {
@@ -54,7 +55,7 @@ export const ui = new UIStack();
 
 // ------------------------------------------------------------------- menus
 
-export interface MenuItem<T> { label: string; value: T; icon?: string; desc?: string; disabled?: boolean; right?: string; note?: string; html?: string /** trusted markup (galleries) shown above the description */ }
+export interface MenuItem<T> { label: string; value: T; icon?: string; desc?: string; disabled?: boolean; right?: string; rightIcon?: string /** icon after `right` (icon HTML inside `right` would be escaped as text) */; note?: string; html?: string /** trusted markup (galleries) shown above the description */ }
 
 export interface MenuOpts {
   title?: string; cls?: string; cancel?: boolean; horizontal?: boolean; start?: number;
@@ -72,7 +73,7 @@ export function menu<T>(items: MenuItem<T>[], o: MenuOpts = {}): Promise<T | nul
     if (desc) box.appendChild(desc);
     let idx = Math.min(o.start ?? 0, items.length - 1);
     const rows = items.map((it, i) => {
-      const r = el('button', `menu-item ${it.disabled ? 'off' : ''}`, `${it.icon ? icon(it.icon) : ''}<span class="mi-label">${markup(it.label)}</span>${it.right ? `<span class="mi-right">${markup(it.right)}</span>` : ''}${it.note ? `<span class="mi-note">${markup(it.note)}</span>` : ''}`);
+      const r = el('button', `menu-item ${it.disabled ? 'off' : ''}`, `${it.icon ? icon(it.icon) : ''}<span class="mi-label">${markup(it.label)}</span>${it.right || it.rightIcon ? `<span class="mi-right">${it.right ? markup(it.right) : ''}${it.rightIcon ? ` ${icon(it.rightIcon)}` : ''}</span>` : ''}${it.note ? `<span class="mi-note">${markup(it.note)}</span>` : ''}`);
       r.type = 'button';
       r.addEventListener('pointerenter', () => { idx = i; render(); });
       r.addEventListener('click', (e) => { e.preventDefault(); idx = i; choose(); });

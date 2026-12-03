@@ -67,7 +67,7 @@ button { font: inherit; color: inherit; }
 .menu-desc { margin-top: 8px; padding-top: 8px; border-top: 2px dotted var(--kraft); font-size: .88em; min-height: 2.6em; }
 .menu-title-screen { top: auto; bottom: 7%; transform: translateX(-50%) rotate(.8deg); min-width: 280px; }
 .menu-choice { min-width: 220px; }
-.menu-battle { left: 24%; top: 58%; }
+.menu-battle { left: max(24%, calc(min(46vw, 280px) + 10px)); top: 58%; } /* never past the left edge on narrow phones */
 .menu-levelup .menu-title { font-size: 1.5em; color: var(--stamp); }
 .remap-wait { padding: 26px; }
 @keyframes popIn { from { transform: translate(-50%, -50%) scale(.7) rotate(-6deg); opacity: 0; } }
@@ -260,7 +260,9 @@ button { font: inherit; color: inherit; }
 .cr-paper .hint { text-align: right; opacity: .7; }
 
 /* ------------------------------------------------------------------ touch */
-.touch { position: absolute; inset: 0; display: none; pointer-events: none !important; z-index: 40; } /* controls always above balloons and captions */
+.touch { position: absolute; inset: 0; display: none; pointer-events: none !important; z-index: 40; } /* controls above balloons and captions… */
+#ui .menu, #ui .binder, #ui .radial, #ui .card-screen, #ui .victory-card { z-index: 45; } /* …but below menus, which are tapped directly */
+.tb, .stick { opacity: .88; }
 body.in-opening .touch { display: none !important; }
 .touch.on { display: block; }
 .touch.dim { opacity: .35; }

@@ -31,6 +31,7 @@ import { BADGES } from '../data/badges';
 import { QUESTS } from '../data/quests';
 import { shopMenu, questBoard, onPartnerChanged } from '../ui/menus';
 
+const TOUCH_SCREEN = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
 const TREE_SPRITES = /\/(arvore|arvore_b|pinheiro|arvore_musgo|palmeira|pinheiro_gelo)$/;
 
 export type BattleResult = 'win' | 'lose' | 'flee';
@@ -1582,7 +1583,9 @@ export class World {
 
   private camTarget(): { pos: THREE.Vector3; look: THREE.Vector3 } {
     const f = this.camFocus ?? this.pos;
-    const cx = clamp(f.x, this.room.cam[0], this.room.cam[1]);
+    // on touch screens the stick and the buttons cover the screen corners: follow Tomo a bit further so he never hides under them
+    const extra = TOUCH_SCREEN ? 2.4 : 0;
+    const cx = clamp(f.x, this.room.cam[0] - extra, this.room.cam[1] + extra);
     const cz = f.z * 0.35;
     return { pos: new THREE.Vector3(cx, 7.4 + f.y * 0.5, cz + 13.4), look: new THREE.Vector3(cx, 0.9 + f.y * 0.5, cz - 1.6) };
   }
