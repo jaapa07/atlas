@@ -4,7 +4,8 @@ import { View } from '../render/view';
 import { Puppet } from '../render/puppet';
 import { Vfx } from '../render/vfx';
 import { paperSprite, paperGround, paperBackdrop, paperDecal, asset, PPU, part } from '../render/paper';
-import { ROOMS, type RoomDef, type ObjDef, type PropDef, type Rect } from '../data/rooms';
+import { ROOMS, type RoomDef, type ObjDef, type PropDef, type Rect, type EnemySpawn } from '../data/rooms';
+import { ENEMIES } from '../data/enemies';
 import { SCRIPTS } from '../data/scripts';
 import { DRESSING } from '../data/dressing';
 import { SEARCHABLE, EMPTY_LINES, lootFor, REGION_TIER, searchReach, SEARCH_RADIUS, searchKey, legacySearchKey } from '../data/search';
@@ -65,6 +66,29 @@ const RADIUS = 0.34;
 const STEP = 0.42;
 const GRAV = -24;
 const JUMP_V = 7.4;
+
+/** Creatures that roam a region (no bosses), for respawned groups. */
+const regionPools = new Map<string, string[]>();
+function mixedParty(e: EnemySpawn, room: RoomDef): string[] {
+  let pool = regionPools.get(room.region);
+  if (!pool) {
+    pool = [...new Set(Object.values(ROOMS).filter((r) => r.region === room.region).flatMap((r) => r.enemies.flatMap((x) => x.party)))]
+      .filter((id) => ENEMIES[id] && !ENEMIES[id].boss && !ENEMIES[id].miniboss);
+    regionPools.set(room.region, pool);
+  }
+  if (pool.length < 2) return e.party;
+  // stable for this visit, different on the next one
+  let h = Math.imul(game.state.visits + 1, 2654435761);
+  for (const c of e.id) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  const rnd = (): number => { h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h >>> 0) % 10000) / 10000; };
+  const size = Math.max(2, e.party.length);
+  const out = [e.party[0]];
+  while (out.length < size) {
+    const pick = pool[Math.floor(rnd() * pool.length)];
+    if (out.filter((x) => x === pick).length < 2) out.push(pick);
+  }
+  return out;
+}
 
 export class World {
   readonly scene = new THREE.Scene();
@@ -237,12 +261,13 @@ export class World {
     }
 
     // enemies on the map
-    for (const e of room.enemies) {
+    for (let e of room.enemies) {
       if (!test(e.cond)) continue;
       if (game.state.collected.includes(`inimigo:${e.id}`)) {
         // beaten groups come back after a few rooms (hunts and Folhas); saves from before this start the clock now
         const at = game.state.beaten[e.id] ??= game.state.visits;
         if (game.state.visits - at < RESPAWN_ROOMS) continue;
+        e = { ...e, party: mixedParty(e, room) }; // the group that comes back is a new mix of the region's creatures
       }
       const lead = e.party[0];
       const pup = new Puppet(lead);

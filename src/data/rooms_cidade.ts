@@ -127,7 +127,7 @@ export const ROOMS_CIDADE: Record<string, RoomDef> = {
     ],
     npcs: [],
     enemies: [
-      { id: 'varal_balao', party: ['balao', 'balao'], x: -3, z: 2.6, patrol: [[-5, 2.6], [-1, 3.6]] },
+      { id: 'varal_balao', party: ['balao', 'pipa_rasgada'], x: -3, z: 2.6, patrol: [[-5, 2.6], [-1, 3.6]] },
       { id: 'varal_cata', party: ['catavento', 'nuvem'], x: 6, z: 2, patrol: [[5, 1.2], [8, 3.4]] },
     ],
     objects: [
@@ -152,7 +152,7 @@ export const ROOMS_CIDADE: Record<string, RoomDef> = {
     ],
     npcs: [],
     enemies: [
-      { id: 't1_tesouras', party: ['tesoura', 'tesoura'], x: -6, z: 2.6, patrol: [[-8, 2.6], [-4, 3.6]] },
+      { id: 't1_tesouras', party: ['tesoura', 'nuvem'], x: -6, z: 2.6, patrol: [[-8, 2.6], [-4, 3.6]] },
       { id: 't1_misto', party: ['pipa_rasgada', 'catavento', 'balao'], x: 6, z: 2.4, patrol: [[5, 1.4], [8, 3.6]] },
     ],
     objects: [

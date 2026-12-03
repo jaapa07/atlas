@@ -56,7 +56,7 @@ export const ROOMS_FERROVIA: Record<string, RoomDef> = {
       { sprite: `${F}parede_papelao`, x: -9.5, z: -3.2, s: 0.7, parts: ['furada'], pop: 0.2 },
     ],
     npcs: [{ id: 'prata', rig: 'prata', x: 6.6, z: 0.6, talk: 'prata', face: -1 }],
-    enemies: [{ id: 'pla_bilhetes', party: ['bilhete', 'bilhete'], x: 2, z: 2.6, patrol: [[0, 1.6], [4, 3.4]], cond: 'turfa' }],
+    enemies: [{ id: 'pla_bilhetes', party: ['bilhete', 'faisca_trilho'], x: 2, z: 2.6, patrol: [[0, 1.6], [4, 3.4]], cond: 'turfa' }],
     objects: [
       { kind: 'inspect', id: 'pista_bilhete', x: -5, z: -0.8, r: 1.2, script: 'pista_bilhete', cond: '!pista_bilhete' },
       { kind: 'ink', id: 'pla_nanquim', x: -11.4, z: 0.4, n: 1 },

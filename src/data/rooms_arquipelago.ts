@@ -95,7 +95,7 @@ export const ROOMS_ARQUIPELAGO: Record<string, RoomDef> = {
       rock(11.8, 4.0, 0.6, 0.3),
     ],
     npcs: [{ id: 'faroleiro', rig: 'faroleiro', x: 5.8, z: 0.6, talk: 'faroleiro', face: -1 }],
-    enemies: [{ id: 'far_peixes', party: ['peixe_voador', 'peixe_voador'], x: -7, z: 2, patrol: [[-9, 1.4], [-5, 3.4]] }],
+    enemies: [{ id: 'far_peixes', party: ['peixe_voador', 'gota'], x: -7, z: 2, patrol: [[-9, 1.4], [-5, 3.4]] }],
     objects: [
       ferry('far_d1', -3.5, 2.2, [4.0, 2.2]),
       ferry('far_d2', 3.9, 3.8, [-3.6, 3.8]),

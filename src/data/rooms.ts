@@ -311,7 +311,7 @@ export const ROOMS: Record<string, RoomDef> = {
     ],
     npcs: [],
     enemies: [
-      { id: 'p2_clipes', party: ['clipe', 'clipe'], x: -6, z: 3, patrol: [[-8, 3], [-4.6, 1.4]] },
+      { id: 'p2_clipes', party: ['clipe', 'borrao'], x: -6, z: 3, patrol: [[-8, 3], [-4.6, 1.4]] },
       { id: 'p2_misto', party: ['clipe', 'traca', 'borrao'], x: 7, z: 2.2, patrol: [[5.4, 1.4], [8.8, 3.6]] },
     ],
     objects: [

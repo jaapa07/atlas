@@ -75,7 +75,7 @@ export const ROOMS_ESPELHOS: Record<string, RoomDef> = {
     ],
     npcs: [],
     enemies: [
-      { id: 'tg_pinguins', party: ['pinguim', 'boneco_neve'], x: -8, z: 2, patrol: [[-10, 1.2], [-6.4, 3.4]] },
+      { id: 'tg_pinguins', party: ['pinguim', 'boneco_neve', 'floco'], x: -8, z: 2, patrol: [[-10, 1.2], [-6.4, 3.4]] },
       { id: 'tg_estal', party: ['estalactite', 'caco'], x: 8, z: 2, patrol: [[6.4, 1], [10, 3.4]] },
     ],
     objects: [
