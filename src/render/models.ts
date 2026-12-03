@@ -17,6 +17,9 @@ export const MODEL_FOR_SPRITE: Record<string, string> = {
   'scenery/vila/arvore': 'arvore',
   'scenery/vila/arvore_b': 'arvore_b',
   'scenery/vila/pinheiro': 'pinheiro',
+  'scenery/bosque/arvore_musgo': 'arvore_musgo',
+  'scenery/deserto/palmeira': 'palmeira',
+  'scenery/espelhos/pinheiro_gelo': 'pinheiro_gelo',
   'scenery/vila/castelo': 'castelo_colina',
   'scenery/castelo/fachada': 'castelo_fachada',
   'scenery/castelo/arco': 'arco_castelo',
@@ -217,6 +220,107 @@ function pine(): THREE.Group {
   const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.2), new THREE.MeshToonMaterial({ color: '#f0c33c', emissive: '#7a5a10', gradientMap: toonRamp() }));
   star.position.y = 3.45;
   g.add(inked(star, 0.02));
+  return g;
+}
+
+/** Old mossy forest tree (Bosque das Lanternas): thick trunk with roots, dark canopy, hanging moss. */
+function mossTree(): THREE.Group {
+  const g = new THREE.Group();
+  const bark = toon('#d9c9b0', tiled('casca', 2, 2));
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.42, 2.4, 9), bark);
+  trunk.position.y = 1.2; trunk.rotation.z = 0.04;
+  g.add(inked(trunk));
+  // roots spreading into the ground
+  for (let i = 0; i < 5; i++) {
+    const a = (i / 5) * Math.PI * 2 + 0.3;
+    const r = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.9, 6), bark);
+    r.position.set(Math.cos(a) * 0.38, 0.12, Math.sin(a) * 0.38);
+    r.rotation.set(Math.sin(a) * 1.25, 0, -Math.cos(a) * 1.25);
+    g.add(inked(r, 0.02));
+  }
+  for (const [x, y, rz, len] of [[0.42, 2.05, -0.9, 0.95], [-0.4, 1.85, 0.95, 0.85]] as const) {
+    const b = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.13, len, 6), bark);
+    b.position.set(x, y, 0.05); b.rotation.z = rz; g.add(inked(b, 0.02));
+  }
+  // moss patches on the bark
+  const moss = toon('#8fb04a');
+  for (const [y, a] of [[0.55, 0.4], [1.3, -0.6], [1.9, 0.9]] as const) {
+    const m = new THREE.Mesh(facet(new THREE.SphereGeometry(0.16, 6, 4)), moss);
+    m.scale.set(1.3, 0.55, 0.6);
+    m.position.set(Math.sin(a) * 0.3, y, Math.cos(a) * 0.3);
+    m.rotation.y = a;
+    g.add(inked(m, 0.015));
+  }
+  const greens = ['#2f5a35', '#3d6b3a', '#4a7a3c', '#365f38', '#58884a'];
+  const lumps: [number, number, number, number][] = [[0, 3.15, 0, 1.15], [-0.95, 2.75, 0.1, 0.9], [0.98, 2.8, -0.05, 0.95], [-0.35, 3.75, -0.1, 0.85], [0.5, 3.7, 0.15, 0.8], [0.1, 2.75, 0.75, 0.75], [-1.3, 2.4, -0.2, 0.6]];
+  lumps.forEach(([x, y, z, r], i) => { const b = blob(r, i + 31, greens[i % greens.length]); b.position.set(x, y, z); g.add(b); });
+  // strands of hanging moss under the canopy
+  const strand = toon('#a6c162');
+  for (const [x, z, len] of [[-1.0, 0.55, 0.8], [-0.45, 0.85, 0.6], [0.35, 0.8, 0.95], [0.95, 0.5, 0.7], [1.35, 0.2, 0.55], [-1.5, 0.1, 0.6]] as const) {
+    const c = new THREE.Mesh(facet(new THREE.ConeGeometry(0.07, len, 4)), strand);
+    c.rotation.x = Math.PI; // point down
+    c.position.set(x, 2.25 - len / 2, z);
+    g.add(inked(c, 0.012));
+  }
+  return g;
+}
+
+/** Desert palm: stacked trunk rings leaning over, a crown of jagged folded fronds and coconuts. */
+function palm(): THREE.Group {
+  const g = new THREE.Group();
+  const ring = [toon('#b9874f'), toon('#a0723f')];
+  let x = 0, y = 0;
+  const n = 9;
+  for (let i = 0; i < n; i++) {
+    const k = i / n;
+    const seg = new THREE.Mesh(facet(new THREE.CylinderGeometry(0.15 - k * 0.04, 0.19 - k * 0.04, 0.38, 7)), ring[i % 2]);
+    x = Math.sin(k * 1.3) * 0.55; y = 0.19 + i * 0.35;
+    seg.position.set(x, y, 0);
+    seg.rotation.z = -Math.cos(k * 1.3) * 0.2;
+    g.add(inked(seg, 0.02));
+  }
+  const top = new THREE.Vector3(x, y + 0.2, 0);
+  // jagged leaf outline (one half-frond is mirrored by DoubleSide + rotation)
+  const leaf = new THREE.Shape();
+  leaf.moveTo(0, 0);
+  const L = 1.7;
+  for (let i = 1; i <= 8; i++) { const t = i / 8; leaf.lineTo(L * t, 0.22 * Math.sin(Math.PI * t) + (i % 2 ? 0.06 : -0.02)); }
+  for (let i = 7; i >= 1; i--) { const t = i / 8; leaf.lineTo(L * t, -0.22 * Math.sin(Math.PI * t) - (i % 2 ? 0.06 : -0.02)); }
+  leaf.lineTo(0, 0);
+  const leafGeo = new THREE.ShapeGeometry(leaf);
+  // bend the frond downward along its length
+  const pos = leafGeo.attributes.position as THREE.BufferAttribute;
+  for (let i = 0; i < pos.count; i++) { const lx = pos.getX(i); pos.setZ(i, -0.28 * (lx / L) ** 2 * L); }
+  leafGeo.computeVertexNormals();
+  const greens = [toon('#4f8a3c', undefined, { side: THREE.DoubleSide }), toon('#6aa24a', undefined, { side: THREE.DoubleSide })];
+  for (let i = 0; i < 7; i++) {
+    const a = (i / 7) * Math.PI * 2;
+    const f = new THREE.Mesh(leafGeo, greens[i % 2]);
+    const holder = new THREE.Group();
+    holder.position.copy(top);
+    holder.rotation.y = a;
+    f.rotation.x = -Math.PI / 2 + 0.25; // lies outward, drooping
+    f.rotation.y = 0.35;
+    holder.add(inked(f, 0.02));
+    g.add(holder);
+  }
+  const nut = toon('#6b4a2a');
+  for (const [dx, dz] of [[0.14, 0.12], [-0.12, 0.14], [0.02, -0.16]] as const) g.add(mesh(facet(new THREE.IcosahedronGeometry(0.13, 0)), nut, top.x + dx, top.y - 0.18, dz, 0.015));
+  return g;
+}
+
+/** Snowy pine (Montanha dos Espelhos): blue-green tiers capped with snow. */
+function snowPine(): THREE.Group {
+  const g = new THREE.Group();
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.18, 0.8, 8), toon('#ffffff', tiled('casca', 1, 1)));
+  trunk.position.y = 0.4;
+  g.add(inked(trunk));
+  const snow = toon('#f4f8ff');
+  const tiers: [number, number, number, string][] = [[1.15, 1.3, 1.1, '#2f5a5a'], [0.94, 1.15, 1.75, '#3a6a68'], [0.72, 1.0, 2.35, '#4a7c76'], [0.5, 0.85, 2.9, '#5a8d86']];
+  tiers.forEach(([r, h, y, c]) => {
+    const m = new THREE.Mesh(facet(new THREE.ConeGeometry(r, h, 8)), toon(c)); m.position.y = y; m.rotation.y = y; g.add(inked(m, 0.04));
+    const cap = new THREE.Mesh(facet(new THREE.ConeGeometry(r * 0.62, h * 0.45, 8)), snow); cap.position.y = y + h * 0.3; cap.rotation.y = y + 0.2; g.add(inked(cap, 0.02));
+  });
   return g;
 }
 
@@ -738,7 +842,7 @@ function bake(root: THREE.Group): THREE.Group {
 }
 
 const BUILDERS: Record<string, () => THREE.Group> = {
-  arvore: () => tree('arvore'), arvore_b: () => tree('arvore_b'), pinheiro: pine,
+  arvore: () => tree('arvore'), arvore_b: () => tree('arvore_b'), pinheiro: pine, arvore_musgo: mossTree, palmeira: palm, pinheiro_gelo: snowPine,
   castelo_fachada: () => castleFront(), castelo_colina: castleHill, arco_castelo: castleArch, trono: throne,
   salao_castelo: hall, torre_castelo: towerRoom,
   casa_biscoita: houseBiscoita, casa_gaspar: houseGaspar,
