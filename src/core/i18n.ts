@@ -10,8 +10,8 @@ export type Lang = 'pt' | 'en';
 let lang: Lang = 'pt';
 
 const exact = new Map<string, string>(Object.entries(EN as Record<string, string>));
-// a placeholder at the very start/end of a template is often an icon (an element, not text): the DOM then holds
-// only the words, so also index "{1} Tinta" → "Tinta" (when the translation keeps the placeholder at the same edge)
+// a {n} slot at the very start/end of a template is often an icon (an element, not text): the DOM then holds
+// only the words, so also index "{1} Tinta" → "Tinta" (when the translation keeps the slot at the same edge)
 for (const [k, v] of [...exact]) {
   const lk = /^\{\d+\}\s+/.exec(k), lv = /^\{\d+\}\s+/.exec(v), rk = /\s+\{\d+\}$/.exec(k), rv = /\s+\{\d+\}$/.exec(v);
   let k2 = k, v2 = v;
