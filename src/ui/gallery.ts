@@ -6,11 +6,17 @@ import { RIGS } from '../data/rigs';
 import { ENEMIES } from '../data/enemies';
 import { MUSIC } from '../data/music';
 import { asset, texUrl } from '../render/paper';
+import { modelPortrait } from '../render/model3d';
 
 /** Composes a rig's default look in HTML from its rasterized parts (same layout as in game). */
 export function rigPortrait(rigId: string, px = 150, silhouette = false): string {
   const rig = RIGS[rigId];
   if (!rig) return '';
+  if (rig.model) {
+    const h = Math.round(px * 1.25);
+    void modelPortrait(rig.model, rig.height).then((url) => { document.querySelectorAll<HTMLImageElement>(`img[data-mp="${rigId}"]`).forEach((i) => { i.src = url; }); });
+    return `<div class="portrait${silhouette ? ' locked' : ''}" style="width:${px}px;height:${h}px"><img data-mp="${rigId}" alt="" style="left:0;top:0;width:${px}px;height:${h}px"></div>`;
+  }
   let a;
   try { a = asset(rig.asset); } catch { return ''; }
   const firstFace = rig.parts.find((p) => p.name.startsWith('face_'))?.name;

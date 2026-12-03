@@ -153,6 +153,37 @@ export const ENEMIES: Record<string, EnemyDef> = {
     card: 'Morcego feito de folhas de calendário arrancadas. Cada vez que acerta, leva um dia — e um pouco de Tinta.',
     examine: 'Se ele acertar o *Arrancar Folhinha*, rouba *2 de Tinta*. Pena derruba.',
   },
+  esqueleto_papiro: {
+    id: 'esqueleto_papiro', name: 'Esqueleto de Papiro', rig: 'esqueleto_papiro', hp: 5, atk: 2, def: 0, flippable: true, tier: 3,
+    marcos: 8, folhas: 5, drops: [['bolo_fuba', 0.12]],
+    attacks: [{ id: 'bote', name: 'Machadinha de Papelão', kind: 'bote', dmg: 2, weight: 1 }],
+    card: 'Rolos de papiro antigo que se enrolaram em forma de ossos. Guarda a pirâmide desde antes dos relógios.',
+    examine: 'É só papiro enrolado! Um *Carimbo* bem dado desmonta ele no chão por um turno: sem defesa nenhuma.',
+  },
+  esqueleto_guarda: {
+    id: 'esqueleto_guarda', name: 'Guarda de Papelão', rig: 'esqueleto_guarda', hp: 7, atk: 2, def: 1, tier: 3,
+    marcos: 11, folhas: 6, drops: [['cha', 0.2]],
+    attacks: [{ id: 'clava', name: 'Golpe de Régua-Espada', kind: 'clava', dmg: 2, weight: 1 }],
+    card: 'Esqueleto de papelão dobrado em quatro, com escudo de tampa de caixa. Leva a ronda muito a sério.',
+    examine: 'O escudo segura *1 de dano*. Ele avança antes de golpear: espere o braço subir e *defenda* no instante.',
+  },
+  esqueleto_escriba: {
+    id: 'esqueleto_escriba', name: 'Escriba Rasurado', rig: 'esqueleto_escriba', hp: 5, atk: 2, def: 0, tier: 3, minion: 'esqueleto_papiro',
+    marcos: 12, folhas: 7, drops: [['tinteiro', 0.25]],
+    attacks: [
+      { id: 'respingo', name: 'Borrão de Nanquim', kind: 'respingo', dmg: 2, weight: 2 },
+      { id: 'invocar', name: 'Desenrolar Papiro', kind: 'invocar', dmg: 0, weight: 1 },
+    ],
+    card: 'Copiava os hieróglifos da pirâmide até borrar tudo. Agora escreve esqueletos novos com o cajado.',
+    examine: 'Se deixar, ele *desenrola* outro Esqueleto de Papiro. Derrube o escriba primeiro!',
+  },
+  esqueleto_ladino: {
+    id: 'esqueleto_ladino', name: 'Ladino de Recorte', rig: 'esqueleto_ladino', hp: 5, atk: 2, def: 0, tier: 3,
+    marcos: 10, folhas: 6, drops: [['tinteiro', 0.2]],
+    attacks: [{ id: 'roubar', name: 'Recorte no Tinteiro', kind: 'roubar', dmg: 1, weight: 1 }, { id: 'dois_tempos', name: 'Dois Cortes', kind: 'dois_tempos', dmg: 1, hits: 2, weight: 1 }],
+    card: 'Esqueleto de papel recortado com capuz de envelope. Vive de surrupiar tinta dos viajantes.',
+    examine: 'Se acertar o *Recorte no Tinteiro*, leva *2 de Tinta*. Os *Dois Cortes* vêm um atrás do outro: defenda os dois.',
+  },
   cuco: {
     id: 'cuco', name: 'Cuco Desregulado', rig: 'cuco', hp: 16, atk: 2, def: 1, tier: 3, miniboss: true,
     marcos: 34, folhas: 24, drops: [['tinta_dupla', 1]],

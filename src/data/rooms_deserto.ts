@@ -90,6 +90,7 @@ export const ROOMS_DESERTO: Record<string, RoomDef> = {
     enemies: [
       { id: 'ruinas_cacto', party: ['cacto'], x: -4, z: 2.4, patrol: [[-5, 2], [-2.6, 3.6]] },
       { id: 'ruinas_escara', party: ['escaravelho', 'ampulheta'], x: 9.4, z: 2, patrol: [[8.4, 1.4], [10.6, 3.4]] },
+      { id: 'ruinas_ladino', party: ['esqueleto_ladino'], x: 4.8, z: 3.6, patrol: [[3.8, 3.8], [6.4, 1.4]] },
     ],
     objects: [
       { kind: 'glyph', id: 'glifo_r1', x: 2.2, z: 2.0, done: 'glifo_ruinas', script: 'glifo_ponte' },
@@ -166,6 +167,7 @@ export const ROOMS_DESERTO: Record<string, RoomDef> = {
     enemies: [
       { id: 'pir_morcegos', party: ['morcego', 'morcego'], x: -6, z: 2.8, patrol: [[-8, 2.8], [-4, 3.6]] },
       { id: 'pir_misto', party: ['escaravelho', 'cobra_fita'], x: 4.6, z: 2, patrol: [[3.6, 1.2], [6, 3.4]] },
+      { id: 'pir_ossos', party: ['esqueleto_guarda', 'esqueleto_papiro'], x: 9.6, z: 3.6, patrol: [[8.8, 3.8], [10.8, 2.2]] },
     ],
     objects: [
       { kind: 'glyph', id: 'glifo_p1', x: -4.2, z: 2.2, done: 'glifo_pir', script: 'glifo_ponte' },
@@ -193,7 +195,7 @@ export const ROOMS_DESERTO: Record<string, RoomDef> = {
       { sprite: 'scenery/porao/vela', x: 3, z: -1.2, sway: 'chama', pop: 0.3 },
     ],
     npcs: [],
-    enemies: [],
+    enemies: [{ id: 'p2_escribas', party: ['esqueleto_escriba', 'esqueleto_papiro'], x: 9.4, z: 3.2, patrol: [[8.2, 1.2], [10.8, 3.8]], cond: 'guilhotina2_vencido' }],
     objects: [
       { kind: 'trigger', id: 'p2_guilhotina', area: { x0: -6, x1: 6, z0: -1.1, z1: 4.4 }, script: 'guilhotina2', cond: '!guilhotina2_vencido', once: true },
       { kind: 'bookmark', id: 'marcador_piramide', x: -9.6, z: 3.2 },

@@ -5,6 +5,7 @@ import { PPU, asset, paperSprite } from './paper';
 import { RIGS, type RigDef } from '../data/rigs';
 import { CLIPS, type Clip, type Key } from '../data/anims';
 import { tw } from '../core/tween';
+import { ModelBody, modelClipLoops } from './model3d';
 
 interface Joint { name: string; group: THREE.Group; base: THREE.Vector2 }
 
@@ -58,18 +59,28 @@ export class Puppet {
   private lastX: number | null = null; private leanA = 0;
   private sq = 0; private sqV = 0;
   private headT = Math.random() * 6;
+  // 3D paper model rigs (rig.model): the body is a skinned model, clips map to its animations
+  private model: ModelBody | null = null;
+  private mLen = 0; private mLoop = true;
 
   constructor(readonly id: string) {
     const rig = RIGS[id];
     if (!rig) throw new Error(`rig ausente: ${id}`);
     this.rig = rig;
     unlockArt(rig.asset);
-    const a = asset(rig.asset);
+    const a = rig.model ? null : asset(rig.asset);
     const [ax, ay] = rig.anchor;
     this.root.add(this.lean);
     this.lean.add(this.turn);
     this.turn.add(this.body);
     this.root.name = id;
+    if (rig.model) {
+      this.model = new ModelBody(rig.model, rig.height);
+      this.body.add(this.model.group);
+      this.model.group.rotation.y = 0.95; // three-quarter view, facing right
+      this.play(rig.idle ?? 'idle');
+      return;
+    }
     // build joints in declaration order (parents first)
     for (const p of rig.parts) {
       const g = new THREE.Group();
@@ -98,6 +109,16 @@ export class Puppet {
   get name(): string { return this.clipName; }
 
   play(name: string, opts: { speed?: number; restart?: boolean; onEnd?: () => void } = {}): void {
+    if (this.model) {
+      if (name === this.clipName && !opts.restart) { this.speed = opts.speed ?? this.speed; return; }
+      const sq = Puppet.SQUASH[name];
+      if (sq) this.squash(sq);
+      this.clipName = name; this.t = 0; this.speed = opts.speed ?? 1; this.onEnd = opts.onEnd ?? null;
+      this.mLoop = modelClipLoops(name);
+      // while the files are still loading, one-shots last a typical clip length so battle timing holds
+      this.mLen = this.model.play(name, this.speed) || 0.7 / this.speed;
+      return;
+    }
     const set = CLIPS[this.rig.clips];
     let clip = set?.[name];
     if (!clip) {
@@ -138,6 +159,7 @@ export class Puppet {
   }
 
   setExpression(e: string): void {
+    if (this.model) { this.expression = e; this.model.setEyes(e); return; }
     if (!this.faces.has(e)) e = this.faces.has('neutral') ? 'neutral' : [...this.faces.keys()][0];
     this.expression = e;
     for (const [k, f] of this.faces) f.visible = k === e;
@@ -152,6 +174,11 @@ export class Puppet {
     const d = dir < 0 ? -1 : 1;
     if (d === this.facing || this.turning) return;
     this.facing = d;
+    if (this.model) {
+      const g = this.model.group, from = g.rotation.y, to = 0.95 * d;
+      if (instant) g.rotation.y = to; else void tw.run(0.14, (k) => { g.rotation.y = from + (to - from) * k; });
+      return;
+    }
     if (instant) { this.turn.scale.x = d * (this.rig.flip ?? 1); return; }
     this.turning = true;
     const target = d * (this.rig.flip ?? 1);
@@ -166,10 +193,20 @@ export class Puppet {
   /** World-space position of a joint (for effects / UI anchors). */
   jointWorld(name: string, out = new THREE.Vector3()): THREE.Vector3 {
     const j = this.joints.get(name);
+    if (!j && this.model) {
+      const b = this.model.group.getObjectByName(name === 'head' ? 'head' : 'chest');
+      if (b) return b.getWorldPosition(out);
+      return this.root.getWorldPosition(out).add(new THREE.Vector3(0, this.rig.height * 0.6, 0));
+    }
     return (j ? j.group : this.root).getWorldPosition(out);
   }
 
   update(dt: number): void {
+    if (this.model) {
+      this.model.update(dt);
+      this.t += dt;
+      if (!this.mLoop && this.onEnd && this.t >= this.mLen) { const cb = this.onEnd; this.onEnd = null; cb(); }
+    }
     if (this.clip) {
       this.t += dt * this.speed;
       if (this.t >= this.clip.len) {

@@ -16,6 +16,7 @@ export const HUNTS: HuntDef[] = [
   h('c_bosque', 1, 'Bichos do Bosque', ['galho', 'lagarta', 'tatu', 'coruja'], 6, 'Bosque das Lanternas'),
   h('c_relogios', 2, 'Areia nas Engrenagens', ['escaravelho', 'cobra_fita'], 6, 'Ruínas, Acampamento e Pirâmide'),
   h('c_deserto', 2, 'Dunas Inquietas', ['ampulheta', 'cacto', 'morcego'], 6, 'Dunas, Ruínas e Pirâmide'),
+  h('c_esqueletos', 2, 'Ossos de Papiro', ['esqueleto_papiro', 'esqueleto_guarda', 'esqueleto_escriba', 'esqueleto_ladino'], 6, 'Ruínas e Pirâmide'),
   h('c_tesoura', 3, 'Tesouras Soltas', ['tesoura'], 6, 'Ancoradouro, Ilhas e Torre dos Ventos'),
   h('c_ceu', 3, 'Céu Bagunçado', ['balao', 'catavento', 'nuvem', 'pipa_rasgada'], 8, 'Cidade Suspensa'),
   h('c_holofote', 4, 'Luz Demais', ['holofote'], 6, 'Palco, Fosso e Coxias'),

@@ -1,3 +1,5 @@
+import type { ModelSpec } from '../render/model3d';
+
 /** Puppet rigs: which parts of each SVG pivot where (svg units, as drawn), parent chain and layer order. */
 
 export interface RigPart {
@@ -19,6 +21,7 @@ export interface RigDef {
   flip?: number;           // -1 if the art faces left
   height: number;          // world units, for UI anchors
   voice?: string;
+  model?: ModelSpec;        // a 3D paper model instead of cut-out parts (parts: [])
 }
 
 const face = (parent: string, pivot: [number, number], z: number, names: string[]): RigPart[] =>
@@ -577,4 +580,10 @@ export const RIGS: Record<string, RigDef> = {
       { name: 'arm_r', parent: 'body', pivot: [264, 206], z: 5 },
     ],
   },
+
+  // ------------------------------------------------------------ 3D paper skeletons (Pirâmide, KayKit Skeletons CC0)
+  esqueleto_papiro: { asset: 'modelo/esqueleto_papiro', anchor: [0, 0], parts: [], clips: 'humano', height: 1.7, model: { file: 'skeleton_minion', tint: '#fffaf0', weapons: [{ file: 'arma_axe', bone: 'handslotr' }] } },
+  esqueleto_guarda: { asset: 'modelo/esqueleto_guarda', anchor: [0, 0], parts: [], clips: 'humano', height: 1.95, model: { file: 'skeleton_warrior', tint: '#fbf3e6', weapons: [{ file: 'arma_blade', bone: 'handslotr' }, { file: 'arma_shield_small_a', bone: 'handslotl' }] } },
+  esqueleto_escriba: { asset: 'modelo/esqueleto_escriba', anchor: [0, 0], parts: [], clips: 'humano', height: 1.85, model: { file: 'skeleton_mage', tint: '#fffaf2', weapons: [{ file: 'arma_staff', bone: 'handslotr' }] } },
+  esqueleto_ladino: { asset: 'modelo/esqueleto_ladino', anchor: [0, 0], parts: [], clips: 'humano', height: 1.75, model: { file: 'skeleton_rogue', tint: '#f8f1e6', weapons: [{ file: 'arma_blade', bone: 'handslotr' }] } },
 };

@@ -41,6 +41,11 @@ const SFX = files(join(ROOT, 'assets/sfx'), '.ogg');
 
 // ---------------------------------------------------------------- rigs & clips
 for (const [id, rig] of Object.entries(RIGS)) {
+  if (rig.model) {
+    // 3D paper model: its files must ship in public/, clips are mapped in model3d.ts
+    for (const f of [rig.model.file, ...(rig.model.weapons ?? []).map((w) => w.file)]) if (!existsSync(join(ROOT, 'public/kaykit/esqueletos', `${f}.glb`))) err(`rig ${id}: modelo ${f}.glb ausente`);
+    continue;
+  }
   for (const p of rig.parts) {
     need(rig.asset, p.name, `rig ${id}`);
     if (p.parent && !rig.parts.some((q) => q.name === p.parent)) err(`rig ${id}: pai ${p.parent} inexistente`);

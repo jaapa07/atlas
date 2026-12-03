@@ -1,5 +1,6 @@
 /** Turn-based battle staged on the open Atlas: pop-up backdrop, marginalia audience, action commands. */
 import * as THREE from 'three';
+import { RIGS } from '../data/rigs';
 import { unlockBeast } from '../core/gallery';
 import { View } from '../render/view';
 import { Puppet } from '../render/puppet';
@@ -1289,6 +1290,11 @@ export class Battle {
       if (minions === 0 && this.turn % 4 === 1 && this.roots < 3) return by('raizes');
       return [by('po'), by('leque'), by('pisao')][this.turn % 3];
     }
+    if (f.def.id === 'esqueleto_escriba') {
+      const others = this.foes.filter((x) => x.alive && x !== f).length;
+      if (others < 2 && this.roots < 2 && this.turn % 3 === 1) return by('invocar');
+      return by('respingo');
+    }
     if (f.def.id === 'fiscal') { if (f.measured) return by('corte'); return this.turn % 2 === 1 ? by('medir') : by('roubar'); }
     if (f.def.id === 'cofre') return f.armor ? [by('pisao'), by('roubar')][this.turn % 2] : by('clava');
     if (f.def.id === 'leviata') {
@@ -1604,7 +1610,8 @@ export class Battle {
       case 'invocar': case 'raizes': {
         await p.once('summon');
         sfx(a.kind === 'raizes' ? 'casulo' : 'rainha_grito');
-        const kind = a.kind === 'raizes' ? (f.def.minion ?? 'galho') : 'traca';
+        const kind = f.def.minion ?? (a.kind === 'raizes' ? 'galho' : 'traca');
+        if (a.kind === 'invocar' && f.def.minion) this.roots++;
         const n = a.kind === 'raizes' ? 2 : 1;
         if (a.kind === 'raizes') this.roots++;
         for (let i = 0; i < n; i++) {
@@ -1617,6 +1624,7 @@ export class Battle {
             sfx('asas');
             await tw.run(0.6, (k) => nf.p.root.position.set(nf.home.x + 6 * (1 - k), nf.y + 2 * (1 - k), nf.home.z), 'outQuad');
           } else {
+            if (RIGS[nf.def.rig]?.model) nf.p.play('appear', { restart: true, onEnd: () => nf.alive && nf.p.play('idle') });
             nf.p.root.scale.y = 0.01;
             this.vfx.spawn('poeira', nf.home.clone().setY(0.3), { scale: 1.4 });
             await tw.run(0.45, (k) => { nf.p.root.scale.y = Math.max(0.01, k); }, 'outBack');
