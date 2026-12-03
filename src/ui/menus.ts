@@ -43,6 +43,8 @@ import { hud } from './hud';
 import { BADGES } from '../data/badges';
 import { SHOPS } from '../data/shops';
 import { QUESTS } from '../data/quests';
+import type { HuntDef } from '../data/hunts';
+import { huntsOpen, huntDone, huntCount } from '../core/hunts';
 import { PARTNERS } from '../data/partners';
 import { toggleBadge, selosUsed, partner, setPartnerHp } from '../core/party';
 import { RECIPES, type Recipe } from '../data/recipes';
@@ -79,6 +81,16 @@ export function objective(): string {
   if (!f.chefe_prologo) return 'Enfrentar quem se esconde na *Câmara do Casulo*.';
   if (!f.prologo_fim) return 'Devolver a *Página da Vila* ao monumento da Praça.';
   return 'Prólogo concluído! O caminho para o *Bosque das Lanternas* abre no Capítulo 1.';
+}
+
+/** Diário: the Caçadas list, open ones first, with progress and reward. */
+function huntsHtml(): string {
+  const list = huntsOpen().sort((a, b) => Number(huntDone(a)) - Number(huntDone(b)) || b.chapter - a.chapter);
+  if (!list.length) return '';
+  const names = (h: HuntDef): string => h.targets.map((id) => tr(ENEMIES[id]?.name ?? id)).join(', ');
+  return `<h3>Caçadas</h3>${list.map((h) => huntDone(h)
+    ? `<p>✔ <b>${h.title}</b></p>`
+    : `<p>• <b>${h.title}</b> <b class="hunt-n">${huntCount(h)}/${h.count}</b><br><small>${markup(`Derrote: ${names(h)}`)}<br>${markup(`Onde: ${h.where}`)}<br>${markup(`Recompensa: ${h.marcos} Marcos e ${h.folhas} Folhas`)}</small></p>`).join('')}`;
 }
 
 // ------------------------------------------------------------------ pause binder
@@ -201,7 +213,7 @@ function renderTab(id: string): string {
   }
   if (id === 'diario') {
     const best = s.bestiary.map((b) => ENEMIES[b]).filter(Boolean);
-    return `<div class="bp-cols"><div class="bp-card"><h3>Objetivo</h3><p class="goal">${markup(objective())}</p><h3>Pedidos</h3>${Object.entries(s.quests).map(([q, st2]) => `<p>${st2 === 'feita' ? '✔' : '•'} <b>${QUESTS[q]?.title ?? q}</b>${st2 === 'feita' ? '' : `<br><small>${markup(QUESTS[q]?.desc ?? '')}</small>`}</p>`).join('') || '<p>Nenhum pedido aceito. Veja o Quadro de Pedidos na Praça.</p>'}<h3>Tempo de jogo</h3><p>${fmtTime(s.playTime)}</p></div>
+    return `<div class="bp-cols"><div class="bp-card"><h3>Objetivo</h3><p class="goal">${markup(objective())}</p><h3>Pedidos</h3>${Object.entries(s.quests).map(([q, st2]) => `<p>${st2 === 'feita' ? '✔' : '•'} <b>${QUESTS[q]?.title ?? q}</b>${st2 === 'feita' ? '' : `<br><small>${markup(QUESTS[q]?.desc ?? '')}</small>`}</p>`).join('') || '<p>Nenhum pedido aceito. Veja o Quadro de Pedidos na Praça.</p>'}${huntsHtml()}<h3>Tempo de jogo</h3><p>${fmtTime(s.playTime)}</p></div>
       <div class="bp-card"><h3>Bestiário</h3>${best.map((e) => `<p><b>${e.name}</b> <small>Vigor ${e.hp} · Ataque ${e.atk} · Defesa ${e.def}</small><br>${markup(e.card)}</p>`).join('') || '<p>Examine inimigos com a Rosinha para preencher.</p>'}</div></div>`;
   }
   return `<div class="bp-card wide"><h3>Opções</h3><p>${btnLabels('{a}')} para abrir áudio, texto, acessibilidade e controles.</p></div>`;

@@ -353,3 +353,6 @@ body.in-opening .touch { display: none !important; }
 .lang-switch button { border-radius: 0; padding: 8px 14px; font-weight: 700; font-size: 1rem; }
 .lang-switch button + button { border-left: 0; }
 .lang-switch button.on { background: #2b1b10; color: #f6ecd6; }
+.hunt-n { float: right; color: var(--stamp); }
+.vc-hunt { font-size: .9em; }
+.vc-hunt.done { color: #2e7d32; font-weight: 800; }

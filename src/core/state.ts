@@ -26,6 +26,9 @@ export interface GameState {
   chapter: number;
   collected: string[];
   bestiary: string[];
+  hunts: Record<string, number>;      // Caçadas: victories counted per hunt
+  visits: number;                     // rooms entered (map enemies come back after RESPAWN_ROOMS)
+  beaten: Record<string, number>;     // map enemy group → visit count when it was defeated
   playTime: number;
   savedAt: number;
 }
@@ -44,6 +47,7 @@ export function newGame(): GameState {
     chapter: 0,
     collected: [],
     bestiary: [],
+    hunts: {}, visits: 0, beaten: {},
     quests: {},
     playTime: 0,
     savedAt: 0,

@@ -24,6 +24,8 @@ import { tw, wait, clamp, lerp } from '../core/tween';
 import { ui, say, card, tutorial, toast, fade, el, markup, btnLabels, menu } from '../ui/ui';
 import { atelieMenu } from '../ui/menus';
 import { TOWER } from '../data/tower';
+import { RESPAWN_ROOMS } from '../data/hunts';
+import { newHunts } from '../core/hunts';
 import { icon } from '../ui/icons';
 import { hud } from '../ui/hud';
 import { partner, joinPartner, levelUpPartner, healParty, hasBadge, tomoPower } from '../core/party';
@@ -127,6 +129,7 @@ export class World {
     if (!room) throw new Error(`sala ausente ${roomId}`);
     this.room = room;
     game.state.room = roomId;
+    game.state.visits++;
     this.roomGroup.removeFromParent();
     this.roomGroup = new THREE.Group();
     this.scene.clear();
@@ -220,13 +223,24 @@ export class World {
 
     // enemies on the map
     for (const e of room.enemies) {
-      if (!test(e.cond) || game.state.collected.includes(`inimigo:${e.id}`)) continue;
+      if (!test(e.cond)) continue;
+      if (game.state.collected.includes(`inimigo:${e.id}`)) {
+        // beaten groups come back after a few rooms (hunts and Folhas); saves from before this start the clock now
+        const at = game.state.beaten[e.id] ??= game.state.visits;
+        if (game.state.visits - at < RESPAWN_ROOMS) continue;
+      }
       const lead = e.party[0];
       const pup = new Puppet(lead);
       pup.root.position.set(e.x, 0, e.z);
       pup.play('walk');
       this.roomGroup.add(pup.root);
       this.enemies.push({ spawn: e, puppet: pup, x: e.x, z: e.z, t: Math.random() * 3, leg: 0, stun: 0, chasing: false });
+    }
+    // Caçadas: announce the ones this chapter opened (after the tutorial battle, never during the intro)
+    if (flag('tutorial_batalha')) {
+      const nh = newHunts();
+      if (nh.length === 1) toast(`Nova caçada: *${nh[0].title}* (veja no Diário)`, 'diario');
+      else if (nh.length > 1) toast(`${nh.length} novas caçadas no Diário`, 'diario');
     }
 
     // player
@@ -1479,7 +1493,8 @@ export class World {
     else { sfx('encontro'); e.puppet.play('walk'); await wait(0.15); }
     const res = await this.battle({ party: e.spawn.party, firstStrike, enemyFirst: !firstStrike && e.chasing });
     if (res === 'win') {
-      game.state.collected.push(`inimigo:${e.spawn.id}`);
+      if (!game.state.collected.includes(`inimigo:${e.spawn.id}`)) game.state.collected.push(`inimigo:${e.spawn.id}`);
+      game.state.beaten[e.spawn.id] = game.state.visits;
       e.puppet.dispose();
       this.enemies = this.enemies.filter((x) => x !== e);
     } else if (res === 'flee') {

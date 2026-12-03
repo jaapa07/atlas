@@ -17,6 +17,7 @@ import { icon } from '../ui/icons';
 import { hud } from '../ui/hud';
 import * as cmd from './commands';
 import * as rules from './rules';
+import { recordKills, huntCount } from '../core/hunts';
 import type { BattleReq, BattleResult } from '../world/world';
 import { partner, setPartnerHp, hasBadge, techCost, tomoPower } from '../core/party';
 import { game as G2 } from '../core/state';
@@ -2093,12 +2094,16 @@ export class Battle {
     }
     st.marcos += marcos;
     st.folhas += folhas;
+    const hunt = recordKills(this.foes.map((f) => f.def.id));
     for (const d of drops) game.state.items[d] = (game.state.items[d] ?? 0) + 1;
     hud.refresh();
     const box = el('div', 'victory-card', `<div class="vc-title">Vitória!</div>
       <div class="vc-row">${icon('marcos')} <b>+${marcos}</b> Marcos${marcos === 0 ? ' <small>(fácil demais para você)</small>' : ''}</div>
       <div class="vc-row">${icon('folhas')} <b>+${folhas}</b> Folhas</div>
       ${drops.map((d) => `<div class="vc-row">${icon(ITEMS[d].icon)} ${ITEMS[d].name}</div>`).join('')}
+      ${hunt.moved.map((h) => hunt.done.includes(h)
+        ? `<div class="vc-row vc-hunt done">${icon('diario')} ${markup(`Caçada concluída: *${h.title}*`)} <b>+${h.marcos}</b> ${icon('marcos')} <b>+${h.folhas}</b> ${icon('folhas')}</div>`
+        : `<div class="vc-row vc-hunt">${icon('diario')} ${markup(`Caçada *${h.title}*`)} <b>${huntCount(h)}/${h.count}</b></div>`).join('')}
       <div class="vc-hint">${btnLabels('{a}')}</div>`);
     this.layer.appendChild(box);
     await wait(0.6);
