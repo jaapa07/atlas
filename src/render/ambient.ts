@@ -123,3 +123,55 @@ export class Ambient {
     (this.mesh.material as THREE.Material).dispose();
   }
 }
+
+/**
+ * Paper clouds: cut-out puffs (white card with an ink edge) pinned in front of the sky, drifting sideways
+ * "on twos" like a toy-theater backdrop. Each cloud is a few discs over slightly larger ink discs, so the
+ * outline only shows on the outside.
+ */
+export class PaperClouds {
+  readonly group = new THREE.Group();
+  private clouds: { g: THREE.Group; speed: number; bob: number }[] = [];
+  private x0: number; private x1: number; private t = 0;
+
+  constructor(xr: [number, number], y: number, z: number, n = 4, tint = '#fffaf0', scale = 1) {
+    this.x0 = (xr[0] - 12) * scale; this.x1 = (xr[1] + 12) * scale;
+    const paper = new THREE.MeshBasicMaterial({ color: tint, fog: false });
+    const ink = new THREE.MeshBasicMaterial({ color: '#3b2b22', fog: false });
+    const disc = new THREE.CircleGeometry(1, 20);
+    for (let i = 0; i < n; i++) {
+      const g = new THREE.Group();
+      const puffs = 3 + (i % 3);
+      for (let k = 0; k < puffs; k++) {
+        const r = 0.45 + ((k * 37 + i * 13) % 10) / 22, px = (k - (puffs - 1) / 2) * 0.62, py = k % 2 ? 0.18 : 0;
+        const back = new THREE.Mesh(disc, ink); back.scale.setScalar(r + 0.06); back.position.set(px, py, 0);
+        const front = new THREE.Mesh(disc, paper); front.scale.setScalar(r); front.position.set(px, py, 0.01);
+        g.add(back, front);
+      }
+      // a flat underside, like a cloud cut with scissors
+      const base = new THREE.Mesh(new THREE.PlaneGeometry(puffs * 0.62, 0.5), paper); base.position.set(0, -0.2, 0.012); g.add(base);
+      const baseInk = new THREE.Mesh(new THREE.PlaneGeometry(puffs * 0.62 + 0.1, 0.06), ink); baseInk.position.set(0, -0.46, 0.005); g.add(baseInk);
+      const s = (0.8 + (i % 3) * 0.2) * scale;
+      g.scale.setScalar(s);
+      g.position.set(this.x0 + ((i + 0.5) / n) * (this.x1 - this.x0) + (Math.random() - 0.5) * 3, y + ((i % 3) - 1) * 0.5 * scale, z + i * 0.02);
+      g.renderOrder = -1;
+      this.group.add(g);
+      this.clouds.push({ g, speed: 0.12 + (i % 3) * 0.05, bob: Math.random() * 6 });
+    }
+  }
+
+  update(dt: number): void {
+    this.t += dt;
+    const ts = Math.floor(this.t * 8) / 8; // gently stepped, like a paper prop pulled on a string
+    for (const c of this.clouds) {
+      c.g.position.x += c.speed * dt * (this.x1 - this.x0) / 50;
+      if (c.g.position.x > this.x1) c.g.position.x = this.x0;
+      c.g.rotation.z = Math.sin(ts * 0.8 + c.bob) * 0.03;
+    }
+  }
+
+  dispose(): void {
+    this.group.removeFromParent();
+    this.group.traverse((o) => { if (o instanceof THREE.Mesh) { o.geometry.dispose(); } });
+  }
+}

@@ -25,7 +25,7 @@ import { ui, say, card, tutorial, toast, fade, el, markup, btnLabels, menu } fro
 import { atelieMenu } from '../ui/menus';
 import { TOWER } from '../data/tower';
 import { RESPAWN_ROOMS } from '../data/hunts';
-import { Ambient, ambientFor } from '../render/ambient';
+import { Ambient, ambientFor, PaperClouds } from '../render/ambient';
 import { newHunts } from '../core/hunts';
 import { icon } from '../ui/icons';
 import { hud } from '../ui/hud';
@@ -36,6 +36,9 @@ import { QUESTS } from '../data/quests';
 import { shopMenu, questBoard, onPartnerChanged } from '../ui/menus';
 
 const TOUCH_SCREEN = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
+const OPEN_AIR = new Set(['petalas', 'folhas', 'areia', 'confete', 'espuma', 'neve']);
+const CLOUD_Y = 0.6; // clouds float at this height on screen (normalized: 1 = top edge)
+const SEA_WAVES: [number, number, number][] = [[-9, -3.4, 1.3], [-2.5, -4.4, 1.5], [4, -3.3, 1.3], [10, -4.6, 1.6]];
 const TREE_SPRITES = /\/(arvore|arvore_b|pinheiro|arvore_musgo|palmeira|pinheiro_gelo)$/;
 
 export type BattleResult = 'win' | 'lose' | 'flee';
@@ -93,6 +96,7 @@ export class World {
   private searchables: { p: PropDef; node: THREE.Group; key: string; k: number; kind: string }[] = [];
   private searchK = 0;
   private ambient: Ambient | null = null;
+  private clouds: PaperClouds | null = null;
   private breeze: { node: THREE.Object3D; rot: number; x: number; s: number }[] = [];
   private shaking = new Set<THREE.Object3D>();
   private treeT = new Map<string, number>(); // last shake (play time), survives room changes
@@ -139,7 +143,7 @@ export class World {
     this.scene.clear();
     this.scene.add(this.roomGroup);
     this.vfx.setScene(this.scene, this.view.camera);
-    this.ambient?.dispose(); this.ambient = null; this.breeze = []; this.shaking.clear();
+    this.ambient?.dispose(); this.ambient = null; this.clouds?.dispose(); this.clouds = null; this.breeze = []; this.shaking.clear();
     const amb = ambientFor(room.ground);
     if (amb) { this.ambient = new Ambient(amb, room.cam, effectiveQuality(game.options.quality) === 'leve'); this.scene.add(this.ambient.mesh); }
     this.actors.clear(); this.enemies = []; this.objs = []; this.tears = []; this.props.clear(); this.blockers = []; this.sway = []; this.lights = []; this.drives = []; this.exitMarks = []; this.trees = []; this.animParts = []; this.searchables = []; this.searchK = 0;
@@ -162,6 +166,8 @@ export class World {
     const bd = paperBackdrop(room.backdrop.id, room.backdrop.w);
     bd.position.set(0, room.backdrop.y + (bd.userData.height as number) / 2, room.backdrop.z);
     this.roomGroup.add(bd);
+    // the ink sea of the Archipelago gets the same cut-out waves as the village quay
+    if (typeof room.sea === 'string') for (const [x, z, s] of SEA_WAVES) this.addProp({ sprite: 'scenery/vila/onda', x, z, s, sway: 'onda' } as PropDef);
     if (typeof room.sea === 'string') {
       const sea = paperBackdrop(room.sea, 70);
       sea.rotation.x = -Math.PI / 2;
@@ -272,6 +278,18 @@ export class World {
       }
     }
     this.snapCamera();
+    // open-air rooms get paper clouds drifting in front of the sky, placed where the camera sees the top band
+    if (!room.dark && OPEN_AIR.has(amb ?? '')) {
+      const zc = room.backdrop.z + 0.5;
+      const ray = new THREE.Raycaster();
+      this.view.camera.updateMatrixWorld();
+      ray.setFromCamera(new THREE.Vector2(0, CLOUD_Y), this.view.camera);
+      const k = (zc - ray.ray.origin.z) / ray.ray.direction.z;
+      const yc = ray.ray.origin.y + ray.ray.direction.y * k;
+      const sc = Math.max(0.6, (this.view.camera.position.z - zc) / 26); // far skies get bigger clouds
+      this.clouds = new PaperClouds(room.cam, yc, zc, effectiveQuality(game.options.quality) === 'leve' ? 3 : 5, amb === 'areia' ? '#fff4dc' : '#fffaf0', sc);
+      this.roomGroup.add(this.clouds.group);
+    }
     hud.setRoom(room.name);
   }
 
@@ -1594,6 +1612,7 @@ export class World {
     // scenery moves "on twos", like stop-motion paper: 12 poses a second instead of smooth motion
     const ts = Math.floor(t * 12) / 12;
     this.ambient?.update(dt);
+    this.clouds?.update(dt);
     for (const b of this.breeze) {
       if (this.shaking.has(b.node)) continue;
       // a gust rolls across the room from left to right; big trees lean a little less
@@ -1604,7 +1623,7 @@ export class World {
       const n = s.node;
       switch (s.kind) {
         case 'folha': n.rotation.z = Math.sin(ts * 1.1 + s.ph) * 0.03; break;
-        case 'onda': n.position.x = s.base.x + Math.sin(t * 0.8 + s.ph) * 0.35; n.position.y = s.base.y + Math.sin(t * 1.6 + s.ph) * 0.06; break;
+        case 'onda': n.position.x = s.base.x + Math.sin(ts * 0.8 + s.ph) * 0.35; n.position.y = s.base.y + Math.sin(ts * 1.6 + s.ph) * 0.06; break;
         case 'barco': n.rotation.z = Math.sin(ts * 0.9 + s.ph) * 0.05; n.position.y = s.base.y + Math.sin(ts * 1.3 + s.ph) * 0.1; break;
         case 'chama': n.scale.y = (n.scale.x < 0 ? 1 : 1) * Math.abs(n.scale.x) * (1 + Math.sin(t * 13 + s.ph) * 0.02); break;
         // items on the floor stay put, facing the camera: only a slow, small float so they read as collectable
