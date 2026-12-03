@@ -10,7 +10,7 @@ import { DRESSING } from '../data/dressing';
 import { SEARCHABLE, EMPTY_LINES, lootFor, REGION_TIER, searchReach, SEARCH_RADIUS, searchKey, legacySearchKey } from '../data/search';
 import { STAR_HIDDEN, STAR_TOTAL, STAR_PICKUPS } from '../data/stars';
 import { tr, getLang } from '../core/i18n';
-import { propNode, animatedParts, animateParts, stoneBlock, rockBlock } from '../render/models';
+import { propNode, animatedParts, animateParts, stoneBlock, rockBlock, toon, inked } from '../render/models';
 import type { Exit } from '../data/rooms';
 import type { Step } from '../data/script';
 import { RIGS } from '../data/rigs';
@@ -1338,8 +1338,15 @@ export class World {
     o.done = true;
     game.state.collected.push(`obj:${d.id}`);
     const lid = o.extra!.lid as THREE.Object3D;
+    const g = o.node!, s0 = g.scale.x;
+    // a paper chest: it rattles, crouches, and the lid flips open like a folded flap, then settles
     sfx('bau');
-    await tw.run(0.4, (k) => { lid.rotation.x = -1.2 * k; }, 'outBack');
+    await tw.run(0.32, (k) => { g.rotation.z = Math.sin(k * Math.PI * 6) * 0.07 * (1 - k); lid.rotation.x = -Math.abs(Math.sin(k * Math.PI * 6)) * 0.12 * (1 - k); });
+    await tw.run(0.12, (k) => { g.scale.set(s0 * (1 + 0.1 * k), s0 * (1 - 0.14 * k), s0); });
+    void tw.run(0.25, (k) => { g.scale.set(s0 * (1.1 - 0.1 * k), s0 * (0.86 + 0.14 * k), s0); }, 'outBack');
+    await tw.run(0.22, (k) => { lid.rotation.x = -2.0 * k; }, 'outQuad');
+    this.vfx.spawn('recortes', new THREE.Vector3(d.x, (d.y ?? 0) + 1.0, d.z + 0.2));
+    await tw.run(0.45, (k) => { lid.rotation.x = -2.0 + 0.8 * k + Math.sin(k * Math.PI * 3) * 0.12 * (1 - k); }, 'outQuad');
     this.vfx.spawn('brilho', new THREE.Vector3(d.x, (d.y ?? 0) + 1.2, d.z));
     this.player.play('victory');
     sfx('item_raro');
@@ -1370,7 +1377,31 @@ export class World {
   private async useDoor(d: Extract<ObjDef, { kind: 'door' }>): Promise<void> {
     if (d.cond && !test(d.cond)) { if (d.locked) await this.run(SCRIPTS[d.locked]); return; }
     if (d.script) await this.run(SCRIPTS[d.script]);
-    if (d.to) { sfx('porta'); await this.goTo(d.to, d.spawn ?? [0, 2], 1); }
+    if (d.to) { sfx('porta'); await this.swingDoor(d); await this.goTo(d.to, d.spawn ?? [0, 2], 1); }
+  }
+
+  /** A cardboard door swings open on its hinge and warm light spills out before the page turns. */
+  private async swingDoor(d: Extract<ObjDef, { kind: 'door' }>): Promise<void> {
+    const w = (d.w ?? 1.2) * 0.8, h = Math.min(2.1, w * 1.8);
+    const g = new THREE.Group();
+    g.position.set(d.x, this.groundAt(d.x, d.z + 0.2), d.z + 0.08);
+    const hole = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: '#24160e' }));
+    hole.position.y = h / 2;
+    const glowMat = new THREE.MeshBasicMaterial({ color: '#ffcf7a', transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+    const glow = new THREE.Mesh(new THREE.PlaneGeometry(w * 1.25, h * 0.9), glowMat);
+    glow.position.set(0, h * 0.45, 0.02); glow.rotation.x = -0.6;
+    const hinge = new THREE.Group();
+    hinge.position.set(-w / 2, 0, 0.03);
+    const panel = inked(new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.05), toon('#9a6236')), 0.02);
+    panel.position.set(w / 2, h / 2, 0);
+    const knob = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 6), toon('#e8c15a'));
+    knob.position.set(w * 0.82, h * 0.48, 0.05);
+    hinge.add(panel, knob);
+    g.add(hole, glow, hinge);
+    this.roomGroup.add(g);
+    this.player.face(d.x - this.pos.x);
+    await tw.run(0.5, (k) => { hinge.rotation.y = -1.75 * k; glowMat.opacity = 0.75 * k; }, 'outBack');
+    await wait(0.15);
   }
 
   private async useGate(d: Extract<ObjDef, { kind: 'gate' }>): Promise<void> {

@@ -53,7 +53,7 @@ function tiled(id: string, rx: number, ry: number): THREE.Texture {
 }
 
 /** Cel-shaded material. `flat` is honoured by the geometry (faceted normals: see facet()), not the material. */
-function toon(color: string, map?: THREE.Texture, opts: { emissive?: string; flat?: boolean; side?: THREE.Side } = {}): THREE.MeshToonMaterial {
+export function toon(color: string, map?: THREE.Texture, opts: { emissive?: string; flat?: boolean; side?: THREE.Side } = {}): THREE.MeshToonMaterial {
   return new THREE.MeshToonMaterial({ color, map: map ?? null, gradientMap: toonRamp(), emissive: opts.emissive ?? '#000000', side: opts.side ?? THREE.FrontSide });
 }
 /** One normal per triangle, so the cel bands follow the facets (cut-paper polyhedra). */
@@ -66,7 +66,7 @@ const inkMat = new THREE.MeshBasicMaterial({ color: INK, side: THREE.BackSide })
 const glow = (color: string): THREE.MeshBasicMaterial => new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide });
 
 /** Adds an ink outline: the same geometry, slightly larger, drawn from behind in ink. */
-function inked<T extends THREE.Mesh>(m: T, w = 0.035): T {
+export function inked<T extends THREE.Mesh>(m: T, w = 0.035): T {
   m.geometry.computeBoundingBox();
   const b = m.geometry.boundingBox!;
   const size = b.getSize(new THREE.Vector3());
