@@ -18,13 +18,14 @@ import { ITEMS, KEY_ITEMS } from '../data/items';
 import { TECHNIQUES, ATLAS_TECHNIQUES } from '../data/techniques';
 import { input } from '../core/input';
 import { audio, sfx } from '../core/audio';
-import { game, flag, setFlag } from '../core/state';
+import { game, flag, setFlag, effectiveQuality } from '../core/state';
 import { test } from '../core/cond';
 import { tw, wait, clamp, lerp } from '../core/tween';
 import { ui, say, card, tutorial, toast, fade, el, markup, btnLabels, menu } from '../ui/ui';
 import { atelieMenu } from '../ui/menus';
 import { TOWER } from '../data/tower';
 import { RESPAWN_ROOMS } from '../data/hunts';
+import { Ambient, ambientFor } from '../render/ambient';
 import { newHunts } from '../core/hunts';
 import { icon } from '../ui/icons';
 import { hud } from '../ui/hud';
@@ -91,6 +92,9 @@ export class World {
   private animParts: THREE.Object3D[] = [];
   private searchables: { p: PropDef; node: THREE.Group; key: string; k: number; kind: string }[] = [];
   private searchK = 0;
+  private ambient: Ambient | null = null;
+  private breeze: { node: THREE.Object3D; rot: number; x: number; s: number }[] = [];
+  private shaking = new Set<THREE.Object3D>();
   private treeT = new Map<string, number>(); // last shake (play time), survives room changes
   busy = false;
   active = false;
@@ -135,6 +139,9 @@ export class World {
     this.scene.clear();
     this.scene.add(this.roomGroup);
     this.vfx.setScene(this.scene, this.view.camera);
+    this.ambient?.dispose(); this.ambient = null; this.breeze = []; this.shaking.clear();
+    const amb = ambientFor(room.ground);
+    if (amb) { this.ambient = new Ambient(amb, room.cam, effectiveQuality(game.options.quality) === 'leve'); this.scene.add(this.ambient.mesh); }
     this.actors.clear(); this.enemies = []; this.objs = []; this.tears = []; this.props.clear(); this.blockers = []; this.sway = []; this.lights = []; this.drives = []; this.exitMarks = []; this.trees = []; this.animParts = []; this.searchables = []; this.searchK = 0;
     this.triggerInside.clear(); this.plateSeq = []; this.idleT = 0; this.hinted = false; this.blocks.clear(); this.buddy = null; this.buddyBusy = false; if (this.veilT > 0) { this.veilT = 0; this.setVeiled(false); } setFlag('veu_ativo', 0);
 
@@ -285,6 +292,8 @@ export class World {
     if (SEARCHABLE.test(p.sprite) && !p.id) { const k = this.searchK++; if (!this.nearExit(p.x, p.z)) this.searchables.push({ p, node: g, key: searchKey(this.room.id, p), k, kind: p.sprite.split('/').pop()! }); }
     if (TREE_SPRITES.test(p.sprite) && !p.y && p.z > -4 && !this.nearExit(p.x, p.z)) this.trees.push({ p, node: g, key: `arvore:${this.room.id}:${this.trees.length}` });
     if (p.sway) this.sway.push({ node: g, kind: p.sway, ph: Math.random() * 6, base: g.position.clone() });
+    // every tree leans with the wind (standing ones only; fallen logs and drives stay put)
+    if (TREE_SPRITES.test(p.sprite) && !p.lie && !p.drive) this.breeze.push({ node: g, rot: g.rotation.z, x: p.x, s: p.s ?? 1 });
     this.popIn(g, p.pop ?? 0.2);
   }
 
@@ -1131,7 +1140,8 @@ export class World {
     sfx('folha'); sfx('baque', { vol: 0.5 }); this.view.shake(0.08);
     const s = t.p.s ?? 1;
     const top = new THREE.Vector3(t.p.x, 2.2 * s, t.p.z + 0.3);
-    void tw.run(0.9, (k) => { t.node.rotation.z = Math.sin(k * Math.PI * 7) * 0.13 * (1 - k); t.node.scale.y = Math.abs(t.node.scale.x) * (1 - Math.sin(k * Math.PI * 7) * 0.04 * (1 - k)); });
+    this.shaking.add(t.node);
+    void tw.run(0.9, (k) => { t.node.rotation.z = Math.sin(k * Math.PI * 7) * 0.13 * (1 - k); t.node.scale.y = Math.abs(t.node.scale.x) * (1 - Math.sin(k * Math.PI * 7) * 0.04 * (1 - k)); }).then(() => this.shaking.delete(t.node));
     for (let i = 0; i < 5; i++) this.vfx.spawn('folha', top.clone().add(new THREE.Vector3((Math.random() - 0.5) * 1.6 * s, Math.random() * 0.8, 0)));
     await wait(0.45);
     const st = game.state;
@@ -1581,16 +1591,25 @@ export class World {
 
   private animateSway(dt: number): void {
     const t = tw.time;
+    // scenery moves "on twos", like stop-motion paper: 12 poses a second instead of smooth motion
+    const ts = Math.floor(t * 12) / 12;
+    this.ambient?.update(dt);
+    for (const b of this.breeze) {
+      if (this.shaking.has(b.node)) continue;
+      // a gust rolls across the room from left to right; big trees lean a little less
+      const gust = Math.max(0, Math.sin(ts * 0.45 - b.x * 0.18)) ** 3;
+      b.node.rotation.z = b.rot + (Math.sin(ts * 1.4 + b.x * 0.5) * 0.012 + gust * 0.035) / Math.max(0.8, b.s);
+    }
     for (const s of this.sway) {
       const n = s.node;
       switch (s.kind) {
-        case 'folha': n.rotation.z = Math.sin(t * 1.1 + s.ph) * 0.02; break;
+        case 'folha': n.rotation.z = Math.sin(ts * 1.1 + s.ph) * 0.03; break;
         case 'onda': n.position.x = s.base.x + Math.sin(t * 0.8 + s.ph) * 0.35; n.position.y = s.base.y + Math.sin(t * 1.6 + s.ph) * 0.06; break;
-        case 'barco': n.rotation.z = Math.sin(t * 0.9 + s.ph) * 0.05; n.position.y = s.base.y + Math.sin(t * 1.3 + s.ph) * 0.1; break;
+        case 'barco': n.rotation.z = Math.sin(ts * 0.9 + s.ph) * 0.05; n.position.y = s.base.y + Math.sin(ts * 1.3 + s.ph) * 0.1; break;
         case 'chama': n.scale.y = (n.scale.x < 0 ? 1 : 1) * Math.abs(n.scale.x) * (1 + Math.sin(t * 13 + s.ph) * 0.02); break;
         // items on the floor stay put, facing the camera: only a slow, small float so they read as collectable
         case 'pickup': n.rotation.y = 0; n.position.y = s.base.y + 0.04 + Math.sin(t * 1.6 + s.ph) * 0.035; break;
-        case 'marcador': n.rotation.z = Math.sin(t * 1.4) * 0.03; break;
+        case 'marcador': n.rotation.z = Math.sin(ts * 1.4) * 0.03; break;
       }
     }
     animateParts(this.animParts, t);
