@@ -88,6 +88,8 @@ class Game {
       navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !reloaded && this.mode !== 'world' && this.mode !== 'battle') { reloaded = true; location.reload(); } });
       void navigator.serviceWorker.register('./sw.js').then((r) => r.update()).catch(() => undefined);
     }
+    // first visit: ask the language (automated test browsers keep the device default)
+    if (!game.options.lang && !navigator.webdriver) await this.pickLanguage();
     if (NO_INTRO) { await this.title(); return; }
     this.mode = 'opening';
     this.opening = new Opening(this.view);
@@ -95,6 +97,48 @@ class Game {
     await this.opening.play(() => { titled = this.title(); });
     this.opening = null;
     await titled;
+  }
+
+  /** Two big buttons, before anything else: Português / English. */
+  private pickLanguage(): Promise<void> {
+    return new Promise((resolve) => {
+      const box = document.createElement('div');
+      box.className = 'lang-pick';
+      box.innerHTML = `<div class="lp-paper"><div class="lp-title">Escolha o idioma · Choose your language</div><div class="lp-row"><button data-l="pt">Português</button><button data-l="en">English</button></div></div>`;
+      const btns = [...box.querySelectorAll('button')];
+      let sel = getLang() === 'en' ? 1 : 0;
+      const mark = (): void => btns.forEach((b, i) => b.classList.toggle('sel', i === sel));
+      const done = (l: 'pt' | 'en'): void => {
+        window.removeEventListener('keydown', key, true);
+        game.options.lang = l; saveOptions(game.options); setLang(l);
+        this.logo.innerHTML = this.logoHtml();
+        box.remove(); resolve();
+      };
+      const key = (e: KeyboardEvent): void => {
+        if (/Arrow(Left|Up)|KeyA|KeyW/.test(e.code)) sel = 0;
+        else if (/Arrow(Right|Down)|KeyD|KeyS/.test(e.code)) sel = 1;
+        else if (/Space|Enter|KeyJ/.test(e.code)) { done(sel ? 'en' : 'pt'); }
+        else return;
+        e.preventDefault(); e.stopPropagation(); mark();
+      };
+      btns.forEach((b) => b.addEventListener('click', () => done(b.dataset.l as 'pt' | 'en')));
+      window.addEventListener('keydown', key, true);
+      mark();
+      document.body.appendChild(box);
+    });
+  }
+
+  /** Small PT | EN switch in the corner of the title screen. */
+  private langSwitch(): HTMLElement {
+    const sw = document.createElement('div');
+    sw.className = 'lang-switch';
+    sw.innerHTML = `<button data-l="pt" class="${getLang() === 'pt' ? 'on' : ''}">PT</button><button data-l="en" class="${getLang() === 'en' ? 'on' : ''}">EN</button>`;
+    sw.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+      const l = b.dataset.l as 'pt' | 'en';
+      if (l === getLang()) return;
+      game.options.lang = l; saveOptions(game.options); location.reload();
+    }));
+    return sw;
   }
 
   // ------------------------------------------------------------------ title
@@ -146,6 +190,9 @@ class Game {
     audio.play('titulo');
     ui.root.appendChild(this.logo);
     this.logo.classList.remove('out');
+    const sw = this.langSwitch();
+    document.body.appendChild(sw);
+    try {
     for (;;) {
       const saves = SLOTS.map((n) => readSlot(n)).filter(Boolean);
       const choice = await menu([
@@ -154,7 +201,7 @@ class Game {
         { label: 'Opções', value: 'opcoes', icon: 'opcoes' },
         { label: 'Galerias', value: 'galerias', icon: 'atlas' },
         { label: 'Créditos', value: 'creditos', icon: 'diario' },
-        { label: getLang() === 'en' ? 'Language: English' : 'Idioma: Português', value: 'idioma', icon: 'opcoes', desc: 'Português · English' },
+        { label: getLang() === 'en' ? 'Language: English → Português' : 'Idioma: Português → English', value: 'idioma', icon: 'opcoes', desc: 'Português · English' },
       ], { cls: 'menu-title-screen', cancel: false });
       if (choice === 'novo') { if (await this.newGame()) return; }
       else if (choice === 'continuar') { if (await this.continueGame()) return; }
@@ -163,6 +210,7 @@ class Game {
       else if (choice === 'creditos') await this.credits();
       else if (choice === 'idioma') { game.options.lang = getLang() === 'en' ? 'pt' : 'en'; saveOptions(game.options); location.reload(); return; }
     }
+    } finally { sw.remove(); }
   }
 
   private async credits(): Promise<void> {
