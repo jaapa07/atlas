@@ -327,3 +327,6 @@ body.in-opening .touch { display: none !important; }
   .lw.small .lc { font-size: clamp(18px, 5vh, 30px); }
   .menu-title-screen { bottom: 4%; }
 }
+
+/* phones: lists that scroll inside a box can be dragged with a finger (the page itself never scrolls) */
+.menu-list, .binder-page, .cr-paper { touch-action: pan-y; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }

@@ -630,6 +630,13 @@ export class Battle {
         update: () => {
           const s = this.screen(anchor.position.clone().add(new THREE.Vector3(0, anchor === this.tomo.root ? 2.3 : 1.8, 0)));
           box.style.left = `${s.x}px`; box.style.top = `${s.y}px`;
+          // keep the whole fan (and its description) on screen: Tomo stands near the left edge on narrow phones
+          let l = Infinity, t = Infinity, r = -Infinity, bt = -Infinity;
+          for (const c of box.children) { const q = c.getBoundingClientRect(); l = Math.min(l, q.left); t = Math.min(t, q.top); r = Math.max(r, q.right); bt = Math.max(bt, q.bottom); }
+          const W = window.innerWidth, H = window.innerHeight;
+          const dx = l < 8 ? 8 - l : r > W - 8 ? Math.max(8 - l, W - 8 - r) : 0;
+          const dy = t < 64 ? 64 - t : bt > H - 8 ? Math.max(64 - t, H - 8 - bt) : 0;
+          if (dx || dy) { box.style.left = `${s.x + dx}px`; box.style.top = `${s.y + dy}px`; }
           if (input.pressed('left') || input.pressed('up')) { idx = (idx - 1 + cards.length) % cards.length; sfx('ui_move'); render(); }
           else if (input.pressed('right') || input.pressed('down')) { idx = (idx + 1) % cards.length; sfx('ui_move'); render(); }
           else if (input.pressed('a')) choose();
