@@ -9,6 +9,7 @@ import { SCRIPTS } from '../data/scripts';
 import { DRESSING } from '../data/dressing';
 import { SEARCHABLE, EMPTY_LINES, lootFor, REGION_TIER, searchReach, SEARCH_RADIUS, searchKey, legacySearchKey } from '../data/search';
 import { STAR_HIDDEN, STAR_TOTAL, STAR_PICKUPS } from '../data/stars';
+import { tr, getLang } from '../core/i18n';
 import { propNode, animatedParts, animateParts, stoneBlock, rockBlock } from '../render/models';
 import type { Exit } from '../data/rooms';
 import type { Step } from '../data/script';
@@ -1784,7 +1785,7 @@ export class World {
       sfx('margem_cheia');
       const at = Object.values(ATLAS_TECHNIQUES).find((t) => t.flag === s.atlas);
       const ups = [after.pena > before.pena ? `a *Pena* ficou mais afiada (+${after.pena} de dano)` : '', after.carimbo > before.carimbo ? `o *Carimbo* ficou mais pesado (+${after.carimbo} por pulo)` : ''].filter(Boolean);
-      await card(`Selo do Atlas obtido! (${s.selo}/8)`, [at ? `A plateia aprendeu uma nova *Técnica de Atlas*: *${at.name}*.` : '', ups.length ? `Com o Selo, ${ups.join(' e ')}.` : ''].filter(Boolean).join(' ') || undefined);
+      await card(`Selo do Atlas obtido! (${s.selo}/8)`, [at ? `A plateia aprendeu uma nova *Técnica de Atlas*: *${at.name}*.` : '', ups.length ? `Com o Selo, ${ups.map((u) => tr(u)).join(getLang() === 'en' ? ' and ' : ' e ')}.` : ''].filter(Boolean).join(' ') || undefined);
     }
   }
 }
