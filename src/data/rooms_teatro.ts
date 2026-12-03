@@ -64,7 +64,7 @@ export const ROOMS_TEATRO: Record<string, RoomDef> = {
       { sprite: `${T}cortina_prop`, x: -9.4, z: -3.6, s: 0.9, pop: 0.1 },
     ],
     npcs: [],
-    enemies: [{ id: 'pla_fantoche', party: ['fantoche', 'sineta'], x: 10.6, z: 2, patrol: [[10.6, 1.2], [10.6, 3]] }],
+    enemies: [{ id: 'pla_fantoche', party: ['fantoche', 'fantoche'], x: 10.6, z: 2, patrol: [[10.6, 1.2], [10.6, 3]] }],
     objects: [
       spot('pla_s1', 0, 1.8, 8, [-11, 2], { speed: 0.9, dz: 0.6, r: 1.6 }),
       spot('pla_s2', 0, 1.8, 8, [-11, 2], { speed: 0.9, dz: 0.6, r: 1.6, phase: Math.PI }),
@@ -183,7 +183,7 @@ export const ROOMS_TEATRO: Record<string, RoomDef> = {
       { sprite: `${T}painel`, x: 11.4, z: -2.8, s: 0.7, parts: ['frame', 'flat'], pop: 0.3 },
     ],
     npcs: [],
-    enemies: [{ id: 'cx1_holofote', party: ['holofote', 'leque'], x: -2, z: 2.2, patrol: [[-4, 1], [0, 3.4]] }],
+    enemies: [{ id: 'cx1_holofote', party: ['holofote', 'holofote'], x: -2, z: 2.2, patrol: [[-4, 1], [0, 3.4]] }],
     objects: [
       spot('cx1_s1', 3, 1.6, 3.2, [-11, 2], { speed: 1.2, dz: 1.5, r: 1.5 }),
       spot('cx1_s2', 7.6, 1.6, 2.6, [-11, 2], { speed: 1.0, dz: 1.6, r: 1.5, phase: 2 }),

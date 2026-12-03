@@ -180,7 +180,7 @@ export const ROOMS_BOSQUE: Record<string, RoomDef> = {
       { sprite: `${B}pedra_musgo`, x: 12, z: 4.3, pop: 0.35 },
     ],
     npcs: [],
-    enemies: [{ id: 'lagoa_vagalumes', party: ['vagalume', 'lagarta'], x: 2, z: 3, patrol: [[0, 3], [4, 2]] }],
+    enemies: [{ id: 'lagoa_vagalumes', party: ['vagalume', 'vagalume'], x: 2, z: 3, patrol: [[0, 3], [4, 2]] }],
     objects: [
       { kind: 'latch', id: 'trinco_l1', x: -1.6, z: 1.0, done: 'lagoa_l1', script: 'lagoa_lanterna' },
       { kind: 'latch', id: 'trinco_l2', x: 4.4, z: 1.0, done: 'lagoa_l2', script: 'lagoa_lanterna' },

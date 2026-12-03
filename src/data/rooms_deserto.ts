@@ -90,7 +90,7 @@ export const ROOMS_DESERTO: Record<string, RoomDef> = {
     enemies: [
       { id: 'ruinas_cacto', party: ['cacto'], x: -4, z: 2.4, patrol: [[-5, 2], [-2.6, 3.6]] },
       { id: 'ruinas_escara', party: ['escaravelho', 'ampulheta'], x: 9.4, z: 2, patrol: [[8.4, 1.4], [10.6, 3.4]] },
-      { id: 'ruinas_ladino', party: ['esqueleto_ladino', 'cacto'], x: 4.8, z: 3.6, patrol: [[3.8, 3.8], [6.4, 1.4]] },
+      { id: 'ruinas_ladino', party: ['esqueleto_ladino'], x: 4.8, z: 3.6, patrol: [[3.8, 3.8], [6.4, 1.4]] },
     ],
     objects: [
       { kind: 'glyph', id: 'glifo_r1', x: 2.2, z: 2.0, done: 'glifo_ruinas', script: 'glifo_ponte' },
@@ -118,7 +118,7 @@ export const ROOMS_DESERTO: Record<string, RoomDef> = {
       { sprite: 'scenery/vila/caixote', x: -11.6, z: 0, block: [0.95, 0.9], pop: 0.3 },
     ],
     npcs: [],
-    enemies: [{ id: 'acamp_cobras', party: ['cobra_fita', 'esqueleto_papiro'], x: -4, z: 2.6, patrol: [[-6, 2.6], [-2, 3.6]] }],
+    enemies: [{ id: 'acamp_cobras', party: ['cobra_fita', 'cobra_fita'], x: -4, z: 2.6, patrol: [[-6, 2.6], [-2, 3.6]] }],
     objects: [
       { kind: 'glyph', id: 'glifo_a1', x: 0.6, z: 1.6, done: 'glifo_acamp', script: 'glifo_ponte' },
       { kind: 'chest', id: 'bau_engrenagem', x: 9.6, z: 2.8, item: 'engrenagem' },
@@ -165,9 +165,9 @@ export const ROOMS_DESERTO: Record<string, RoomDef> = {
     ],
     npcs: [],
     enemies: [
-      { id: 'pir_morcegos', party: ['morcego', 'esqueleto_papiro'], x: -6, z: 2.8, patrol: [[-8, 2.8], [-4, 3.6]] },
+      { id: 'pir_morcegos', party: ['morcego', 'morcego'], x: -6, z: 2.8, patrol: [[-8, 2.8], [-4, 3.6]] },
       { id: 'pir_misto', party: ['escaravelho', 'cobra_fita'], x: 4.6, z: 2, patrol: [[3.6, 1.2], [6, 3.4]] },
-      { id: 'pir_ossos', party: ['esqueleto_guarda', 'morcego'], x: 9.6, z: 3.6, patrol: [[8.8, 3.8], [10.8, 2.2]] },
+      { id: 'pir_ossos', party: ['esqueleto_guarda', 'esqueleto_papiro'], x: 9.6, z: 3.6, patrol: [[8.8, 3.8], [10.8, 2.2]] },
     ],
     objects: [
       { kind: 'glyph', id: 'glifo_p1', x: -4.2, z: 2.2, done: 'glifo_pir', script: 'glifo_ponte' },

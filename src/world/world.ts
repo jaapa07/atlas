@@ -76,7 +76,8 @@ function mixedParty(e: EnemySpawn, room: RoomDef): string[] {
       .filter((id) => ENEMIES[id] && !ENEMIES[id].boss && !ENEMIES[id].miniboss);
     regionPools.set(room.region, pool);
   }
-  if (pool.length < 2) return e.party;
+  // early chapters keep their authored groups; mixing starts after Capítulo 4 (tier 6+: Arquipélago onward)
+  if (pool.length < 2 || (ENEMIES[e.party[0]]?.tier ?? 1) < 6) return e.party;
   // stable for this visit, different on the next one
   let h = Math.imul(game.state.visits + 1, 2654435761);
   for (const c of e.id) h = Math.imul(h ^ c.charCodeAt(0), 16777619);

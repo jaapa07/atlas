@@ -26,7 +26,7 @@ export const ROOMS_SERRA: Record<string, RoomDef> = {
       { sprite: `${V}placa`, x: -8.6, z: 4.0, pop: 0.3 },
     ],
     npcs: [],
-    enemies: [{ id: 'serra1_vagalume', party: ['vagalume', 'galho'], x: -4, z: 2, patrol: [[-6, 1.6], [-2, 3.4]] }],
+    enemies: [{ id: 'serra1_vagalume', party: ['vagalume', 'vagalume'], x: -4, z: 2, patrol: [[-6, 1.6], [-2, 3.4]] }],
     objects: [
       { kind: 'inspect', id: 'serra_placa', x: -8.6, z: 4.0, r: 1.1, script: 'serra_placa' },
       { kind: 'leaf', id: 'serra1_f1', x: 3.4, z: -2.0, y: 0.9, n: 2 },
