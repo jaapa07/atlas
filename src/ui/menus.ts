@@ -205,14 +205,7 @@ function renderTab(id: string): string {
       <div class="badge-grid">${s.badges.map((b) => { const d = BADGES[b]; return `<div class="badge ${s.equipped.includes(b) ? 'eq' : ''}"><span class="bdg" style="--c:${d.color}">${icon('emblemas')}</span><b>${d.name}</b><small>${d.cost} selo${d.cost > 1 ? 's' : ''}</small><span>${markup(d.desc)}</span></div>`; }).join('')}</div>
       <p class="hint">${btnLabels('{a}')} ${tr('equipar / tirar')}</p></div>`;
   }
-  if (id === 'atlas') {
-    const order = ['cais', 'praca', 'rua', 'largo'];
-    const under = ['porao_1', 'porao_2', 'porao_3'];
-    const cell = (r: string): string => `<div class="map-room ${s.room === r ? 'here' : ''}">${tr(ROOMS[r].name).replace(/^(Porão|Basement) — /, '')}${s.room === r ? `<span class="you">${icon('tatica')}</span>` : ''}</div>`;
-    return `<div class="bp-card wide"><h3>Vila do Compasso</h3><div class="map-row">${order.map(cell).join('<span class="map-link">—</span>')}</div>
-      <div class="map-down">│ porta da biblioteca</div><div class="map-row under">${under.map(cell).join('<span class="map-link">—</span>')}</div>
-      <p class="sub">Páginas do Atlas restauradas: <b>${s.flags.prologo_fim ? 1 : 0}</b> · Selos: <b>0/8</b></p></div>`;
-  }
+  if (id === 'atlas') return atlasMap(s);
   if (id === 'diario') {
     const best = s.bestiary.map((b) => ENEMIES[b]).filter(Boolean);
     return `<div class="bp-cols"><div class="bp-card"><h3>Objetivo</h3><p class="goal">${markup(objective())}</p><h3>Pedidos</h3>${Object.entries(s.quests).map(([q, st2]) => `<p>${st2 === 'feita' ? '✔' : '•'} <b>${QUESTS[q]?.title ?? q}</b>${st2 === 'feita' ? '' : `<br><small>${markup(QUESTS[q]?.desc ?? '')}</small>`}</p>`).join('') || '<p>Nenhum pedido aceito. Veja o Quadro de Pedidos na Praça.</p>'}${huntsHtml()}<h3>Tempo de jogo</h3><p>${fmtTime(s.playTime)}</p></div>
@@ -291,6 +284,68 @@ export async function shopMenu(id: string): Promise<void> {
     sfx('folha');
     hud.refresh();
   }
+}
+
+// ------------------------------------------------------------------ Atlas map
+
+const REGION_NAMES: Record<string, string> = {
+  vila: 'Vila do Compasso', porao: 'Porão da Biblioteca', bosque: 'Bosque das Lanternas', deserto: 'Deserto dos Relógios', cidade: 'Cidade Suspensa',
+  teatro: 'Teatro dos Ecos', arquipelago: 'Arquipélago de Tinta', ferrovia: 'Ferrovia de Cristal', espelhos: 'Montanha dos Espelhos', arquivo: 'Arquivo do Mundo',
+};
+
+/** The current region drawn from the rooms themselves: side exits make the rows, back/front paths and doors hang off each room. */
+function atlasMap(s: GameState): string {
+  const here = ROOMS[s.room];
+  const R = here.region;
+  const inR = Object.values(ROOMS).filter((r) => r.region === R);
+  const left = (e: { x1: number }): boolean => e.x1 <= -12.3;
+  const right = (e: { x0: number }): boolean => e.x0 >= 12.3;
+  const nextRight = (id: string): string | undefined => ROOMS[id].exits.find((e) => right(e) && ROOMS[e.to]?.region === R)?.to;
+  const hasLeftIn = (id: string): boolean => ROOMS[id].exits.some((e) => left(e) && ROOMS[e.to]?.region === R);
+  // rows: chains of rooms joined left ↔ right
+  const placed = new Set<string>();
+  const rows: string[][] = [];
+  const chain = (start: string): void => {
+    const row: string[] = [];
+    for (let id: string | undefined = start; id && !placed.has(id); id = nextRight(id)) { placed.add(id); row.push(id); }
+    if (row.length) rows.push(row);
+  };
+  for (const r of inR) if (!hasLeftIn(r.id)) chain(r.id);
+  for (const r of inR) chain(r.id); // loops, if any
+  rows.sort((a, b) => Number(b.includes(s.room)) - Number(a.includes(s.room)) || b.length - a.length);
+  // saves from before room tracking: a region whose chapter is over counts as explored
+  const REGION_DONE: Record<string, string> = { vila: 'prologo_fim', porao: 'prologo_fim', bosque: 'cap1_fim', deserto: 'cap2_fim', cidade: 'cap3_fim', teatro: 'cap4_fim', arquipelago: 'cap5_fim', ferrovia: 'cap6_fim', espelhos: 'cap7_fim', arquivo: 'cap8_fim' };
+  const seen = (id: string): boolean => s.seen.includes(id) || id === s.room || !!s.flags[REGION_DONE[ROOMS[id].region] ?? ''];
+  // a place next to one you've been to shows its name (you can see the way there); farther ones stay unexplored
+  const links = (id: string): string[] => [...ROOMS[id].exits.map((e) => e.to), ...ROOMS[id].objects.flatMap((o) => ((o.kind === 'door' || o.kind === 'gate') && o.to ? [o.to] : []))].filter((t) => ROOMS[t]);
+  const near = new Set(Object.keys(ROOMS).filter(seen).flatMap(links));
+  const name = (id: string): string => (seen(id) || near.has(id) ? tr(ROOMS[id].name) : '???');
+  const branches = (id: string): string => {
+    const r = ROOMS[id];
+    const out: string[] = [];
+    for (const e of r.exits) {
+      if (left(e) || right(e) || !ROOMS[e.to]) continue;
+      out.push(`<span class="map-branch">${e.z1 <= -2 ? '↑ ' + tr('fundo') : '↓ ' + tr('frente')}: ${name(e.to)}</span>`);
+    }
+    for (const o of r.objects) {
+      if ((o.kind === 'door' || o.kind === 'gate') && o.to && ROOMS[o.to]) out.push(`<span class="map-branch">${icon('seta')} ${tr('porta')}: ${name(o.to)}</span>`);
+    }
+    return out.join('');
+  };
+  const cell = (id: string): string => `<div class="map-cell"><div class="map-room ${id === s.room ? 'here' : ''} ${seen(id) ? '' : 'unseen'}">${name(id)}${id === s.room ? `<span class="you">${icon('tatica')}</span>` : ''}</div>${branches(id)}</div>`;
+  const edge = (id: string, side: 'L' | 'R'): string => {
+    const e = ROOMS[id].exits.find((x) => (side === 'L' ? left(x) : right(x)) && ROOMS[x.to] && ROOMS[x.to].region !== R);
+    if (!e) return '';
+    const reg = REGION_NAMES[ROOMS[e.to].region] ?? '';
+    return `<span class="map-edge">${side === 'L' ? '← ' : ''}${tr(reg)}${side === 'R' ? ' →' : ''}</span>`;
+  };
+  const rowHtml = (row: string[]): string => `<div class="map-row">${edge(row[0], 'L')}${row.map(cell).join('<span class="map-link">—</span>')}${edge(row[row.length - 1], 'R')}</div>`;
+  const pages = ['prologo_fim', 'cap1_fim', 'cap2_fim', 'cap3_fim', 'cap4_fim', 'cap5_fim', 'cap6_fim', 'cap7_fim', 'cap8_fim'].filter((f) => s.flags[f]).length;
+  const known = inR.filter((r) => seen(r.id)).length;
+  return `<div class="bp-card wide"><h3>${tr(REGION_NAMES[R] ?? R)}</h3>
+    <p class="sub">${tr('Você está em')} <b>${tr(here.name)}</b> · ${tr('lugares explorados')}: <b>${known}/${inR.length}</b></p>
+    <div class="map-rows">${rows.map(rowHtml).join('')}</div>
+    <p class="sub">${tr('Páginas do Atlas restauradas')}: <b>${pages}/9</b></p></div>`;
 }
 
 /** Quadro de Pedidos: read and accept side missions. */

@@ -181,6 +181,14 @@ button { font: inherit; color: inherit; }
 .map-row.under .map-room { background: #d8c6a2; }
 .map-down { margin: 6px 0 6px 40%; font-size: .8em; opacity: .7; }
 .map-link { opacity: .6; }
+.map-rows { display: flex; flex-direction: column; gap: 14px; margin: 10px 0; }
+.map-row { align-items: flex-start; }
+.map-cell { display: flex; flex-direction: column; gap: 3px; max-width: 150px; }
+.map-room.unseen { border-style: dashed; background: transparent; opacity: .6; }
+.map-branch { font-size: .72em; opacity: .8; display: flex; align-items: center; gap: 3px; }
+.map-branch svg { width: 12px; height: 12px; }
+@media (max-height: 500px) { .map-room { padding: 6px 8px; font-size: .78em; } .map-rows { gap: 8px; } }
+.map-edge { align-self: center; font-size: .75em; font-style: italic; opacity: .7; padding: 0 4px; }
 
 /* ------------------------------------------------------------------ battle */
 .battle-ui { position: absolute; inset: 0; opacity: 0; transition: opacity .3s; }

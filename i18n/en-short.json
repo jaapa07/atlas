@@ -816,7 +816,7 @@
  "Tamanho do texto": "Text size",
  "Tatu-de-Musgo": "Moss Armadillo",
  "Teatro": "Theater",
- "Teatro dos Ecos": "Echo Theater",
+ "Teatro dos Ecos": "Theater of Echoes",
  "Tecla": "Tecla",
  "Tela cheia": "Fullscreen",
  "Tempestade de Areia": "Sandstorm",
@@ -1073,5 +1073,13 @@
  "{0} pule em cima · {1} *Pena*": "{0} jump on it · {1} *Quill*",
  "Pulo surpresa!": "Surprise jump!",
  "Pena surpresa!": "Surprise Quill!",
- "Mova-se com {dirs}. Segure {run} para correr (no celular, empurre o direcional até a borda, ou toque no » para deixar a corrida ligada).": "Move with {dirs}. Hold {run} to run (on a phone, push the stick all the way to the edge, or tap » to keep running on)."
+ "Mova-se com {dirs}. Segure {run} para correr (no celular, empurre o direcional até a borda, ou toque no » para deixar a corrida ligada).": "Move with {dirs}. Hold {run} to run (on a phone, push the stick all the way to the edge, or tap » to keep running on).",
+ "fundo": "back",
+ "frente": "front",
+ "porta": "door",
+ "Você está em": "You are at",
+ "lugares explorados": "places explored",
+ "Páginas do Atlas restauradas": "Atlas pages restored",
+ "Deserto dos Relógios": "Desert of Clocks",
+ "Ferrovia de Cristal": "Crystal Railway"
 }

@@ -32,6 +32,7 @@ export interface GameState {
   loadouts: string[][];               // three saved badge sets
   mode: 'normal' | 'dificil';         // Difícil: enemy blows hit +1 unless the defence is EXATO; fewer tips
   ngplus: number;                     // how many times this save went through Novo Jogo+
+  seen: string[];                     // rooms visited (the Atlas map shows the rest as unexplored)
   playTime: number;
   savedAt: number;
 }
@@ -50,7 +51,7 @@ export function newGame(): GameState {
     chapter: 0,
     collected: [],
     bestiary: [],
-    hunts: {}, visits: 0, beaten: {}, loadouts: [[], [], []], mode: 'normal', ngplus: 0,
+    hunts: {}, visits: 0, beaten: {}, loadouts: [[], [], []], mode: 'normal', ngplus: 0, seen: [],
     quests: {},
     playTime: 0,
     savedAt: 0,

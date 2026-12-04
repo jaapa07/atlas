@@ -169,6 +169,7 @@ export class World {
   // =============================================================== room building
 
   load(roomId: string, spawn: [number, number], face = 1): void {
+    if (!game.state.seen.includes(roomId)) game.state.seen.push(roomId);
     const room = ROOMS[roomId];
     if (!room) throw new Error(`sala ausente ${roomId}`);
     this.room = room;
