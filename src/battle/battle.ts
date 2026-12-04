@@ -54,6 +54,12 @@ type Action =
 /** Enemy intent badge (next blow, damage, steals Tinta / tactic) is hidden by request. */
 const SHOW_INTENT = false;
 const TOMO_HOME = new THREE.Vector3(-3.7, 0, 0.9);
+/** From the Cidade Suspensa on, regular foes are sturdier (+30% vigor), so fights stop ending in one or two blows. */
+export function foeHp(def: { hp: number; tier?: number; boss?: boolean; miniboss?: boolean }): number {
+  if (def.boss || def.miniboss || (def.tier ?? 1) < 4) return def.hp;
+  return Math.ceil(def.hp * 1.3);
+}
+
 const SLOTS = [new THREE.Vector3(1.5, 0, 0.9), new THREE.Vector3(3.4, 0, 0.2), new THREE.Vector3(5.2, 0, 1.0)];
 const BOSS_SLOTS = [new THREE.Vector3(3.2, 0, 0.3), new THREE.Vector3(0.9, 0, 1.2), new THREE.Vector3(5.6, 0, 1.2)];
 
@@ -243,7 +249,8 @@ export class Battle {
     this.root.add(p.root);
     const tag = el('div', 'foe-tag');
     this.layer.appendChild(tag);
-    const f: Foe = { def, p, hp: def.hp, maxHp: def.hp, home, y, grounded: 0, flipped: 0, armor: 0, armorDown: 0, tag, alive: true, slot, charged: false, measured: false, open: 0, cracked: false, blind: 0, defDown: 0, clocks: 0, high: false };
+    const hp = foeHp(def);
+    const f: Foe = { def, p, hp, maxHp: hp, home, y, grounded: 0, flipped: 0, armor: 0, armorDown: 0, tag, alive: true, slot, charged: false, measured: false, open: 0, cracked: false, blind: 0, defDown: 0, clocks: 0, high: false };
     if (def.id === 'cofre') { f.armor = 3; p.showProp('armor', true); }
     if (def.id === 'ieti') { f.armor = 2; p.showProp('armor', true); }
     if (def.id === 'encadernador') { f.armor = 3; p.showProp('armor', true); }
@@ -444,7 +451,7 @@ export class Battle {
       const how = req.firstStrike === true ? 'carimbo' : req.firstStrike;
       await this.banner_(how === 'pulo' ? 'Pulo surpresa!' : how === 'pena' ? 'Pena surpresa!' : 'Primeiro golpe!');
       const f = this.foes[0];
-      await this.damage(f, how === 'pulo' ? 2 : 1, 'ok', { noDef: true });
+      await this.damage(f, (how === 'pulo' ? 2 : 1) + (hasBadge('bandeira_vento') ? 1 : 0), 'ok', { noDef: true });
     }
 
     let result: BattleResult | null = null;
@@ -1268,7 +1275,7 @@ export class Battle {
   /** Returns true if Tomo was defeated. */
   private makeElite(f: Foe, t: EliteTrait): void {
     f.elite = t;
-    f.maxHp = f.hp = Math.ceil(f.def.hp * 1.5);
+    f.maxHp = f.hp = Math.ceil(foeHp(f.def) * 1.5);
     if (t === 'blindado') f.armor = Math.max(f.armor, 1);
     f.p.root.scale.multiplyScalar(1.15);
     goldify(f.p.root); setTimeout(() => goldify(f.p.root), 1200);
@@ -1780,6 +1787,7 @@ export class Battle {
     if (hasBadge('espinho_reverso') && g === 'ok') d = rules.damageToTomo(dmg, 'falha', defending || this.tranca);
     if (this.vic === 'tomo' && hasBadge('vidro_fino') && g !== 'exato') d += 1;
     if (G2.state.mode === 'dificil' && g !== 'exato' && dmg > 0) d += 1; // Difícil: only a perfect defence fully saves you
+    if ((f.def.tier ?? 1) >= 4 && !f.def.boss && g === 'falha' && dmg > 0) d += 1; // from the Cidade Suspensa on, an undefended blow stings more
     if (this.vic === 'tomo' && hasBadge('casca_grossa')) d = Math.max(0, d - 1);
     if (this.vic === 'buddy' && hasBadge('casco_firme')) d = Math.max(0, d - 1);
     if (this.vic === 'tomo' && hasBadge('sombra_fiel') && G2.state.stats.vigor <= 3) d = Math.max(0, d - 1);

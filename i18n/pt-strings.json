@@ -48,9 +48,15 @@
   ]
  },
  {
-  "pt": "· Selos:",
+  "pt": "· NG+{0}",
   "files": [
    "src/ui/menus.ts"
+  ]
+ },
+ {
+  "pt": "“*Desafio dos Três Ventos*. Quem tocar o sino enfrenta três ventanias seguidas, sem fugir. Quem vencer leva o fôlego da cidade.”",
+  "files": [
+   "src/data/dialogue/casas.ts"
   ]
  },
  {
@@ -66,7 +72,8 @@
  {
   "pt": "“Ainda não.”",
   "files": [
-   "src/data/dialogue/cap8.ts"
+   "src/data/dialogue/cap8.ts",
+   "src/data/dialogue/casas.ts"
   ]
  },
  {
@@ -154,6 +161,12 @@
   ]
  },
  {
+  "pt": "“Primeiro, o vento que vem do *mar*. Depois, o vento de onde o *sol se põe*. Então, o vento gelado das *montanhas*. Por fim, o vento de onde o *sol nasce*.”",
+  "files": [
+   "src/data/dialogue/casas.ts"
+  ]
+ },
+ {
   "pt": "“Quero ir a outro lugar.”",
   "files": [
    "src/data/dialogue/cap7.ts",
@@ -176,6 +189,12 @@
   "pt": "“Sair.”",
   "files": [
    "src/data/dialogue/cap8.ts"
+  ]
+ },
+ {
+  "pt": "“Tocar o sino.”",
+  "files": [
+   "src/data/dialogue/casas.ts"
   ]
  },
  {
@@ -206,6 +225,12 @@
   "pt": "“Torre das 50 Páginas.”",
   "files": [
    "src/data/dialogue/cap8.ts"
+  ]
+ },
+ {
+  "pt": "“Treino da pipa campeã, por Rabiola”. Tem uma lista com a letra dela:",
+  "files": [
+   "src/data/dialogue/casas.ts"
   ]
  },
  {
@@ -240,6 +265,12 @@
   ]
  },
  {
+  "pt": "([\\s\\S]+?)",
+  "files": [
+   "src/core/i18n.ts"
+  ]
+ },
+ {
   "pt": "(fácil demais para você)",
   "files": [
    "src/battle/battle.ts"
@@ -251,12 +282,6 @@
    "src/core/state.ts",
    "src/ui/menus.ts",
    "src/world/world.ts"
-  ]
- },
- {
-  "pt": "(tem {1})",
-  "files": [
-   "src/ui/menus.ts"
   ]
  },
  {
@@ -290,7 +315,7 @@
   ]
  },
  {
-  "pt": "{0} · Nível {1} · {2}",
+  "pt": "{0} · Nível {1} · {2}{3}{4}",
   "files": [
    "src/ui/menus.ts"
   ]
@@ -314,6 +339,12 @@
   ]
  },
  {
+  "pt": "{0} Fechar",
+  "files": [
+   "src/ui/menus.ts"
+  ]
+ },
+ {
   "pt": "{0} Folhas",
   "files": [
    "src/ui/menus.ts",
@@ -321,9 +352,21 @@
   ]
  },
  {
+  "pt": "{0} novas caçadas no Diário",
+  "files": [
+   "src/world/world.ts"
+  ]
+ },
+ {
   "pt": "{0} para abrir áudio, texto, acessibilidade e controles.",
   "files": [
    "src/ui/menus.ts"
+  ]
+ },
+ {
+  "pt": "{0} pule em cima · {1} *Pena*",
+  "files": [
+   "src/world/world.ts"
   ]
  },
  {
@@ -345,9 +388,15 @@
   ]
  },
  {
-  "pt": "{0} trocar parceiro.",
+  "pt": "{0}_bau",
   "files": [
-   "src/ui/menus.ts"
+   "src/world/world.ts"
+  ]
+ },
+ {
+  "pt": "{0}_f{1}",
+  "files": [
+   "src/world/world.ts"
   ]
  },
  {
@@ -357,7 +406,19 @@
   ]
  },
  {
-  "pt": "{0}/{1} trocar aba · {2} abrir · {3} fechar",
+  "pt": "{0}:m",
+  "files": [
+   "src/render/forest.ts"
+  ]
+ },
+ {
+  "pt": "{0}{1}.glb",
+  "files": [
+   "src/render/model3d.ts"
+  ]
+ },
+ {
+  "pt": "{0}/{1} trocar aba ·",
   "files": [
    "src/ui/menus.ts"
   ]
@@ -857,6 +918,18 @@
   ]
  },
  {
+  "pt": "{0}kaykit/{1}_Color1.gltf",
+  "files": [
+   "src/render/forest.ts"
+  ]
+ },
+ {
+  "pt": "{0}kaykit/esqueletos/",
+  "files": [
+   "src/render/model3d.ts"
+  ]
+ },
+ {
   "pt": "{0}laje",
   "files": [
    "src/data/rooms_deserto.ts"
@@ -1247,18 +1320,6 @@
   ]
  },
  {
-  "pt": "{2} entendi",
-  "files": [
-   "src/ui/ui.ts"
-  ]
- },
- {
-  "pt": "{3} equipar / tirar",
-  "files": [
-   "src/ui/menus.ts"
-  ]
- },
- {
   "pt": "{4} selo{5}",
   "files": [
    "src/ui/menus.ts"
@@ -1288,7 +1349,8 @@
    "src/battle/battle.ts",
    "src/battle/commands.ts",
    "src/ui/menus.ts",
-   "src/ui/ui.ts"
+   "src/ui/ui.ts",
+   "src/world/world.ts"
   ]
  },
  {
@@ -1308,6 +1370,12 @@
   "pt": "{left}",
   "files": [
    "src/ui/menus.ts"
+  ]
+ },
+ {
+  "pt": "{n}",
+  "files": [
+   "src/battle/battle.ts"
   ]
  },
  {
@@ -1357,6 +1425,12 @@
   "pt": "*{0}* subiu para o nível {1}!",
   "files": [
    "src/world/world.ts"
+  ]
+ },
+ {
+  "pt": "*Amassado!* Papel amassado rasga fácil: a *Pena* agora ignora a Defesa e dá +1.",
+  "files": [
+   "src/battle/battle.ts"
   ]
  },
  {
@@ -1531,6 +1605,12 @@
   "pt": "*Leve* desenha em resolução menor (até 1,5×) e sem sombras: mais fluido em celulares. As sombras mudam ao recarregar a página.",
   "files": [
    "src/ui/menus.ts"
+  ]
+ },
+ {
+  "pt": "*Manchado!* Tinta fresca: um *Carimbo* agora fixa a mancha e dá *+2*. Tinta em quem está *virado* ou *no chão* deixa ele grudado mais um turno.",
+  "files": [
+   "src/battle/battle.ts"
   ]
  },
  {
@@ -1822,13 +1902,19 @@
   ]
  },
  {
-  "pt": "+{0} Folha{1}",
+  "pt": "+{0} Folha",
   "files": [
    "src/world/world.ts"
   ]
  },
  {
   "pt": "+{0} Folhas",
+  "files": [
+   "src/world/world.ts"
+  ]
+ },
+ {
+  "pt": "+{0} Folhas.",
   "files": [
    "src/world/world.ts"
   ]
@@ -1846,6 +1932,12 @@
   ]
  },
  {
+  "pt": "+1 de dano",
+  "files": [
+   "src/core/elite.ts"
+  ]
+ },
+ {
   "pt": "+1 de dano com a Pena.",
   "files": [
    "src/data/badges.ts"
@@ -1855,6 +1947,12 @@
   "pt": "+1 Tinta",
   "files": [
    "src/battle/battle.ts"
+  ]
+ },
+ {
+  "pt": "+1 Vigor por turno",
+  "files": [
+   "src/core/elite.ts"
   ]
  },
  {
@@ -1873,6 +1971,12 @@
   "pt": "+3 de Vigor e +3 de Tinta máximos.",
   "files": [
    "src/data/badges.ts"
+  ]
+ },
+ {
+  "pt": "+3 de Vigor máximo · +2 de Tinta máxima",
+  "files": [
+   "src/data/dialogue/casas.ts"
   ]
  },
  {
@@ -1974,9 +2078,9 @@
   ]
  },
  {
-  "pt": "│ porta da biblioteca",
+  "pt": "A *Bandeira de Vento*! Com ela, quando a gente pega um inimigo de surpresa no mapa, o golpe vem mais forte.",
   "files": [
-   "src/ui/menus.ts"
+   "src/data/dialogue/casas.ts"
   ]
  },
  {
@@ -2058,6 +2162,12 @@
   ]
  },
  {
+  "pt": "A *Rosa dos Ventos* no chão: carimbe as placas na ordem do *treino da pipa campeã*. O quadro na parede conta a ordem.",
+  "files": [
+   "src/data/rooms_casas.ts"
+  ]
+ },
+ {
   "pt": "A Aldeia dos Reflexos fica à direita. Repare nas *sombras* de quem você encontrar.",
   "files": [
    "src/data/rooms_espelhos.ts"
@@ -2085,6 +2195,12 @@
   "pt": "A árvore ainda está balançando. Volte daqui a pouco.",
   "files": [
    "src/world/world.ts"
+  ]
+ },
+ {
+  "pt": "A aventura como foi pensada. A Rosinha explica tudo pelo caminho.",
+  "files": [
+   "src/main.ts"
   ]
  },
  {
@@ -2130,6 +2246,12 @@
   ]
  },
  {
+  "pt": "A cama balança junto com a casa. Deve ser ótimo pra dormir. Ou péssimo, se você enjoa.",
+  "files": [
+   "src/data/dialogue/casas.ts"
+  ]
+ },
+ {
   "pt": "A capa rasgou! ({0})",
   "files": [
    "src/battle/battle.ts"
@@ -2139,6 +2261,12 @@
   "pt": "A Capitã Coral perdeu a *concha com o mapa do avô* no Recife de Coral.",
   "files": [
    "src/data/quests.ts"
+  ]
+ },
+ {
+  "pt": "A casa da Bri: birutas, mapas de vento e uma cama que balança com a casa.",
+  "files": [
+   "src/data/rooms_casas.ts"
   ]
  },
  {
@@ -2592,6 +2720,12 @@
   ]
  },
  {
+  "pt": "A Pena causa +2 de dano, mas o Carimbo causa 1 a menos.",
+  "files": [
+   "src/data/badges.ts"
+  ]
+ },
+ {
   "pt": "A Pena escorrega nas lágrimas!",
   "files": [
    "src/battle/battle.ts"
@@ -2703,6 +2837,18 @@
   "pt": "A Praça das Pipas! Cada pipa aqui segura uma casa. Se cortar a linha… a casa desce. Devagar, mas desce.",
   "files": [
    "src/data/dialogue/cap3.ts"
+  ]
+ },
+ {
+  "pt": "A Prefeitura dos Ventos. O Prefeito Fole quase nunca para aqui: está sempre na praça, suspirando.",
+  "files": [
+   "src/data/rooms_casas.ts"
+  ]
+ },
+ {
+  "pt": "A Prefeitura dos Ventos. Que eco! E aquele sino enorme lá no fundo… tem uma plaquinha embaixo.",
+  "files": [
+   "src/data/dialogue/casas.ts"
   ]
  },
  {
@@ -2895,6 +3041,12 @@
   "pt": "Abrir",
   "files": [
    "src/world/world.ts"
+  ]
+ },
+ {
+  "pt": "Abrir opções",
+  "files": [
+   "src/ui/menus.ts"
   ]
  },
  {
@@ -3145,6 +3297,12 @@
   ]
  },
  {
+  "pt": "Ainda não: avance na história para liberar.",
+  "files": [
+   "src/world/world.ts"
+  ]
+ },
+ {
   "pt": "Aldeia dos Reflexos",
   "files": [
    "src/data/rooms_espelhos.ts"
@@ -3343,6 +3501,18 @@
   ]
  },
  {
+  "pt": "Amassado",
+  "files": [
+   "src/battle/battle.ts"
+  ]
+ },
+ {
+  "pt": "Amassado!",
+  "files": [
+   "src/battle/battle.ts"
+  ]
+ },
+ {
   "pt": "Ampla",
   "files": [
    "src/ui/menus.ts"
@@ -3398,9 +3568,21 @@
   ]
  },
  {
+  "pt": "Ancoradouro, Ilhas e Torre dos Ventos",
+  "files": [
+   "src/data/hunts.ts"
+  ]
+ },
+ {
   "pt": "Andar pelo Atlas",
   "files": [
    "src/data/tutorials.ts"
+  ]
+ },
+ {
+  "pt": "Andarilho",
+  "files": [
+   "src/core/achievements.ts"
   ]
  },
  {
@@ -3524,6 +3706,12 @@
   ]
  },
  {
+  "pt": "Aposto que tem um segredo aí. Carimbe as placas na ordem certa. Deve ter uma pista nas paredes.",
+  "files": [
+   "src/data/dialogue/casas.ts"
+  ]
+ },
+ {
   "pt": "Aprendiz de cartógrafo",
   "files": [
    "src/ui/gallery.ts"
@@ -3579,15 +3767,34 @@
   ]
  },
  {
+  "pt": "Areia nas Engrenagens",
+  "files": [
+   "src/data/hunts.ts"
+  ]
+ },
+ {
   "pt": "Areia nos Olhos",
   "files": [
    "src/data/partners.ts"
   ]
  },
  {
+  "pt": "arena_{0}",
+  "files": [
+   "src/core/achievements.ts",
+   "src/world/world.ts"
+  ]
+ },
+ {
   "pt": "Armadura {0}",
   "files": [
    "src/battle/battle.ts"
+  ]
+ },
+ {
+  "pt": "Armadura 1",
+  "files": [
+   "src/core/elite.ts"
   ]
  },
  {
@@ -3615,9 +3822,29 @@
   ]
  },
  {
+  "pt": "Arquipélago de Tinta",
+  "files": [
+   "src/data/hunts.ts",
+   "src/ui/menus.ts"
+  ]
+ },
+ {
   "pt": "Arquivo",
   "files": [
    "src/ui/gallery.ts"
+  ]
+ },
+ {
+  "pt": "Arquivo do Mundo",
+  "files": [
+   "src/data/hunts.ts",
+   "src/ui/menus.ts"
+  ]
+ },
+ {
+  "pt": "Arquivo em Ordem",
+  "files": [
+   "src/data/hunts.ts"
   ]
  },
  {
@@ -3691,6 +3918,12 @@
   "pt": "As Crônicas do Compasso",
   "files": [
    "src/data/quests.ts"
+  ]
+ },
+ {
+  "pt": "As duas casas da praça estão abertas: o *Ateliê da Rabiola* (esquerda) e a *Prefeitura* (direita).",
+  "files": [
+   "src/data/rooms_cidade.ts"
   ]
  },
  {
@@ -3778,9 +4011,21 @@
   ]
  },
  {
+  "pt": "Asas grudadas!",
+  "files": [
+   "src/battle/battle.ts"
+  ]
+ },
+ {
   "pt": "Assistida",
   "files": [
    "src/ui/menus.ts"
+  ]
+ },
+ {
+  "pt": "Ataca duas vezes",
+  "files": [
+   "src/core/elite.ts"
   ]
  },
  {
@@ -3808,9 +4053,21 @@
   ]
  },
  {
+  "pt": "Ateliê da Rabiola: papel de seda, varetas e linha pra todo lado.",
+  "files": [
+   "src/data/rooms_casas.ts"
+  ]
+ },
+ {
   "pt": "Ateliê de Encadernação · {0}/{1} receitas",
   "files": [
    "src/ui/menus.ts"
+  ]
+ },
+ {
+  "pt": "Ateliê de Pipas da Rabiola",
+  "files": [
+   "src/data/rooms_casas.ts"
   ]
  },
  {
@@ -3841,6 +4098,7 @@
  {
   "pt": "Atlas das Dobras",
   "files": [
+   "src/core/i18n.ts",
    "src/data/techniques.ts",
    "src/main.ts"
   ]
@@ -3849,6 +4107,12 @@
   "pt": "Atlas das Dobras — um RPG de diorama de papel.",
   "files": [
    "src/data/credits.ts"
+  ]
+ },
+ {
+  "pt": "Atlas of Folds",
+  "files": [
+   "src/core/i18n.ts"
   ]
  },
  {
@@ -4009,6 +4273,12 @@
   ]
  },
  {
+  "pt": "Bandeira de Vento",
+  "files": [
+   "src/data/badges.ts"
+  ]
+ },
+ {
   "pt": "Bandeirola Perdida",
   "files": [
    "src/data/items.ts"
@@ -4107,6 +4377,12 @@
   ]
  },
  {
+  "pt": "Bichos do Bosque",
+  "files": [
+   "src/data/hunts.ts"
+  ]
+ },
+ {
   "pt": "Bilhete da Mestra Odila",
   "files": [
    "src/data/items.ts"
@@ -4167,9 +4443,21 @@
   ]
  },
  {
+  "pt": "Bilhetes Picotados",
+  "files": [
+   "src/data/hunts.ts"
+  ]
+ },
+ {
   "pt": "BILHETES, POR FAVOR. Sem bilhete? MULTA. Com bilhete? Bilhete vencido. MULTA.",
   "files": [
    "src/data/dialogue/cap6.ts"
+  ]
+ },
+ {
+  "pt": "Birutas de todas as cores, cada uma com uma etiqueta: “vento bravo”, “vento preguiçoso”, “vento que cheira a bolo”.",
+  "files": [
+   "src/data/dialogue/casas.ts"
   ]
  },
  {
@@ -4192,9 +4480,21 @@
   ]
  },
  {
+  "pt": "Blindado",
+  "files": [
+   "src/core/elite.ts"
+  ]
+ },
+ {
   "pt": "Bloco de livros e placa de pressão: *Ferrolho*. E uma inscrição escondida no chão: *Fennec*. Troca no menu!",
   "files": [
    "src/data/dialogue/cap8.ts"
+  ]
+ },
+ {
+  "pt": "Boa ideia. Primeiro a gente se prepara.",
+  "files": [
+   "src/data/dialogue/casas.ts"
   ]
  },
  {
@@ -4307,6 +4607,12 @@
   ]
  },
  {
+  "pt": "Borrão de Nanquim",
+  "files": [
+   "src/data/enemies.ts"
+  ]
+ },
+ {
   "pt": "Borrão Espinhoso",
   "files": [
    "src/data/enemies.ts"
@@ -4328,6 +4634,13 @@
   "pt": "Bosque a oeste, Deserto ao sul, Cidade das Pipas no céu, as Ilhas de Tinta, a Ferrovia, a Montanha dos Espelhos… e lá no alto, o *Arquivo do Mundo*.",
   "files": [
    "src/data/dressing.ts"
+  ]
+ },
+ {
+  "pt": "Bosque das Lanternas",
+  "files": [
+   "src/data/hunts.ts",
+   "src/ui/menus.ts"
   ]
  },
  {
@@ -4362,6 +4675,12 @@
   ]
  },
  {
+  "pt": "Brotou uma *fonte de nanquim*! Toque nela.",
+  "files": [
+   "src/world/world.ts"
+  ]
+ },
+ {
   "pt": "Buldogue · Ferrovia",
   "files": [
    "src/ui/gallery.ts"
@@ -4383,6 +4702,30 @@
   "pt": "Buscar a *Pena de Cartógrafo* na Oficina da Mestra Odila, na Rua da Oficina.",
   "files": [
    "src/ui/menus.ts"
+  ]
+ },
+ {
+  "pt": "Bush_1_E",
+  "files": [
+   "src/render/forest.ts"
+  ]
+ },
+ {
+  "pt": "Bush_2_D",
+  "files": [
+   "src/render/forest.ts"
+  ]
+ },
+ {
+  "pt": "Bush_3_B",
+  "files": [
+   "src/render/forest.ts"
+  ]
+ },
+ {
+  "pt": "Bush_4_C",
+  "files": [
+   "src/render/forest.ts"
   ]
  },
  {
@@ -4440,6 +4783,37 @@
   ]
  },
  {
+  "pt": "caca_vista_{0}",
+  "files": [
+   "src/core/hunts.ts"
+  ]
+ },
+ {
+  "pt": "Caça-Ouro",
+  "files": [
+   "src/core/achievements.ts"
+  ]
+ },
+ {
+  "pt": "Caçada *{0}*",
+  "files": [
+   "src/battle/battle.ts"
+  ]
+ },
+ {
+  "pt": "Caçada concluída: *{0}*",
+  "files": [
+   "src/battle/battle.ts",
+   "src/world/world.ts"
+  ]
+ },
+ {
+  "pt": "Caçadas",
+  "files": [
+   "src/ui/menus.ts"
+  ]
+ },
+ {
   "pt": "Cachecol Arco-Íris",
   "files": [
    "src/data/badges.ts"
@@ -4467,6 +4841,12 @@
   "pt": "Caco de Espelho. Três lascas. Eu pego com a língua, ó.",
   "files": [
    "src/data/partners.ts"
+  ]
+ },
+ {
+  "pt": "Cacos de Espelho",
+  "files": [
+   "src/data/hunts.ts"
   ]
  },
  {
@@ -4559,6 +4939,12 @@
   "pt": "Caiu!",
   "files": [
    "src/battle/battle.ts"
+  ]
+ },
+ {
+  "pt": "Campeão da Arena",
+  "files": [
+   "src/core/achievements.ts"
   ]
  },
  {
@@ -4728,6 +5114,18 @@
   ]
  },
  {
+  "pt": "Carimbo EXATO causa +1 de dano.",
+  "files": [
+   "src/data/badges.ts"
+  ]
+ },
+ {
+  "pt": "Carimbo EXATO causa +2; Carimbo que falha não causa dano.",
+  "files": [
+   "src/data/badges.ts"
+  ]
+ },
+ {
   "pt": "Carimbo Roubado",
   "files": [
    "src/battle/battle.ts"
@@ -4744,6 +5142,18 @@
   "files": [
    "src/data/enemies.ts",
    "src/ui/ui.ts"
+  ]
+ },
+ {
+  "pt": "Carimbos:",
+  "files": [
+   "src/ui/menus.ts"
+  ]
+ },
+ {
+  "pt": "Carimbou na tinta! +{0}",
+  "files": [
+   "src/battle/battle.ts"
   ]
  },
  {
@@ -4804,6 +5214,12 @@
   "pt": "Casa cheia de novo! E todo mundo com o próprio nome. Que luxo, que luxo.",
   "files": [
    "src/data/dialogue/cap4.ts"
+  ]
+ },
+ {
+  "pt": "Casa da Bri",
+  "files": [
+   "src/data/rooms_casas.ts"
   ]
  },
  {
@@ -4951,6 +5367,12 @@
   ]
  },
  {
+  "pt": "Cem Batalhas",
+  "files": [
+   "src/core/achievements.ts"
+  ]
+ },
+ {
   "pt": "Cesta de Biscoitos",
   "files": [
    "src/data/items.ts"
@@ -4966,6 +5388,12 @@
   "pt": "Cetro Grampeador",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Céu Bagunçado",
+  "files": [
+   "src/data/hunts.ts"
   ]
  },
  {
@@ -5084,6 +5512,12 @@
   ]
  },
  {
+  "pt": "Chegue ao nível 10.",
+  "files": [
+   "src/core/achievements.ts"
+  ]
+ },
+ {
   "pt": "Cheio de espinhos de tinta! Se você *carimbar*, quem se espeta é você. Use a *Pena* ou uma técnica.",
   "files": [
    "src/data/enemies.ts"
@@ -5151,6 +5585,13 @@
   ]
  },
  {
+  "pt": "Cidade Suspensa",
+  "files": [
+   "src/data/hunts.ts",
+   "src/ui/menus.ts"
+  ]
+ },
+ {
   "pt": "Cima",
   "files": [
    "src/ui/menus.ts"
@@ -5184,6 +5625,12 @@
   "pt": "Cinquenta páginas! Você mapeou a torre inteira. Eu levei trinta anos pra chegar na página vinte e nove.",
   "files": [
    "src/data/dialogue/cap8.ts"
+  ]
+ },
+ {
+  "pt": "Cinturão do Atlas",
+  "files": [
+   "src/data/badges.ts"
   ]
  },
  {
@@ -5241,6 +5688,12 @@
   ]
  },
  {
+  "pt": "cnt_{0}",
+  "files": [
+   "src/core/achievements.ts"
+  ]
+ },
+ {
   "pt": "Cobra de Fita Métrica",
   "files": [
    "src/data/enemies.ts"
@@ -5263,6 +5716,12 @@
   "files": [
    "src/data/enemies.ts",
    "src/ui/ui.ts"
+  ]
+ },
+ {
+  "pt": "Cofrinho",
+  "files": [
+   "src/data/badges.ts"
   ]
  },
  {
@@ -5290,6 +5749,12 @@
   ]
  },
  {
+  "pt": "Colecionador de Ouro",
+  "files": [
+   "src/core/achievements.ts"
+  ]
+ },
+ {
   "pt": "Cólofon",
   "files": [
    "src/ui/ui.ts"
@@ -5312,6 +5777,18 @@
   "pt": "Com *quatro pistas* a gente sabe todo o trajeto dela: *um vagão só*! Depois do apito longo, defesa perfeita!",
   "files": [
    "src/data/dialogue/cap6.ts"
+  ]
+ },
+ {
+  "pt": "com 5 de Vigor",
+  "files": [
+   "src/battle/battle.ts"
+  ]
+ },
+ {
+  "pt": "Com 5 de Vigor ou menos, os golpes do Tomo causam +2.",
+  "files": [
+   "src/data/badges.ts"
   ]
  },
  {
@@ -5351,9 +5828,27 @@
   ]
  },
  {
+  "pt": "Comece com só 5 de Vigor, sem itens, contra o Ieti.",
+  "files": [
+   "src/data/arena.ts"
+  ]
+ },
+ {
+  "pt": "Comece um Novo Jogo+.",
+  "files": [
+   "src/core/achievements.ts"
+  ]
+ },
+ {
   "pt": "Como assim, sem nome? Ele é o T… o… o…",
   "files": [
    "src/data/dialogue/cap4.ts"
+  ]
+ },
+ {
+  "pt": "Complete o Bestiário.",
+  "files": [
+   "src/core/achievements.ts"
   ]
  },
  {
@@ -5363,9 +5858,16 @@
   ]
  },
  {
+  "pt": "Comprar",
+  "files": [
+   "src/world/world.ts"
+  ]
+ },
+ {
   "pt": "Comprou *{0}*.",
   "files": [
-   "src/ui/menus.ts"
+   "src/ui/menus.ts",
+   "src/world/world.ts"
   ]
  },
  {
@@ -5423,6 +5925,55 @@
   ]
  },
  {
+  "pt": "Conjunto {0}",
+  "files": [
+   "src/ui/menus.ts"
+  ]
+ },
+ {
+  "pt": "Conjunto {0} equipado!",
+  "files": [
+   "src/ui/menus.ts"
+  ]
+ },
+ {
+  "pt": "Conjunto {0} guardado.",
+  "files": [
+   "src/ui/menus.ts"
+  ]
+ },
+ {
+  "pt": "Conjunto {0}: {1} de {2} emblemas (Selos insuficientes)",
+  "files": [
+   "src/ui/menus.ts"
+  ]
+ },
+ {
+  "pt": "conq_{0}",
+  "files": [
+   "src/core/achievements.ts",
+   "src/ui/menus.ts"
+  ]
+ },
+ {
+  "pt": "Conquista: *{0}*!",
+  "files": [
+   "src/core/achievements.ts"
+  ]
+ },
+ {
+  "pt": "Conquistas",
+  "files": [
+   "src/ui/menus.ts"
+  ]
+ },
+ {
+  "pt": "CONSEGUIMOS! O sino tocou sozinho! Sinto um vento quentinho por dentro…",
+  "files": [
+   "src/data/dialogue/casas.ts"
+  ]
+ },
+ {
   "pt": "Continuar",
   "files": [
    "src/main.ts"
@@ -5462,6 +6013,12 @@
   "pt": "Cópia: {0}!",
   "files": [
    "src/battle/battle.ts"
+  ]
+ },
+ {
+  "pt": "Copiava os hieróglifos da pirâmide até borrar tudo. Agora escreve esqueletos novos com o cajado.",
+  "files": [
+   "src/data/enemies.ts"
   ]
  },
  {
@@ -5743,6 +6300,12 @@
   ]
  },
  {
+  "pt": "Daqui de trás o trinco abre com a mão! *Clac!* Caminho livre pros dois lados.",
+  "files": [
+   "src/data/dialogue/cap1.ts"
+  ]
+ },
+ {
   "pt": "De volta à Praça! Coloca a *Página do Bosque*, Tomo.",
   "files": [
    "src/data/dialogue/cap1.ts"
@@ -5752,6 +6315,24 @@
   "pt": "De volta, mais afiado. Ainda corta tudo o que sai da margem, agora com medida dupla.",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Death_A",
+  "files": [
+   "src/render/model3d.ts"
+  ]
+ },
+ {
+  "pt": "Death_B",
+  "files": [
+   "src/render/model3d.ts"
+  ]
+ },
+ {
+  "pt": "Death_B_Pose",
+  "files": [
+   "src/render/model3d.ts"
   ]
  },
  {
@@ -5791,6 +6372,18 @@
   ]
  },
  {
+  "pt": "Defesa de Pedra",
+  "files": [
+   "src/core/achievements.ts"
+  ]
+ },
+ {
+  "pt": "Defesa perfeita ×{0}!",
+  "files": [
+   "src/battle/battle.ts"
+  ]
+ },
+ {
   "pt": "Defesa perfeita!",
   "files": [
    "src/battle/battle.ts"
@@ -5804,6 +6397,12 @@
  },
  {
   "pt": "Defesas perfeitas deixam o atacante virado (se puder ser virado).",
+  "files": [
+   "src/data/badges.ts"
+  ]
+ },
+ {
+  "pt": "Defesas perfeitas devolvem +1 e já rebatem tiros na primeira; defesa comum não reduz dano.",
   "files": [
    "src/data/badges.ts"
   ]
@@ -5833,13 +6432,49 @@
   ]
  },
  {
+  "pt": "Derrote 10 inimigos de elite.",
+  "files": [
+   "src/core/achievements.ts"
+  ]
+ },
+ {
   "pt": "Derrote o Encadernador antes que ele reencaderne o mundo.",
   "files": [
    "src/data/quests.ts"
   ]
  },
  {
+  "pt": "Derrote um inimigo de elite.",
+  "files": [
+   "src/core/achievements.ts"
+  ]
+ },
+ {
+  "pt": "Derrote: {0}",
+  "files": [
+   "src/ui/menus.ts"
+  ]
+ },
+ {
   "pt": "Derrubou! Agora ela está no chão: o *Carimbo* alcança. Na próxima, carimba!",
+  "files": [
+   "src/battle/battle.ts"
+  ]
+ },
+ {
+  "pt": "Desafio perdido",
+  "files": [
+   "src/world/world.ts"
+  ]
+ },
+ {
+  "pt": "Desafio vencido: {0}!",
+  "files": [
+   "src/world/world.ts"
+  ]
+ },
+ {
+  "pt": "Desafio:",
   "files": [
    "src/battle/battle.ts"
   ]
@@ -5863,9 +6498,21 @@
   ]
  },
  {
+  "pt": "Desenrolar Papiro",
+  "files": [
+   "src/data/enemies.ts"
+  ]
+ },
+ {
   "pt": "Deserto",
   "files": [
    "src/ui/gallery.ts"
+  ]
+ },
+ {
+  "pt": "Deserto dos Relógios",
+  "files": [
+   "src/ui/menus.ts"
   ]
  },
  {
@@ -5959,9 +6606,28 @@
   ]
  },
  {
+  "pt": "dica_{0}",
+  "files": [
+   "src/battle/battle.ts"
+  ]
+ },
+ {
   "pt": "Dicionário de papelês. Interessante, mas pesado.",
   "files": [
    "src/data/search.ts"
+  ]
+ },
+ {
+  "pt": "Difícil",
+  "files": [
+   "src/main.ts",
+   "src/ui/menus.ts"
+  ]
+ },
+ {
+  "pt": "Dificuldade",
+  "files": [
+   "src/main.ts"
   ]
  },
  {
@@ -6034,6 +6700,12 @@
   "pt": "Dois chás e um tinteiro, sacudidos com gelo de papel.",
   "files": [
    "src/data/recipes.ts"
+  ]
+ },
+ {
+  "pt": "Dois Cortes",
+  "files": [
+   "src/data/enemies.ts"
   ]
  },
  {
@@ -6166,6 +6838,12 @@
   ]
  },
  {
+  "pt": "Dourado",
+  "files": [
+   "src/battle/battle.ts"
+  ]
+ },
+ {
   "pt": "Duas cercas de gelo do Espelho guardam a chave. *Prisma* nos pedestais. A saída da esquerda é um atalho para o Saguão.",
   "files": [
    "src/data/rooms_arquivo.ts"
@@ -6193,6 +6871,18 @@
   "pt": "Dunas do Desembarque",
   "files": [
    "src/data/rooms_deserto.ts"
+  ]
+ },
+ {
+  "pt": "Dunas Inquietas",
+  "files": [
+   "src/data/hunts.ts"
+  ]
+ },
+ {
+  "pt": "Dunas, Ruínas e Pirâmide",
+  "files": [
+   "src/data/hunts.ts"
   ]
  },
  {
@@ -6320,6 +7010,12 @@
   "pt": "E se puder, registre *quarenta espécies* no seu Bestiário. Quero ter certeza de que nenhuma foi apagada.",
   "files": [
    "src/data/dialogue/cap8.ts"
+  ]
+ },
+ {
+  "pt": "É só papiro enrolado! Um *Carimbo* bem dado desmonta ele no chão por um turno: sem defesa nenhuma.",
+  "files": [
+   "src/data/enemies.ts"
   ]
  },
  {
@@ -6617,6 +7313,18 @@
   ]
  },
  {
+  "pt": "Elenco Rebelde",
+  "files": [
+   "src/data/hunts.ts"
+  ]
+ },
+ {
+  "pt": "em até {n} turnos",
+  "files": [
+   "src/battle/battle.ts"
+  ]
+ },
+ {
   "pt": "Em branco? Hoje cedo a *Rua da Oficina* amanheceu com um buraco no chão. Dava pra ver papel quadriculado lá embaixo!",
   "files": [
    "src/data/dialogue/prologo.ts"
@@ -6650,6 +7358,12 @@
   "pt": "Emblema encadernado: *{0}*",
   "files": [
    "src/ui/menus.ts"
+  ]
+ },
+ {
+  "pt": "Emblema exclusivo: *{0}*. {1}",
+  "files": [
+   "src/world/world.ts"
   ]
  },
  {
@@ -6713,6 +7427,12 @@
   ]
  },
  {
+  "pt": "EN",
+  "files": [
+   "src/main.ts"
+  ]
+ },
+ {
   "pt": "Encadernou: *{0}*{1}",
   "files": [
    "src/ui/menus.ts"
@@ -6737,8 +7457,27 @@
   ]
  },
  {
+  "pt": "Enciclopédia",
+  "files": [
+   "src/core/achievements.ts"
+  ]
+ },
+ {
+  "pt": "Encontre 5 eventos pelo caminho.",
+  "files": [
+   "src/core/achievements.ts"
+  ]
+ },
+ {
   "pt": "Enfrentar quem se esconde na *Câmara do Casulo*.",
   "files": [
+   "src/ui/menus.ts"
+  ]
+ },
+ {
+  "pt": "English",
+  "files": [
+   "src/main.ts",
    "src/ui/menus.ts"
   ]
  },
@@ -6812,6 +7551,18 @@
   "pt": "Envelopes da Tecla",
   "files": [
    "src/data/quests.ts"
+  ]
+ },
+ {
+  "pt": "equipar / tirar",
+  "files": [
+   "src/ui/menus.ts"
+  ]
+ },
+ {
+  "pt": "Equipar emblemas",
+  "files": [
+   "src/ui/menus.ts"
   ]
  },
  {
@@ -6905,6 +7656,12 @@
   ]
  },
  {
+  "pt": "Escolha o idioma · Choose your language",
+  "files": [
+   "src/main.ts"
+  ]
+ },
+ {
   "pt": "Escorregou no gelo!",
   "files": [
    "src/battle/battle.ts"
@@ -6920,6 +7677,12 @@
   "pt": "Escrever por cima deste caderno?",
   "files": [
    "src/ui/menus.ts"
+  ]
+ },
+ {
+  "pt": "Escriba Rasurado",
+  "files": [
+   "src/data/enemies.ts"
   ]
  },
  {
@@ -6944,6 +7707,12 @@
   "pt": "Esfregão",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Espelho de Espinhos",
+  "files": [
+   "src/data/badges.ts"
   ]
  },
  {
@@ -6980,11 +7749,42 @@
  {
   "pt": "Espinhos!",
   "files": [
-   "src/battle/battle.ts"
+   "src/battle/battle.ts",
+   "src/world/world.ts"
+  ]
+ },
+ {
+  "pt": "Espinhos! {0} *Pena* sem se ferir",
+  "files": [
+   "src/world/world.ts"
   ]
  },
  {
   "pt": "Espinhos! *Carimbo* só com a Sola Grossa. Use Pena ou técnicas.",
+  "files": [
+   "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Espinhos! Nesse, bata com a *Pena* ({0})",
+  "files": [
+   "src/world/world.ts"
+  ]
+ },
+ {
+  "pt": "Esqueleto de papel recortado com capuz de envelope. Vive de surrupiar tinta dos viajantes.",
+  "files": [
+   "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Esqueleto de papelão dobrado em quatro, com escudo de tampa de caixa. Leva a ronda muito a sério.",
+  "files": [
+   "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Esqueleto de Papiro",
   "files": [
    "src/data/enemies.ts"
   ]
@@ -7218,6 +8018,12 @@
   ]
  },
  {
+  "pt": "ev{0}",
+  "files": [
+   "src/world/world.ts"
+  ]
+ },
+ {
   "pt": "Ex-Líbris",
   "files": [
    "src/data/badges.ts"
@@ -7229,6 +8035,12 @@
    "src/battle/battle.ts",
    "src/ui/menus.ts",
    "src/world/world.ts"
+  ]
+ },
+ {
+  "pt": "Examine 30 inimigos diferentes.",
+  "files": [
+   "src/core/achievements.ts"
   ]
  },
  {
@@ -7259,6 +8071,18 @@
   "pt": "Expresso Noturno",
   "files": [
    "src/data/techniques.ts"
+  ]
+ },
+ {
+  "pt": "Faça 10 defesas perfeitas.",
+  "files": [
+   "src/core/achievements.ts"
+  ]
+ },
+ {
+  "pt": "Faça 100 defesas perfeitas.",
+  "files": [
+   "src/core/achievements.ts"
   ]
  },
  {
@@ -7340,6 +8164,12 @@
   ]
  },
  {
+  "pt": "Fechar",
+  "files": [
+   "src/ui/menus.ts"
+  ]
+ },
+ {
   "pt": "Feito ✔",
   "files": [
    "src/ui/menus.ts"
@@ -7379,6 +8209,12 @@
   "pt": "Ferrovia",
   "files": [
    "src/ui/gallery.ts"
+  ]
+ },
+ {
+  "pt": "Ferrovia de Cristal",
+  "files": [
+   "src/ui/menus.ts"
   ]
  },
  {
@@ -7508,6 +8344,12 @@
   ]
  },
  {
+  "pt": "Fio da Navalha",
+  "files": [
+   "src/data/arena.ts"
+  ]
+ },
+ {
   "pt": "Fique *atrás* do bloco, virado para ele, e aperte {y}.",
   "files": [
    "src/data/tutorials.ts"
@@ -7536,6 +8378,12 @@
   "pt": "Fita adesiva, papel e um pouco de paciência.",
   "files": [
    "src/data/recipes.ts"
+  ]
+ },
+ {
+  "pt": "Fita Azul",
+  "files": [
+   "src/data/badges.ts"
   ]
  },
  {
@@ -7596,6 +8444,12 @@
   "pt": "Foi você que grampeou o Selo no Guardião!",
   "files": [
    "src/data/dialogue/cap1.ts"
+  ]
+ },
+ {
+  "pt": "Folds",
+  "files": [
+   "src/main.ts"
   ]
  },
  {
@@ -7675,6 +8529,12 @@
   ]
  },
  {
+  "pt": "Frio de Rachar",
+  "files": [
+   "src/data/hunts.ts"
+  ]
+ },
+ {
   "pt": "Fssss… apagou! Agora dá pra procurar lá dentro.",
   "files": [
    "src/data/dialogue/casas.ts"
@@ -7717,9 +8577,21 @@
   ]
  },
  {
+  "pt": "Fundo do Mar",
+  "files": [
+   "src/data/hunts.ts"
+  ]
+ },
+ {
   "pt": "Fura a *defesa* e acerta *voadores*. No centro do alvo, +1 de dano.",
   "files": [
    "src/data/tutorials.ts"
+  ]
+ },
+ {
+  "pt": "Furioso",
+  "files": [
+   "src/core/elite.ts"
   ]
  },
  {
@@ -7834,6 +8706,30 @@
   ]
  },
  {
+  "pt": "Gladiador de Papel",
+  "files": [
+   "src/core/achievements.ts"
+  ]
+ },
+ {
+  "pt": "Glow",
+  "files": [
+   "src/render/model3d.ts"
+  ]
+ },
+ {
+  "pt": "Golpe de Régua-Espada",
+  "files": [
+   "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Golpes de surpresa no mapa causam +1 de dano.",
+  "files": [
+   "src/data/badges.ts"
+  ]
+ },
+ {
   "pt": "Golpes de tinta. Você tem *{0} Tinta*.",
   "files": [
    "src/battle/battle.ts"
@@ -7900,6 +8796,18 @@
   ]
  },
  {
+  "pt": "Grass_1_A",
+  "files": [
+   "src/render/forest.ts"
+  ]
+ },
+ {
+  "pt": "Grass_2_B",
+  "files": [
+   "src/render/forest.ts"
+  ]
+ },
+ {
   "pt": "grátis",
   "files": [
    "src/ui/menus.ts"
@@ -7918,6 +8826,12 @@
   ]
  },
  {
+  "pt": "Grudou na tinta!",
+  "files": [
+   "src/battle/battle.ts"
+  ]
+ },
+ {
   "pt": "Gruta do Tinteiro — Câmara dos Carimbos",
   "files": [
    "src/data/rooms_arquipelago.ts"
@@ -7930,7 +8844,19 @@
   ]
  },
  {
+  "pt": "Guarda de Papelão",
+  "files": [
+   "src/data/enemies.ts"
+  ]
+ },
+ {
   "pt": "Guarda todas as artes, músicas e sons no aparelho (cerca de 40 MB).",
+  "files": [
+   "src/ui/menus.ts"
+  ]
+ },
+ {
+  "pt": "Guardar os emblemas atuais aqui",
   "files": [
    "src/ui/menus.ts"
   ]
@@ -7970,6 +8896,12 @@
   "pt": "Herói do porão! Quando a gente reabrir a loja direito, você vai ter desconto de cartógrafo.",
   "files": [
    "src/data/dialogue/prologo.ts"
+  ]
+ },
+ {
+  "pt": "Hit_A",
+  "files": [
+   "src/render/model3d.ts"
   ]
  },
  {
@@ -8046,6 +8978,30 @@
   ]
  },
  {
+  "pt": "Idioma / Language",
+  "files": [
+   "src/ui/menus.ts"
+  ]
+ },
+ {
+  "pt": "Idioma: Português → English",
+  "files": [
+   "src/main.ts"
+  ]
+ },
+ {
+  "pt": "Idle_A",
+  "files": [
+   "src/render/model3d.ts"
+  ]
+ },
+ {
+  "pt": "Idle_B",
+  "files": [
+   "src/render/model3d.ts"
+  ]
+ },
+ {
   "pt": "Iéti",
   "files": [
    "src/ui/ui.ts"
@@ -8076,6 +9032,12 @@
   ]
  },
  {
+  "pt": "img[data-mp=\"{0}\"]",
+  "files": [
+   "src/ui/gallery.ts"
+  ]
+ },
+ {
   "pt": "Ingresso, figurino ou um docinho de coxia? Tudo com desconto de ensaio.",
   "files": [
    "src/data/shops.ts"
@@ -8085,6 +9047,12 @@
   "pt": "inimigo:{0}",
   "files": [
    "src/world/world.ts"
+  ]
+ },
+ {
+  "pt": "Inimigos de elite aparecem no mapa com o dobro de frequência.",
+  "files": [
+   "src/data/badges.ts"
   ]
  },
  {
@@ -8100,9 +9068,27 @@
   ]
  },
  {
+  "pt": "ink-{0}",
+  "files": [
+   "src/render/model3d.ts"
+  ]
+ },
+ {
+  "pt": "Interact",
+  "files": [
+   "src/render/model3d.ts"
+  ]
+ },
+ {
   "pt": "Interagir / Carimbo",
   "files": [
    "src/ui/menus.ts"
+  ]
+ },
+ {
+  "pt": "Intocável",
+  "files": [
+   "src/data/arena.ts"
   ]
  },
  {
@@ -8203,9 +9189,27 @@
   ]
  },
  {
+  "pt": "Jump_Land",
+  "files": [
+   "src/render/model3d.ts"
+  ]
+ },
+ {
+  "pt": "Jump_Start",
+  "files": [
+   "src/render/model3d.ts"
+  ]
+ },
+ {
   "pt": "Juntar Neve",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Junte 1000 Folhas de uma vez.",
+  "files": [
+   "src/core/achievements.ts"
   ]
  },
  {
@@ -8242,6 +9246,12 @@
   "pt": "Lacre de cera com a rosa-dos-ventos do castelo. Para o Seu Gaspar, no Cais.",
   "files": [
    "src/data/items.ts"
+  ]
+ },
+ {
+  "pt": "Ladino de Recorte",
+  "files": [
+   "src/data/enemies.ts"
   ]
  },
  {
@@ -8311,6 +9321,12 @@
   ]
  },
  {
+  "pt": "Language: English → Português",
+  "files": [
+   "src/main.ts"
+  ]
+ },
+ {
   "pt": "Lantejoula",
   "files": [
    "src/ui/gallery.ts",
@@ -8340,6 +9356,12 @@
   "pt": "Lanterna de Sinal. O *clarão* deixa a sua defesa curtinha. Fecha o olho.",
   "files": [
    "src/data/partners.ts"
+  ]
+ },
+ {
+  "pt": "Lanternas Apagadas",
+  "files": [
+   "src/data/hunts.ts"
   ]
  },
  {
@@ -8418,6 +9440,12 @@
   "pt": "Levantou voo",
   "files": [
    "src/battle/battle.ts"
+  ]
+ },
+ {
+  "pt": "Levar qual caderno?",
+  "files": [
+   "src/main.ts"
   ]
  },
  {
@@ -8588,6 +9616,12 @@
   ]
  },
  {
+  "pt": "Luva de Campeã",
+  "files": [
+   "src/data/badges.ts"
+  ]
+ },
+ {
   "pt": "Luz Baixa",
   "files": [
    "src/data/badges.ts"
@@ -8600,7 +9634,19 @@
   ]
  },
  {
+  "pt": "Luz Demais",
+  "files": [
+   "src/data/hunts.ts"
+  ]
+ },
+ {
   "pt": "Luz na Cara",
+  "files": [
+   "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Machadinha de Papelão",
   "files": [
    "src/data/enemies.ts"
   ]
@@ -8656,6 +9702,48 @@
   ]
  },
  {
+  "pt": "Mancha Teimosa",
+  "files": [
+   "src/data/badges.ts"
+  ]
+ },
+ {
+  "pt": "Manchado",
+  "files": [
+   "src/battle/battle.ts"
+  ]
+ },
+ {
+  "pt": "Manchado dura 2 turnos a mais e Carimbo na tinta dá +3 em vez de +2; Pena causa 1 a menos.",
+  "files": [
+   "src/data/badges.ts"
+  ]
+ },
+ {
+  "pt": "Manchado!",
+  "files": [
+   "src/battle/battle.ts"
+  ]
+ },
+ {
+  "pt": "Manchas e Molas",
+  "files": [
+   "src/data/hunts.ts"
+  ]
+ },
+ {
+  "pt": "Mão de Ferro",
+  "files": [
+   "src/core/achievements.ts"
+  ]
+ },
+ {
+  "pt": "Mão Firme",
+  "files": [
+   "src/core/achievements.ts"
+  ]
+ },
+ {
   "pt": "Mãos de Encadernador",
   "files": [
    "src/data/quests.ts"
@@ -8671,6 +9759,18 @@
   "pt": "Mapeie a *Torre das 50 Páginas* inteira, até a última luta.",
   "files": [
    "src/data/quests.ts"
+  ]
+ },
+ {
+  "pt": "Mapeie as 50 páginas da Torre.",
+  "files": [
+   "src/core/achievements.ts"
+  ]
+ },
+ {
+  "pt": "Mar, pôr do sol, montanhas, nascer do sol… Embaixo tem um rabisco: o mar fica ao *Sul* da cidade, e as montanhas ao *Norte*.",
+  "files": [
+   "src/data/dialogue/casas.ts"
   ]
  },
  {
@@ -8714,6 +9814,12 @@
   "pt": "Maré Cheia",
   "files": [
    "src/data/techniques.ts"
+  ]
+ },
+ {
+  "pt": "Maré de Nanquim",
+  "files": [
+   "src/data/hunts.ts"
   ]
  },
  {
@@ -8818,6 +9924,18 @@
   "pt": "Máscara Risonha. Ri *duas vezes* antes de morder. Eu acho a risada dela triste.",
   "files": [
    "src/data/partners.ts"
+  ]
+ },
+ {
+  "pt": "Mascate · [[ic:folhas]] {0}",
+  "files": [
+   "src/world/world.ts"
+  ]
+ },
+ {
+  "pt": "Mascate de passagem! Três coisinhas, preço de estrada. Leva?",
+  "files": [
+   "src/world/world.ts"
   ]
  },
  {
@@ -9050,6 +10168,12 @@
   ]
  },
  {
+  "pt": "MeshBasicMaterial",
+  "files": [
+   "src/render/model3d.ts"
+  ]
+ },
+ {
   "pt": "Mestra Odila",
   "files": [
    "src/ui/gallery.ts",
@@ -9190,7 +10314,7 @@
   ]
  },
  {
-  "pt": "Mire e {1}!",
+  "pt": "Mire e",
   "files": [
    "src/battle/commands.ts"
   ]
@@ -9250,6 +10374,13 @@
   ]
  },
  {
+  "pt": "Montanha dos Espelhos",
+  "files": [
+   "src/data/hunts.ts",
+   "src/ui/menus.ts"
+  ]
+ },
+ {
   "pt": "Morcego de Calendário",
   "files": [
    "src/data/enemies.ts"
@@ -9286,9 +10417,15 @@
   ]
  },
  {
-  "pt": "Mova-se com {dirs}. Segure {run} para correr.",
+  "pt": "Mova-se com {dirs}. Segure {run} para correr (no celular, empurre o direcional até a borda, ou toque no » para deixar a corrida ligada).",
   "files": [
    "src/data/tutorials.ts"
+  ]
+ },
+ {
+  "pt": "Mudar para English? A tela recarrega (o progresso desde o último Marcador se perde).",
+  "files": [
+   "src/ui/menus.ts"
   ]
  },
  {
@@ -9301,6 +10438,12 @@
   "pt": "Multa… cancelada. Eu só cumpria ordens. A passageira da cabine 6 tinha bilhete, sabe? Válido. Mas um homem de capa de couro disse que era *inválido*.",
   "files": [
    "src/data/dialogue/cap6.ts"
+  ]
+ },
+ {
+  "pt": "Mural de Desafios",
+  "files": [
+   "src/world/world.ts"
   ]
  },
  {
@@ -9455,6 +10598,12 @@
   ]
  },
  {
+  "pt": "Naturalista",
+  "files": [
+   "src/core/achievements.ts"
+  ]
+ },
+ {
   "pt": "Navegar",
   "files": [
    "src/data/partners.ts"
@@ -9551,8 +10700,15 @@
   ]
  },
  {
+  "pt": "No primeiro turno da batalha, a Pena causa +2.",
+  "files": [
+   "src/data/badges.ts"
+  ]
+ },
+ {
   "pt": "Normal",
   "files": [
+   "src/main.ts",
    "src/ui/menus.ts"
   ]
  },
@@ -9560,6 +10716,12 @@
   "pt": "Norte, depois Leste, depois Sul, depois Oeste. Sentido horário! Ai, eu amo quando a decoração é a resposta.",
   "files": [
    "src/data/dialogue/prologo.ts"
+  ]
+ },
+ {
+  "pt": "Nova caçada: *{0}* (veja no Diário)",
+  "files": [
+   "src/world/world.ts"
   ]
  },
  {
@@ -9578,6 +10740,13 @@
   "pt": "Novo jogo",
   "files": [
    "src/main.ts"
+  ]
+ },
+ {
+  "pt": "Novo Jogo+",
+  "files": [
+   "src/main.ts",
+   "src/ui/menus.ts"
   ]
  },
  {
@@ -9719,9 +10888,21 @@
   ]
  },
  {
+  "pt": "O *Sino dos Ventos* no fundo da sala chama o *Desafio dos Três Ventos*: três batalhas seguidas, sem fugir.",
+  "files": [
+   "src/data/rooms_casas.ts"
+  ]
+ },
+ {
   "pt": "O alto da torre do castelo. Dois aprendizes juram fazer juntos o Atlas das Dobras. Entre eles, no parapeito, uma rosa-dos-ventos de papel serve de testemunha.",
   "files": [
    "src/data/dialogue/serra.ts"
+  ]
+ },
+ {
+  "pt": "O ateliê da Rabiola! Papel de seda, varetas… e uma *Rosa dos Ventos* no chão, com quatro placas.",
+  "files": [
+   "src/data/dialogue/casas.ts"
   ]
  },
  {
@@ -9734,6 +10915,12 @@
   "pt": "O Atlas do Mundo está inteiro, costurado com linha dourada e cheio de rabiscos. Obrigado por jogar!",
   "files": [
    "src/main.ts"
+  ]
+ },
+ {
+  "pt": "O Atlas Inteiro",
+  "files": [
+   "src/core/achievements.ts"
   ]
  },
  {
@@ -10005,6 +11192,12 @@
   "pt": "O Encadernador está no *Arquivo do Mundo*. Ele chama de \"edição final\". Cuidado com a agulha dele.",
   "files": [
    "src/data/dialogue/cap3.ts"
+  ]
+ },
+ {
+  "pt": "O escudo segura *1 de dano*. Ele avança antes de golpear: espere o braço subir e *defenda* no instante.",
+  "files": [
+   "src/data/enemies.ts"
   ]
  },
  {
@@ -10488,6 +11681,12 @@
   ]
  },
  {
+  "pt": "O sino ainda vibra com a nossa vitória. Seu nome está na plaquinha, Tomo: “Campeão dos Três Ventos”.",
+  "files": [
+   "src/data/dialogue/casas.ts"
+  ]
+ },
+ {
   "pt": "O sino que chama os atores para a cena. Cheio de grampos espetados, ecoa até doer.",
   "files": [
    "src/data/enemies.ts"
@@ -10674,6 +11873,12 @@
   ]
  },
  {
+  "pt": "Oficina do Trem",
+  "files": [
+   "src/data/hunts.ts"
+  ]
+ },
+ {
   "pt": "Ofuscado!",
   "files": [
    "src/battle/battle.ts"
@@ -10782,6 +11987,12 @@
   ]
  },
  {
+  "pt": "Onde: {0}",
+  "files": [
+   "src/ui/menus.ts"
+  ]
+ },
+ {
   "pt": "Opções",
   "files": [
    "src/main.ts",
@@ -10870,6 +12081,12 @@
   "pt": "Os três relógios do topo! O tempo dele está preso neles. Se a gente acertar os três, ele acorda — e a pedra amolece.",
   "files": [
    "src/data/dialogue/cap2.ts"
+  ]
+ },
+ {
+  "pt": "Ossos de Papiro",
+  "files": [
+   "src/data/hunts.ts"
   ]
  },
  {
@@ -11005,7 +12222,7 @@
   ]
  },
  {
-  "pt": "Páginas do Atlas restauradas:",
+  "pt": "Páginas do Atlas restauradas",
   "files": [
    "src/ui/menus.ts"
   ]
@@ -11014,6 +12231,12 @@
   "pt": "Palco Principal",
   "files": [
    "src/data/rooms_teatro.ts"
+  ]
+ },
+ {
+  "pt": "Palco, Fosso e Coxias",
+  "files": [
+   "src/data/hunts.ts"
   ]
  },
  {
@@ -11233,6 +12456,12 @@
   ]
  },
  {
+  "pt": "Pé-de-Meia",
+  "files": [
+   "src/core/achievements.ts"
+  ]
+ },
+ {
   "pt": "Pedaço de papel antigo e resistente. Na Oficina, faz um parceiro subir de nível.",
   "files": [
    "src/data/items.ts"
@@ -11252,7 +12481,7 @@
   ]
  },
  {
-  "pt": "Pedido de {1}.",
+  "pt": "Pedido de {0}.",
   "files": [
    "src/ui/menus.ts"
   ]
@@ -11291,6 +12520,12 @@
   "pt": "Pegue!",
   "files": [
    "src/battle/commands.ts"
+  ]
+ },
+ {
+  "pt": "Peito Cheio",
+  "files": [
+   "src/core/achievements.ts"
   ]
  },
  {
@@ -11356,9 +12591,27 @@
   ]
  },
  {
+  "pt": "Pena de Corvo",
+  "files": [
+   "src/data/badges.ts"
+  ]
+ },
+ {
   "pt": "Pena Roubada",
   "files": [
    "src/battle/battle.ts"
+  ]
+ },
+ {
+  "pt": "Pena surpresa!",
+  "files": [
+   "src/battle/battle.ts"
+  ]
+ },
+ {
+  "pt": "Pena-Relâmpago",
+  "files": [
+   "src/data/badges.ts"
   ]
  },
  {
@@ -11665,6 +12918,12 @@
   ]
  },
  {
+  "pt": "Plataforma e Vagões",
+  "files": [
+   "src/data/hunts.ts"
+  ]
+ },
+ {
   "pt": "Plateia Vazia",
   "files": [
    "src/data/rooms_teatro.ts"
@@ -11769,12 +13028,6 @@
   ]
  },
  {
-  "pt": "Porão —",
-  "files": [
-   "src/ui/menus.ts"
-  ]
- },
- {
   "pt": "Porão — Câmara do Casulo",
   "files": [
    "src/data/rooms.ts"
@@ -11790,6 +13043,19 @@
   "pt": "Porão — Estantes Caídas",
   "files": [
    "src/data/rooms.ts"
+  ]
+ },
+ {
+  "pt": "Porão da Biblioteca",
+  "files": [
+   "src/data/hunts.ts",
+   "src/ui/menus.ts"
+  ]
+ },
+ {
+  "pt": "Porão da Biblioteca e Rua da Oficina",
+  "files": [
+   "src/data/hunts.ts"
   ]
  },
  {
@@ -11820,6 +13086,25 @@
   "pt": "Porto da Tinta",
   "files": [
    "src/data/rooms_arquipelago.ts"
+  ]
+ },
+ {
+  "pt": "Português",
+  "files": [
+   "src/main.ts",
+   "src/ui/menus.ts"
+  ]
+ },
+ {
+  "pt": "Português · English",
+  "files": [
+   "src/main.ts"
+  ]
+ },
+ {
+  "pt": "Português ou English. O jogo recarrega a tela (o progresso salvo no Marcador continua).",
+  "files": [
+   "src/ui/menus.ts"
   ]
  },
  {
@@ -11872,6 +13157,12 @@
   ]
  },
  {
+  "pt": "Praia, Recife e Gruta",
+  "files": [
+   "src/data/hunts.ts"
+  ]
+ },
+ {
   "pt": "Pranto: lágrimas",
   "files": [
    "src/battle/battle.ts"
@@ -11908,7 +13199,7 @@
   ]
  },
  {
-  "pt": "Precisa: {1}.",
+  "pt": "Precisa: {0}.",
   "files": [
    "src/ui/menus.ts"
   ]
@@ -11918,6 +13209,24 @@
   "files": [
    "src/ui/gallery.ts",
    "src/ui/ui.ts"
+  ]
+ },
+ {
+  "pt": "Prefeitura dos Ventos",
+  "files": [
+   "src/data/rooms_casas.ts"
+  ]
+ },
+ {
+  "pt": "Prêmio: {0} Folhas.",
+  "files": [
+   "src/world/world.ts"
+  ]
+ },
+ {
+  "pt": "Prêmio: emblema *{0}*.",
+  "files": [
+   "src/world/world.ts"
   ]
  },
  {
@@ -11939,6 +13248,12 @@
   ]
  },
  {
+  "pt": "Primeira Página",
+  "files": [
+   "src/core/achievements.ts"
+  ]
+ },
+ {
   "pt": "Primeiro a Mestra Odila. Depois, o Encadernador.",
   "files": [
    "src/data/dialogue/cap8.ts"
@@ -11954,6 +13269,12 @@
   "pt": "Primeiro Traço",
   "files": [
    "src/data/badges.ts"
+  ]
+ },
+ {
+  "pt": "Primeiro vento: o *Redemoinho*!",
+  "files": [
+   "src/data/dialogue/casas.ts"
   ]
  },
  {
@@ -12042,6 +13363,12 @@
   ]
  },
  {
+  "pt": "PT",
+  "files": [
+   "src/main.ts"
+  ]
+ },
+ {
   "pt": "Pular",
   "files": [
    "src/render/opening.ts"
@@ -12051,6 +13378,12 @@
   "pt": "Pular / Confirmar",
   "files": [
    "src/ui/menus.ts"
+  ]
+ },
+ {
+  "pt": "Pulo surpresa!",
+  "files": [
+   "src/battle/battle.ts"
   ]
  },
  {
@@ -12332,6 +13665,12 @@
   ]
  },
  {
+  "pt": "Rasgou o amassado!",
+  "files": [
+   "src/battle/battle.ts"
+  ]
+ },
+ {
   "pt": "Rastro de botina, rastro de bússola… e rastro de besouro. Vocês três chegaram de barco às onze e cinquenta e nove.",
   "files": [
    "src/data/dialogue/cap2.ts"
@@ -12345,6 +13684,12 @@
  },
  {
   "pt": "rcard {0}",
+  "files": [
+   "src/battle/battle.ts"
+  ]
+ },
+ {
+  "pt": "Rebateu!",
   "files": [
    "src/battle/battle.ts"
   ]
@@ -12374,9 +13719,27 @@
   ]
  },
  {
+  "pt": "Recomece no Difícil levando emblemas, conjuntos, Bestiário e conquistas.",
+  "files": [
+   "src/main.ts"
+  ]
+ },
+ {
+  "pt": "Recompensa: {0} Marcos e {1} Folhas",
+  "files": [
+   "src/ui/menus.ts"
+  ]
+ },
+ {
   "pt": "Recorde: página {0}. O progresso fica salvo a cada 10 páginas.",
   "files": [
    "src/world/world.ts"
+  ]
+ },
+ {
+  "pt": "Recorte no Tinteiro",
+  "files": [
+   "src/data/enemies.ts"
   ]
  },
  {
@@ -12524,6 +13887,18 @@
   ]
  },
  {
+  "pt": "reforço",
+  "files": [
+   "src/battle/battle.ts"
+  ]
+ },
+ {
+  "pt": "Regenera",
+  "files": [
+   "src/core/elite.ts"
+  ]
+ },
+ {
   "pt": "Regente das Tempestades",
   "files": [
    "src/battle/battle.ts"
@@ -12541,6 +13916,12 @@
   "files": [
    "src/battle/battle.ts",
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Relâmpago",
+  "files": [
+   "src/data/arena.ts"
   ]
  },
  {
@@ -12617,15 +13998,33 @@
   ]
  },
  {
+  "pt": "Restaure o Atlas no modo Difícil.",
+  "files": [
+   "src/core/achievements.ts"
+  ]
+ },
+ {
+  "pt": "Restaure todas as páginas do Atlas.",
+  "files": [
+   "src/core/achievements.ts"
+  ]
+ },
+ {
   "pt": "Retalho Raro",
   "files": [
    "src/data/items.ts"
   ]
  },
  {
-  "pt": "Retalhos Raros: {9}. Use na Oficina para subir de nível.{10}",
+  "pt": "Retalhos Raros",
   "files": [
    "src/ui/menus.ts"
+  ]
+ },
+ {
+  "pt": "Retratos dos prefeitos antigos: um acordeão, uma gaita, um apito… e o Fole, com cara de quem segurou a respiração pra foto.",
+  "files": [
+   "src/data/dialogue/casas.ts"
   ]
  },
  {
@@ -12665,6 +14064,24 @@
   ]
  },
  {
+  "pt": "Rock_1_E",
+  "files": [
+   "src/render/forest.ts"
+  ]
+ },
+ {
+  "pt": "Rock_2_B",
+  "files": [
+   "src/render/forest.ts"
+  ]
+ },
+ {
+  "pt": "Rock_3_C",
+  "files": [
+   "src/render/forest.ts"
+  ]
+ },
+ {
   "pt": "Roda de Vento",
   "files": [
    "src/data/enemies.ts"
@@ -12684,6 +14101,12 @@
  },
  {
   "pt": "Rolar Pontual",
+  "files": [
+   "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Rolos de papiro antigo que se enrolaram em forma de ossos. Guarda a pirâmide desde antes dos relógios.",
   "files": [
    "src/data/enemies.ts"
   ]
@@ -12751,9 +14174,27 @@
   ]
  },
  {
+  "pt": "Ruínas e Pirâmide",
+  "files": [
+   "src/data/hunts.ts"
+  ]
+ },
+ {
+  "pt": "Ruínas, Acampamento e Pirâmide",
+  "files": [
+   "src/data/hunts.ts"
+  ]
+ },
+ {
   "pt": "Rumo Certeiro",
   "files": [
    "src/data/techniques.ts"
+  ]
+ },
+ {
+  "pt": "Running_A",
+  "files": [
+   "src/render/model3d.ts"
   ]
  },
  {
@@ -12914,6 +14355,18 @@
   ]
  },
  {
+  "pt": "Se acertar o *Recorte no Tinteiro*, leva *2 de Tinta*. Os *Dois Cortes* vêm um atrás do outro: defenda os dois.",
+  "files": [
+   "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Se deixar, ele *desenrola* outro Esqueleto de Papiro. Derrube o escriba primeiro!",
+  "files": [
+   "src/data/enemies.ts"
+  ]
+ },
+ {
   "pt": "Se ele acertar o *Arrancar Folhinha*, rouba *2 de Tinta*. Pena derruba.",
   "files": [
    "src/data/enemies.ts"
@@ -12938,9 +14391,21 @@
   ]
  },
  {
+  "pt": "Segunda Edição",
+  "files": [
+   "src/core/achievements.ts"
+  ]
+ },
+ {
   "pt": "Segunda fase: *Costura*! Ele costura uma ação por rodada.",
   "files": [
    "src/battle/battle.ts"
+  ]
+ },
+ {
+  "pt": "Segundo vento: a *Rajada Cortante*! Lá vêm elas!",
+  "files": [
+   "src/data/dialogue/casas.ts"
   ]
  },
  {
@@ -13143,9 +14608,27 @@
   ]
  },
  {
+  "pt": "Sem problema: na arena ninguém se machuca de verdade. Tente de novo quando quiser.",
+  "files": [
+   "src/world/world.ts"
+  ]
+ },
+ {
   "pt": "Sem sombra. Reflexo. Um golpe e pronto.",
   "files": [
    "src/data/partners.ts"
+  ]
+ },
+ {
+  "pt": "sem técnicas",
+  "files": [
+   "src/battle/battle.ts"
+  ]
+ },
+ {
+  "pt": "Sem Truques",
+  "files": [
+   "src/data/arena.ts"
   ]
  },
  {
@@ -13164,6 +14647,12 @@
   "pt": "Serra das Dobras",
   "files": [
    "src/data/dialogue/serra.ts"
+  ]
+ },
+ {
+  "pt": "set:{0}",
+  "files": [
+   "src/ui/menus.ts"
   ]
  },
  {
@@ -13504,6 +14993,18 @@
   ]
  },
  {
+  "pt": "Space",
+  "files": [
+   "src/core/i18n.ts"
+  ]
+ },
+ {
+  "pt": "Spawn_Ground",
+  "files": [
+   "src/render/model3d.ts"
+  ]
+ },
+ {
   "pt": "Subir a partir da página {0}",
   "files": [
    "src/world/world.ts"
@@ -13534,9 +15035,21 @@
   ]
  },
  {
+  "pt": "Sul, Oeste, Norte, Leste! Olha, o chão se abriu no meio da Rosa: um esconderijo!",
+  "files": [
+   "src/data/dialogue/casas.ts"
+  ]
+ },
+ {
   "pt": "Sul, Oeste, Norte, Leste. Carimba as placas nessa ordem!",
   "files": [
    "src/data/dialogue/serra.ts"
+  ]
+ },
+ {
+  "pt": "Switch to Português? The screen reloads (progress since the last Bookmark is lost).",
+  "files": [
+   "src/ui/menus.ts"
   ]
  },
  {
@@ -13579,6 +15092,19 @@
   "pt": "Teatro",
   "files": [
    "src/ui/gallery.ts"
+  ]
+ },
+ {
+  "pt": "Teatro dos Ecos",
+  "files": [
+   "src/data/hunts.ts",
+   "src/ui/menus.ts"
+  ]
+ },
+ {
+  "pt": "Tec-tec-tec… TESOURAS! Fizeram ninho no quarto da Bri!",
+  "files": [
+   "src/data/dialogue/casas.ts"
   ]
  },
  {
@@ -13699,9 +15225,21 @@
   ]
  },
  {
+  "pt": "Técnicas não gastam Tinta, mas custam 2 de Vigor.",
+  "files": [
+   "src/data/badges.ts"
+  ]
+ },
+ {
   "pt": "Tela cheia",
   "files": [
    "src/ui/menus.ts"
+  ]
+ },
+ {
+  "pt": "Tem algo fazendo *tec-tec-tec* do lado direito da casa…",
+  "files": [
+   "src/data/rooms_casas.ts"
   ]
  },
  {
@@ -13732,6 +15270,12 @@
   "pt": "Tem outra parede no fundo, à esquerda. Algo brilha atrás dela.",
   "files": [
    "src/data/rooms_ferrovia.ts"
+  ]
+ },
+ {
+  "pt": "Tem um *Mural de Desafios* novo na Praça. Lutas com regras, e o prêmio é um emblema que não se vende em loja!",
+  "files": [
+   "src/data/rooms.ts"
   ]
  },
  {
@@ -13783,9 +15327,21 @@
   ]
  },
  {
+  "pt": "Tempo esgotado!",
+  "files": [
+   "src/battle/battle.ts"
+  ]
+ },
+ {
   "pt": "Tempo parado!",
   "files": [
    "src/battle/battle.ts"
+  ]
+ },
+ {
+  "pt": "Tenha 20 emblemas.",
+  "files": [
+   "src/core/achievements.ts"
   ]
  },
  {
@@ -13826,6 +15382,12 @@
   ]
  },
  {
+  "pt": "Tesouras Soltas",
+  "files": [
+   "src/data/hunts.ts"
+  ]
+ },
+ {
   "pt": "Tesourinha Voadora",
   "files": [
    "src/data/enemies.ts"
@@ -13847,6 +15409,24 @@
   "pt": "three.js (MIT) · Howler.js (MIT) · Vite (MIT) · resvg-js (MPL-2.0) · sharp (Apache-2.0)",
   "files": [
    "src/data/credits.ts"
+  ]
+ },
+ {
+  "pt": "Throw",
+  "files": [
+   "src/render/model3d.ts"
+  ]
+ },
+ {
+  "pt": "Tinta cheia e +5 de Vigor!",
+  "files": [
+   "src/world/world.ts"
+  ]
+ },
+ {
+  "pt": "Tinta de Sangue",
+  "files": [
+   "src/data/badges.ts"
   ]
  },
  {
@@ -13906,6 +15486,18 @@
   ]
  },
  {
+  "pt": "Tocar",
+  "files": [
+   "src/world/world.ts"
+  ]
+ },
+ {
+  "pt": "Toda batalha começa com a Margem em 50%.",
+  "files": [
+   "src/data/badges.ts"
+  ]
+ },
+ {
   "pt": "Toda batalha começa com o Medidor de Margem em 30%.",
   "files": [
    "src/data/badges.ts"
@@ -13936,9 +15528,27 @@
   ]
  },
  {
+  "pt": "Todo golpe inimigo causa +1, a menos que a defesa seja EXATO. Mais elites e menos dicas.",
+  "files": [
+   "src/main.ts"
+  ]
+ },
+ {
   "pt": "Todo mundo voltou! Com sombra e tudo. Até a sombra do meu bigode, que eu nem sabia que tinha.",
   "files": [
    "src/data/dialogue/cap7.ts"
+  ]
+ },
+ {
+  "pt": "Todos os golpes do Tomo causam +1 contra chefes.",
+  "files": [
+   "src/data/badges.ts"
+  ]
+ },
+ {
+  "pt": "Todos os golpes do Tomo causam +1, mas ele recebe +1 de dano.",
+  "files": [
+   "src/data/badges.ts"
   ]
  },
  {
@@ -14069,6 +15679,12 @@
   ]
  },
  {
+  "pt": "Topo da Torre",
+  "files": [
+   "src/core/achievements.ts"
+  ]
+ },
+ {
   "pt": "Toque um *Marcador* com {x} para salvar.",
   "files": [
    "src/data/tutorials.ts"
@@ -14143,6 +15759,12 @@
   ]
  },
  {
+  "pt": "Traças no Porão",
+  "files": [
+   "src/data/hunts.ts"
+  ]
+ },
+ {
   "pt": "Traças voam: derrube com a *Pena* antes de carimbar.",
   "files": [
    "src/data/rooms.ts"
@@ -14207,6 +15829,12 @@
   "pt": "Três *Lantejoulas Douradas* fugiram da casaca da Lantejoula: uma na Plateia, uma no Fosso e uma nas Coxias.",
   "files": [
    "src/data/quests.ts"
+  ]
+ },
+ {
+  "pt": "Três batalhas, uma atrás da outra, e sem descanso no meio. Melhor estar com o Vigor e a Tinta cheios.",
+  "files": [
+   "src/data/dialogue/casas.ts"
   ]
  },
  {
@@ -14288,9 +15916,21 @@
   ]
  },
  {
+  "pt": "Trilha de Gelo, Caverna e Salões",
+  "files": [
+   "src/data/hunts.ts"
+  ]
+ },
+ {
   "pt": "Trilha do Musgo",
   "files": [
    "src/data/rooms_bosque.ts"
+  ]
+ },
+ {
+  "pt": "Trilha, Musgo, Lagoa e Raiz Oca",
+  "files": [
+   "src/data/hunts.ts"
   ]
  },
  {
@@ -14320,7 +15960,20 @@
  {
   "pt": "Trocar parceiro",
   "files": [
-   "src/battle/battle.ts"
+   "src/battle/battle.ts",
+   "src/ui/menus.ts"
+  ]
+ },
+ {
+  "pt": "trocar parceiro.",
+  "files": [
+   "src/ui/menus.ts"
+  ]
+ },
+ {
+  "pt": "Troféu Dourado",
+  "files": [
+   "src/data/badges.ts"
   ]
  },
  {
@@ -14342,6 +15995,12 @@
   ]
  },
  {
+  "pt": "Tudo ou Nada",
+  "files": [
+   "src/data/badges.ts"
+  ]
+ },
+ {
   "pt": "Tudo que brilha está à venda. O que não brilha, eu faço brilhar.",
   "files": [
    "src/data/shops.ts"
@@ -14351,6 +16010,12 @@
   "pt": "Túnel dos Cristais",
   "files": [
    "src/data/rooms_ferrovia.ts"
+  ]
+ },
+ {
+  "pt": "Túnel e Vagões",
+  "files": [
+   "src/data/hunts.ts"
   ]
  },
  {
@@ -14385,15 +16050,45 @@
   ]
  },
  {
+  "pt": "Ufa! Quarto livre. A Bri vai adorar saber. E aquele baú ali deve ter coisa boa.",
+  "files": [
+   "src/data/dialogue/casas.ts"
+  ]
+ },
+ {
   "pt": "Ufa. Vocês querem entrar no trem? Papelão é comigo. Me põe de frente pra parede e eu cavo!",
   "files": [
    "src/data/dialogue/cap6.ts"
   ]
  },
  {
+  "pt": "Último Fôlego",
+  "files": [
+   "src/data/badges.ts"
+  ]
+ },
+ {
   "pt": "Último vagão! Sem mais estações!",
   "files": [
    "src/battle/battle.ts"
+  ]
+ },
+ {
+  "pt": "Último vento: a *Tempestade*! Aguenta firme, Tomo!",
+  "files": [
+   "src/data/dialogue/casas.ts"
+  ]
+ },
+ {
+  "pt": "Um *baú perdido* apareceu por aqui!",
+  "files": [
+   "src/world/world.ts"
+  ]
+ },
+ {
+  "pt": "Um *mascate* está de passagem com preços baixos!",
+  "files": [
+   "src/world/world.ts"
   ]
  },
  {
@@ -14532,6 +16227,12 @@
   "pt": "Um livro chamado \"Como Achar Coisas em Estantes\". Irônico.",
   "files": [
    "src/data/search.ts"
+  ]
+ },
+ {
+  "pt": "Um mapa das ilhas preso com alfinetes. Cada alfinete vermelho é uma linha cortada. Tem muitos perto do *Mirante*.",
+  "files": [
+   "src/data/dialogue/casas.ts"
   ]
  },
  {
@@ -14889,9 +16590,21 @@
   ]
  },
  {
+  "pt": "Uma pipa pela metade. A vareta de bambu ainda está cheirando a cola. Sem mexer, Tomo, ela ainda vai voar!",
+  "files": [
+   "src/data/dialogue/casas.ts"
+  ]
+ },
+ {
   "pt": "Uma porta de lombada trancada. Tem um buraco de chave no formato de um livro pequeno…",
   "files": [
    "src/data/dialogue/cap8.ts"
+  ]
+ },
+ {
+  "pt": "Uma rajada espalhou *Folhas* pelo caminho!",
+  "files": [
+   "src/world/world.ts"
   ]
  },
  {
@@ -14943,6 +16656,12 @@
   ]
  },
  {
+  "pt": "Usar este conjunto",
+  "files": [
+   "src/ui/menus.ts"
+  ]
+ },
+ {
   "pt": "Usar item",
   "files": [
    "src/ui/menus.ts"
@@ -14952,6 +16671,18 @@
   "pt": "Use algo da bolsa de mapas.",
   "files": [
    "src/battle/battle.ts"
+  ]
+ },
+ {
+  "pt": "Use na Oficina para subir de nível.",
+  "files": [
+   "src/ui/menus.ts"
+  ]
+ },
+ {
+  "pt": "Use_Item",
+  "files": [
+   "src/render/model3d.ts"
   ]
  },
  {
@@ -15015,15 +16746,81 @@
   ]
  },
  {
+  "pt": "Vazio: guarde aqui os emblemas que estão equipados.",
+  "files": [
+   "src/ui/menus.ts"
+  ]
+ },
+ {
   "pt": "Vazio. Cheira a peixe salgado.",
   "files": [
    "src/data/search.ts"
   ]
  },
  {
+  "pt": "vec3 transformed = vec3(position) + normalize(normal) * {0};",
+  "files": [
+   "src/render/model3d.ts"
+  ]
+ },
+ {
   "pt": "Velocidade do texto",
   "files": [
    "src/ui/menus.ts"
+  ]
+ },
+ {
+  "pt": "Veloz",
+  "files": [
+   "src/core/elite.ts"
+  ]
+ },
+ {
+  "pt": "Vença 100 batalhas.",
+  "files": [
+   "src/core/achievements.ts"
+  ]
+ },
+ {
+  "pt": "Vença a primeira batalha.",
+  "files": [
+   "src/core/achievements.ts"
+  ]
+ },
+ {
+  "pt": "Vença em até 3 turnos.",
+  "files": [
+   "src/data/arena.ts"
+  ]
+ },
+ {
+  "pt": "Vença sem levar um único ponto de dano. Defesas perfeitas são obrigatórias!",
+  "files": [
+   "src/data/arena.ts"
+  ]
+ },
+ {
+  "pt": "Vença sem parceiro e sem itens.",
+  "files": [
+   "src/data/arena.ts"
+  ]
+ },
+ {
+  "pt": "Vença sem usar técnicas: só Carimbo, Pena e coragem.",
+  "files": [
+   "src/data/arena.ts"
+  ]
+ },
+ {
+  "pt": "Vença todos os desafios da Arena.",
+  "files": [
+   "src/core/achievements.ts"
+  ]
+ },
+ {
+  "pt": "Vença um desafio da Arena.",
+  "files": [
+   "src/core/achievements.ts"
   ]
  },
  {
@@ -15036,6 +16833,12 @@
   "pt": "Vento de Cauda",
   "files": [
    "src/data/badges.ts"
+  ]
+ },
+ {
+  "pt": "Veterano",
+  "files": [
+   "src/core/achievements.ts"
   ]
  },
  {
@@ -15061,6 +16864,12 @@
   "pt": "Véu: ninguém vê vocês por alguns segundos!",
   "files": [
    "src/world/world.ts"
+  ]
+ },
+ {
+  "pt": "Vidro Fino",
+  "files": [
+   "src/data/badges.ts"
   ]
  },
  {
@@ -15179,6 +16988,12 @@
   ]
  },
  {
+  "pt": "Vitória rápida! +{0} Folhas",
+  "files": [
+   "src/world/world.ts"
+  ]
+ },
+ {
   "pt": "Vitória!",
   "files": [
    "src/battle/battle.ts"
@@ -15186,6 +17001,12 @@
  },
  {
   "pt": "Vitórias rendem 20% mais Folhas.",
+  "files": [
+   "src/data/badges.ts"
+  ]
+ },
+ {
+  "pt": "Vitórias rendem o dobro de Folhas, mas nenhum Marco.",
   "files": [
    "src/data/badges.ts"
   ]
@@ -15305,6 +17126,18 @@
   ]
  },
  {
+  "pt": "Você está em",
+  "files": [
+   "src/ui/menus.ts"
+  ]
+ },
+ {
+  "pt": "Você foi atingido!",
+  "files": [
+   "src/battle/battle.ts"
+  ]
+ },
+ {
   "pt": "Você já mapeou as cinquenta páginas. A torre agora é só sua: volte quando quiser treinar.",
   "files": [
    "src/world/world.ts"
@@ -15350,6 +17183,12 @@
   "pt": "Vocês lutam bem para gente de papel-cartão. Eu leio os rastros, vocês carimbam. Combinado?",
   "files": [
    "src/data/dialogue/cap2.ts"
+  ]
+ },
+ {
+  "pt": "Voltar",
+  "files": [
+   "src/ui/ui.ts"
   ]
  },
  {
@@ -15401,6 +17240,12 @@
   "pt": "Voo Silencioso",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Voo Solo",
+  "files": [
+   "src/data/arena.ts"
   ]
  },
  {
@@ -15457,6 +17302,12 @@
   "pt": "Vozes de lápis",
   "files": [
    "src/ui/menus.ts"
+  ]
+ },
+ {
+  "pt": "Walking_A",
+  "files": [
+   "src/render/model3d.ts"
   ]
  },
  {

@@ -21,6 +21,7 @@ export const BADGES: Record<string, BadgeDef> = {
   asa_leve: { id: 'asa_leve', name: 'Asa Leve', desc: 'O parceiro causa +1 de dano em ataques e técnicas.', cost: 2, price: 55, color: '#3f63a8' },
   rabiola_sorte: { id: 'rabiola_sorte', name: 'Rabiola da Sorte', desc: 'Itens de batalha têm 25% de chance de não serem gastos.', cost: 2, price: 50, color: '#f0c33c' },
   sopro_firme: { id: 'sopro_firme', name: 'Sopro Firme', desc: 'Técnicas de tinta causam +1 de dano.', cost: 3, price: 75, color: '#cfe0e8' },
+  bandeira_vento: { id: 'bandeira_vento', name: 'Bandeira de Vento', desc: 'Golpes de surpresa no mapa causam +1 de dano.', cost: 1, price: 40, color: '#e2483a' },
   lupa_cobre: { id: 'lupa_cobre', name: 'Lupa de Cobre', desc: 'Técnicas custam 1 de Tinta a menos (mínimo 1).', cost: 3, price: 70, color: '#8a4e1e' },
   // Capítulo 4
   aplauso: { id: 'aplauso', name: 'Aplauso Fácil', desc: 'Toda batalha começa com o Medidor de Margem em 30%.', cost: 1, price: 35, color: '#9c2a44' },

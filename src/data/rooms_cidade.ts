@@ -53,14 +53,18 @@ export const ROOMS_CIDADE: Record<string, RoomDef> = {
       { id: 'bri', rig: 'bri', x: 7.4, z: 2.8, talk: 'bri', cond: '!cap3_fim' },
     ],
     enemies: [],
-    objects: [{ kind: 'bookmark', id: 'marcador_ceu', x: -2.4, z: 3.4 }],
+    objects: [
+      { kind: 'bookmark', id: 'marcador_ceu', x: -2.4, z: 3.4 },
+      { kind: 'door', id: 'atelie_porta', x: -8.6, z: -1.2, w: 1.2, to: 'atelie_rabiola', spawn: [0, 3.4] },
+      { kind: 'door', id: 'prefeitura_porta', x: 8.6, z: -1.2, w: 1.2, to: 'prefeitura_fole', spawn: [0, 3.4] },
+    ],
     exits: [
       { x0: -14, x1: -12.4, z0: -1, z1: 4.5, to: 'ancoradouro', spawn: [11.3, 2], face: -1 },
       { x0: 12.4, x1: 14, z0: -1, z1: 4.5, to: 'ilhas', spawn: [-11.3, 2], face: 1 },
     ],
     onEnter: { script: 'praca_ceu_chegada', cond: '!praca_ceu_chegou' },
     cam: [-5.2, 5.2],
-    hints: [{ cond: '!maestro_vencido', text: 'A Torre dos Ventos fica depois das Ilhas de Varal, à *direita*.' }, { text: 'A Dona Rabiola vende emblemas de vento.' }],
+    hints: [{ cond: '!maestro_vencido', text: 'A Torre dos Ventos fica depois das Ilhas de Varal, à *direita*.' }, { cond: '!desafio_ventos_ok', text: 'As duas casas da praça estão abertas: o *Ateliê da Rabiola* (esquerda) e a *Prefeitura* (direita).' }, { text: 'A Dona Rabiola vende emblemas de vento.' }],
   },
 
   ilhas: {
@@ -134,6 +138,7 @@ export const ROOMS_CIDADE: Record<string, RoomDef> = {
       { kind: 'chest', id: 'bau_varal', x: 10.4, z: 3.4, item: 'retalho_raro', script: 'bau_retalho_varal' },
       { kind: 'pickup', id: 'bandeirola', x: -10.6, z: 3.8, item: 'bandeirola', sprite: 'scenery/objetos/pagina' },
       { kind: 'ink', id: 'varal_nanquim', x: 0, z: 4, n: 2 },
+      { kind: 'door', id: 'casa_bri_porta', x: 11.8, z: -1.2, w: 1.0, to: 'casa_bri', spawn: [0, 3.4] },
     ],
     exits: [{ x0: -3, x1: 3, z0: 4.4, z1: 6, to: 'ilhas', spawn: [9.7, -0.8], face: 1 }],
     cam: [-5.2, 5.2],

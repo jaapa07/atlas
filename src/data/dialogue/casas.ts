@@ -124,4 +124,82 @@ export const CASAS: Record<string, Step[]> = {
     { say: 'rosinha', text: 'Uma cama de beliche de navio, mesmo morando em terra firme. Coisa de morsa.', expr: 'neutral' },
     { if: '!cama_gaspar_folha', then: [{ say: 'rosinha', text: 'Ei, tem umas Folhas debaixo do travesseiro. Ele não vai sentir falta… ou vai?', expr: 'happy' }, { gain: 'folhas', n: 5 }, { set: 'cama_gaspar_folha' }] },
   ],
+
+  // ------------------------------------------------------------------ Cidade Suspensa
+  atelie_chegada: [
+    { set: 'atelie_entrou' },
+    { say: 'rosinha', text: 'O ateliê da Rabiola! Papel de seda, varetas… e uma *Rosa dos Ventos* no chão, com quatro placas.', expr: 'happy' },
+    { say: 'rosinha', text: 'Aposto que tem um segredo aí. Carimbe as placas na ordem certa. Deve ter uma pista nas paredes.', expr: 'neutral' },
+  ],
+  rabiola_quadro: [
+    { say: 'rosinha', text: '“Treino da pipa campeã, por Rabiola”. Tem uma lista com a letra dela:', expr: 'neutral' },
+    { say: 'rosinha', text: '“Primeiro, o vento que vem do *mar*. Depois, o vento de onde o *sol se põe*. Então, o vento gelado das *montanhas*. Por fim, o vento de onde o *sol nasce*.”', expr: 'neutral' },
+    { say: 'rosinha', text: 'Mar, pôr do sol, montanhas, nascer do sol… Embaixo tem um rabisco: o mar fica ao *Sul* da cidade, e as montanhas ao *Norte*.', expr: 'happy' },
+  ],
+  rabiola_bancada: [
+    { say: 'rosinha', text: 'Uma pipa pela metade. A vareta de bambu ainda está cheirando a cola. Sem mexer, Tomo, ela ainda vai voar!', expr: 'neutral' },
+  ],
+  atelie_vento_abre: [
+    { sfx: 'portao' }, { shake: 0.12 },
+    { vfx: 'dourados', at: [3.6, 1.2, 1.5], scale: 1.6 },
+    { say: 'rosinha', text: 'Sul, Oeste, Norte, Leste! Olha, o chão se abriu no meio da Rosa: um esconderijo!', expr: 'happy' },
+    { badge: 'bandeira_vento' },
+    { gain: 'folhas', n: 25 },
+    { say: 'rosinha', text: 'A *Bandeira de Vento*! Com ela, quando a gente pega um inimigo de surpresa no mapa, o golpe vem mais forte.', expr: 'happy' },
+  ],
+
+  prefeitura_chegada: [
+    { set: 'prefeitura_entrou' },
+    { say: 'rosinha', text: 'A Prefeitura dos Ventos. Que eco! E aquele sino enorme lá no fundo… tem uma plaquinha embaixo.', expr: 'neutral' },
+  ],
+  fole_retratos: [
+    { say: 'rosinha', text: 'Retratos dos prefeitos antigos: um acordeão, uma gaita, um apito… e o Fole, com cara de quem segurou a respiração pra foto.', expr: 'happy' },
+  ],
+  fole_mapa: [
+    { say: 'rosinha', text: 'Um mapa das ilhas preso com alfinetes. Cada alfinete vermelho é uma linha cortada. Tem muitos perto do *Mirante*.', expr: 'worried' },
+  ],
+  sino_ventos: [{
+    if: 'desafio_ventos_ok',
+    then: [{ say: 'rosinha', text: 'O sino ainda vibra com a nossa vitória. Seu nome está na plaquinha, Tomo: “Campeão dos Três Ventos”.', expr: 'happy' }],
+    else: [
+      { say: 'rosinha', text: '“*Desafio dos Três Ventos*. Quem tocar o sino enfrenta três ventanias seguidas, sem fugir. Quem vencer leva o fôlego da cidade.”', expr: 'neutral' },
+      { say: 'rosinha', text: 'Três batalhas, uma atrás da outra, e sem descanso no meio. Melhor estar com o Vigor e a Tinta cheios.', expr: 'worried' },
+      {
+        choice: ['“Tocar o sino.”', '“Ainda não.”'],
+        branches: [
+          [
+            { sfx: 'exato' }, { shake: 0.2 },
+            { say: 'rosinha', text: 'Primeiro vento: o *Redemoinho*!', expr: 'worried' },
+            { battle: ['catavento', 'nuvem', 'catavento'], noFlee: true },
+            { say: 'rosinha', text: 'Segundo vento: a *Rajada Cortante*! Lá vêm elas!', expr: 'worried' },
+            { battle: ['tesoura', 'pipa_rasgada', 'tesoura'], noFlee: true },
+            { say: 'rosinha', text: 'Último vento: a *Tempestade*! Aguenta firme, Tomo!', expr: 'worried' },
+            { battle: ['balao', 'nuvem', 'pipa_rasgada'], noFlee: true },
+            { sfx: 'item_raro' }, { vfx: 'dourados', at: [0, 2.2, -2.2], scale: 2 },
+            { set: 'desafio_ventos_ok' },
+            { say: 'rosinha', text: 'CONSEGUIMOS! O sino tocou sozinho! Sinto um vento quentinho por dentro…', expr: 'happy' },
+            { gain: 'vigorMax', n: 3 },
+            { gain: 'tintaMax', n: 2 },
+            { gain: 'folhas', n: 60 },
+            { toast: '+3 de Vigor máximo · +2 de Tinta máxima' },
+          ],
+          [{ say: 'rosinha', text: 'Boa ideia. Primeiro a gente se prepara.', expr: 'neutral' }],
+        ],
+      },
+    ],
+  }],
+
+  bri_ninho: [
+    { sfx: 'corte' }, { shake: 0.15 },
+    { say: 'rosinha', text: 'Tec-tec-tec… TESOURAS! Fizeram ninho no quarto da Bri!', expr: 'worried' },
+    { battle: ['tesoura', 'tesoura', 'tesoura'], noFlee: true },
+    { set: 'bri_ninho_ok' },
+    { say: 'rosinha', text: 'Ufa! Quarto livre. A Bri vai adorar saber. E aquele baú ali deve ter coisa boa.', expr: 'happy' },
+  ],
+  bri_birutas: [
+    { say: 'rosinha', text: 'Birutas de todas as cores, cada uma com uma etiqueta: “vento bravo”, “vento preguiçoso”, “vento que cheira a bolo”.', expr: 'happy' },
+  ],
+  bri_cama: [
+    { say: 'rosinha', text: 'A cama balança junto com a casa. Deve ser ótimo pra dormir. Ou péssimo, se você enjoa.', expr: 'neutral' },
+  ],
 };

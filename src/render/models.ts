@@ -709,6 +709,104 @@ function houseGaspar(): THREE.Group {
   return g;
 }
 
+// ------------------------------------------------------------------ Cidade Suspensa interiors
+
+/** A paper kite pinned to a wall (diamond + cross sticks + tail); front face at z=0. */
+function wallKite(color: string, size = 0.9): THREE.Group {
+  const g = new THREE.Group();
+  const s = new THREE.Shape();
+  s.moveTo(0, size * 0.6); s.lineTo(size * 0.42, 0); s.lineTo(0, -size * 0.75); s.lineTo(-size * 0.42, 0); s.lineTo(0, size * 0.6);
+  g.add(inked(new THREE.Mesh(new THREE.ShapeGeometry(s), toon(color, undefined, { side: THREE.DoubleSide })), 0.025));
+  const stick = toon('#8a5a34');
+  g.add(mesh(new THREE.BoxGeometry(0.03, size * 1.35, 0.03), stick, 0, -size * 0.07, 0.02, 0));
+  g.add(mesh(new THREE.BoxGeometry(size * 0.84, 0.03, 0.03), stick, 0, 0, 0.02, 0));
+  for (let i = 0; i < 4; i++) { const b = mesh(new THREE.BoxGeometry(0.12, 0.06, 0.01), toon(i % 2 ? '#f0c33c' : '#e2483a'), (i % 2 ? 0.06 : -0.04), -size * 0.85 - i * 0.2, 0.01, 0); b.rotation.z = i % 2 ? 0.4 : -0.4; g.add(b); }
+  return g;
+}
+
+/** Cork board with pinned notes. */
+function corkBoard(w: number, h: number): THREE.Group {
+  const g = new THREE.Group();
+  g.add(mesh(new THREE.BoxGeometry(w, h, 0.08), toon('#c79a62'), 0, 0, 0, 0.025));
+  const cols = ['#f4ecd6', '#fff3c0', '#d6ecf7', '#f8d6d0'];
+  for (let i = 0; i < 5; i++) {
+    const n = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.26, h * 0.3), toon(cols[i % cols.length], undefined, { side: THREE.DoubleSide }));
+    n.position.set(-w * 0.32 + (i % 3) * w * 0.32, i < 3 ? h * 0.2 : -h * 0.2, 0.05); n.rotation.z = ((i * 37) % 11 - 5) * 0.03; g.add(n);
+    const pin = new THREE.Mesh(new THREE.SphereGeometry(0.035, 6, 4), toon('#c23b2e')); pin.position.set(n.position.x, n.position.y + h * 0.12, 0.08); g.add(pin);
+  }
+  return g;
+}
+
+/** The Rabiola's kite workshop: kites on every wall, a workbench, paint jars and a notice board. */
+function atelieRabiola(): THREE.Group {
+  const g = houseShell('papel_parede', 'madeira', '#e3f0f6');
+  const kites: [number, number, string][] = [[-7.0, 3.6, '#e2483a'], [-2.8, 3.9, '#f0c33c'], [1.8, 3.5, '#3f63a8'], [6.6, 3.8, '#6fb3a6'], [4.2, 4.2, '#c23b2e']];
+  for (const [x, y, c] of kites) { const k = wallKite(c); k.position.set(x, y, -3.04); k.rotation.z = (x % 3) * 0.08; g.add(k); }
+  const w = houseWindow(1.6, 1.4, '#cfe8f6', '#f0c33c'); w.position.set(0.2, 2.6, -3.05); g.add(w);
+  const board = corkBoard(2.0, 1.3); board.position.set(-5.2, 2.2, -3.0); g.add(board);
+  const bench = table(2.6, 1.0); bench.position.set(-1.6, 0, -2.4); g.add(bench);
+  const half = wallKite('#f4ecd6', 0.8); half.position.set(-1.6, 1.0, -2.4); half.rotation.x = -Math.PI / 2; g.add(half);
+  for (const [x, c] of [[-2.6, '#e2483a'], [-0.6, '#3f63a8']] as const) g.add(mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.2, 12), toon(c), x, 1.06, -2.2, 0.015));
+  const jars = cupboard(1.4, 2.6, 'potes'); jars.position.set(-7.0, 0, -2.75); g.add(jars);
+  for (const x of [5.4, 6.6]) { const sp = mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.5, 14), toon('#f0c33c'), x, 0.25, -2.6, 0.02); g.add(sp); }
+  // compass rose painted on the floor around the plates
+  const rose = new THREE.Mesh(new THREE.RingGeometry(1.2, 1.35, 32), glow('#c9a043')); rose.rotation.x = -Math.PI / 2; rose.position.set(3.6, 0.02, 1.5); g.add(rose);
+  const lamp = hangingLamp(true); lamp.position.set(-1.6, 3.9, -1.6); g.add(lamp);
+  return g;
+}
+
+/** Prefeitura dos Ventos: pale stone hall, the great wind bell, portraits of past mayors and a pinned city map. */
+function prefeituraFole(): THREE.Group {
+  const g = houseShell('pedra_clara', 'madeira', '#eef1f4');
+  const wood = toon('#ffffff', tiled('madeira', 1, 0.4));
+  // bell on a wooden frame
+  const bell = new THREE.Group(); bell.position.set(0, 0, -2.5);
+  for (const sx of [-1, 1]) bell.add(mesh(new THREE.BoxGeometry(0.2, 3.6, 0.2), wood, sx * 1.1, 1.8, 0));
+  bell.add(mesh(new THREE.BoxGeometry(2.6, 0.22, 0.26), wood, 0, 3.6, 0));
+  const pts = [[0.05, 0], [0.4, 0.05], [0.55, 0.5], [0.62, 1.0], [0.9, 1.35], [0.95, 1.45]].reverse().map(([x, y]) => new THREE.Vector2(x, -y));
+  const cup = mesh(new THREE.LatheGeometry(pts, 20), toon('#c9a043', undefined, { side: THREE.DoubleSide }), 0, 3.5, 0, 0.03); bell.add(cup);
+  bell.add(mesh(new THREE.SphereGeometry(0.14, 10, 8), toon('#8a5a34'), 0, 2.15, 0, 0.015));
+  g.add(bell);
+  // portraits
+  for (const [x, c] of [[-6.6, '#9c2a44'], [-5.4, '#3f63a8'], [-4.2, '#6f8f55']] as const) {
+    const fr = mesh(new THREE.BoxGeometry(0.9, 1.1, 0.08), toon('#c9a043'), x, 2.8, -3.02, 0.02); g.add(fr);
+    const pic = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.9), toon(c)); pic.position.set(x, 2.8, -2.97); g.add(pic);
+    const face = new THREE.Mesh(new THREE.CircleGeometry(0.2, 14), toon('#f4ecd6')); face.position.set(x, 2.9, -2.96); g.add(face);
+  }
+  // city map
+  const map = corkBoard(2.4, 1.6); map.position.set(5.2, 2.6, -3.0); g.add(map);
+  const desk = table(2.2, 1.0, '#3f63a8'); desk.position.set(5.2, 0, -2.3); g.add(desk);
+  const c = chair(); c.position.set(5.2, 0, -1.6); c.rotation.y = Math.PI; g.add(c);
+  for (const x of [-2.6, 2.6]) { const b = banner(0.8, 2.0, '#bcd3df'); b.position.set(x, 4.6, -3.0); g.add(b); }
+  const lamp = hangingLamp(true); lamp.position.set(0, 4.2, -1.2); g.add(lamp);
+  return g;
+}
+
+/** Bri's house: windsocks with labels, a hammock-bed and a round window full of sky. */
+function casaBri(): THREE.Group {
+  const g = houseShell('papel_parede', 'madeira', '#f6e2c8');
+  for (const [x, y, c] of [[-6.2, 3.4, '#e2483a'], [-4.6, 3.8, '#f0c33c'], [-3.0, 3.3, '#3f63a8']] as const) {
+    const sock = new THREE.Group(); sock.position.set(x, y, -2.7);
+    sock.add(mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.7, 6), toon('#8a5a34'), 0, 0, -0.2, 0).rotateX(Math.PI / 2));
+    for (let i = 0; i < 3; i++) { const r = 0.28 - i * 0.07; const ring = mesh(new THREE.CylinderGeometry(r, r - 0.07, 0.35, 12, 1, true), toon(i % 2 ? '#f4ecd6' : c, undefined, { side: THREE.DoubleSide }), 0.2 + i * 0.35, -0.1 - i * 0.05, 0.1, 0.015); ring.rotation.z = Math.PI / 2 + 0.2; sock.add(ring); }
+    g.add(sock);
+  }
+  const win = new THREE.Group(); win.position.set(0.6, 2.8, -3.05);
+  win.add(new THREE.Mesh(new THREE.CircleGeometry(0.85, 28), glow('#cfe8f6')));
+  const cloud = new THREE.Mesh(new THREE.CircleGeometry(0.3, 16), glow('#ffffff')); cloud.position.set(-0.2, -0.1, 0.01); cloud.scale.y = 0.55; win.add(cloud);
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.88, 0.12, 10, 28), toon('#8a5a34')); ring.position.z = 0.05; win.add(inked(ring, 0.02));
+  g.add(win);
+  const bed = new THREE.Group(); bed.position.set(5.4, 0, -2.3);
+  const wood = toon('#ffffff', tiled('madeira', 1, 0.4));
+  bed.add(mesh(new THREE.BoxGeometry(2.4, 0.5, 1.3), wood, 0, 0.25, 0));
+  bed.add(mesh(new THREE.BoxGeometry(2.2, 0.25, 1.2), toon('#e2483a'), 0, 0.62, 0.02));
+  bed.add(mesh(new THREE.BoxGeometry(0.55, 0.2, 0.8), toon('#f4ecd6'), -0.8, 0.84, 0));
+  g.add(bed);
+  const shelf = cupboard(1.2, 2.2, 'livros'); shelf.position.set(2.6, 0, -2.75); g.add(shelf);
+  const lamp = hangingLamp(true); lamp.position.set(-1.0, 3.9, -1.6); g.add(lamp);
+  return g;
+}
+
 // ------------------------------------------------------------------ Serra das Dobras
 
 /** Rock ledge for climbing rooms: layered stone block with a grass cap (one per platform). */
@@ -845,7 +943,7 @@ const BUILDERS: Record<string, () => THREE.Group> = {
   arvore: () => tree('arvore'), arvore_b: () => tree('arvore_b'), pinheiro: pine, arvore_musgo: mossTree, palmeira: palm, pinheiro_gelo: snowPine,
   castelo_fachada: () => castleFront(), castelo_colina: castleHill, arco_castelo: castleArch, trono: throne,
   salao_castelo: hall, torre_castelo: towerRoom,
-  casa_biscoita: houseBiscoita, casa_gaspar: houseGaspar,
+  casa_biscoita: houseBiscoita, casa_gaspar: houseGaspar, atelie_rabiola: atelieRabiola, prefeitura_fole: prefeituraFole, casa_bri: casaBri,
   pedregulho: boulder, observatorio: observatory, montanha: mountain,
 };
 

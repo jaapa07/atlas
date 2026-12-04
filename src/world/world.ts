@@ -286,7 +286,7 @@ export class World {
       pup.play('walk');
       this.roomGroup.add(pup.root);
       // now and then the group is led by a golden elite (never before the first battle tutorial, never a boss)
-      const elite = flag('tutorial_batalha') && !ENEMIES[lead]?.boss && !ENEMIES[lead]?.miniboss ? rollElite(Math.random, (hasBadge('trofeu_dourado') ? 2 : 1) * (game.state.mode === 'dificil' ? 1.5 : 1)) : undefined;
+      const elite = flag('tutorial_batalha') && !ENEMIES[lead]?.boss && !ENEMIES[lead]?.miniboss ? rollElite(Math.random, (hasBadge('trofeu_dourado') ? 2 : 1) * (game.state.mode === 'dificil' ? 1.5 : 1) * ((ENEMIES[lead]?.tier ?? 1) >= 4 ? 1.5 : 1)) : undefined;
       if (elite) { pup.root.scale.setScalar(1.15); goldify(pup.root); setTimeout(() => goldify(pup.root), 1500); }
       this.enemies.push({ spawn: e, puppet: pup, x: e.x, z: e.z, t: Math.random() * 3, leg: 0, stun: 0, chasing: false, elite });
     }
