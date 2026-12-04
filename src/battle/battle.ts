@@ -11,7 +11,7 @@ import { ITEMS } from '../data/items';
 import { TECHNIQUES, ATLAS_TECHNIQUES, BASIC } from '../data/techniques';
 import { input } from '../core/input';
 import { audio, sfx } from '../core/audio';
-import { game, flag } from '../core/state';
+import { game, flag, setFlag } from '../core/state';
 import { tw, wait, clamp } from '../core/tween';
 import { ui, el, say, menu, markup, btnLabels, type Layer, type MenuItem } from '../ui/ui';
 import { icon } from '../ui/icons';
@@ -32,7 +32,9 @@ interface Foe {
   tag: HTMLElement; alive: boolean; slot: number;
   charged: boolean; measured: boolean; open: number; cracked: boolean;
   blind: number; defDown: number; clocks: number; high: boolean;
-  intent?: AttackDef; // what it will do on its next turn (shown on its tag)
+  intent?: AttackDef;
+  inked?: number;     // Manchado: turns left (Pena / ondas de nanquim)
+  crumpled?: number;  // Amassado: turns left (Carimbo EXATO) // what it will do on its next turn (shown on its tag)
   face?: string;      // persistent expression (Máscara Dupla: 'riso' | 'pranto')
   phases?: number;    // Locomotiva Viva: carriages left (fewer with more clues)
 }
@@ -247,7 +249,7 @@ export class Battle {
   private refreshTag(f: Foe): void {
     const known = game.state.bestiary.includes(f.def.id) || this.examined.has(f.def.id);
     const pips = known ? `<span class="hp">${f.hp}/${f.maxHp}</span><span class="hpbar"><i style="width:${(f.hp / f.maxHp) * 100}%"></i></span>` : '<span class="hp">?</span>';
-    const st = [f.flipped ? 'Virado' : '', f.grounded && f.def.flying ? 'No chão' : '', f.armor ? `Armadura ${f.armor}` : '', f.def.id === 'guardiao_casca' ? (f.open ? 'Casca aberta!' : 'Casca 3') : '', f.charged ? 'Aceso' : '', f.measured ? 'Medindo' : '', f.cracked ? 'Vidro trincado' : '', f.blind ? 'Cego' : '', f.defDown ? `Defesa −${f.defDown}` : '', f.def.clocks ? (f.open ? 'Sem defesa!' : `Relógios ${f.clocks}/3`) : '', f.def.beat ? (f.high ? 'Plataforma alta' : 'Plataforma baixa') : '', f.face === 'riso' ? 'Riso: espinhos' : f.face === 'pranto' ? 'Pranto: lágrimas' : '', f.def.id === 'leviata' ? (this.tide === 'boss' ? 'Submerso: sem defesa' : 'Fora d\'água') : '', f.def.id === 'mata_borrao' ? 'Bebe tinta' : '', f.def.id === 'cofre' ? (f.armor ? `Trancado ${3 - f.armor}/3` : 'Porta aberta!') : '', f.phases ? `Vagões ${f.phases}` : '', f.def.id === 'ieti' ? (f.armor ? 'Casaco de neve 2' : 'Sem casaco!') : '', f.def.id === 'espelho_falante' ? 'Devolve a Pena' : '', f.def.id === 'encadernador' ? ['', f.armor ? `Capa ${f.armor}` : 'Sem capa', 'Costura', 'Página em branco'][this.binderPhase] : ''].filter(Boolean).join(' · ');
+    const st = [f.inked ? 'Manchado' : '', f.crumpled ? 'Amassado' : '', f.flipped ? 'Virado' : '', f.grounded && f.def.flying ? 'No chão' : '', f.armor ? `Armadura ${f.armor}` : '', f.def.id === 'guardiao_casca' ? (f.open ? 'Casca aberta!' : 'Casca 3') : '', f.charged ? 'Aceso' : '', f.measured ? 'Medindo' : '', f.cracked ? 'Vidro trincado' : '', f.blind ? 'Cego' : '', f.defDown ? `Defesa −${f.defDown}` : '', f.def.clocks ? (f.open ? 'Sem defesa!' : `Relógios ${f.clocks}/3`) : '', f.def.beat ? (f.high ? 'Plataforma alta' : 'Plataforma baixa') : '', f.face === 'riso' ? 'Riso: espinhos' : f.face === 'pranto' ? 'Pranto: lágrimas' : '', f.def.id === 'leviata' ? (this.tide === 'boss' ? 'Submerso: sem defesa' : 'Fora d\'água') : '', f.def.id === 'mata_borrao' ? 'Bebe tinta' : '', f.def.id === 'cofre' ? (f.armor ? `Trancado ${3 - f.armor}/3` : 'Porta aberta!') : '', f.phases ? `Vagões ${f.phases}` : '', f.def.id === 'ieti' ? (f.armor ? 'Casaco de neve 2' : 'Sem casaco!') : '', f.def.id === 'espelho_falante' ? 'Devolve a Pena' : '', f.def.id === 'encadernador' ? ['', f.armor ? `Capa ${f.armor}` : 'Sem capa', 'Costura', 'Página em branco'][this.binderPhase] : ''].filter(Boolean).join(' · ');
     f.tag.innerHTML = `${this.intentHtml(f)}<span class="nm">${f.def.name}</span>${pips}${st ? `<span class="st">${st}</span>` : ''}`;
   }
 
@@ -264,6 +266,7 @@ export class Battle {
   private lastFoeAtk: { name: string; dmg: number } | null = null;
   private atkKind = '';
   private curAct = '';
+  private acting = false; // inside the player's own action (combos only fire then)
   private masked = 0;
   private tide: 'tomo' | 'boss' | null = null;
   private sewn: 'tecnicas' | 'itens' | null = null;
@@ -701,6 +704,11 @@ export class Battle {
   private async perform(a: Action): Promise<void> {
     const st = game.state.stats;
     if (a.kind !== 'examinar') { this.prevAct = this.curAct; this.curAct = a.kind === 'tecnica' || a.kind === 'atlas' || a.kind === 'item' ? `${a.kind}:${a.id}` : a.kind; }
+    this.acting = true;
+    try { await this.performInner(a, st); } finally { this.acting = false; }
+  }
+
+  private async performInner(a: Action, st: typeof game.state.stats): Promise<void> {
     switch (a.kind) {
       case 'carimbo': await this.doCarimbo(a.target); break;
       case 'pena': await this.doPena(a.target); break;
@@ -967,6 +975,7 @@ export class Battle {
     wave.removeFromParent();
     this.view.shake(0.25, 0.4);
     for (const f of this.foes.filter((x) => x.alive)) await this.damage(f, f.flipped ? dmg * 2 : dmg, r.grade, { noDef: true, noMeter: true, knock: true });
+    for (const f of this.foes.filter((x) => x.alive)) await this.applyInk(f);
     this.tomo.play('ready');
   }
 
@@ -1123,6 +1132,12 @@ export class Battle {
     }
     if (f.face === 'pranto' && this.curAct === 'pena') { extraDef = 2; this.number(f, 'A Pena escorrega nas lágrimas!', 'info'); }
     if (f.def.id === 'eco' && this.curAct === this.prevAct && (this.curAct === 'carimbo' || this.curAct === 'pena')) { extraDef = 2; this.number(f, 'Eco já decorou esse golpe!', 'info'); }
+    // condition combos (only on Tomo's own blows)
+    let combo = '';
+    const act = this.acting ? this.curAct : '';
+    if (act === 'carimbo' && f.inked) { base += 2; f.inked = 0; combo = 'Carimbou na tinta! +2'; }
+    else if (act === 'pena' && f.crumpled) { base += 1; o = { ...o, noDef: true }; f.crumpled = 0; combo = 'Rasgou o amassado!'; }
+    if (combo) { sfx('exato'); this.vfx.spawn('dourados', at.clone().add(new THREE.Vector3(0, 0.6, 0)), { scale: 1.2 }); this.number(f, combo, 'info'); this.addMeter(6); }
     const dmg = rules.damageToFoe(base, baseDef + extraDef, f.armor, { pierce: o.noDef, flipped: !!f.flipped });
     if (grade === 'exato') { this.vfx.spawn('exato', at.clone().add(new THREE.Vector3(0, 0.8, 0))); this.vfx.spawn('dourados', at); sfx('exato'); if (!o.noMeter) this.addMeter(rules.meterGain.exato); }
     else if (grade === 'ok') { if (!o.noMeter) this.addMeter(rules.meterGain.ok); }
@@ -1156,6 +1171,11 @@ export class Battle {
     }
     f.p.setExpression('hurt');
     setTimeout(() => f.alive && f.p.setExpression(f.face ?? (f.def.boss && this.furia ? 'angry' : 'neutral')), 500);
+    // apply conditions for the next combo
+    if (!combo && f.hp > 0 && grade !== 'falha') {
+      if (act === 'pena') await this.applyInk(f);
+      else if (act === 'carimbo' && grade === 'exato' && !f.crumpled) { f.crumpled = 2; this.number(f, 'Amassado!', 'info'); await this.onceTip('amassado', '*Amassado!* Papel amassado rasga fácil: a *Pena* agora ignora a Defesa e dá +1.'); }
+    }
     this.refreshTag(f);
     await wait(0.35);
     if (f.hp <= 0 && f.phases && f.phases > 1) {
@@ -1194,6 +1214,25 @@ export class Battle {
   // ================================================================== enemy phase
 
   /** Returns true if Tomo was defeated. */
+  /** Rosinha explains a mechanic the first time it ever happens (once per save). */
+  private async onceTip(id: string, text: string): Promise<void> {
+    if (flag(`dica_${id}`)) return;
+    setFlag(`dica_${id}`);
+    await this.tip(id, text, true);
+  }
+
+  /** Manchado: a Carimbo fixes the ink (+2). Ink on a foe that is down glues it there one more turn. */
+  private async applyInk(f: Foe): Promise<void> {
+    const fresh = !f.inked;
+    f.inked = 2;
+    this.vfx.spawn('respingo', f.p.root.position.clone().add(new THREE.Vector3(0, 0.8, 0.3)), { scale: 0.6 });
+    if (!fresh) return;
+    this.number(f, 'Manchado!', 'info');
+    if (f.flipped && !f.def.boss) { f.flipped++; this.number(f, 'Grudou na tinta!', 'info'); }
+    else if (f.def.flying && f.grounded && !f.def.boss) { f.grounded++; this.number(f, 'Asas grudadas!', 'info'); }
+    await this.onceTip('manchado', '*Manchado!* Tinta fresca: um *Carimbo* agora fixa a mancha e dá *+2*. Tinta em quem está *virado* ou *no chão* deixa ele grudado mais um turno.');
+  }
+
   /** Decide each foe's next move now and show it on its tag, so the player can plan around it. */
   private planIntents(): void {
     for (const f of this.foes) {
@@ -1249,6 +1288,7 @@ export class Battle {
       if (enraged && f.alive) { await wait(0.3); await this.attack(f, this.pickAttack(f)); if (game.state.stats.vigor <= 0) return true; }
     }
     if (this.dazzled > 0) this.dazzled--;
+    for (const f of this.foes) { if (f.inked) f.inked--; if (f.crumpled) f.crumpled--; if (f.alive) this.refreshTag(f); }
     for (const f of this.foes.filter((x) => x.alive && x.def.beat)) {
       f.high = !f.high;
       sfx('popup');
@@ -1921,7 +1961,7 @@ export class Battle {
       const r = await cmd.sequencia(this.above(b.root, 2.2), 4);
       const dmg = Math.max(1, Math.min(3, r.hits ?? 1));
       sfx('chuva'); this.view.shake(0.2, 0.3);
-      for (const f of this.foes.filter((x) => x.alive)) { if (this.air(f)) { this.number(f, 'Alto demais', 'miss'); continue; } this.vfx.spawn('respingo', f.p.root.position.clone().setY(0.6)); await this.damage(f, dmg, r.grade, {}); }
+      for (const f of this.foes.filter((x) => x.alive)) { if (this.air(f)) { this.number(f, 'Alto demais', 'miss'); continue; } this.vfx.spawn('respingo', f.p.root.position.clone().setY(0.6)); await this.damage(f, dmg, r.grade, {}); if (f.alive && r.grade !== 'falha') await this.applyInk(f); }
     } else if (m.id === 'po_sombra') {
       b.play('spin');
       const r = await cmd.sequencia(this.above(b.root, 2.2), 4);
