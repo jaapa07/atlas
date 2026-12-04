@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" data-atlas="border:5;grain:1;scale:1.5">
+<!-- Cogumelo-pula-pula do minigame: chapéu vermelho de bolinhas creme, pé gordinho e uma carinha atrevida. -->
+<g stroke="#2a2230" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M52 110 C46 150 48 182 56 194 L104 194 C112 182 114 150 108 110 Z" fill="#f4ecd6"/>
+  <path d="M10 112 C10 50 50 14 80 14 C110 14 150 50 150 112 C120 124 40 124 10 112 Z" fill="#e2483a"/>
+  <circle cx="50" cy="66" r="12" fill="#f4ecd6" stroke-width="4"/>
+  <circle cx="98" cy="48" r="9" fill="#f4ecd6" stroke-width="4"/>
+  <circle cx="118" cy="88" r="10" fill="#f4ecd6" stroke-width="4"/>
+  <circle cx="78" cy="94" r="7" fill="#f4ecd6" stroke-width="4"/>
+  <circle cx="68" cy="146" r="5" fill="#2a2230" stroke="none"/>
+  <circle cx="92" cy="146" r="5" fill="#2a2230" stroke="none"/>
+  <path d="M70 164 C76 172 86 172 92 164" fill="none" stroke-width="4"/>
+</g>
+</svg>
