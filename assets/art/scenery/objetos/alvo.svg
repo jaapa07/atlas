@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 220" data-atlas="border:5;grain:1;scale:1.5">
+<!-- Alvo de papelão num palito: três anéis vermelho e creme, centro dourado, para carimbar no minigame. -->
+<g stroke="#2a2230" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="72" y="140" width="16" height="76" fill="#c79a62"/>
+  <circle cx="80" cy="78" r="70" fill="#f4ecd6"/>
+  <circle cx="80" cy="78" r="52" fill="#e2483a"/>
+  <circle cx="80" cy="78" r="34" fill="#f4ecd6"/>
+  <circle cx="80" cy="78" r="16" fill="#f0c33c"/>
+</g>
+</svg>

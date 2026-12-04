@@ -127,7 +127,7 @@ export class TargetGame {
   private hits = 0;
   private hud: HTMLElement;
   private r: () => number;
-  constructor(private group: THREE.Group, private spots: Spot[], time: number, private need: number, private sprite = 'scenery/objetos/placa_pressao', private title = 'Carimbe os alvos!', private groundAt: (x: number, z: number) => number = () => 0, seed = 11) {
+  constructor(private group: THREE.Group, private spots: Spot[], time: number, private need: number, private sprite = 'scenery/objetos/alvo', private title = 'Carimbe os alvos!', private groundAt: (x: number, z: number) => number = () => 0, seed = 11) {
     this.left = time;
     this.r = rng(seed + spots.length);
     this.hud = hudEl('mg-collect');
