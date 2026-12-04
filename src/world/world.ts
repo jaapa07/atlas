@@ -1985,8 +1985,13 @@ export class World {
 
   async run(steps: Step[] | undefined): Promise<void> {
     if (!steps) return;
-    for (const s of steps) await this.step(s);
+    this.depth++;
+    try { for (const s of steps) await this.step(s); } finally { this.depth--; }
+    // a scene that moved Tomo to another room (monument travel, story jumps) still gets that room's arrival scene
+    if (this.depth === 0 && this.enterPending) { this.enterPending = false; await this.onEnterRoom(); }
   }
+  private depth = 0;
+  private enterPending = false;
 
   private async step(s: Step): Promise<void> {
     if ('say' in s) {
@@ -1997,7 +2002,7 @@ export class World {
     else if ('choice' in s) {
       const i = await menu(s.choice.map((c, k) => ({ label: c, value: k })), { cls: 'menu-choice', cancel: false, anchor: this.anchorFor('tomo')() ?? undefined });
       await this.run(s.branches[i ?? 0]);
-    } else if ('goto' in s) { this.load(s.goto, s.spawn, s.face ?? 1); audio.play(this.room.music);
+    } else if ('goto' in s) { this.load(s.goto, s.spawn, s.face ?? 1); audio.play(this.room.music); this.enterPending = true;
     } else if ('spawn' in s) {
       const p = new Puppet(s.rig);
       p.root.position.set(s.at[0], 0, s.at[1]);

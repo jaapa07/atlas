@@ -56,7 +56,7 @@ export const ui = new UIStack();
 
 // ------------------------------------------------------------------- menus
 
-export interface MenuItem<T> { label: string; value: T; icon?: string; desc?: string; disabled?: boolean; right?: string; rightIcon?: string /** icon after `right` (icon HTML inside `right` would be escaped as text) */; note?: string; html?: string /** trusted markup (galleries) shown above the description */ }
+export interface MenuItem<T> { label: string; value: T; icon?: string; desc?: string; disabled?: boolean; right?: string; rightIcon?: string /** icon after `right` (icon HTML inside `right` would be escaped as text) */; note?: string; html?: string /** trusted markup (galleries) shown above the description */; foot?: string /** a second line under the description (own markup and translation) */ }
 
 export interface MenuOpts {
   title?: string; cls?: string; cancel?: boolean; horizontal?: boolean; start?: number;
@@ -92,7 +92,7 @@ export function menu<T>(items: MenuItem<T>[], o: MenuOpts = {}): Promise<T | nul
     const render = (): void => {
       rows.forEach((r, i) => r.classList.toggle('on', i === idx));
       rows[idx]?.scrollIntoView({ block: 'nearest' });
-      if (desc) desc.innerHTML = (items[idx]?.html ?? '') + markup(items[idx]?.desc ?? '');
+      if (desc) desc.innerHTML = (items[idx]?.html ?? '') + markup(items[idx]?.desc ?? '') + (items[idx]?.foot ? `<br><i>${markup(items[idx]!.foot!)}</i>` : '');
       o.onFocus?.(idx);
     };
     const done = (v: T | null): void => { ui.pop(layer); resolve(v); };

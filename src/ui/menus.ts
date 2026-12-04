@@ -301,7 +301,7 @@ export async function questBoard(): Promise<void> {
   for (;;) {
     const items: MenuItem<string>[] = avail.map((q) => {
       const st = game.state.quests[q.id];
-      return { label: q.title, value: q.id, icon: 'diario', right: st === 'feita' ? 'Feito ✔' : st === 'ativa' ? 'Aceito' : 'Novo', desc: `${markup(q.desc)} <br><i>Pedido de ${PARTNER_NAMES[q.giver] ?? q.giver}.</i>` };
+      return { label: q.title, value: q.id, icon: 'diario', right: st === 'feita' ? 'Feito ✔' : st === 'ativa' ? 'Aceito' : 'Novo', desc: q.desc, foot: `Pedido de ${PARTNER_NAMES[q.giver] ?? q.giver}.` };
     });
     const v = await menu(items, { title: 'Quadro de Pedidos', cls: 'menu-board', start });
     if (!v) return;
@@ -493,7 +493,7 @@ export async function atelieMenu(): Promise<void> {
     const pick = await menu(list.map((r) => ({
       label: r.name, value: r.id, icon: r.gives.badge ? 'emblemas' : ITEMS[r.gives.item ?? '']?.icon ?? 'itens', disabled: !can(r),
       right: r.gives.badge && st.badges.includes(r.gives.badge) ? 'Feito ✔' : r.folhas ? `${r.folhas} Folhas` : '',
-      desc: `${markup(r.desc)} <br>Precisa: ${Object.entries(r.needs).map(([id, n]) => `${n}× ${name(id)} (tem ${st.items[id] ?? 0})`).join(', ')}.`,
+      desc: r.desc, foot: `Precisa: ${Object.entries(r.needs).map(([id, n]) => `${n}× ${name(id)} (tem ${st.items[id] ?? 0})`).join(', ')}.`,
     })), { title: `Ateliê de Encadernação · ${RECIPES.filter((r) => r.gives.badge && st.badges.includes(r.gives.badge)).length + list.filter((r) => !r.gives.badge).length}/${RECIPES.length} receitas`, cls: 'menu-gallery' });
     if (!pick) return;
     const r = RECIPES.find((x) => x.id === pick)!;

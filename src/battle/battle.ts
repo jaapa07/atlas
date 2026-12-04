@@ -655,7 +655,7 @@ export class Battle {
   }
 
   /** Folded cards fanned around Tomo. */
-  private radial(cards: { label: string; ic: string; desc: string; off: boolean }[], anchor: THREE.Object3D = this.tomo.root): Promise<number | null> {
+  private radial(cards: { label: string; ic: string; desc: string; tail?: string; off: boolean }[], anchor: THREE.Object3D = this.tomo.root): Promise<number | null> {
     return new Promise((resolve) => {
       const box = el('div', 'radial');
       const desc = el('div', 'radial-desc');
@@ -670,7 +670,7 @@ export class Battle {
       });
       box.appendChild(desc);
       let idx = Math.max(0, cards.findIndex((c) => !c.off));
-      const render = (): void => { els.forEach((b, i) => b.classList.toggle('on', i === idx)); desc.innerHTML = markup(cards[idx].desc); };
+      const render = (): void => { els.forEach((b, i) => b.classList.toggle('on', i === idx)); desc.innerHTML = markup(cards[idx].desc) + (cards[idx].tail ? ` ${markup(cards[idx].tail!)}` : ''); };
       const choose = (): void => { if (cards[idx].off) { sfx('erro'); return; } sfx('ui_ok'); ui.pop(layer); resolve(idx); };
       const layer: Layer = {
         blocking: true, el: box,
@@ -1859,7 +1859,7 @@ export class Battle {
     for (;;) {
       b.play('ready');
       const others = G2.state.partners.filter((id) => id !== pt.def.id);
-      const cards = moves.map((m) => ({ label: m.name, ic: m.kind === 'ataque' ? 'carimbo' : m.kind === 'suporte' ? 'vigor' : 'tecnica', desc: `${markup(m.desc)}${m.cost ? ` · *${m.cost} Tinta*` : ''}`, off: st.tinta < m.cost || (m.target === 'enemy' && !m.hitsFlying && ground.length === 0) }));
+      const cards: { label: string; ic: string; desc: string; tail?: string; off: boolean }[] = moves.map((m) => ({ label: m.name, ic: m.kind === 'ataque' ? 'carimbo' : m.kind === 'suporte' ? 'vigor' : 'tecnica', desc: m.desc, tail: m.cost ? `· *${m.cost} Tinta*` : undefined, off: st.tinta < m.cost || (m.target === 'enemy' && !m.hitsFlying && ground.length === 0) }));
       cards.push({ label: 'Fôlego', ic: 'tinta', desc: `${pt.def.name.split(' ').pop()} respira fundo e passa a vez: *+${hasBadge('cortina_rapida') ? 2 : 1} Tinta* para a equipe.`, off: false });
       if (others.length) cards.push({ label: 'Trocar', ic: 'equipe', desc: 'Chama outro parceiro para o palco. *Gasta o turno do parceiro.*', off: false });
       const pick = await this.radial(cards, b.root);

@@ -8,7 +8,8 @@ const wall = { id: `${D}parede_piramide`, z: -5, w: 44, y: -0.4 };
 
 /** A strip of quicksand across the path at `x`; Fennec's reading lays slabs over it (flag `done`). */
 const quicksand = (x: number, done: string): PropDef[] => [
-  ...[4.4, 2.4, 0.4].map((z, i) => ({ sprite: `${D}areia_movedica`, x, z, s: 0.8, lie: true, pop: 0.1 + i * 0.05 } as PropDef)),
+  // the sand swallows anyone until the glyph is read (all the way across, not just at the back)
+  ...[4.4, 2.4, 0.4].map((z, i) => ({ sprite: `${D}areia_movedica`, x, z, s: 0.8, lie: true, pop: 0.1 + i * 0.05, block: [2.4, 2.1], blockIf: `!${done}` } as PropDef)),
   ...[4.4, 2.4, 0.4].map((z, i) => ({ sprite: `${D}laje`, id: `${done}_laje${i}`, x, y: 0.02, z, s: 0.8, lie: true, parts: ['main'], partIf: { main: done }, pop: 0.15 } as PropDef)),
   { sprite: `${D}duna`, x, z: -1.4, s: 0.5, block: [3.2, 5.8], blockIf: `!${done}`, pop: 0.2 },
 ];
