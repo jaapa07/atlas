@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4160 1600" data-atlas="border:0;grain:1;scale:0.5">
+<!-- Chão da Fenda do Vento Branco: duas placas de neve de papel separadas por uma fenda funda de gelo azul (só planando). -->
+<defs><pattern id="n" width="320" height="200" patternUnits="userSpaceOnUse"><rect width="320" height="200" fill="#f4f8fb"/><path d="M20 60 C60 50 100 70 140 60 M180 150 C220 140 260 160 300 150" stroke="#dfe8ef" stroke-width="10" fill="none"/></pattern>
+  <linearGradient id="pr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f2b8c6"/><stop offset="0.33" stop-color="#f8e8a8"/><stop offset="0.66" stop-color="#c8f2c8"/><stop offset="1" stop-color="#b8e0f2"/></linearGradient>
+  <clipPath id="c"><path id="outline" d="M0 40 C700 10 1400 10 1900 20 L1870 420 L1925 880 L1885 1600 L0 1600 Z M2600 20 C3200 10 3700 10 4160 40 L4160 1600 L2625 1600 L2575 1010 L2615 480 Z"/></clipPath></defs>
+<g clip-path="url(#c)">
+  <rect width="4160" height="1600" fill="url(#n)"/>
+  <g stroke="#2a2230" stroke-width="8"><ellipse cx="800" cy="1120" rx="300" ry="90" fill="#dfe8ef"/><ellipse cx="3400" cy="620" rx="320" ry="90" fill="#dfe8ef"/></g>
+  <path d="M560 1110 C720 1080 900 1140 1060 1110 M3120 610 C3300 580 3500 640 3700 610" stroke="url(#pr)" stroke-width="20" fill="none"/>
+  <path d="M1900 20 L1870 420 L1925 880 L1885 1600" fill="none" stroke="#9fc4dc" stroke-width="44"/>
+  <path d="M2600 20 L2615 480 L2575 1010 L2625 1600" fill="none" stroke="#9fc4dc" stroke-width="44"/>
+  <path d="M1880 200 L1820 260 M1900 700 L1830 760 M1890 1300 L1820 1340 M2610 300 L2680 360 M2590 900 L2660 960 M2615 1400 L2690 1440" stroke="#c8dcea" stroke-width="16"/>
+  <g fill="#c8d8e6"><ellipse cx="1300" cy="700" rx="22" ry="12"/><ellipse cx="1360" cy="760" rx="22" ry="12"/><ellipse cx="1420" cy="700" rx="22" ry="12"/><ellipse cx="1480" cy="760" rx="22" ry="12"/><ellipse cx="1540" cy="700" rx="22" ry="12"/></g>
+</g>
+</svg>

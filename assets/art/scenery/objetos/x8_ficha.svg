@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" data-atlas="border:5;grain:1;scale:1.5">
+<!-- Ficha de Catálogo Perdida: cartão pautado amarelado com furo, carimbo vermelho e cantos dobrados. -->
+<g stroke="#2a2230" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M16 46 L144 34 L150 166 L22 178 Z" fill="#f3e3b0"/>
+  <path d="M16 46 L144 34 L145 58 L18 70 Z" fill="#e8b85a"/>
+  <path d="M30 96 L136 86 M32 118 L138 108 M34 140 L112 133" fill="none" stroke="#8fb0c8" stroke-width="3"/>
+  <circle cx="82" cy="160" r="8" fill="#2a2230"/>
+  <path d="M150 166 L132 168 L148 150 Z" fill="#d9c48c"/>
+</g>
+<g stroke="#c23b2e" stroke-width="4" fill="none"><circle cx="112" cy="122" r="18"/><path d="M102 122 L110 130 L124 114"/></g>
+<g stroke="#2a2230" stroke-width="3" fill="#fff8c8"><path d="M30 8 L34 18 L44 22 L34 26 L30 36 L26 26 L16 22 L26 18 Z"/></g>
+</svg>
