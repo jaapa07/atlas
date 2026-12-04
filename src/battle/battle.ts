@@ -2297,7 +2297,7 @@ export class Battle {
       input.consume();
     });
     box.remove();
-    while (st.marcos >= 100) await this.levelUp();
+    while (st.marcos >= rules.LEVEL_MARCOS) await this.levelUp();
     checkAchievements();
   }
 

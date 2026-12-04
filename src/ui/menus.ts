@@ -1,4 +1,5 @@
 /** Pause binder (fichário), options with key remapping, save slots, touch controls. */
+import { LEVEL_MARCOS } from '../battle/rules';
 import { ACHIEVEMENTS } from '../core/achievements';
 import { input, RUN_PUSH, BUTTONS, keyName, DEFAULT_KEYS, type Btn } from '../core/input';
 import { audio, sfx } from '../core/audio';
@@ -188,7 +189,7 @@ function renderTab(id: string): string {
     const atlas = Object.values(ATLAS_TECHNIQUES).filter((t) => s.flags[t.flag]);
     return `<div class="bp-cols"><div class="bp-card"><h3>Tomo Ruma</h3><p class="sub">Cartógrafo aprendiz · Nível ${st.nivel}</p>
       <ul class="stats"><li>${icon('vigor')} Vigor <b>${st.vigor}/${st.vigorMax}</b></li><li>${icon('tinta')} Tinta <b>${st.tinta}/${st.tintaMax}</b></li>
-      <li>${icon('selos')} Selos <b>${st.selos}</b></li><li>${icon('marcos')} Marcos <b>${st.marcos}/100</b></li><li>${icon('folhas')} Folhas <b>${st.folhas}</b></li><li>${icon('nanquim')} Nanquim <b>${s.nanquim}/${s.nanquimMax}</b></li></ul></div>
+      <li>${icon('selos')} Selos <b>${st.selos}</b></li><li>${icon('marcos')} Marcos <b>${st.marcos}/${LEVEL_MARCOS}</b></li><li>${icon('folhas')} Folhas <b>${st.folhas}</b></li><li>${icon('nanquim')} Nanquim <b>${s.nanquim}/${s.nanquimMax}</b></li></ul></div>
       <div class="bp-card"><h3>Técnicas</h3>${techs.map((t) => `<p><b>${t.name}</b> <small>${t.cost} Tinta</small><br>${markup(t.desc)}</p>`).join('') || '<p>Nenhuma ainda.</p>'}
       ${atlas.length ? `<h3>Técnicas de Atlas</h3>${atlas.map((t) => `<p><b>${t.name}</b><br>${markup(t.desc)}</p>`).join('')}` : ''}
       ${s.flags.rosinha ? '<h3>Rosinha</h3><p>Bússola do Atlas. Lê fichas de inimigos (<b>Examinar</b>) e dá dicas com o botão de dica.</p>' : ''}</div>

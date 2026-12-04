@@ -1,4 +1,5 @@
 /** Taped paper strips across the top: Vigor, Tinta, Nanquim, Marcos, Folhas, plus the room title. */
+import { LEVEL_MARCOS } from '../battle/rules';
 import { game } from '../core/state';
 import { icon } from './icons';
 import { el, ui } from './ui';
@@ -37,7 +38,7 @@ class Hud {
       vigor: `${s.vigor}<small>/${s.vigorMax}</small>`,
       tinta: `${s.tinta}<small>/${s.tintaMax}</small>`,
       nanquim: game.state.techniques && game.state.flags.pena ? `${'●'.repeat(game.state.nanquim)}<small>${'○'.repeat(Math.max(0, game.state.nanquimMax - game.state.nanquim))}</small>` : '—',
-      marcos: `${s.marcos}<small>/100</small>`,
+      marcos: `${s.marcos}<small>/${LEVEL_MARCOS}</small>`,
       folhas: `${s.folhas}`,
     };
     for (const k of Object.keys(vals)) {

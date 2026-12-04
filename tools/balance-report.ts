@@ -15,7 +15,7 @@ const SCRIPT_FILE = ['prologo', 'cap1', 'cap2', 'cap3', 'cap4', 'cap5', 'cap6', 
 export function simulate(log = true, bonus: (ch: number) => number = () => 0): { ch: number; boss: string; lvl: number }[] {
   const st = { nivel: 1, marcos: 0 };
   const out: { ch: number; boss: string; lvl: number }[] = [];
-  const gain = (n: number): void => { st.marcos += n; while (st.marcos >= 100) { st.marcos -= 100; st.nivel++; } };
+  const gain = (n: number): void => { st.marcos += n; while (st.marcos >= 110) { st.marcos -= 110; st.nivel++; } };
   for (let ch = 0; ch <= 8; ch++) {
     const map: string[][] = [];
     for (const r of Object.values(ROOMS)) if (REGION_CH[r.region] === ch) for (const e of r.enemies) map.push(e.party);
@@ -24,7 +24,7 @@ export function simulate(log = true, bonus: (ch: number) => number = () => 0): {
     let mapM = 0;
     for (const p of map) for (const id of p) { const d = ENEMIES[id]; if (d) { const g = marcosFor(d.marcos, st.nivel, d.tier ?? 1); mapM += g; gain(g); } }
     gain(bonus(ch));
-    if (log) console.log(`\n== Capítulo ${ch}: ${map.length} grupos no mapa (+${mapM} Marcos), bônus missões +${bonus(ch)} → nível ${st.nivel} (${st.marcos}/100)`);
+    if (log) console.log(`\n== Capítulo ${ch}: ${map.length} grupos no mapa (+${mapM} Marcos), bônus missões +${bonus(ch)} → nível ${st.nivel} (${st.marcos}/110)`);
     const ordered = [...fights.filter((f) => !f.boss), ...fights.filter((f) => f.boss).sort((a, b) => (ENEMIES[a.party[0]]?.marcos ?? 0) - (ENEMIES[b.party[0]]?.marcos ?? 0))];
     for (const f of ordered) {
       const lead = ENEMIES[f.party[0]];

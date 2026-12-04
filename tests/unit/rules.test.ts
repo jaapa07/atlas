@@ -36,8 +36,8 @@ describe('regras de combate', () => {
     expect(r.levelUp(s, 'vigor')).toBe(false);
     s.marcos = 130; s.vigor = 2;
     expect(r.levelUp(s, 'vigor')).toBe(true);
-    expect(s).toMatchObject({ nivel: 2, marcos: 30, vigorMax: 15, vigor: 15 });
-    s.marcos = 100;
+    expect(s).toMatchObject({ nivel: 2, marcos: 20, vigorMax: 15, vigor: 15 });
+    s.marcos = 110;
     r.levelUp(s, 'selos');
     expect(s.selos).toBe(6);
   });

@@ -29,10 +29,13 @@ export function marcosFor(base: number, level: number, tier: number): number {
   return Math.round(base * k);
 }
 
+/** Marcos needed per level (110: about 10% more battles than the original 100). */
+export const LEVEL_MARCOS = 110;
+
 /** Apply one level-up choice; returns false if not enough Marcos. */
 export function levelUp(st: Stats, choice: 'vigor' | 'tinta' | 'selos'): boolean {
-  if (st.marcos < 100) return false;
-  st.marcos -= 100;
+  if (st.marcos < LEVEL_MARCOS) return false;
+  st.marcos -= LEVEL_MARCOS;
   st.nivel++;
   if (choice === 'vigor') st.vigorMax += 5;
   else if (choice === 'tinta') st.tintaMax += 5;
