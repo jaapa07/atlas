@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" data-atlas="border:0;grain:1;scale:1;tile:1">
+<!-- Textura de blocos de gelo (repetível), para paredes de iglu: tijolos de papel branco-azulado com juntas azuis e reflexos. -->
+<rect width="512" height="512" fill="#9fbfd6"/>
+<g stroke="#7f9fb8" stroke-width="3">
+  <path d="M3 3 H253 V169 H3 Z M259 3 H509 V169 H259 Z" fill="#eaf4fa"/>
+  <path d="M-125 175 H125 V337 H-125 Z M131 175 H381 V337 H131 Z M387 175 H637 V337 H387 Z" fill="#e1eef6"/>
+  <path d="M3 343 H253 V509 H3 Z M259 343 H509 V509 H259 Z" fill="#e6f1f8"/>
+</g>
+<path d="M30 40 L80 20 M300 60 L340 40 M170 220 L220 200 M420 240 L470 216 M60 400 L110 380 M330 420 L380 400" stroke="#ffffff" stroke-width="8" fill="none" stroke-linecap="round"/>
+<path d="M200 120 L230 110 M460 140 L490 128 M90 300 L120 290 M210 470 L240 460" stroke="#c8e0f0" stroke-width="5" fill="none" stroke-linecap="round"/>
+</svg>
