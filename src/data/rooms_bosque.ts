@@ -12,7 +12,7 @@ const lantern = (id: string, x: number, z: number, cond: string, pop = 0.3, s = 
 });
 /** Bramble gate segment that blocks while `closed` holds. */
 const gate = (id: string, x: number, z: number, closed: string, pop = 0.3): PropDef => ({
-  sprite: `${B}portao_galhos`, id, x, z, s: 0.85, pop, parts: ['arch', 'bars'], partIf: { bars: closed },
+  sprite: `${B}portao_galhos`, id, x, z, s: 0.85, pop, parts: ['arch', 'bars'], partIf: { bars: closed }, block: [0.5, 2.2], blockIf: closed,
 });
 
 export const ROOMS_BOSQUE: Record<string, RoomDef> = {
@@ -217,8 +217,10 @@ export const ROOMS_BOSQUE: Record<string, RoomDef> = {
       { kind: 'tear', id: 'rasgo_raiz', x: 6.4, z: -2.15, w: 2.4, d: 2.1, cost: 1, fix: 'escada', done: 'escada_raiz', ramp: { x0: 5.2, x1: 7.6, z0: -3.1, z1: -1.2, h0: 0, h1: 1.3 } },
       { kind: 'chest', id: 'bau_casca', x: 10.6, z: -2.2, y: 1.3, badge: 'casca_grossa' },
       { kind: 'pickup', id: 'oculos', x: 8.4, z: -2.6, y: 1.3, item: 'oculos_brochura', sprite: 'scenery/objetos/folha' },
-      { kind: 'latch', id: 'trinco_raiz', x: 12.0, z: 2.2, done: 'raiz_trinco', script: 'raiz_trinco' },
+      { kind: 'latch', id: 'trinco_raiz', x: 11.9, z: 4.0, done: 'raiz_trinco', script: 'raiz_trinco' },
       { kind: 'ink', id: 'raiz1_nanquim', x: -11.2, z: 3.8, n: 2 },
+      // dropped down from the ledge behind the closed gates: the latch opens by hand from this side
+      { kind: 'trigger', id: 'raiz1_trinco_mao', area: { x0: 11, x1: 12.4, z0: -1.1, z1: 4.4 }, script: 'raiz_trinco_mao', cond: '!raiz_trinco', once: true },
     ],
     exits: [
       { x0: -14, x1: -12.4, z0: -1, z1: 4.5, to: 'musgo', spawn: [11.3, 2], face: -1 },

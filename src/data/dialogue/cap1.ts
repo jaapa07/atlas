@@ -134,6 +134,12 @@ export const CAP1: Record<string, Step[]> = {
     { say: 'ferrolho', text: 'Passei por baixo das raízes e — *clac!* — trinco aberto. Profissionalismo.', expr: 'happy' },
   ],
 
+  raiz_trinco_mao: [
+    { set: 'raiz_trinco' },
+    { sfx: 'portao' },
+    { say: 'rosinha', text: 'Daqui de trás o trinco abre com a mão! *Clac!* Caminho livre pros dois lados.', expr: 'happy' },
+  ],
+
   guilhotina: [
     { music: null },
     { sfx: 'corte' },

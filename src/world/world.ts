@@ -1091,6 +1091,12 @@ export class World {
 
   refreshProps(): void {
     this.refreshExitMarks();
+    // latches opened by a script follow their flag
+    for (const o of this.objs) if (o.def.kind === 'latch' && !o.done && flag(o.def.done)) {
+      o.done = true;
+      const ex = o.extra as { closed: THREE.Object3D; open: THREE.Object3D } | undefined;
+      if (ex) { ex.closed.visible = false; ex.open.visible = true; }
+    }
     for (const p of this.room.props) {
       if (p.id && p.fireIf) this.props.get(p.id)?.traverse((o) => { if (o.name === 'fire') o.visible = test(p.fireIf); });
       if (!p.id || !p.partIf) continue;
