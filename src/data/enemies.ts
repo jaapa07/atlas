@@ -1,4 +1,5 @@
 /** Enemy species: stats, readable weaknesses, attacks and Rosinha's examine card. */
+import { EXTRAS } from './extras';
 export type AttackKind = 'mergulho' | 'bote' | 'respingo' | 'leque' | 'invocar' | 'cetro' | 'acender' | 'dois_tempos' | 'clarao' | 'rolar' | 'medir' | 'corte' | 'po' | 'pisao' | 'clava' | 'folhas' | 'raizes' | 'virar' | 'roubar' | 'adiantar' | 'inflar' | 'compasso' | 'mascarar';
 export interface AttackDef { id: string; name: string; kind: AttackKind; dmg: number; hits?: number; weight: number }
 export interface EnemyDef {
@@ -253,6 +254,13 @@ export const ENEMIES: Record<string, EnemyDef> = {
     attacks: [{ id: 'leque', name: 'Penas Afiadas', kind: 'leque', dmg: 1, hits: 3, weight: 1 }, { id: 'mergulho', name: 'Mergulho de Tesoura', kind: 'mergulho', dmg: 3, weight: 1 }],
     card: 'Gaivota com bico de tesoura de costura. Corta as linhas das pipas que seguram a cidade.',
     examine: 'Voa e corta. *Penas afiadas* em leque: três defesas seguidas.',
+  },
+  tesourona: {
+    id: 'tesourona', name: 'Tesourona-Rainha', rig: 'tesoura', hp: 30, atk: 3, def: 1, flying: true, tier: 4, miniboss: true, scale: 1.7, minion: 'tesoura',
+    marcos: 45, folhas: 40, drops: [['tinta_dupla', 1]],
+    attacks: [{ id: 'mergulho', name: 'Tesourada Dupla', kind: 'mergulho', dmg: 2, hits: 2, weight: 2 }, { id: 'leque', name: 'Chuva de Aparas', kind: 'leque', dmg: 1, hits: 3, weight: 2 }, { id: 'invocar', name: 'Chamar o Ninho', kind: 'invocar', dmg: 0, weight: 1 }],
+    card: 'Tesoura de alfaiate que virou rainha do ninho nos telhados. Corta pano, papel e linha de pipa — e ensina as pequenas a cortar.',
+    examine: 'Voa! *Derrube* com a Pena antes de carimbar. Ela *chama tesourinhas* do ninho: não deixe a sala encher.',
   },
   guilhotina3: {
     id: 'guilhotina3', name: 'Mestre Guilhotina', rig: 'guilhotina', hp: 26, atk: 3, def: 2, tier: 4, miniboss: true,
@@ -634,3 +642,5 @@ export const ENEMIES: Record<string, EnemyDef> = {
     examine: 'Fase 1, *Capa*: a capa de couro é armadura; *defesas perfeitas* rasgam. Fase 2, *Costura*: ele costura Técnicas ou Itens a cada rodada. Fase 3, *Página em Branco*: técnicas apagadas, mas a plateia enche a Margem: *Técnica de Atlas*!',
   },
 };
+
+for (const p of EXTRAS) Object.assign(ENEMIES, p.enemies ?? {});

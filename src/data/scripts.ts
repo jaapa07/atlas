@@ -14,5 +14,7 @@ import { CASTELO } from './dialogue/castelo';
 import { CASAS } from './dialogue/casas';
 import { SERRA } from './dialogue/serra';
 import { withVilaExtras } from './dialogue/vila_extra';
+import { EXTRAS } from './extras';
 
 export const SCRIPTS: Record<string, Step[]> = withVilaExtras({ ...PROLOGO, ...CAP1, ...CAP2, ...CAP3, ...CAP4, ...CAP5, ...CAP6, ...CAP7, ...CAP8, ...CASTELO, ...CASAS, ...SERRA, ...DRESS_SCRIPTS });
+for (const p of EXTRAS) Object.assign(SCRIPTS, p.scripts ?? {});

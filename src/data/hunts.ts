@@ -1,3 +1,4 @@
+import { EXTRAS } from './extras';
 /**
  * Caçadas: small hunting missions that run all game long. Each unlocks with its chapter, counts victories over
  * the listed species (map enemies come back after a while, so every count is reachable) and pays Marcos and
@@ -19,6 +20,7 @@ export const HUNTS: HuntDef[] = [
   h('c_esqueletos', 2, 'Ossos de Papiro', ['esqueleto_papiro', 'esqueleto_guarda', 'esqueleto_escriba', 'esqueleto_ladino'], 6, 'Ruínas e Pirâmide'),
   h('c_tesoura', 3, 'Tesouras Soltas', ['tesoura'], 6, 'Ancoradouro, Ilhas e Torre dos Ventos'),
   h('c_ceu', 3, 'Céu Bagunçado', ['balao', 'catavento', 'nuvem', 'pipa_rasgada'], 8, 'Cidade Suspensa'),
+  h('c_telhados', 3, 'Telhados Ventosos', ['tesoura', 'balao', 'nuvem'], 10, 'Telhados do Varal e Ninho'),
   h('c_holofote', 4, 'Luz Demais', ['holofote'], 6, 'Palco, Fosso e Coxias'),
   h('c_teatro', 4, 'Elenco Rebelde', ['fantoche', 'leque', 'mascara_riso', 'sineta'], 8, 'Teatro dos Ecos'),
   h('c_gota', 5, 'Maré de Nanquim', ['gota'], 6, 'Praia, Recife e Gruta'),
@@ -32,3 +34,5 @@ export const HUNTS: HuntDef[] = [
 
 /** After defeating a map group, it comes back once Tomo has walked through this many other rooms. */
 export const RESPAWN_ROOMS = 6;
+
+for (const p of EXTRAS) HUNTS.push(...(p.hunts ?? []));

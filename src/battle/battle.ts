@@ -1789,6 +1789,7 @@ export class Battle {
     if (G2.state.mode === 'dificil' && g !== 'exato' && dmg > 0) d += 1; // Difícil: only a perfect defence fully saves you
     if ((f.def.tier ?? 1) >= 4 && !f.def.boss && g === 'falha' && dmg > 0) d += 1; // from the Cidade Suspensa on, an undefended blow stings more
     if (this.vic === 'tomo' && hasBadge('casca_grossa')) d = Math.max(0, d - 1);
+    if (this.vic === 'tomo' && hasBadge('tesoura_cega') && f.def.flying) d = Math.max(0, d - 1);
     if (this.vic === 'buddy' && hasBadge('casco_firme')) d = Math.max(0, d - 1);
     if (this.vic === 'tomo' && hasBadge('sombra_fiel') && G2.state.stats.vigor <= 3) d = Math.max(0, d - 1);
     if (hasBadge('capacete') && (this.atkKind === 'pisao' || this.atkKind === 'clava')) d = Math.max(0, d - 1);

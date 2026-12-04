@@ -43,6 +43,9 @@ export type Step =
   | { atelie: true }                                      // Ateliê de Encadernação (recipes)
   | { arena: true }                                      // Arena dos Desafios (Mural da Praça)
   | { torre: true }                                       // Torre das 50 Páginas (post-game run)
+  | { minigame: 'coleta'; spots: ([number, number] | [number, number, number])[]; time: number; win?: string; sprite?: string; title?: string }   // grab every token in time
+  | { minigame: 'ritmo'; notes: number; bpm: number; need: number; win?: string; title?: string; seed?: number }                                // press Ⓐ on the beat
+  | { minigame: 'alvo'; spots: ([number, number] | [number, number, number])[]; time: number; need: number; win?: string; sprite?: string; title?: string } // stamp pop-up targets
   | { take: string; n?: number }                           // remove an item
   | { selo: number; atlas?: string };                      // chapter seal obtained (+ unlocks a Técnica de Atlas)
 

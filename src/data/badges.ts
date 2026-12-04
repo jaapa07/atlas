@@ -1,4 +1,5 @@
 /** Emblemas: equipped with Selos; effects are read by battle/world via `hasBadge`. */
+import { EXTRAS } from './extras';
 export interface BadgeDef { id: string; name: string; desc: string; cost: number; price: number; color: string }
 
 export const BADGES: Record<string, BadgeDef> = {
@@ -22,6 +23,7 @@ export const BADGES: Record<string, BadgeDef> = {
   rabiola_sorte: { id: 'rabiola_sorte', name: 'Rabiola da Sorte', desc: 'Itens de batalha têm 25% de chance de não serem gastos.', cost: 2, price: 50, color: '#f0c33c' },
   sopro_firme: { id: 'sopro_firme', name: 'Sopro Firme', desc: 'Técnicas de tinta causam +1 de dano.', cost: 3, price: 75, color: '#cfe0e8' },
   bandeira_vento: { id: 'bandeira_vento', name: 'Bandeira de Vento', desc: 'Golpes de surpresa no mapa causam +1 de dano.', cost: 1, price: 40, color: '#e2483a' },
+  tesoura_cega: { id: 'tesoura_cega', name: 'Tesoura Cega', desc: 'Inimigos voadores causam 1 de dano a menos em Tomo.', cost: 2, price: 60, color: '#9aa6b2' },
   lupa_cobre: { id: 'lupa_cobre', name: 'Lupa de Cobre', desc: 'Técnicas custam 1 de Tinta a menos (mínimo 1).', cost: 3, price: 70, color: '#8a4e1e' },
   // Capítulo 4
   aplauso: { id: 'aplauso', name: 'Aplauso Fácil', desc: 'Toda batalha começa com o Medidor de Margem em 30%.', cost: 1, price: 35, color: '#9c2a44' },
@@ -64,3 +66,5 @@ export const BADGES: Record<string, BadgeDef> = {
   trofeu_dourado: { id: 'trofeu_dourado', name: 'Troféu Dourado', desc: 'Inimigos de elite aparecem no mapa com o dobro de frequência.', cost: 1, price: 0, color: '#e8b931' },
   cinturao: { id: 'cinturao', name: 'Cinturão do Atlas', desc: 'Todos os golpes do Tomo causam +1 contra chefes.', cost: 2, price: 0, color: '#7a4a9e' },
 };
+
+for (const p of EXTRAS) Object.assign(BADGES, p.badges ?? {});

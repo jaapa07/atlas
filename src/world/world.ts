@@ -33,6 +33,7 @@ import { ForestDressing, wantsForest } from '../render/forest';
 import { newHunts, recordKills } from '../core/hunts';
 import { rollElite, goldify, type EliteTrait } from '../core/elite';
 import { marcosFor } from '../battle/rules';
+import { CollectGame, RhythmGame, TargetGame } from './minigames';
 import { icon } from '../ui/icons';
 import { hud } from '../ui/hud';
 import { partner, joinPartner, levelUpPartner, healParty, hasBadge, tomoPower, setPartnerHp } from '../core/party';
@@ -1158,7 +1159,8 @@ export class World {
     const ctl = this.active && !this.busy && !ui.blocking;
     if (ctl) this.control(dt); else { this.prompt.classList.remove('on'); this.penaBar.classList.remove('on'); }
     this.physics(dt);
-    this.updateEnemies(dt, ctl);
+    this.updateMinigame(dt);
+    this.updateEnemies(dt, ctl && !this.mgOn);
     this.updateSpots(dt, ctl);
     this.updateRosinha(dt);
     this.updateBuddy(dt);
@@ -1169,7 +1171,7 @@ export class World {
     this.updateDrives(dt);
     this.updateCamera(dt);
     this.vfx.update(dt);
-    if (ctl) { this.checkTriggers(); this.checkPickups(); this.checkExits(); }
+    if (ctl && !this.mgOn) { this.checkTriggers(); this.checkPickups(); this.checkExits(); }
     game.state.playTime += dt;
   }
 
@@ -1197,7 +1199,8 @@ export class World {
       sfx('pulo');
     }
     if (this.stampCd > 0) this.stampCd -= dt;
-    if (input.pressed('x') && this.grounded && this.stampCd <= 0) this.interactOrStamp();
+    if (input.pressed('x') && this.grounded && this.stampCd <= 0) { if (this.mgTarget) this.mgStamp(); else if (!this.mgOn) this.interactOrStamp(); }
+    if (this.mgOn) { this.updatePrompt(); return; }
     if (input.pressed('y')) { void this.guard(this.partnerAction().then((ok) => { if (!ok) return this.hint(); })); }
     this.penaControl(dt);
     this.updatePrompt();
@@ -1994,6 +1997,45 @@ export class World {
   private depth = 0;
   private enterPending = false;
 
+  // ------------------------------------------------------------- minigames
+  private mgCollect: CollectGame | null = null;
+  private mgRhythm: RhythmGame | null = null;
+  private mgTarget: TargetGame | null = null;
+  private mgDone: ((ok: boolean) => void) | null = null;
+  private get mgOn(): boolean { return !!(this.mgCollect || this.mgTarget); }
+
+  /** Runs a minigame step; resolves true on a win. Collect/target hand control back to the player meanwhile. */
+  private minigame(s: Extract<Step, { minigame: string }>): Promise<boolean> {
+    return new Promise((res) => {
+      const ground = (x: number, z: number): number => this.groundAt(x, z);
+      if (s.minigame === 'coleta') this.mgCollect = new CollectGame(this.roomGroup, s.spots, s.time, s.sprite, s.title, ground);
+      else if (s.minigame === 'alvo') this.mgTarget = new TargetGame(this.roomGroup, s.spots, s.time, s.need, s.sprite, s.title, ground);
+      else this.mgRhythm = new RhythmGame(s.notes, s.bpm, s.need, s.title, s.seed);
+      const wasBusy = this.busy;
+      if (s.minigame !== 'ritmo') this.busy = false;
+      this.mgDone = (ok) => {
+        this.mgCollect?.dispose(); this.mgRhythm?.dispose(); this.mgTarget?.dispose();
+        this.mgCollect = this.mgRhythm = this.mgTarget = null; this.mgDone = null;
+        this.busy = wasBusy;
+        sfx(ok ? 'acerto_puzzle' : 'erro');
+        res(ok);
+      };
+    });
+  }
+  private updateMinigame(dt: number): void {
+    if (!this.mgDone) return;
+    const r = this.mgCollect ? this.mgCollect.update(dt, this.pos) : this.mgTarget ? this.mgTarget.update(dt) : this.mgRhythm ? this.mgRhythm.update(dt, input.pressed('a') || input.pressed('x')) : 'run';
+    if (r !== 'run') this.mgDone(r === 'win');
+  }
+  private mgStamp(): void {
+    this.stampCd = 0.3;
+    this.player.play('stamp_hit', { restart: true, onEnd: () => this.player.play('idle') });
+    sfx('carimbo');
+    const front = new THREE.Vector3(this.pos.x + this.player.facing * 0.55, this.pos.y + 0.05, this.pos.z + 0.1);
+    this.vfx.spawn('poeira', front, { scale: 0.8 });
+    this.mgTarget?.stamp(front);
+  }
+
   private async step(s: Step): Promise<void> {
     if ('say' in s) {
       const p = this.actor(s.say);
@@ -2109,6 +2151,10 @@ export class World {
       if (!game.state.badges.includes(s.badge)) game.state.badges.push(s.badge);
       toast(`Emblema: *${BADGES[s.badge]?.name ?? s.badge}*!`, 'emblemas');
       sfx('item_raro');
+    } else if ('minigame' in s) {
+      const ok = await this.minigame(s);
+      setFlag('mg_ok', ok ? 1 : 0);
+      if (ok && s.win) { setFlag(s.win); count('minigames'); }
     } else if ('shop' in s) await shopMenu(s.shop);
     else if ('atelie' in s) await atelieMenu();
     else if ('torre' in s) await this.towerRun();

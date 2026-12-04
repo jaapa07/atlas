@@ -58,11 +58,20 @@ export const CAP3: Record<string, Step[]> = {
     {
       if: 'item:linha_ouro>=1 && !linha_ok',
       then: [{ say: 'rabiola', text: 'Minha Linha de Ouro! Com ela eu seguro a cidade inteira sozinha. Tome, um emblema de asa: sua amiga vai voar mais forte.', expr: 'happy' }, { take: 'linha_ouro' }, { set: 'linha_ok' }, { quest: 'linha', op: 'done' }],
-      else: [
+      else: [{
+        if: 'item:pipinha>=6 && !pipinhas_ok',
+        then: [
+          { say: 'rabiola', text: 'Seis! Todas as minhas pipinhas de volta, e nenhuma rasgada! Você tem olho de gavião, menino.', expr: 'happy' },
+          { take: 'pipinha', n: 6 }, { set: 'pipinhas_ok' }, { quest: 'pipinhas', op: 'done' },
+        ],
+        else: [
         { say: 'rabiola', text: 'Pipa nova, linha nova, coragem nova! O que vai querer?', expr: 'happy' },
+        { if: 'linha_pedido && !pipinhas_pedido', then: [{ say: 'rabiola', text: 'Ah, e aquele vento de ontem espalhou as *6 pipinhas* da minha coleção pela cidade inteira. Se achar alguma, traga! Umas caíram onde só a sua Pipa chega.', expr: 'neutral' }, { quest: 'pipinhas', op: 'start' }, { set: 'pipinhas_pedido' }] },
+        { if: 'pipinhas_pedido && !pipinhas_ok && item:pipinha>=1', then: [{ say: 'rabiola', text: 'Já achou algumas pipinhas! Faltam as outras. Olhe nos cantos e do outro lado dos vãos.', expr: 'happy' }] },
         { if: '!linha_pedido', then: [{ say: 'rabiola', text: 'E se passar pelo *Mirante das Nuvens*, procure meu carretel de *Linha de Ouro*. A gaivota me assustou e eu deixei cair.', expr: 'neutral' }, { quest: 'linha', op: 'start' }, { set: 'linha_pedido' }] },
         { shop: 'rabiola' },
-      ],
+        ],
+      }],
     },
   ],
 
@@ -92,9 +101,33 @@ export const CAP3: Record<string, Step[]> = {
       else: [{
         if: 'cap3_fim',
         then: [{ say: 'bri', text: 'Vim ver a sua vila! Aqui o chão fica parado. Que estranho. E que bom.', expr: 'happy' }],
-        else: [{ say: 'bri', text: 'Sou a Bri, piloto de biruta! O vento levou minha bandeirola pro *Varal de Bandeirolas*. Ela é azul com uma estrela.', expr: 'neutral' }, { quest: 'bandeirola', op: 'start' }],
+        else: [{
+          if: 'tesourona_vencida && !ninho_ok',
+          then: [{ say: 'bri', text: 'Você derrubou a RAINHA DAS TESOURAS? Agora as birutas param de amanhecer picotadas! Toma, é bolo da minha avó.', expr: 'happy' }, { set: 'ninho_ok' }, { quest: 'ninho', op: 'done' }],
+          else: [
+            { say: 'bri', text: 'Sou a Bri, piloto de biruta! O vento levou minha bandeirola pro *Varal de Bandeirolas*. Ela é azul com uma estrela.', expr: 'neutral' }, { quest: 'bandeirola', op: 'start' },
+            { if: '!tesourona_vencida', then: [{ say: 'bri', text: 'E cuidado nos *Telhados*, à esquerda do Varal: tem um *ninho* de tesouras lá em cima. A rainha delas é ENORME.', expr: 'worried' }, { quest: 'ninho', op: 'start' }] },
+          ],
+        }],
       }],
     },
+  ],
+
+  telhados_chegada: [
+    { set: 'telhados_chegou' },
+    { say: 'rosinha', text: 'Os telhados da cidade! Um vão de céu, e depois telhado em cima de telhado… lá no alto deve ser o ninho.', expr: 'neutral' },
+    { say: 'andorinha', text: 'Eu levo vocês pelo vão. Na subida, é com as suas pernas!', expr: 'happy' },
+  ],
+
+  tesourona_chefe: [
+    { music: null },
+    { sfx: 'corte' }, { shake: 0.2 },
+    { say: 'rosinha', text: 'Olha o tamanho dessa tesoura! É a rainha do ninho, a mãe de todas as tesourinhas!', expr: 'worried' },
+    { say: 'andorinha', text: 'Ela corta a linha das minhas irmãs pipas! Hoje não, rainha!', expr: 'worried' },
+    { battle: ['tesourona'], boss: true, music: 'minichefe' },
+    { set: 'tesourona_vencida' },
+    { music: 'torre' },
+    { say: 'rosinha', text: 'Caiu! O ninho ficou quietinho. A Bri vai querer saber disso. E olha lá um baú no fundo!', expr: 'happy' },
   ],
 
   ilhas_dica: [

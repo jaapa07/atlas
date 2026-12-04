@@ -9,6 +9,7 @@ import { mergeVertices, mergeGeometries } from 'three/examples/jsm/utils/BufferG
 import { part, paperSprite } from './paper';
 import type { PropDef } from '../data/rooms';
 import { MODEL_IDS } from '../data/model_ids';
+import { EXTRA_BUILDERS } from './extras';
 
 const INK = '#2a2230';
 
@@ -43,7 +44,7 @@ function toonRamp(): THREE.DataTexture {
 
 const texCache = new Map<string, THREE.Texture>();
 /** A tiling texture: `perUnit` = how many tiles per world unit (UVs of boxes run 0..1 per face, so pass the face size). */
-function tiled(id: string, rx: number, ry: number): THREE.Texture {
+export function tiled(id: string, rx: number, ry: number): THREE.Texture {
   const key = `${id}:${rx.toFixed(2)}:${ry.toFixed(2)}`;
   let t = texCache.get(key);
   if (t) return t;
@@ -66,7 +67,7 @@ function facet(g: THREE.BufferGeometry): THREE.BufferGeometry {
   return n;
 }
 const inkMat = new THREE.MeshBasicMaterial({ color: INK, side: THREE.BackSide });
-const glow = (color: string): THREE.MeshBasicMaterial => new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide });
+export const glow = (color: string): THREE.MeshBasicMaterial => new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide });
 
 /** Adds an ink outline: the same geometry, slightly larger, drawn from behind in ink. */
 export function inked<T extends THREE.Mesh>(m: T, w = 0.035): T {
@@ -84,14 +85,14 @@ export function inked<T extends THREE.Mesh>(m: T, w = 0.035): T {
   return m;
 }
 
-function mesh(geo: THREE.BufferGeometry, mat: THREE.Material, x = 0, y = 0, z = 0, outline = 0.035): THREE.Mesh {
+export function mesh(geo: THREE.BufferGeometry, mat: THREE.Material, x = 0, y = 0, z = 0, outline = 0.035): THREE.Mesh {
   const m = new THREE.Mesh(geo, mat);
   m.position.set(x, y, z);
   return outline > 0 ? inked(m, outline) : (m.castShadow = true, m.receiveShadow = true, m);
 }
 
 /** Box with stone texture scaled to its size (≈ one texture tile per `tile` units). */
-function stoneBox(w: number, h: number, d: number, x: number, y: number, z: number, tex = 'pedra', tile = 2.2, color = '#ffffff'): THREE.Mesh {
+export function stoneBox(w: number, h: number, d: number, x: number, y: number, z: number, tex = 'pedra', tile = 2.2, color = '#ffffff'): THREE.Mesh {
   const mats = [
     toon(color, tiled(tex, d / tile, h / tile)), toon(color, tiled(tex, d / tile, h / tile)),
     toon(color, tiled(tex, w / tile, d / tile)), toon(color, tiled(tex, w / tile, d / tile)),
@@ -134,7 +135,7 @@ function archWindow(w: number, h: number, glass: string, frameTex = 'pedra_clara
   return g;
 }
 
-function banner(w: number, h: number, color = '#c23b2e'): THREE.Group {
+export function banner(w: number, h: number, color = '#c23b2e'): THREE.Group {
   const g = new THREE.Group();
   const s = new THREE.Shape();
   s.moveTo(-w / 2, 0); s.lineTo(w / 2, 0); s.lineTo(w / 2, -h); s.lineTo(0, -h + w * 0.35); s.lineTo(-w / 2, -h); s.lineTo(-w / 2, 0);
@@ -150,7 +151,7 @@ function banner(w: number, h: number, color = '#c23b2e'): THREE.Group {
   return g;
 }
 
-function torch(lights: boolean): THREE.Group {
+export function torch(lights: boolean): THREE.Group {
   const g = new THREE.Group();
   g.add(mesh(new THREE.CylinderGeometry(0.07, 0.05, 0.55, 8), toon('#5a3a24'), 0, 0, 0.1, 0.02));
   g.add(mesh(new THREE.CylinderGeometry(0.16, 0.1, 0.18, 8), toon('#33393f'), 0, 0.3, 0.1, 0.02));
@@ -536,7 +537,7 @@ function towerRoom(): THREE.Group {
 // ------------------------------------------------------------------ house interiors
 
 /** Shell of a village house: back and side walls (`wall` texture), a wainscot and ceiling beams. Room is 16 wide. */
-function houseShell(wall: string, wainscot: string, tint = '#ffffff'): THREE.Group {
+export function houseShell(wall: string, wainscot: string, tint = '#ffffff'): THREE.Group {
   const g = new THREE.Group();
   const Z = -3.3, W = 17;
   g.add(stoneBox(W, 5.4, 0.4, 0, 2.7, Z - 0.2, wall, 1.6, tint));
@@ -549,7 +550,7 @@ function houseShell(wall: string, wainscot: string, tint = '#ffffff'): THREE.Gro
 }
 
 /** Square window with wooden frame, sky, sill and two curtains; front face at z=0. */
-function houseWindow(w: number, h: number, sky = '#bfe0f2', curtain = '#c9584a'): THREE.Group {
+export function houseWindow(w: number, h: number, sky = '#bfe0f2', curtain = '#c9584a'): THREE.Group {
   const g = new THREE.Group();
   const view = new THREE.Mesh(new THREE.PlaneGeometry(w, h), glow(sky)); view.position.set(0, 0, -0.06); g.add(view);
   const hill = new THREE.Mesh(new THREE.CircleGeometry(w * 0.7, 20, 0, Math.PI), glow('#8cb85e')); hill.position.set(0, -h / 2, -0.05); hill.scale.y = 0.45; g.add(hill);
@@ -568,7 +569,7 @@ function houseWindow(w: number, h: number, sky = '#bfe0f2', curtain = '#c9584a')
   return g;
 }
 
-function fireplace(lights: boolean): THREE.Group {
+export function fireplace(lights: boolean): THREE.Group {
   const g = new THREE.Group();
   g.add(stoneBox(0.6, 2.2, 0.7, -1.15, 1.1, 0, 'tijolo', 0.9));
   g.add(stoneBox(0.6, 2.2, 0.7, 1.15, 1.1, 0, 'tijolo', 0.9));
@@ -589,7 +590,7 @@ function fireplace(lights: boolean): THREE.Group {
   return g;
 }
 
-function table(w: number, d: number, cloth?: string): THREE.Group {
+export function table(w: number, d: number, cloth?: string): THREE.Group {
   const g = new THREE.Group();
   const wood = toon('#ffffff', tiled('madeira', 1, 0.4));
   g.add(mesh(new THREE.BoxGeometry(w, 0.12, d), wood, 0, 0.9, 0));
@@ -598,7 +599,7 @@ function table(w: number, d: number, cloth?: string): THREE.Group {
   return g;
 }
 
-function chair(): THREE.Group {
+export function chair(): THREE.Group {
   const g = new THREE.Group();
   const wood = toon('#ffffff', tiled('madeira', 0.5, 0.5));
   g.add(mesh(new THREE.BoxGeometry(0.55, 0.08, 0.55), wood, 0, 0.5, 0));
@@ -608,7 +609,7 @@ function chair(): THREE.Group {
 }
 
 /** Shelf on legs with plates or jars. */
-function cupboard(w: number, h: number, items: 'pratos' | 'potes' | 'livros'): THREE.Group {
+export function cupboard(w: number, h: number, items: 'pratos' | 'potes' | 'livros'): THREE.Group {
   const g = new THREE.Group();
   const wood = toon('#ffffff', tiled('madeira', 1, 1.5));
   g.add(mesh(new THREE.BoxGeometry(w, h, 0.5), wood, 0, h / 2, -0.05));
@@ -628,7 +629,7 @@ function cupboard(w: number, h: number, items: 'pratos' | 'potes' | 'livros'): T
   return g;
 }
 
-function stove(): THREE.Group {
+export function stove(): THREE.Group {
   const g = new THREE.Group();
   const iron = toon('#3a3f47');
   g.add(mesh(new THREE.BoxGeometry(1.5, 1.0, 0.8), iron, 0, 0.5, 0));
@@ -641,7 +642,7 @@ function stove(): THREE.Group {
   return g;
 }
 
-function hangingLamp(lights: boolean): THREE.Group {
+export function hangingLamp(lights: boolean): THREE.Group {
   const g = new THREE.Group();
   g.add(mesh(new THREE.CylinderGeometry(0.015, 0.015, 1.2, 4), toon('#2a2230'), 0, 0.6, 0, 0));
   g.add(mesh(new THREE.ConeGeometry(0.45, 0.4, 16, 1, true), toon('#3f63a8', undefined, { side: THREE.DoubleSide }), 0, 0, 0, 0.02));
@@ -712,7 +713,7 @@ function houseGaspar(): THREE.Group {
 // ------------------------------------------------------------------ Cidade Suspensa interiors
 
 /** A paper kite pinned to a wall (diamond + cross sticks + tail); front face at z=0. */
-function wallKite(color: string, size = 0.9): THREE.Group {
+export function wallKite(color: string, size = 0.9): THREE.Group {
   const g = new THREE.Group();
   const s = new THREE.Shape();
   s.moveTo(0, size * 0.6); s.lineTo(size * 0.42, 0); s.lineTo(0, -size * 0.75); s.lineTo(-size * 0.42, 0); s.lineTo(0, size * 0.6);
@@ -725,7 +726,7 @@ function wallKite(color: string, size = 0.9): THREE.Group {
 }
 
 /** Cork board with pinned notes. */
-function corkBoard(w: number, h: number): THREE.Group {
+export function corkBoard(w: number, h: number): THREE.Group {
   const g = new THREE.Group();
   g.add(mesh(new THREE.BoxGeometry(w, h, 0.08), toon('#c79a62'), 0, 0, 0, 0.025));
   const cols = ['#f4ecd6', '#fff3c0', '#d6ecf7', '#f8d6d0'];
@@ -946,6 +947,8 @@ const BUILDERS: Record<string, () => THREE.Group> = {
   casa_biscoita: houseBiscoita, casa_gaspar: houseGaspar, atelie_rabiola: atelieRabiola, prefeitura_fole: prefeituraFole, casa_bri: casaBri,
   pedregulho: boulder, observatorio: observatory, montanha: mountain,
 };
+
+Object.assign(BUILDERS, EXTRA_BUILDERS);
 
 const baked = new Map<string, THREE.Group>();
 export function hasModel(id: string): boolean { return id in BUILDERS; }

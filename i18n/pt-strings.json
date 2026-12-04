@@ -2078,6 +2078,12 @@
   ]
  },
  {
+  "pt": "⏱ {2}s",
+  "files": [
+   "src/world/minigames.ts"
+  ]
+ },
+ {
   "pt": "A *Bandeira de Vento*! Com ela, quando a gente pega um inimigo de surpresa no mapa, o golpe vem mais forte.",
   "files": [
    "src/data/dialogue/casas.ts"
@@ -2093,6 +2099,12 @@
   "pt": "A *Chave do Arquivo*! A porta da esquerda volta direto ao Saguão. A cela fica no fundo de lá.",
   "files": [
    "src/data/dialogue/cap8.ts"
+  ]
+ },
+ {
+  "pt": "À *esquerda* ficam os *Telhados*. É de lá que vêm as tesourinhas.",
+  "files": [
+   "src/data/rooms_cidade.ts"
   ]
  },
  {
@@ -2870,6 +2882,12 @@
   ]
  },
  {
+  "pt": "A Rainha do Ninho",
+  "files": [
+   "src/data/quests.ts"
+  ]
+ },
+ {
   "pt": "A Raiz Oca fica depois da Trilha do Musgo, à *direita*. E a lagoa é pelo caminho entre as casas, lá no *fundo*.",
   "files": [
    "src/data/rooms_bosque.ts"
@@ -3204,6 +3222,12 @@
   "pt": "Ah, e aquele *Marcador de Página* vermelho ali guarda o seu progresso. Use sempre antes de descer.",
   "files": [
    "src/data/dialogue/prologo.ts"
+  ]
+ },
+ {
+  "pt": "Ah, e aquele vento de ontem espalhou as *6 pipinhas* da minha coleção pela cidade inteira. Se achar alguma, traga! Umas caíram onde só a sua Pipa chega.",
+  "files": [
+   "src/data/dialogue/cap3.ts"
   ]
  },
  {
@@ -3670,6 +3694,12 @@
   ]
  },
  {
+  "pt": "Aperte *{0}* quando a bolinha passar no círculo",
+  "files": [
+   "src/world/minigames.ts"
+  ]
+ },
+ {
   "pt": "Aperte no impacto: a língua alcança até quem voa. 2 de dano; perfeito derruba voadores.",
   "files": [
    "src/data/partners.ts"
@@ -3978,6 +4008,12 @@
   "pt": "As pedras sobem em degraus. *Pule* (A) de uma para a outra até o alto à direita.",
   "files": [
    "src/data/rooms_serra.ts"
+  ]
+ },
+ {
+  "pt": "As tesourinhas vêm de um *ninho nos telhados*, depois do Varal de Bandeirolas (saída à *esquerda*). Derrube a rainha.",
+  "files": [
+   "src/data/quests.ts"
   ]
  },
  {
@@ -4942,6 +4978,12 @@
   ]
  },
  {
+  "pt": "Caiu! O ninho ficou quietinho. A Bri vai querer saber disso. E olha lá um baú no fundo!",
+  "files": [
+   "src/data/dialogue/cap3.ts"
+  ]
+ },
+ {
   "pt": "Campeão da Arena",
   "files": [
    "src/core/achievements.ts"
@@ -5097,6 +5139,12 @@
   "pt": "Carimbão",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Carimbe os alvos!",
+  "files": [
+   "src/world/minigames.ts"
   ]
  },
  {
@@ -5452,6 +5500,12 @@
   ]
  },
  {
+  "pt": "Chamar o Ninho",
+  "files": [
+   "src/data/enemies.ts"
+  ]
+ },
+ {
   "pt": "Chamar Raízes",
   "files": [
    "src/data/enemies.ts"
@@ -5556,6 +5610,12 @@
  },
  {
   "pt": "Chupar Tinta",
+  "files": [
+   "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Chuva de Aparas",
   "files": [
    "src/data/enemies.ts"
   ]
@@ -6923,6 +6983,12 @@
   ]
  },
  {
+  "pt": "E cuidado nos *Telhados*, à esquerda do Varal: tem um *ninho* de tesouras lá em cima. A rainha delas é ENORME.",
+  "files": [
+   "src/data/dialogue/cap3.ts"
+  ]
+ },
+ {
   "pt": "E cuidado: no Salão tem um espelho que fala. E que devolve tudo o que você atira nele.",
   "files": [
    "src/data/dialogue/cap7.ts"
@@ -7124,6 +7190,12 @@
   "pt": "Ela caiu de vez e vai atacar *duas vezes* por turno! Mas no chão, o *Carimbo* e a *Dobra Sanfona* acertam. Vai com tudo!",
   "files": [
    "src/battle/battle.ts"
+  ]
+ },
+ {
+  "pt": "Ela corta a linha das minhas irmãs pipas! Hoje não, rainha!",
+  "files": [
+   "src/data/dialogue/cap3.ts"
   ]
  },
  {
@@ -7949,6 +8021,12 @@
   "pt": "Eu fui arrancada junto com uma folha e vim rodopiando até aqui. Onde uma página some, o lugar fica… *em branco*.",
   "files": [
    "src/data/dialogue/prologo.ts"
+  ]
+ },
+ {
+  "pt": "Eu levo vocês pelo vão. Na subida, é com as suas pernas!",
+  "files": [
+   "src/data/dialogue/cap3.ts"
   ]
  },
  {
@@ -9068,6 +9146,12 @@
   ]
  },
  {
+  "pt": "Inimigos voadores causam 1 de dano a menos em Tomo.",
+  "files": [
+   "src/data/badges.ts"
+  ]
+ },
+ {
   "pt": "ink-{0}",
   "files": [
    "src/render/model3d.ts"
@@ -9147,6 +9231,12 @@
   ]
  },
  {
+  "pt": "Já achou algumas pipinhas! Faltam as outras. Olhe nos cantos e do outro lado dos vãos.",
+  "files": [
+   "src/data/dialogue/cap3.ts"
+  ]
+ },
+ {
   "pt": "Já está no máximo.",
   "files": [
    "src/ui/menus.ts"
@@ -9156,6 +9246,12 @@
   "pt": "Já que você está de entregador: leva esta *cesta de biscoitos* pra Duquesa Capivara, lá no castelo. Ela adora, mas não pode saber que eu contei.",
   "files": [
    "src/data/dialogue/vila_extra.ts"
+  ]
+ },
+ {
+  "pt": "Já!",
+  "files": [
+   "src/world/minigames.ts"
   ]
  },
  {
@@ -9222,6 +9318,12 @@
   "pt": "Lá dentro só tem uma esteira e uma lamparina apagada.",
   "files": [
    "src/data/search.ts"
+  ]
+ },
+ {
+  "pt": "Lá do telhado mais alto se chega ao *ninho* das tesouras.",
+  "files": [
+   "src/data/rooms_cidade.ts"
   ]
  },
  {
@@ -10248,6 +10350,12 @@
   ]
  },
  {
+  "pt": "mg-hud {0}",
+  "files": [
+   "src/world/minigames.ts"
+  ]
+ },
+ {
   "pt": "MINHA BANDEIROLA! A da estrelinha! Toma, a mamãe me deu pra emergências, mas isto É uma emergência de felicidade.",
   "files": [
    "src/data/dialogue/cap3.ts"
@@ -10655,6 +10763,12 @@
   "pt": "Ninguém para mascarar…",
   "files": [
    "src/battle/battle.ts"
+  ]
+ },
+ {
+  "pt": "Ninho das Tesouras",
+  "files": [
+   "src/data/rooms_cidade.ts"
   ]
  },
  {
@@ -11399,6 +11513,12 @@
   ]
  },
  {
+  "pt": "O ninho está quieto agora. Só sobrou o barulho do vento.",
+  "files": [
+   "src/data/rooms_cidade.ts"
+  ]
+ },
+ {
   "pt": "O noturno vai voltar a rodar. Sem a passageira da cabine 6, mas… pelo menos agora sabemos para onde ela foi.",
   "files": [
    "src/data/dialogue/cap6.ts"
@@ -11777,6 +11897,12 @@
   ]
  },
  {
+  "pt": "O vento espalhou *6 Pipinhas* da coleção da Dona Rabiola pela Cidade Suspensa: no Ancoradouro, na Praça, nas Ilhas, no Mirante, nos Telhados e na Torre dos Ventos. Algumas só a *Pipa* alcança.",
+  "files": [
+   "src/data/quests.ts"
+  ]
+ },
+ {
   "pt": "O vento levou a *bandeirola* favorita da Bri para o *Varal de Bandeirolas*.",
   "files": [
    "src/data/quests.ts"
@@ -11945,6 +12071,12 @@
   ]
  },
  {
+  "pt": "Olha o tamanho dessa tesoura! É a rainha do ninho, a mãe de todas as tesourinhas!",
+  "files": [
+   "src/data/dialogue/cap3.ts"
+  ]
+ },
+ {
   "pt": "Olha só, o Bosque desenhado no livro. Até a minha lanterna tem um pontinho amarelo!",
   "files": [
    "src/data/dialogue/cap1.ts"
@@ -12075,6 +12207,12 @@
   "pt": "Os painéis das coxias se recolheram. A Máscara está lá em cima, no *urdimento*.",
   "files": [
    "src/data/dialogue/cap4.ts"
+  ]
+ },
+ {
+  "pt": "Os telhados da cidade! Um vão de céu, e depois telhado em cima de telhado… lá no alto deve ser o ninho.",
+  "files": [
+   "src/data/dialogue/cap3.ts"
   ]
  },
  {
@@ -12517,6 +12655,12 @@
   ]
  },
  {
+  "pt": "Pegue tudo!",
+  "files": [
+   "src/world/minigames.ts"
+  ]
+ },
+ {
   "pt": "Pegue!",
   "files": [
    "src/battle/commands.ts"
@@ -12800,6 +12944,18 @@
   "pt": "Pipas da Rabiola",
   "files": [
    "src/data/shops.ts"
+  ]
+ },
+ {
+  "pt": "Pipinha Perdida",
+  "files": [
+   "src/data/items.ts"
+  ]
+ },
+ {
+  "pt": "Pipinhas Perdidas",
+  "files": [
+   "src/data/quests.ts"
   ]
  },
  {
@@ -13263,6 +13419,12 @@
   "pt": "Primeiro golpe!",
   "files": [
    "src/battle/battle.ts"
+  ]
+ },
+ {
+  "pt": "Primeiro o *vão*: Pipa! Depois, *pule* de telhado em telhado até o mais alto, à esquerda.",
+  "files": [
+   "src/data/rooms_cidade.ts"
   ]
  },
  {
@@ -14064,6 +14226,12 @@
   ]
  },
  {
+  "pt": "Ritmo!",
+  "files": [
+   "src/world/minigames.ts"
+  ]
+ },
+ {
   "pt": "Rock_1_E",
   "files": [
    "src/render/forest.ts"
@@ -14478,6 +14646,12 @@
   "pt": "Seis Selos. Faltam a *Montanha dos Espelhos*… e o próprio Arquivo. A Mestra Odila está esperando, Tomo.",
   "files": [
    "src/data/dialogue/cap6.ts"
+  ]
+ },
+ {
+  "pt": "Seis! Todas as minhas pipinhas de volta, e nenhuma rasgada! Você tem olho de gavião, menino.",
+  "files": [
+   "src/data/dialogue/cap3.ts"
   ]
  },
  {
@@ -15237,6 +15411,24 @@
   ]
  },
  {
+  "pt": "Telhados do Varal",
+  "files": [
+   "src/data/rooms_cidade.ts"
+  ]
+ },
+ {
+  "pt": "Telhados do Varal e Ninho",
+  "files": [
+   "src/data/hunts.ts"
+  ]
+ },
+ {
+  "pt": "Telhados Ventosos",
+  "files": [
+   "src/data/hunts.ts"
+  ]
+ },
+ {
   "pt": "Tem algo fazendo *tec-tec-tec* do lado direito da casa…",
   "files": [
    "src/data/rooms_casas.ts"
@@ -15369,7 +15561,25 @@
   ]
  },
  {
+  "pt": "Tesoura Cega",
+  "files": [
+   "src/data/badges.ts"
+  ]
+ },
+ {
+  "pt": "Tesoura de alfaiate que virou rainha do ninho nos telhados. Corta pano, papel e linha de pipa — e ensina as pequenas a cortar.",
+  "files": [
+   "src/data/enemies.ts"
+  ]
+ },
+ {
   "pt": "Tesoura escolar de pontas redondas. Não devia cortar ninguém. Corta mesmo assim.",
+  "files": [
+   "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Tesourada Dupla",
   "files": [
    "src/data/enemies.ts"
   ]
@@ -15397,6 +15607,12 @@
   "pt": "Tesourinha Voadora. Corta linha de pipa por esporte. *Rajada* derruba.",
   "files": [
    "src/data/partners.ts"
+  ]
+ },
+ {
+  "pt": "Tesourona-Rainha",
+  "files": [
+   "src/data/enemies.ts"
   ]
  },
  {
@@ -16248,6 +16464,12 @@
   ]
  },
  {
+  "pt": "Um ninho de aparas de papel… e algo grande fazendo *tec-tec* lá no fundo.",
+  "files": [
+   "src/data/rooms_cidade.ts"
+  ]
+ },
+ {
   "pt": "Um passageiro sumido? Tomo, isso é trabalho de cartógrafo-detetive!",
   "files": [
    "src/data/dialogue/cap6.ts"
@@ -16593,6 +16815,12 @@
   "pt": "Uma pipa pela metade. A vareta de bambu ainda está cheirando a cola. Sem mexer, Tomo, ela ainda vai voar!",
   "files": [
    "src/data/dialogue/casas.ts"
+  ]
+ },
+ {
+  "pt": "Uma pipa pequena de papel de seda, da coleção da Dona Rabiola. O vento espalhou várias pela cidade.",
+  "files": [
+   "src/data/items.ts"
   ]
  },
  {
@@ -17096,6 +17324,12 @@
   ]
  },
  {
+  "pt": "Voa! *Derrube* com a Pena antes de carimbar. Ela *chama tesourinhas* do ninho: não deixe a sala encher.",
+  "files": [
+   "src/data/enemies.ts"
+  ]
+ },
+ {
   "pt": "Voa. O *clarão* deixa a próxima defesa mais apertada. Derruba com a Pena.",
   "files": [
    "src/data/enemies.ts"
@@ -17105,6 +17339,12 @@
   "pt": "Você chegou à página {0}. Recomece da página {1}.",
   "files": [
    "src/world/world.ts"
+  ]
+ },
+ {
+  "pt": "Você derrubou a RAINHA DAS TESOURAS? Agora as birutas param de amanhecer picotadas! Toma, é bolo da minha avó.",
+  "files": [
+   "src/data/dialogue/cap3.ts"
   ]
  },
  {

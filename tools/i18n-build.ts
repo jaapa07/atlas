@@ -7,7 +7,7 @@ import { readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 const ROOT = join(import.meta.dirname, '..');
 const dir = join(ROOT, 'i18n');
-const parts = readdirSync(dir).filter((f) => /^en-(short|long-[A-Z])\.json$/.test(f)).sort();
+const parts = readdirSync(dir).filter((f) => /^en-(short|long-[A-Z]|extra-[\w-]+)\.json$/.test(f)).sort();
 const out: Record<string, string> = {};
 const problems: string[] = [];
 const tokens = (s: string): string => [...(s.match(/\{\w+\}|\[\[ic:\w+\]\]/g) ?? [])].sort().join(' ') + ` *${(s.match(/\*/g) ?? []).length} ~${(s.match(/~/g) ?? []).length} ^${(s.match(/\^/g) ?? []).length}`;

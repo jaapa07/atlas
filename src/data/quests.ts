@@ -1,3 +1,4 @@
+import { EXTRAS } from './extras';
 /** Quadro de Pedidos: side missions. `need` is a condition checked when talking to the giver. */
 export interface QuestDef {
   id: string; title: string; giver: string; desc: string; need: string;
@@ -26,6 +27,8 @@ export const QUESTS: Record<string, QuestDef> = {
   bandeirola: { id: 'bandeirola', title: 'A Bandeirola da Bri', giver: 'bri', chapter: 3, desc: 'O vento levou a *bandeirola* favorita da Bri para o *Varal de Bandeirolas*.', need: 'item:bandeirola>=1', reward: { items: { remendo: 2, cha_mate: 2 } } },
   gaivota: { id: 'gaivota', title: 'Linhas Cortadas', giver: 'fole', chapter: 3, desc: 'Alguém está cortando as linhas das pipas do *Mirante das Nuvens*. O Prefeito Fole quer saber quem.', need: 'gaivota_vencida', reward: { folhas: 50, items: { tinta_dupla: 1 } } },
   correio: { id: 'correio', title: 'Correio Aéreo', giver: 'fole', chapter: 3, desc: 'Entregue a *Carta do Prefeito Fole* para Dona Brochura, na Biblioteca do Compasso.', need: 'correio_ok', reward: { folhas: 25, badge: 'rabiola_sorte' } },
+  pipinhas: { id: 'pipinhas', talk: true, title: 'Pipinhas Perdidas', giver: 'rabiola', chapter: 3, desc: 'O vento espalhou *6 Pipinhas* da coleção da Dona Rabiola pela Cidade Suspensa: no Ancoradouro, na Praça, nas Ilhas, no Mirante, nos Telhados e na Torre dos Ventos. Algumas só a *Pipa* alcança.', need: 'item:pipinha>=6', reward: { folhas: 60, items: { retalho_raro: 1, tinta_dupla: 2 } } },
+  ninho: { id: 'ninho', talk: true, title: 'A Rainha do Ninho', giver: 'bri', chapter: 3, desc: 'As tesourinhas vêm de um *ninho nos telhados*, depois do Varal de Bandeirolas (saída à *esquerda*). Derrube a rainha.', need: 'tesourona_vencida', reward: { folhas: 50, items: { bolo_fuba: 2 } } },
   roteiro: { id: 'roteiro', title: 'O Roteiro do Ponto', giver: 'ponto', chapter: 4, desc: 'Seu Ponto perdeu o *roteiro* com todas as falas esquecidas quando fugiu pelo alçapão para o *Fosso da Orquestra*.', need: 'item:roteiro_ponto>=1', reward: { folhas: 40, badge: 'cortina_rapida' } },
   lantejoulas: { id: 'lantejoulas', title: 'Casaca sem Brilho', giver: 'lantejoula', chapter: 4, desc: 'Três *Lantejoulas Douradas* fugiram da casaca da Lantejoula: uma na Plateia, uma no Fosso e uma nas Coxias.', need: 'item:lantejoula>=3', reward: { folhas: 30, badge: 'luz_baixa' } },
   ensaio: { id: 'ensaio', title: 'A Peça Não Pode Parar', giver: 'cortina', chapter: 4, desc: 'Dona Cortina quer o teatro de volta: recupere o nome do Tomo com o *Eco* e derrube a *Máscara Dupla* no urdimento.', need: 'mascara_vencida', reward: { folhas: 60, items: { bala_goma: 2, po_arroz: 1 } } },
@@ -45,3 +48,5 @@ export const QUESTS: Record<string, QuestDef> = {
   torre: { id: 'torre', title: 'Cinquenta Páginas', giver: 'odila', chapter: 8, desc: 'Mapeie a *Torre das 50 Páginas* inteira, até a última luta.', need: 'torre_completa', reward: { folhas: 300, badge: 'marcador_seda' } },
   receitas: { id: 'receitas', title: 'Mãos de Encadernador', giver: 'gaspar', chapter: 1, desc: 'O Seu Gaspar quer ver o *Ateliê de Encadernação* funcionando: encaderne *Bolo de Fubá*, *Café do Vagão* e *Chocolate Quente*.', need: 'receita_r_bolo && receita_r_cafe && receita_r_chocolate', reward: { folhas: 80, badge: 'tinteiro_extra' } },
 };
+
+for (const p of EXTRAS) Object.assign(QUESTS, p.quests ?? {});
