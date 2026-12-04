@@ -91,6 +91,8 @@
    "src/data/dialogue/cap5.ts",
    "src/data/dialogue/cap7.ts",
    "src/data/dialogue/cap8.ts",
+   "src/data/extras/cap0.ts",
+   "src/data/extras/cap1.ts",
    "src/data/extras/cap2.ts",
    "src/data/extras/cap3.ts",
    "src/data/extras/cap4.ts",
@@ -136,6 +138,12 @@
   ]
  },
  {
+  "pt": "“Bora pegar!”",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
   "pt": "“Brincar de Pérolas na Maré.”",
   "files": [
    "src/data/extras/cap5.ts"
@@ -148,9 +156,27 @@
   ]
  },
  {
+  "pt": "“Cantiga devagar.”",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
+  "pt": "“Cantiga ligeira!”",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
   "pt": "“Carimbar as cartas!”",
   "files": [
    "src/data/extras/cap6.ts"
+  ]
+ },
+ {
+  "pt": "“Carimbar cogumelos!”",
+  "files": [
+   "src/data/extras/cap1.ts"
   ]
  },
  {
@@ -169,6 +195,18 @@
   "pt": "“Dar corda nos cucos.”",
   "files": [
    "src/data/extras/cap2.ts"
+  ]
+ },
+ {
+  "pt": "“Dar corda.”",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
+  "pt": "“Deixar quieta.”",
+  "files": [
+   "src/data/extras/cap1.ts"
   ]
  },
  {
@@ -209,9 +247,21 @@
   ]
  },
  {
+  "pt": "\"Esporos de Luz — safra do outono\". Os potes ainda brilham um pouquinho. Tem um rótulo escrito: *não abrir perto da Comilona*.",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
   "pt": "“Ficar no palco.”",
   "files": [
    "src/data/dialogue/cap4.ts"
+  ]
+ },
+ {
+  "pt": "“Juntar os grãos!”",
+  "files": [
+   "src/data/extras/cap0.ts"
   ]
  },
  {
@@ -224,6 +274,12 @@
   "pt": "\"Mil e Uma Receitas de Papel\", \"Como Dobrar um Bolo\", \"O Pequeno Cartógrafo\"… Esse último tá todo rabiscado. Aposto que é do Pipoca.",
   "files": [
    "src/data/dialogue/casas.ts"
+  ]
+ },
+ {
+  "pt": "\"Moinho do Seu Fubá — fubá fino, fubá grosso, fubá de conversa. Suba pelas pedras ↖\". Que propaganda honesta.",
+  "files": [
+   "src/data/extras/cap0.ts"
   ]
  },
  {
@@ -281,6 +337,12 @@
   ]
  },
  {
+  "pt": "“Puxar a alavanca.”",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
   "pt": "“Quero ir a outro lugar.”",
   "files": [
    "src/data/dialogue/cap7.ts",
@@ -297,6 +359,36 @@
   "pt": "“Reforçar o parceiro atual (Retalho Raro).”",
   "files": [
    "src/data/dialogue/cap8.ts"
+  ]
+ },
+ {
+  "pt": "“Rodada da Ferrovia.”",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
+  "pt": "“Rodada da Vila.”",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
+  "pt": "“Rodada do Deserto.”",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
+  "pt": "“Rodada do Mestre.”",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
+  "pt": "“Rodada do Teatro.”",
+  "files": [
+   "src/data/extras/cap0.ts"
   ]
  },
  {
@@ -1708,6 +1800,12 @@
   ]
  },
  {
+  "pt": "*Defesa 1*. A *Sanfonada Tripla* bate três vezes: uma defesa pra cada gomo! A *Barrigada* dói 3. Derrube as larvas logo.",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
   "pt": "*Defesa 1*. A pirueta solta *três varetas*: três defesas seguidas.",
   "files": [
    "src/data/enemies.ts"
@@ -1906,6 +2004,12 @@
   ]
  },
  {
+  "pt": "*Nhec, nhec, plim!* Tomo, olha o tamanho desse clipe! Ele está roendo o eixo do moinho!",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
   "pt": "*Nhéc, nhéc.* Mudança de cenário! Mudança de cenário! Vocês estão no cenário errado!",
   "files": [
    "src/data/dialogue/cap4.ts"
@@ -1939,6 +2043,36 @@
   "pt": "*Queima* quem encosta: nada de Carimbo. Os tentáculos pegam o *grupo todo*.",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "*Rodada da Ferrovia*! *14 alvos* em 26 segundos, rápido feito trem noturno. Valendo!",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
+  "pt": "*Rodada da Vila*! Carimbe *8 alvos* em 30 segundos. Eles saem do chão e somem rapidinho. Valendo!",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
+  "pt": "*Rodada do Deserto*! Agora são *11 alvos* em 30 segundos, e o pátio inteiro vale. Valendo!",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
+  "pt": "*Rodada do Mestre*! *15 alvos* em 24 segundos. Ninguém nunca ganhou. Ninguém nunca tentou, aliás. Valendo!",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
+  "pt": "*Rodada do Teatro*! *13 alvos* em 28 segundos. Os alvos não esperam aplauso. Valendo!",
+  "files": [
+   "src/data/extras/cap0.ts"
   ]
  },
  {
@@ -2188,6 +2322,12 @@
   ]
  },
  {
+  "pt": "^PLIM! Eixo bom! Engrenagem boa! Tudo que gira é MEU pra entortar!^",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
   "pt": "^PRIIIII! Próxima estação: NENHUMA! Expresso direto para o ARQUIVO! Sem paradas, sem atrasos, sem passageiros!^",
   "files": [
    "src/data/dialogue/cap6.ts"
@@ -2197,6 +2337,12 @@
   "pt": "^QUEM ACENDEU ESSA LUZINHA NO MEU VEIO? Aqui só brilha uma coisa: EU. O Brasão, rei da fornalha!^",
   "files": [
    "src/data/extras/cap6.ts"
+  ]
+ },
+ {
+  "pt": "^Quem come luz, cresce! Quem cresce, come MAIS! Saiam da frente do meu jantar!^",
+  "files": [
+   "src/data/extras/cap1.ts"
   ]
  },
  {
@@ -2298,6 +2444,7 @@
  {
   "pt": "+1 de Tinta máxima",
   "files": [
+   "src/data/extras/cap0.ts",
    "src/data/extras/cap2.ts",
    "src/data/extras/cap5.ts",
    "src/data/extras/cap6.ts"
@@ -2306,6 +2453,7 @@
  {
   "pt": "+1 de Vigor máximo",
   "files": [
+   "src/data/extras/cap0.ts",
    "src/data/extras/cap5.ts",
    "src/data/extras/cap6.ts"
   ]
@@ -2331,12 +2479,14 @@
  {
   "pt": "+2 de Tinta máxima",
   "files": [
+   "src/data/extras/cap0.ts",
    "src/data/extras/cap4.ts"
   ]
  },
  {
   "pt": "+2 de Vigor máximo",
   "files": [
+   "src/data/extras/cap1.ts",
    "src/data/extras/cap2.ts",
    "src/data/extras/cap4.ts"
   ]
@@ -2476,6 +2626,18 @@
   ]
  },
  {
+  "pt": "A *Barraca do Carimbo* da Tia Quermesse: alvos de papelão pra carimbar. A cada capítulo, uma rodada nova!",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
+  "pt": "A *caixinha de música* toca a Ciranda dos Esporos. Examine!",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
   "pt": "A *Cantiga da Mina*! Os mineiros batiam a picareta no compasso da minha luz. Eu pisco, você bate. Pronto?",
   "files": [
    "src/data/extras/cap6.ts"
@@ -2497,6 +2659,12 @@
   "pt": "A *Chave do Arquivo*! A porta da esquerda volta direto ao Saguão. A cela fica no fundo de lá.",
   "files": [
    "src/data/dialogue/cap8.ts"
+  ]
+ },
+ {
+  "pt": "A *Ciranda do Vale*: o *amarelo* acorda primeiro, depois o *branco*, então o *vermelho*, e o *azul* por último. Carimbe as placas na frente de cada cogumelo.",
+  "files": [
+   "src/data/extras/cap1.ts"
   ]
  },
  {
@@ -2638,6 +2806,12 @@
   ]
  },
  {
+  "pt": "A alavanca da mó! Tem uma partitura colada nela: \"*Cantiga da Mó* — puxe no tempo certo, senão o fubá sai empelotado\".",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
   "pt": "A Aldeia dos Reflexos fica à direita. Repare nas *sombras* de quem você encontrar.",
   "files": [
    "src/data/rooms_espelhos.ts"
@@ -2704,6 +2878,12 @@
   ]
  },
  {
+  "pt": "A barraca fica aberta até o último cartógrafo ir dormir!",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
   "pt": "A Biblioteca fica depois da Rua da Oficina. Dona Brochura deve saber das traças.",
   "files": [
    "src/data/rooms.ts"
@@ -2737,6 +2917,12 @@
   "pt": "A cabine do passageiro sumido ficava neste vagão. Procure uma *mala*.",
   "files": [
    "src/data/rooms_ferrovia.ts"
+  ]
+ },
+ {
+  "pt": "A caixinha de música do Seu Morel. Na tampa: \"*Ciranda dos Esporos* — dê corda e acompanhe, que os potes acendem no compasso\".",
+  "files": [
+   "src/data/extras/cap1.ts"
   ]
  },
  {
@@ -2860,6 +3046,12 @@
   ]
  },
  {
+  "pt": "A eira é onde o Seu Fubá seca o milho. Agora só tem palha e silêncio.",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
   "pt": "A engrenagem! Tique… taque! Meu relógio andou! Pela primeira vez desde que o deserto parou.",
   "files": [
    "src/data/dialogue/cap2.ts"
@@ -2875,6 +3067,12 @@
   "pt": "A escada em caracol sobe até a lanterna. Cento e doze degraus. A Vovó Luzia sobe todo dia. Respeito.",
   "files": [
    "src/data/extras/cap5.ts"
+  ]
+ },
+ {
+  "pt": "A escadinha de pedra da direita rasgou. *Segure a Pena* perto do rasgo pra redesenhar.",
+  "files": [
+   "src/data/extras/cap0.ts"
   ]
  },
  {
@@ -3004,6 +3202,18 @@
   ]
  },
  {
+  "pt": "A Ladeira do Moinho! Lá no alto mora o *Seu Fubá*, o moleiro que faz o fubá do bolo da Dona Brochura.",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
+  "pt": "A Lagartona Comilona",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
   "pt": "A LAGOA ACENDEU! Eu vi do alto da casa! Brilhou que nem mil caudas!",
   "files": [
    "src/data/dialogue/cap1.ts"
@@ -3049,6 +3259,12 @@
   "pt": "A lente! Presa na rede! Então foi o pirata… Deixa eu encaixar. Segura aqui, menino.",
   "files": [
    "src/data/dialogue/cap5.ts"
+  ]
+ },
+ {
+  "pt": "A ligeira é traiçoeira! Respira e tenta de novo.",
+  "files": [
+   "src/data/extras/cap0.ts"
   ]
  },
  {
@@ -3202,6 +3418,12 @@
   ]
  },
  {
+  "pt": "A mó roda leve agora. Dá pra ouvir o grão virando pó: *crrrsh, crrrsh*. Barulho de domingo.",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
   "pt": "A Montanha dos Espelhos tem sombras de novo. Selos do Atlas: *7/8*. Último capítulo: *Arquivo do Mundo* — o Atlas da Praça vai abrir o caminho.",
   "files": [
    "src/main.ts"
@@ -3316,6 +3538,12 @@
   ]
  },
  {
+  "pt": "A pedra da mó está travada. Tem marcas de dente no eixo, como se alguém estivesse *mastigando* as engrenagens… lá de fora.",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
   "pt": "A pedra das constelações! Tem um verso: \"Primeiro acorda a estrela do *Sul*, que ilumina o *Poente*. O *Norte* boceja por último… antes do *Nascente* abrir os olhos.\"",
   "files": [
    "src/data/dialogue/serra.ts"
@@ -3349,6 +3577,12 @@
   "pt": "A Pirâmide de Ampulhetas. Cada andar é uma ampulheta gigante virada. Cuidado com a areia que cai.",
   "files": [
    "src/data/dialogue/cap2.ts"
+  ]
+ },
+ {
+  "pt": "A placa ali na frente é a brincadeira dos *Grãos ao Vento*.",
+  "files": [
+   "src/data/extras/cap0.ts"
   ]
  },
  {
@@ -3415,6 +3649,12 @@
   "pt": "A porta do *fundo*, à esquerda, é a cela da Mestra Odila. Precisa da *Chave do Arquivo*, que está na Sala de Costura, depois das Estantes Vivas.",
   "files": [
    "src/data/rooms_arquivo.ts"
+  ]
+ },
+ {
+  "pt": "A porta do moinho está aberta. Quem mora aí deve estar precisando de ajuda: as *pás* sumiram!",
+  "files": [
+   "src/data/extras/cap0.ts"
   ]
  },
  {
@@ -3604,6 +3844,12 @@
   ]
  },
  {
+  "pt": "A toca agora brilha de novo. Os cogumelos-luz voltaram a crescer.",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
   "pt": "A todo mundo que já desenhou um mapa no verso de um caderno.",
   "files": [
    "src/data/credits.ts"
@@ -3685,6 +3931,12 @@
   "pt": "Abraço Espinhento",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Abri o pote de novo sem querer! Pega os *vaga-lumes fujões*?",
+  "files": [
+   "src/data/extras/cap1.ts"
   ]
  },
  {
@@ -3820,9 +4072,21 @@
   ]
  },
  {
+  "pt": "Agora a *alavanca* da mó funciona de novo. Quando quiser, puxe e me ajude com a *Cantiga da Mó*: moer tem ritmo, sabia?",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
   "pt": "Agora a Mestra Odila!",
   "files": [
    "src/data/dialogue/cap8.ts"
+  ]
+ },
+ {
+  "pt": "Agora até o trem passa perto da vila. Vendo fubá pra Ferrovia inteira! O Seu Apito diz que o café do vagão fica melhor com bolo.",
+  "files": [
+   "src/data/extras/cap0.ts"
   ]
  },
  {
@@ -3893,6 +4157,12 @@
   ]
  },
  {
+  "pt": "Ah, e o portão de galhos? Ele obedece à *Ciranda do Vale*: o *amarelo* acorda primeiro, depois o *branco*, que é o mais velho, o *vermelho* dorminhoco e o *azul*, que só acorda de noite.",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
   "pt": "Ah, e se achar meus *envelopes* pelo Bosque… as traças levaram três. Pus um pedido no Quadro.",
   "files": [
    "src/data/dialogue/cap1.ts"
@@ -3938,6 +4208,12 @@
   "pt": "Ah! Você! Você tem cara de quem sabe ler mapa. Óculos redondos, cachecol listrado… é, é cara de cartógrafo.",
   "files": [
    "src/data/dialogue/prologo.ts"
+  ]
+ },
+ {
+  "pt": "Ahhh, quase! Dica da tia: fique *no meio* do pátio e corra pro alvo mais perto. Carimbe *de frente* pra ele.",
+  "files": [
+   "src/data/extras/cap0.ts"
   ]
  },
  {
@@ -4058,6 +4334,12 @@
   "pt": "Alguém está ensaiando no meio do palco… com o *seu* nome.",
   "files": [
    "src/data/rooms_teatro.ts"
+  ]
+ },
+ {
+  "pt": "Alguma coisa morde o eixo do moinho todas as noites, lá na *Eira*, à direita do Alto do Moinho. *Nhec, nhec, plim!*",
+  "files": [
+   "src/data/extras/cap0.ts"
   ]
  },
  {
@@ -4235,9 +4517,21 @@
   ]
  },
  {
+  "pt": "Alto do Moinho",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
   "pt": "Alto lá. Este salão está fora da *margem*. E tudo que sai da margem, eu *corto*.",
   "files": [
    "src/data/dialogue/cap1.ts"
+  ]
+ },
+ {
+  "pt": "Amarelo, branco, vermelho, azul! Os galhos se desenrolaram como quem acorda. Caminho aberto!",
+  "files": [
+   "src/data/extras/cap1.ts"
   ]
  },
  {
@@ -4476,6 +4770,12 @@
   ]
  },
  {
+  "pt": "Aquele temporal da semana passada arrancou as *cinco pás* do meu moinho. Vi uma voar pro Cais, outra pra Praça… uma desceu até pela chaminé da biblioteca, acredita?",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
   "pt": "Aqui se aprendia a desenhar mapas e a encadernar atlas. Um desenha o mundo, o outro costura as páginas. Um sem o outro não funciona.",
   "files": [
    "src/data/dialogue/castelo.ts"
@@ -4691,6 +4991,12 @@
   ]
  },
  {
+  "pt": "As *5 pás*: no Cais, na Praça, no Porão, na Torre do Castelo e no alto da Ladeira. Duas pedem a *Pena* pra subir.",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
   "pt": "As *5 pérolas* da Dona Ostra rolaram pelo arquipélago: no *Recife*, na *Gruta do Tinteiro*, no *Baixio*, na *Palafita da Capitã Coral* e uma enterrada no *Rochedo* (a Fennec lê o aviso). Várias só a *Pinça* alcança.",
   "files": [
    "src/data/extras/cap5.ts"
@@ -4706,6 +5012,12 @@
   "pt": "As cinco folhas! A *Sinfonia das Cortinas* inteira, de novo em ordem! Ah… o primeiro violino vai chorar de alegria.",
   "files": [
    "src/data/extras/cap4.ts"
+  ]
+ },
+ {
+  "pt": "As cinco! Remendadas, inteirinhas, até a do remendo vermelho! Vou pendurar já já.",
+  "files": [
+   "src/data/extras/cap0.ts"
   ]
  },
  {
@@ -4787,9 +5099,27 @@
   ]
  },
  {
+  "pt": "As Pás do Moinho",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
+  "pt": "As pás voaram pelo *Cais*, pela *Praça*, pelo *Porão da Biblioteca*, pela *Torre do Castelo*… e uma ficou presa aqui mesmo, no alto da *Ladeira*.",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
   "pt": "As pedras da direita sobem até um baú. Depois delas, a mina continua.",
   "files": [
    "src/data/extras/cap6.ts"
+  ]
+ },
+ {
+  "pt": "As pedras da esquerda sobem em degraus: *pule* de uma pra outra até a mais alta. Tem coisa brilhando lá em cima.",
+  "files": [
+   "src/data/extras/cap1.ts"
   ]
  },
  {
@@ -4976,6 +5306,12 @@
   ]
  },
  {
+  "pt": "Atrás do moinho, à *direita*, fica a *Eira*. Tem um barulho de mola vindo de lá…",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
   "pt": "Atravessar o Porão da Biblioteca e abrir o *portão* dos arquivos.",
   "files": [
    "src/ui/menus.ts"
@@ -5157,9 +5493,27 @@
   ]
  },
  {
+  "pt": "Barrigada",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
   "pt": "Bastidores Lotados",
   "files": [
    "src/data/extras/cap4.ts"
+  ]
+ },
+ {
+  "pt": "Bate-bate-bate! Mais uma rodada limpinha. Umas Folhas caíram dos chapéus.",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
+  "pt": "Bate-Cogumelo",
+  "files": [
+   "src/data/extras/cap1.ts"
   ]
  },
  {
@@ -5917,6 +6271,12 @@
   ]
  },
  {
+  "pt": "Cais, Ladeira e Alto do Moinho",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
   "pt": "Caiu um punhado de Folhas de dentro! Alguém escondeu o troco do bilhete aí.",
   "files": [
    "src/data/extras/cap4.ts"
@@ -5983,9 +6343,27 @@
   ]
  },
  {
+  "pt": "Canteiro em ordem! Os cogumelos-pula-pula foram dormir… e deixaram dois *Chás-Mate* no meio da terra. Presente do Seu Morel?",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
   "pt": "Cantiga da Mina",
   "files": [
    "src/data/extras/cap6.ts"
+  ]
+ },
+ {
+  "pt": "Cantiga da Mó",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
+  "pt": "Cantiga Ligeira",
+  "files": [
+   "src/data/extras/cap0.ts"
   ]
  },
  {
@@ -6016,6 +6394,12 @@
   "pt": "Capacete de aço: *Defesa 1*. Um *Carimbo* bem dado vira ele de cabeça pra baixo, sem defesa e sem pular por um turno!",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Capacete de aço: *Defesa 1*. Um *Carimbo* bem dado vira ele de ponta-cabeça, sem defesa! Derrube os clipinhos que ele chama antes que se acumulem.",
+  "files": [
+   "src/data/extras/cap0.ts"
   ]
  },
  {
@@ -6109,6 +6493,12 @@
   "pt": "Capivara · Castelo",
   "files": [
    "src/ui/gallery.ts"
+  ]
+ },
+ {
+  "pt": "Carapaça de *Defesa 1*. Um *Carimbo* bem dado vira ele de barriga pra cima. Os esporos coçam, mas não doem muito.",
+  "files": [
+   "src/data/extras/cap1.ts"
   ]
  },
  {
@@ -6268,6 +6658,12 @@
   "pt": "Casa da Dona Biscoita",
   "files": [
    "src/data/rooms_casas.ts"
+  ]
+ },
+ {
+  "pt": "Casa do Seu Morel",
+  "files": [
+   "src/data/extras/cap1.ts"
   ]
  },
  {
@@ -6518,6 +6914,12 @@
   ]
  },
  {
+  "pt": "Chamar Clipinhos",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
   "pt": "Chamar Figurantes",
   "files": [
    "src/data/enemies.ts"
@@ -6560,6 +6962,24 @@
   ]
  },
  {
+  "pt": "Chapéus Altos",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
+  "pt": "Chapeuzinho-de-Luz",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
+  "pt": "Chapeuzinhos de Luz",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
   "pt": "Chave de Latão",
   "files": [
    "src/data/items.ts"
@@ -6587,6 +7007,12 @@
   "pt": "CHEFE! Você voltou!",
   "files": [
    "src/data/dialogue/cap1.ts"
+  ]
+ },
+ {
+  "pt": "Chega mais, cartógrafo! Eu sou a *Tia Quermesse*, da *Barraca do Carimbo*. A Duquesa deixou eu armar a barraca no pátio dela!",
+  "files": [
+   "src/data/extras/cap0.ts"
   ]
  },
  {
@@ -6620,6 +7046,18 @@
   ]
  },
  {
+  "pt": "Cheiro de cogumelo mastigado… e um ronco enorme lá no fundo.",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
+  "pt": "Cheiro de fubá e de papel velho. Um moinho de verdade.",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
   "pt": "Chiclete de papel grudado. Eca.",
   "files": [
    "src/data/search.ts"
@@ -6629,6 +7067,12 @@
   "pt": "Chifrada",
   "files": [
    "src/data/partners.ts"
+  ]
+ },
+ {
+  "pt": "Chocar Larvas",
+  "files": [
+   "src/data/extras/cap1.ts"
   ]
  },
  {
@@ -6748,9 +7192,21 @@
   ]
  },
  {
+  "pt": "Ciranda dos Esporos",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
   "pt": "Clarão",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Clarão Azul",
+  "files": [
+   "src/data/extras/cap1.ts"
   ]
  },
  {
@@ -6769,6 +7225,12 @@
   "pt": "Clava de Raiz",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Clipão Engrenado",
+  "files": [
+   "src/data/extras/cap0.ts"
   ]
  },
  {
@@ -6909,6 +7371,12 @@
   "pt": "Com 5 de Vigor ou menos, os golpes do Tomo causam +2.",
   "files": [
    "src/data/badges.ts"
+  ]
+ },
+ {
+  "pt": "Com as pás de volta, a *alavanca* ao lado da mó toca a *Cantiga da Mó*.",
+  "files": [
+   "src/data/extras/cap0.ts"
   ]
  },
  {
@@ -7498,6 +7966,12 @@
   ]
  },
  {
+  "pt": "Daquele buraco vem um ronco… e cheiro de chapéu mastigado.",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
   "pt": "Daqui de trás o trinco abre com a mão! *Clac!* Caminho livre pros dois lados.",
   "files": [
    "src/data/dialogue/cap1.ts"
@@ -7531,6 +8005,12 @@
   "pt": "De novo! Você corre mais que o vento. Toma umas Folhas de lembrança.",
   "files": [
    "src/data/extras/cap3.ts"
+  ]
+ },
+ {
+  "pt": "De novo?! Esse Carimbo é encantado. Toma umas Folhas, que prêmio grande só tem um.",
+  "files": [
+   "src/data/extras/cap0.ts"
   ]
  },
  {
@@ -7654,9 +8134,21 @@
   ]
  },
  {
+  "pt": "Depois da ponte, à *direita*, uma trilha desce para o *Vale dos Cogumelos*.",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
   "pt": "Depois do fim",
   "files": [
    "src/main.ts"
+  ]
+ },
+ {
+  "pt": "Depois do portão, os *Chapéus Altos* sobem até a toca da Comilona.",
+  "files": [
+   "src/data/extras/cap1.ts"
   ]
  },
  {
@@ -7714,6 +8206,12 @@
   ]
  },
  {
+  "pt": "Desafinou! Aperte quando a bolinha *passar pelo círculo*. A ciranda é paciente.",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
   "pt": "Desafio perdido",
   "files": [
    "src/world/world.ts"
@@ -7753,6 +8251,12 @@
   "pt": "Desenrolar Papiro",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Desentortou todinho! Virou um clipe normal de novo… e saiu pulando morro abaixo. Vai prender papel em outro lugar.",
+  "files": [
+   "src/data/extras/cap0.ts"
   ]
  },
  {
@@ -7910,6 +8414,12 @@
   "pt": "Dizem que a Duquesa reabriu a escola do castelo. O Pipoca já se matriculou. Vou ter que fazer bolo pra turma inteira!",
   "files": [
    "src/data/dialogue/casas.ts"
+  ]
+ },
+ {
+  "pt": "Dizem que lá na Cidade Suspensa os cogumelos crescem nas nuvens. Mentira. Cogumelo gosta é de pé no chão.",
+  "files": [
+   "src/data/extras/cap1.ts"
   ]
  },
  {
@@ -8261,6 +8771,12 @@
   ]
  },
  {
+  "pt": "E encolheu um tanto. Vai, Comilona, vai comer folha de couve como uma lagarta decente.",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
   "pt": "E enquanto isso: me ajuda a testar os *alçapões* novos? Os bonecos de treino pulam de baixo do palco. Carimba *12* antes do tempo acabar!",
   "files": [
    "src/data/extras/cap4.ts"
@@ -8327,6 +8843,12 @@
   ]
  },
  {
+  "pt": "E os meus *Chapeuzinhos-de-Luz*, os brotos que eu cultivo, fugiram de medo! Cinco! Um eu vi rolar pra *Lagoa*, outro pra *Raiz Oca*, outro passou pelos galhos da *Trilha do Musgo*…",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
   "pt": "E papelão pra cavar, aposto. Trouxe o capacete.",
   "files": [
    "src/data/dialogue/cap8.ts"
@@ -8357,9 +8879,21 @@
   ]
  },
  {
+  "pt": "É simples: os alvos de papelão pulam do chão, você corre e *carimba*. Cada página que volta pro Atlas, eu invento uma *rodada nova*, mais difícil e com prêmio melhor.",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
   "pt": "É só papiro enrolado! Um *Carimbo* bem dado desmonta ele no chão por um turno: sem defesa nenhuma.",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "E tem mais: a *mó* travou. Lá atrás, na *Eira*, alguma coisa morde o eixo a noite inteira. *Nhec, nhec, plim!* Parece mola.",
+  "files": [
+   "src/data/extras/cap0.ts"
   ]
  },
  {
@@ -8372,6 +8906,12 @@
   "pt": "E tem um baú no fundo do poço. A Arenita vai querer saber disso também.",
   "files": [
    "src/data/extras/cap2.ts"
+  ]
+ },
+ {
+  "pt": "É um *Clipão Engrenado*! Capacete de aço: *carimba* pra virar ele de ponta-cabeça. E cuidado, ele chama os clipinhos!",
+  "files": [
+   "src/data/extras/cap0.ts"
   ]
  },
  {
@@ -8477,6 +9017,12 @@
   ]
  },
  {
+  "pt": "Eira do Moinho",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
   "pt": "Ela ataca em *dois tempos*: mede e morde. Defende os dois.",
   "files": [
    "src/data/enemies.ts"
@@ -8522,6 +9068,18 @@
   "pt": "Ela me pediu para guardar. Diz assim: \"Cólofon, a gente pode errar junto. É mais divertido do que acertar sozinho.\"",
   "files": [
    "src/data/dialogue/castelo.ts"
+  ]
+ },
+ {
+  "pt": "Ela morde em *três tempos* e choca larvas. Defende cada gomo, garoto, e derruba as larvas antes que virem um time de futebol.",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
+  "pt": "Ela soltou todo o brilho que tinha comido! Olha os esporos voando de volta pro vale!",
+  "files": [
+   "src/data/extras/cap1.ts"
   ]
  },
  {
@@ -8699,6 +9257,24 @@
   ]
  },
  {
+  "pt": "Eles são rápidos! Fique *perto do meio* do canteiro e carimbe *de frente* pro cogumelo.",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
+  "pt": "Eles vão continuar pulando.",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
+  "pt": "Eles vão ficar piscando por aí, então.",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
   "pt": "em até {n} turnos",
   "files": [
    "src/battle/battle.ts"
@@ -8786,6 +9362,12 @@
   "pt": "Embrulhado em papel kraft e barbante. Para a Dona Brochura, na Biblioteca.",
   "files": [
    "src/data/items.ts"
+  ]
+ },
+ {
+  "pt": "Empelotou! Puxe *quando a bolinha passar pelo círculo*, nem antes nem depois. A mó tem paciência.",
+  "files": [
+   "src/data/extras/cap0.ts"
   ]
  },
  {
@@ -9018,6 +9600,12 @@
   ]
  },
  {
+  "pt": "Escada rasgada à direita: *Pena*! Lá em cima fica a entrada da toca.",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
   "pt": "Escamas de Pena",
   "files": [
    "src/data/enemies.ts"
@@ -9182,6 +9770,12 @@
   ]
  },
  {
+  "pt": "Esporos Soltos",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
   "pt": "Esqueleto de papel recortado com capuz de envelope. Vive de surrupiar tinta dos viajantes.",
   "files": [
    "src/data/enemies.ts"
@@ -9230,9 +9824,21 @@
   ]
  },
  {
+  "pt": "Esse barulho de mola… vem do eixo do moinho. Prepare a *defesa*.",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
   "pt": "Esse casulo… está *respirando*?",
   "files": [
    "src/data/rooms.ts"
+  ]
+ },
+ {
+  "pt": "Esse vale vai brilhar de novo. E você, menino, leva o meu chá de reserva. Faz bem pra quem anda no escuro.",
+  "files": [
+   "src/data/extras/cap1.ts"
   ]
  },
  {
@@ -9338,6 +9944,12 @@
   ]
  },
  {
+  "pt": "Eu cuido dos *vaga-lumes bebês* do vale, mas toda vez que eu abro o pote eles fogem! Me ajuda a pegar de volta?",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
   "pt": "Eu era bem novinha. Vi a Vila do Compasso nascer dobra por dobra. E vi este castelo virar escola: a *Escola de Cartografia do Compasso*.",
   "files": [
    "src/data/dialogue/castelo.ts"
@@ -9407,6 +10019,12 @@
   "pt": "Eu sei. Eu ouvia as páginas voltando, uma por uma, aqui de dentro. Cada uma fazia um barulhinho de papel feliz.",
   "files": [
    "src/data/dialogue/cap8.ts"
+  ]
+ },
+ {
+  "pt": "Eu senti daqui! O brilho voltou pros chapéus e a toca parou de roncar. A Comilona virou lagarta de couve? Ha! Bem feito, com todo o carinho.",
+  "files": [
+   "src/data/extras/cap1.ts"
   ]
  },
  {
@@ -9574,6 +10192,12 @@
   ]
  },
  {
+  "pt": "Farinha nas Asas",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
   "pt": "Faro Aguçado",
   "files": [
    "src/data/partners.ts"
@@ -9670,6 +10294,12 @@
   ]
  },
  {
+  "pt": "Fica pra depois.",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
   "pt": "Ficha de catálogo amarelada. Cataloga você como \"descartável\" e dispara cartõezinhos.",
   "files": [
    "src/data/enemies.ts"
@@ -9733,6 +10363,12 @@
   "pt": "Filhote · Vila",
   "files": [
    "src/ui/gallery.ts"
+  ]
+ },
+ {
+  "pt": "Filhote da Lagartona Comilona, do tamanho de um polegar. Já nasce com fome.",
+  "files": [
+   "src/data/extras/cap1.ts"
   ]
  },
  {
@@ -9875,6 +10511,12 @@
   ]
  },
  {
+  "pt": "Foi ela que comeu o brilho do vale! Olha a barriga dela, acesa feito lampião!",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
   "pt": "Foi ela que levou a passageira!",
   "files": [
    "src/data/dialogue/cap6.ts"
@@ -9955,6 +10597,12 @@
   ]
  },
  {
+  "pt": "Fora, fora! Pronto. Agora só ficou farinha no seu nariz, Tomo.",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
   "pt": "Formigas de papel em fila. Nada pra você.",
   "files": [
    "src/data/search.ts"
@@ -10005,6 +10653,12 @@
   ]
  },
  {
+  "pt": "Fubá fininho que nem talco! Leva três *Bolos de Fubá* da fornada de agora, menino.",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
   "pt": "Fugir",
   "files": [
    "src/battle/battle.ts"
@@ -10014,6 +10668,12 @@
   "pt": "Fugir sempre dá certo.",
   "files": [
    "src/data/badges.ts"
+  ]
+ },
+ {
+  "pt": "Fugiram! Tem que *correr* e ir pelo caminho mais curto, de um pro outro.",
+  "files": [
+   "src/data/extras/cap1.ts"
   ]
  },
  {
@@ -10282,6 +10942,12 @@
   "pt": "Granizo",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Grãos ao Vento",
+  "files": [
+   "src/data/extras/cap0.ts"
   ]
  },
  {
@@ -10834,6 +11500,12 @@
   ]
  },
  {
+  "pt": "Ladeira do Moinho",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
   "pt": "Ladino de Recorte",
   "files": [
    "src/data/enemies.ts"
@@ -10861,6 +11533,12 @@
   "pt": "Lagarta Sanfonada. Ataca em *dois tempos*, um gomo depois do outro. Defende os dois.",
   "files": [
    "src/data/partners.ts"
+  ]
+ },
+ {
+  "pt": "Lagartona Comilona",
+  "files": [
+   "src/data/extras/cap1.ts"
   ]
  },
  {
@@ -10967,6 +11645,12 @@
   "pt": "Largo da Biblioteca",
   "files": [
    "src/data/rooms.ts"
+  ]
+ },
+ {
+  "pt": "Larvinha de Crepom",
+  "files": [
+   "src/data/extras/cap1.ts"
   ]
  },
  {
@@ -11115,6 +11799,12 @@
   ]
  },
  {
+  "pt": "Ligeira e certinha. Toma Folhas, que o fubá eu já vendi.",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
   "pt": "Língua Comprida",
   "files": [
    "src/battle/battle.ts",
@@ -11233,6 +11923,12 @@
   ]
  },
  {
+  "pt": "Lumi",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
   "pt": "Lupa de Cobre",
   "files": [
    "src/data/badges.ts"
@@ -11316,6 +12012,12 @@
   "pt": "Mais areia movediça. Procura a marca!",
   "files": [
    "src/data/rooms_deserto.ts"
+  ]
+ },
+ {
+  "pt": "Mais rápido que o vento! Toma umas Folhas de lembrança.",
+  "files": [
+   "src/data/extras/cap0.ts"
   ]
  },
  {
@@ -11839,6 +12541,12 @@
   ]
  },
  {
+  "pt": "Mergulho Empoeirado",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
   "pt": "Mergulho Grampeador",
   "files": [
    "src/data/enemies.ts"
@@ -12099,6 +12807,18 @@
   ]
  },
  {
+  "pt": "Moinho do Seu Fubá",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
+  "pt": "Mola Gigante",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
   "pt": "Moldura Pesada",
   "files": [
    "src/data/enemies.ts"
@@ -12151,6 +12871,12 @@
   "pt": "Mordida Nacarada",
   "files": [
    "src/data/extras/cap5.ts"
+  ]
+ },
+ {
+  "pt": "Mordidinha",
+  "files": [
+   "src/data/extras/cap1.ts"
   ]
  },
  {
@@ -12269,6 +12995,12 @@
   ]
  },
  {
+  "pt": "Na mosca! Toca o sino, gente! Prêmio da casa pro cartógrafo!",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
   "pt": "Na outra ilha, o caminho do *fundo* leva à Ilha do Farol.",
   "files": [
    "src/data/rooms_arquipelago.ts"
@@ -12278,6 +13010,12 @@
   "pt": "Na Plateia e nas Coxias tem holofote. Eu cubro vocês.",
   "files": [
    "src/data/extras/cap4.ts"
+  ]
+ },
+ {
+  "pt": "Na ponta *esquerda* do cais começa a *Ladeira do Moinho*. Lá no alto mora o Seu Fubá.",
+  "files": [
+   "src/data/extras/cap0.ts"
   ]
  },
  {
@@ -12371,6 +13109,18 @@
   ]
  },
  {
+  "pt": "Nem eu canto tão ligeiro! Isso merece o meu estoque de viagem: dois *Tinteiros Duplos*. Não pergunta por que um moleiro tem tinteiro.",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
+  "pt": "Nenhum grão pros pombos! Debaixo da placa tem um embrulho: dois *Chás de Cidreira* e umas Folhas.",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
   "pt": "Nenhum parceiro na equipe.",
   "files": [
    "src/ui/menus.ts"
@@ -12399,6 +13149,12 @@
   "files": [
    "src/data/enemies.ts",
    "src/data/guests.ts"
+  ]
+ },
+ {
+  "pt": "Nham. Nham-nham. Mais um chapeuzinho brilhante? Não? É… um *menino de papel-cartão*? Também serve.",
+  "files": [
+   "src/data/extras/cap1.ts"
   ]
  },
  {
@@ -12477,6 +13233,12 @@
   "pt": "No meio do túnel, no *fundo*, tem mais um muro de papelão. A Turfa jura que a mina dela fica atrás.",
   "files": [
    "src/data/extras/cap6.ts"
+  ]
+ },
+ {
+  "pt": "No pé do cogumelo gigante tem um *trinco de casca*. E lá no alto do chapéu… alguma coisa brilha, presa entre as lamelas.",
+  "files": [
+   "src/data/extras/cap1.ts"
   ]
  },
  {
@@ -12578,6 +13340,18 @@
   ]
  },
  {
+  "pt": "Nuvem de Esporos",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
+  "pt": "Nuvem de Farinha",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
   "pt": "Nuvem de Fuligem",
   "files": [
    "src/data/extras/cap6.ts"
@@ -12599,6 +13373,12 @@
   "pt": "Nuvem Elétrica: quem pisa leva *choque*. Nada de carimbo sem sola grossa.",
   "files": [
    "src/data/partners.ts"
+  ]
+ },
+ {
+  "pt": "O *alçapão* do porão só abre com peso em cima. Fique atrás do *bloco* e chame o *Ferrolho* pra empurrar.",
+  "files": [
+   "src/data/extras/cap1.ts"
   ]
  },
  {
@@ -12992,6 +13772,12 @@
   ]
  },
  {
+  "pt": "O cogumelo gigante tem um *trinco de casca* no pé. De frente pra ele, chame o *Ferrolho*!",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
   "pt": "O Cólofon. Foi ele quem me deu a agulha. A primeira coisa que eu apontei na vida foi pra ele.",
   "files": [
    "src/data/dialogue/serra.ts"
@@ -13025,6 +13811,12 @@
   "pt": "O cume! E um observatório de verdade, com cúpula e luneta! Olha o tamanho do céu.",
   "files": [
    "src/data/dialogue/serra.ts"
+  ]
+ },
+ {
+  "pt": "Ó de casa! Hmm, cheiro de milho torrado… e a *mó* lá no fundo, parada que nem estátua.",
+  "files": [
+   "src/data/extras/cap0.ts"
   ]
  },
  {
@@ -13263,6 +14055,18 @@
   ]
  },
  {
+  "pt": "O Moinho Emperrado",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
+  "pt": "O moinho roda, a vila come bolo, o mundo fica um pouquinho mais redondo. Obrigado, menino.",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
   "pt": "O monarca da Montanha. Com o Selo no cetro, começou a trocar os moradores por reflexos obedientes.",
   "files": [
    "src/data/enemies.ts"
@@ -13371,6 +14175,12 @@
   ]
  },
  {
+  "pt": "O peso abriu o alçapão do porãozinho! Tem uma caixa velha lá embaixo, com a etiqueta \"*guardado pra quem empurra bem*\".",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
   "pt": "O pó voou pro lado…",
   "files": [
    "src/battle/battle.ts"
@@ -13398,6 +14208,18 @@
   "pt": "O porão fica logo depois da porta. Cuidado com as *estantes caídas*, e não deixe as traças roerem o *Índice do Mundo*!",
   "files": [
    "src/data/dialogue/prologo.ts"
+  ]
+ },
+ {
+  "pt": "O portão de galhos está fechado. Tem quatro placas na frente dos cogumelos coloridos… é um enigma!",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
+  "pt": "O portão de galhos não abre na força. Quem mora na *casa-cogumelo* deve saber o segredo.",
+  "files": [
+   "src/data/extras/cap1.ts"
   ]
  },
  {
@@ -13677,6 +14499,12 @@
   ]
  },
  {
+  "pt": "O temporal arrancou as *5 pás* do moinho do Seu Fubá: uma no *Cais*, uma na *Praça*, uma no mezanino do *Porão*, uma no alto da *Torre do Castelo* e uma na *Ladeira do Moinho*. As duas últimas pedem a *Pena* pra redesenhar a escada.",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
   "pt": "O terceiro Selo do Atlas. Assobia quando venta.",
   "files": [
    "src/data/items.ts"
@@ -13743,6 +14571,12 @@
   ]
  },
  {
+  "pt": "O Vale dos Cogumelos. Antigamente os chapéus daqui brilhavam de noite mais que as lanternas. Agora estão apagadinhos. Coisa estranha.",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
   "pt": "O Veio-Mãe brilha verde de novo. A mina inteira vai acordar com essa luz.",
   "files": [
    "src/data/extras/cap6.ts"
@@ -13770,6 +14604,12 @@
   "pt": "O vento espalhou *6 Pipinhas* da coleção da Dona Rabiola pela Cidade Suspensa: no Ancoradouro, na Praça, nas Ilhas, no Mirante, nos Telhados e na Torre dos Ventos. Algumas só a *Pipa* alcança.",
   "files": [
    "src/data/quests.ts"
+  ]
+ },
+ {
+  "pt": "O vento espera. Os pombos, não.",
+  "files": [
+   "src/data/extras/cap0.ts"
   ]
  },
  {
@@ -13899,6 +14739,12 @@
   ]
  },
  {
+  "pt": "Oi! Eu sou a *Lumi*, irmã gêmea do Lume. Ele é o que fala mais. Eu sou a que pisca mais rápido.",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
   "pt": "Oito braços e nenhum juízo… Desculpem. O carimbo dele grudou em todos. Lá dentro, o Leviatã engoliu o Selo. Cuidado com a maré.",
   "files": [
    "src/data/dialogue/cap5.ts"
@@ -14007,6 +14853,12 @@
   ]
  },
  {
+  "pt": "Olha, Tomo! Um vale inteiro de *cogumelos de papel*! Vermelho, amarelo, azul… e uma casa-cogumelo com fumacinha na chaminé!",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
   "pt": "Olho de Coruja",
   "files": [
    "src/data/badges.ts"
@@ -14074,6 +14926,12 @@
   ]
  },
  {
+  "pt": "Ora, visita! Desculpe a bagunça, menino. Eu sou o *Fubá*, moleiro do Compasso. Primo do Saveiro? Todo pelicano diz isso. Eu nem conheço o mar.",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
   "pt": "Ora, visitas! Sou a *Duquesa Capivara*. Este castelo guarda o primeiro mapa da vila, desenhado quando tudo aqui ainda era rascunho.",
   "files": [
    "src/data/dialogue/castelo.ts"
@@ -14092,6 +14950,12 @@
   ]
  },
  {
+  "pt": "Os *5 Chapeuzinhos-de-Luz* do Seu Morel fugiram pelo Bosque: na *Lagoa*, na *Raiz Oca*, atrás dos galhos da *Trilha do Musgo*, no alto dos *Chapéus Altos* e no chapéu do *cogumelo gigante* do Vale (só o *Ferrolho* abre o trinco).",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
   "pt": "Os *5 Cristais de Sinal* da Dona Lamparina se espalharam pela ferrovia: na *Estação*, no *Vagão-Restaurante*, no fundo do *Pátio de Manobras* e na *Mina de Cristal* (atrás do papelão da Galeria e no alto do Trilho dos Vagonetes). Alguns só a *Turfa* alcança.",
   "files": [
    "src/data/extras/cap6.ts"
@@ -14101,6 +14965,12 @@
   "pt": "Os bonecos foram mais rápidos! Dica de cenógrafo: fica *no meio*, que nenhum alçapão fica longe. E carimba *de frente* pro boneco.",
   "files": [
    "src/data/extras/cap4.ts"
+  ]
+ },
+ {
+  "pt": "Os brotos: na *Lagoa*, na *Raiz Oca*, atrás dos galhos da *Trilha do Musgo*, no alto dos *Chapéus Altos* e no *cogumelo gigante* aqui fora. Ferrolho sabe o caminho.",
+  "files": [
+   "src/data/extras/cap1.ts"
   ]
  },
  {
@@ -14116,9 +14986,21 @@
   ]
  },
  {
+  "pt": "Os Chapeuzinhos já estão do tamanho de um dedal. Quando você voltar, vão estar brilhando que nem lua.",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
   "pt": "Os cinco cristais de sinal! Olha como eles pegam a minha chama e jogam pelo túnel inteiro. Verde, verde, verde!",
   "files": [
    "src/data/extras/cap6.ts"
+  ]
+ },
+ {
+  "pt": "Os cinco! Brilhando e com frio de tanto susto. Vou plantar todos no canteiro do lado da porta.",
+  "files": [
+   "src/data/extras/cap1.ts"
   ]
  },
  {
@@ -14182,6 +15064,18 @@
   ]
  },
  {
+  "pt": "Os pombos levaram o resto! Segure o botão de *correr* e pegue os grãos em zigue-zague.",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
+  "pt": "Os potes de esporos acenderam no compasso! E a gaveta da caixinha abriu: um *Tinteiro Duplo* e umas Folhas.",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
   "pt": "Os relógios de sol do poço voltaram a andar. Que silêncio gostoso.",
   "files": [
    "src/data/extras/cap2.ts"
@@ -14197,6 +15091,12 @@
   "pt": "Os sacos estão se mexendo… BILHETES PICOTADOS! Fizeram ninho nas cartas!",
   "files": [
    "src/data/extras/cap6.ts"
+  ]
+ },
+ {
+  "pt": "Os sacos se mexeram! TRAÇAS-FARINHEIRAS! Estavam comendo o fubá do Seu Fubá!",
+  "files": [
+   "src/data/extras/cap0.ts"
   ]
  },
  {
@@ -14284,6 +15184,12 @@
   ]
  },
  {
+  "pt": "Ouvi dizer que tem uma barraca de carimbo nova no *Pátio do Castelo*. A Tia Quermesse inventa uma rodada mais difícil a cada página que volta pro Atlas.",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
   "pt": "Ouviu isso? Tem *eco* atrás desse papelão. Aí atrás é a minha mina! A Mina de Cristal!",
   "files": [
    "src/data/extras/cap6.ts"
@@ -14293,6 +15199,12 @@
   "pt": "Ovelha · Biblioteca",
   "files": [
    "src/ui/gallery.ts"
+  ]
+ },
+ {
+  "pt": "Pá de Moinho",
+  "files": [
+   "src/data/extras/cap0.ts"
   ]
  },
  {
@@ -14626,6 +15538,12 @@
   ]
  },
  {
+  "pt": "Pás pela vila e um bicho de mola na eira. Deixa com a gente, Seu Fubá!",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
   "pt": "Passagem de trem que ficou sem passageiro. Voa batendo as bordas e morde em dois picotes.",
   "files": [
    "src/data/enemies.ts"
@@ -14741,6 +15659,18 @@
   ]
  },
  {
+  "pt": "Pedra por pedra: *pule* (A) até o alto, à *esquerda*. Lá em cima fica o moinho.",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
+  "pt": "Pedras com cogumelos brotando por cima, subindo como escada! E lá no fundo, à direita, um buraco escuro no barranco.",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
   "pt": "Pega isso aí, que eu achei atrás de uma lua velha. E volta pro teste dos alçapões quando quiser!",
   "files": [
    "src/data/extras/cap4.ts"
@@ -14756,6 +15686,12 @@
   "pt": "Pego pelo holofote! De volta à coxia…",
   "files": [
    "src/world/world.ts"
+  ]
+ },
+ {
+  "pt": "Pegou todos de novo! Aqui, umas Folhas que eles trouxeram de brinde.",
+  "files": [
+   "src/data/extras/cap1.ts"
   ]
  },
  {
@@ -14878,6 +15814,12 @@
   "pt": "Pêndulo de Pinha",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Pequenininha: um golpe só e ela volta pro casulo.",
+  "files": [
+   "src/data/extras/cap1.ts"
   ]
  },
  {
@@ -15179,9 +16121,21 @@
   ]
  },
  {
+  "pt": "Pirilampo Azul",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
   "pt": "Pirueta de Varetas",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Pisão de Arame",
+  "files": [
+   "src/data/extras/cap0.ts"
   ]
  },
  {
@@ -15230,6 +16184,12 @@
   "pt": "Piu! Vão na página em branco? Eu plano por cima de qualquer vão!",
   "files": [
    "src/data/dialogue/cap8.ts"
+  ]
+ },
+ {
+  "pt": "Placa do canteiro: “*Bate-Cogumelo!* Os cogumelos-pula-pula invadiram a horta. Carimbe *10* antes que o sol mude de lugar. — Seu Morel”",
+  "files": [
+   "src/data/extras/cap1.ts"
   ]
  },
  {
@@ -15382,6 +16342,12 @@
   "pt": "Pontos de Agulha",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Por dentro de um cogumelo! As paredes parecem as lamelas de baixo do chapéu. E tem uma *caixinha de música* ali!",
+  "files": [
+   "src/data/extras/cap1.ts"
   ]
  },
  {
@@ -15695,6 +16661,12 @@
   ]
  },
  {
+  "pt": "Primo do vaga-lume que mora no Vale dos Cogumelos. A luz é azul e gelada, e ele adora acender bem na cara de quem passa.",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
   "pt": "Prisma",
   "files": [
    "src/ui/ui.ts"
@@ -15980,6 +16952,12 @@
   ]
  },
  {
+  "pt": "Que ciranda bonita. A gaveta ainda tinha umas Folhas.",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
   "pt": "Que estreia! O recife até brilhou de volta pra mim.",
   "files": [
    "src/data/extras/convidados.ts"
@@ -16004,9 +16982,21 @@
   ]
  },
  {
+  "pt": "Que ritmo! Mais um saquinho moído. Toma umas Folhas pelo trabalho.",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
   "pt": "Que silêncio… só um barulho de agulha, lá no fundo. *Tchic. Tchic. Tchic.*",
   "files": [
    "src/data/dialogue/cap8.ts"
+  ]
+ },
+ {
+  "pt": "Que vista! Dá pra ver a vila inteira daqui… e o mar, e o castelo. Mas o moinho está parado. Sem pás, nem um fiozinho de vento ajuda.",
+  "files": [
+   "src/data/extras/cap0.ts"
   ]
  },
  {
@@ -16145,6 +17135,12 @@
   "pt": "Rasante de Vidro",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Rasante Frio",
+  "files": [
+   "src/data/extras/cap1.ts"
   ]
  },
  {
@@ -16613,6 +17609,42 @@
   ]
  },
  {
+  "pt": "Rodada da Ferrovia",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
+  "pt": "Rodada da Vila",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
+  "pt": "Rodada do Deserto",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
+  "pt": "Rodada do Mestre",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
+  "pt": "Rodada do Teatro",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
+  "pt": "Rolada Esporenta",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
   "pt": "Rolar de Cabo",
   "files": [
    "src/data/enemies.ts"
@@ -16900,6 +17932,12 @@
   "pt": "Sanfonada em Dois Tempos",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Sanfonada Tripla",
+  "files": [
+   "src/data/extras/cap1.ts"
   ]
  },
  {
@@ -17336,11 +18374,23 @@
   ]
  },
  {
+  "pt": "Seu Fubá",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
   "pt": "Seu Gaspar",
   "files": [
    "src/ui/gallery.ts",
    "src/ui/menus.ts",
    "src/ui/ui.ts"
+  ]
+ },
+ {
+  "pt": "Seu Morel",
+  "files": [
+   "src/data/extras/cap1.ts"
   ]
  },
  {
@@ -17472,6 +18522,12 @@
   ]
  },
  {
+  "pt": "Silêncio na eira! Nem um *plim*! Era um clipe gigante, você diz? Comendo o meu eixo? Que falta de educação de escritório.",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
   "pt": "Silêncio na Torre",
   "files": [
    "src/data/quests.ts"
@@ -17559,6 +18615,12 @@
   "pt": "Sintetizados uma vez no build (papel, carimbo, pena, páginas) e salvos como arquivos OGG.",
   "files": [
    "src/data/credits.ts"
+  ]
+ },
+ {
+  "pt": "Sinto a minha tinta mais forte, Tomo. Acho que aquele clipe guardava um pouco do Atlas.",
+  "files": [
+   "src/data/extras/cap0.ts"
   ]
  },
  {
@@ -17778,6 +18840,12 @@
   ]
  },
  {
+  "pt": "Tá bom. Eu seguro a tampa bem forte enquanto isso.",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
   "pt": "Tá bom… eu fico aqui contando vaga-lume. Mas me chama, hein!",
   "files": [
    "src/data/extras/convidados.ts"
@@ -17808,6 +18876,12 @@
   ]
  },
  {
+  "pt": "Tatu-Cogumelo",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
   "pt": "Tatu-de-Musgo",
   "files": [
    "src/data/enemies.ts"
@@ -17823,6 +18897,12 @@
   "pt": "Tatuzinho de papelão ondulado coberto de musgo. Encolhe e rola como uma bola de feltro furiosa.",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Tatuzinho que dormiu tanto embaixo de um cogumelo que ganhou um chapéu de presente. Espirra esporos quando fica nervoso.",
+  "files": [
+   "src/data/extras/cap1.ts"
   ]
  },
  {
@@ -18257,6 +19337,12 @@
   ]
  },
  {
+  "pt": "Tia Quermesse",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
   "pt": "Tinta cheia e +5 de Vigor!",
   "files": [
    "src/world/world.ts"
@@ -18337,6 +19423,18 @@
   ]
  },
  {
+  "pt": "Toc, toc! Esse trinco segurava o chapéu fechado como um guarda-chuva. Olha o que caiu!",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
+  "pt": "Toca da Comilona",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
   "pt": "Tocar",
   "files": [
    "src/world/world.ts"
@@ -18403,6 +19501,12 @@
   ]
  },
  {
+  "pt": "Todos de volta no pote! Toma, você merece: dois *Potes de Vaga-luz*. Com cuidado, que eles mordem de brincadeira.",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
   "pt": "Todos os golpes do Tomo causam +1 contra chefes.",
   "files": [
    "src/data/badges.ts"
@@ -18418,6 +19522,12 @@
   "pt": "Todos os relógios apontando, menino. Até os que mentem, mentem na hora certa. Volte sempre para o treino dos cucos!",
   "files": [
    "src/data/extras/cap2.ts"
+  ]
+ },
+ {
+  "pt": "Toma também um bolinho de fubá da primeira fornada. Dá sustança pra subir ladeira. *Muita* ladeira.",
+  "files": [
+   "src/data/extras/cap0.ts"
   ]
  },
  {
@@ -18660,6 +19770,18 @@
   "pt": "Traça Grampeadora. Voa alto. Pena derruba.",
   "files": [
    "src/data/partners.ts"
+  ]
+ },
+ {
+  "pt": "Traça que trocou o papel pelo fubá do moinho. Anda sempre branquinha e espirra farinha em quem chega perto.",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
+  "pt": "Traça-Farinheira",
+  "files": [
+   "src/data/extras/cap0.ts"
   ]
  },
  {
@@ -18991,6 +20113,12 @@
   ]
  },
  {
+  "pt": "Ué… o moinho está *sem pás*. E o que é esse pozinho branco voando? Traça… de farinha?!",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
   "pt": "Ufa! *Prisma Camaleão*, guia da montanha. Eu mudo de cor, mudo de lado, mudo de ideia… mas nunca de sombra.",
   "files": [
    "src/data/dialogue/cap7.ts"
@@ -19006,6 +20134,12 @@
   "pt": "Ufa! Quarto livre. A Bri vai adorar saber. E aquele baú ali deve ter coisa boa.",
   "files": [
    "src/data/dialogue/casas.ts"
+  ]
+ },
+ {
+  "pt": "Ufa. Senti um calorzinho de lanterna no peito, Tomo. Acho que um pouco daquele brilho ficou com a gente.",
+  "files": [
+   "src/data/extras/cap1.ts"
   ]
  },
  {
@@ -19036,6 +20170,12 @@
   "pt": "Um *baú perdido* apareceu por aqui!",
   "files": [
    "src/world/world.ts"
+  ]
+ },
+ {
+  "pt": "Um *Chapeuzinho-de-Luz*! Um broto de cogumelo que brilha sozinho. Alguém deve estar procurando por ele.",
+  "files": [
+   "src/data/extras/cap1.ts"
   ]
  },
  {
@@ -19090,6 +20230,12 @@
   "pt": "Um *Retalho Raro*! Com isso a Oficina reforça minha casca. Pinça nível dois, aí vou eu!",
   "files": [
    "src/data/dialogue/cap5.ts"
+  ]
+ },
+ {
+  "pt": "Um *Retalho Raro*! Leva pra Oficina, garoto. Meu casco agradece.",
+  "files": [
+   "src/data/extras/cap1.ts"
   ]
  },
  {
@@ -19153,6 +20299,12 @@
   ]
  },
  {
+  "pt": "Um broto de cogumelo de papel vegetal que brilha sozinho, morno como uma lanterna. É do Seu Morel, no Vale dos Cogumelos.",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
   "pt": "Um caco de espelho imitando um camaleão? Esse lugar é estranho.",
   "files": [
    "src/data/dialogue/cap7.ts"
@@ -19204,6 +20356,12 @@
   "pt": "Um carvãozinho do Veio-Mãe que comeu fuligem até virar rei da fornalha. Usa uma coroa de brasa e cobre os cristais de preto.",
   "files": [
    "src/data/extras/cap6.ts"
+  ]
+ },
+ {
+  "pt": "Um clipe de arquivo que caiu na engrenagem do moinho e saiu de lá do tamanho de uma porta, entortado e rabugento. Rói eixos por esporte.",
+  "files": [
+   "src/data/extras/cap0.ts"
   ]
  },
  {
@@ -19369,6 +20527,12 @@
   ]
  },
  {
+  "pt": "Um subiu nos *Chapéus Altos* e outro, aposto, se escondeu no chapéu do *cogumelo gigante* aqui fora. Só um besouro com chifre abre aquele trinco.",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
   "pt": "Um tambor enorme com a pele de papel-manteiga. Tomo, não bate! …Bateu.",
   "files": [
    "src/data/extras/cap4.ts"
@@ -19453,6 +20617,12 @@
   ]
  },
  {
+  "pt": "Uma alavanca de ferro com uma bolota vermelha. Sem as *pás* no moinho, não adianta puxar: a mó nem se mexe.",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
   "pt": "Uma âncora de verdade pendurada na parede, com um bilhete: “Do vovô. Nunca soltar em nanquim.”",
   "files": [
    "src/data/extras/cap5.ts"
@@ -19486,6 +20656,12 @@
   "pt": "Uma bolha de cola escolar com a tampinha laranja. Gruda página em página até o mundo virar um bloco só.",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Uma cama com cabeceira de chapéu de cogumelo e uma colcha de retalhos. O travesseiro tem cheiro de terra molhada. Do bom.",
+  "files": [
+   "src/data/extras/cap1.ts"
   ]
  },
  {
@@ -19579,6 +20755,18 @@
   ]
  },
  {
+  "pt": "Uma desgraça, menino: uma *lagarta enorme* se mudou pra toca lá dos *Chapéus Altos* e anda comendo o brilho dos cogumelos. A *Lagartona Comilona*.",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
+  "pt": "Uma engrenagem de madeira do tamanho de uma roda de carroça. Faltam dois dentes. Alguém pintou carinhas nos que sobraram.",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
   "pt": "Uma engrenagem pequena e brilhante. Exatamente do tamanho que falta num relógio de bolso.",
   "files": [
    "src/data/items.ts"
@@ -19642,6 +20830,24 @@
   "pt": "Uma já foi! Faltam as outras.",
   "files": [
    "src/data/dialogue/cap1.ts"
+  ]
+ },
+ {
+  "pt": "Uma ladeira subindo o morro… Depois a gente explora, Tomo. Primeiro a *Pena da Mestra* e o tal problema na biblioteca.",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
+  "pt": "Uma lagarta de papel crepom que comeu tanto brilho de cogumelo que ficou do tamanho de um vagão. Ronca, choca larvas e nunca divide.",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
+  "pt": "Uma lagarta enorme come o brilho dos cogumelos numa *toca* no alto dos *Chapéus Altos*, depois do portão de galhos do Vale dos Cogumelos.",
+  "files": [
+   "src/data/extras/cap1.ts"
   ]
  },
  {
@@ -19747,6 +20953,12 @@
   ]
  },
  {
+  "pt": "Uma placa do Seu Fubá: “*Grãos ao Vento!* Quando o vento sopra, o milho escapa do saco. Junte as *10 fichas de milho* antes que os pombos cheguem.”",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
   "pt": "Uma placa torta: “*Cânion das Engrenagens* — relojoaria, poço e sombra fresca. Cuidado com a areia que anda.”",
   "files": [
    "src/data/extras/cap2.ts"
@@ -19825,6 +21037,12 @@
   ]
  },
  {
+  "pt": "Uma vela de papel creme numa grade de varetas. O temporal arrancou do moinho do Seu Fubá.",
+  "files": [
+   "src/data/extras/cap0.ts"
+  ]
+ },
+ {
   "pt": "Urdimento — Palco Suspenso",
   "files": [
    "src/data/rooms_teatro.ts"
@@ -19885,6 +21103,12 @@
   ]
  },
  {
+  "pt": "Vaga-lumes Fujões",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
   "pt": "Vagalume Apagado",
   "files": [
    "src/data/enemies.ts"
@@ -19924,6 +21148,18 @@
   "pt": "Vagões {0}",
   "files": [
    "src/battle/battle.ts"
+  ]
+ },
+ {
+  "pt": "Vale dos Cogumelos",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
+  "pt": "Vale dos Cogumelos, Chapéus Altos e Lagoa",
+  "files": [
+   "src/data/extras/cap1.ts"
   ]
  },
  {
@@ -20193,6 +21429,12 @@
   ]
  },
  {
+  "pt": "Visita! E com o Ferrolho! Entra, entra. Eu sou o *Morel*, camundongo de cogumelo. Primo do Seu Ponto do teatro… eu acho. Todo camundongo de vela diz isso.",
+  "files": [
+   "src/data/extras/cap1.ts"
+  ]
+ },
+ {
   "pt": "Visitantes com sombra! Que alegria. Metade da aldeia já virou reflexo. A outra metade tem medo de se olhar no espelho.",
   "files": [
    "src/data/dialogue/cap7.ts"
@@ -20244,6 +21486,12 @@
   "pt": "Voa (salta, na verdade). Dardo de *3*. A Pena derruba, e no chão ele só se debate.",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Voa como as outras: *Pena* derruba. A *Nuvem de Farinha* atrapalha a vista; defenda no tempo e ela passa.",
+  "files": [
+   "src/data/extras/cap0.ts"
   ]
  },
  {
@@ -20310,6 +21558,12 @@
   "pt": "Voa, *Defesa 1*, e ri *duas vezes*: duas defesas no tempo da risada.",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Voa: *Pena* derruba. Depois do *clarão*, a defesa fica mais difícil por um turno. Paciência.",
+  "files": [
+   "src/data/extras/cap1.ts"
   ]
  },
  {

@@ -41,6 +41,6 @@ describe('Caçadas', () => {
     expect(newHunts().every((h) => h.chapter === 0)).toBe(true);
     expect(newHunts().length).toBe(0);
     game.state.chapter = 1;
-    expect(newHunts().map((h) => h.chapter)).toEqual([1, 1]);
+    expect(newHunts().map((h) => h.chapter)).toEqual([1, 1, 1]); // two story hunts + the Bosque extra pack's
   });
 });
