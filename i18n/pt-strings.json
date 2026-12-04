@@ -24,6 +24,12 @@
   ]
  },
  {
+  "pt": "…está bem, está bem. Eu só queria que alguém me achasse importante. O meu reflexo no gelo vivia dizendo que eu era o pinguim mais majestoso do mundo.",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
   "pt": "…Ferrolho? Que barulho de grampo foi esse? Minha cabeça parece um tronco oco.",
   "files": [
    "src/data/dialogue/cap1.ts"
@@ -97,6 +103,8 @@
    "src/data/extras/cap3.ts",
    "src/data/extras/cap4.ts",
    "src/data/extras/cap6.ts",
+   "src/data/extras/cap7.ts",
+   "src/data/extras/cap8.ts",
    "src/data/extras/convidados.ts"
   ]
  },
@@ -104,7 +112,8 @@
   "pt": "“Ainda não.”",
   "files": [
    "src/data/dialogue/cap8.ts",
-   "src/data/dialogue/casas.ts"
+   "src/data/dialogue/casas.ts",
+   "src/data/extras/cap8.ts"
   ]
  },
  {
@@ -174,9 +183,21 @@
   ]
  },
  {
+  "pt": "“Carimbar as fichas!”",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
   "pt": "“Carimbar cogumelos!”",
   "files": [
    "src/data/extras/cap1.ts"
+  ]
+ },
+ {
+  "pt": "“Carimbar os reflexos!”",
+  "files": [
+   "src/data/extras/cap7.ts"
   ]
  },
  {
@@ -192,6 +213,12 @@
   ]
  },
  {
+  "pt": "“Costurar!”",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
   "pt": "“Dar corda nos cucos.”",
   "files": [
    "src/data/extras/cap2.ts"
@@ -201,6 +228,12 @@
   "pt": "“Dar corda.”",
   "files": [
    "src/data/extras/cap1.ts"
+  ]
+ },
+ {
+  "pt": "“Deixar pra depois.”",
+  "files": [
+   "src/data/extras/cap7.ts"
   ]
  },
  {
@@ -214,6 +247,12 @@
   "files": [
    "src/data/extras/cap3.ts",
    "src/data/extras/cap5.ts"
+  ]
+ },
+ {
+  "pt": "“Depois.”",
+  "files": [
+   "src/data/extras/cap8.ts"
   ]
  },
  {
@@ -232,6 +271,12 @@
   "pt": "“Diário de bordo da Vovó Luzia. Os quatro barcos da vila sempre voltam na mesma ordem:”",
   "files": [
    "src/data/extras/cap5.ts"
+  ]
+ },
+ {
+  "pt": "“Enfrentar a Capa Vazia.”",
+  "files": [
+   "src/data/extras/cap8.ts"
   ]
  },
  {
@@ -259,6 +304,12 @@
   ]
  },
  {
+  "pt": "“Hoje não.”",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
   "pt": "“Juntar os grãos!”",
   "files": [
    "src/data/extras/cap0.ts"
@@ -283,6 +334,12 @@
   ]
  },
  {
+  "pt": "“O cofre tem duas cercas. A primeira obedece ao *primeiro prisma*. A segunda é ciumenta: ela fica de pé sempre que os dois prismas *discordam*.”",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
   "pt": "\"O mundo é bonito porque é torto\", dizia a Odila. \"O mundo é bonito quando está no lugar\", dizia o Cólofon.",
   "files": [
    "src/data/dialogue/castelo.ts"
@@ -304,6 +361,12 @@
   "pt": "“Para o Deserto dos Relógios.”",
   "files": [
    "src/data/dialogue/cap5.ts"
+  ]
+ },
+ {
+  "pt": "“Pegar as estrelas!”",
+  "files": [
+   "src/data/extras/cap7.ts"
   ]
  },
  {
@@ -474,6 +537,12 @@
   "pt": "“Vamos ao Teatro dos Ecos.”",
   "files": [
    "src/data/dialogue/cap4.ts"
+  ]
+ },
+ {
+  "pt": "“Vamos dançar!”",
+  "files": [
+   "src/data/extras/cap7.ts"
   ]
  },
  {
@@ -883,6 +952,7 @@
  {
   "pt": "{0}ceu_montanha",
   "files": [
+   "src/data/extras/cap7.ts",
    "src/data/rooms_espelhos.ts"
   ]
  },
@@ -895,12 +965,14 @@
  {
   "pt": "{0}chao_arquivo",
   "files": [
+   "src/data/extras/cap8.ts",
    "src/data/rooms_arquivo.ts"
   ]
  },
  {
   "pt": "{0}chao_arquivo_vao",
   "files": [
+   "src/data/extras/cap8.ts",
    "src/data/rooms_arquivo.ts"
   ]
  },
@@ -981,6 +1053,7 @@
  {
   "pt": "{0}chao_neve",
   "files": [
+   "src/data/extras/cap7.ts",
    "src/data/rooms_espelhos.ts"
   ]
  },
@@ -1032,6 +1105,7 @@
  {
   "pt": "{0}chao_salao",
   "files": [
+   "src/data/extras/cap7.ts",
    "src/data/rooms_espelhos.ts"
   ]
  },
@@ -1067,6 +1141,12 @@
   "pt": "{0}chao_vagao",
   "files": [
    "src/data/rooms_ferrovia.ts"
+  ]
+ },
+ {
+  "pt": "{0}chao_x7_fenda_chao_neve",
+  "files": [
+   "src/data/extras/cap7.ts"
   ]
  },
  {
@@ -1132,6 +1212,7 @@
  {
   "pt": "{0}estante",
   "files": [
+   "src/data/extras/cap8.ts",
    "src/data/rooms.ts",
    "src/data/rooms_arquivo.ts"
   ]
@@ -1157,6 +1238,7 @@
  {
   "pt": "{0}fundo_arquivo",
   "files": [
+   "src/data/extras/cap8.ts",
    "src/data/rooms_arquivo.ts"
   ]
  },
@@ -1330,6 +1412,7 @@
  {
   "pt": "{0}parede_gelo",
   "files": [
+   "src/data/extras/cap7.ts",
    "src/data/rooms_espelhos.ts"
   ]
  },
@@ -1372,6 +1455,7 @@
  {
   "pt": "{0}pilha_livros",
   "files": [
+   "src/data/extras/cap8.ts",
    "src/data/rooms_arquivo.ts"
   ]
  },
@@ -1386,6 +1470,7 @@
  {
   "pt": "{0}pinheiro_gelo",
   "files": [
+   "src/data/extras/cap7.ts",
    "src/data/rooms_espelhos.ts"
   ]
  },
@@ -1770,9 +1855,21 @@
   ]
  },
  {
+  "pt": "*Carimbo de Catalogação*: carimbe dez fichas antes que elas fujam de novo pelas estantes?",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
   "pt": "*Clanc.* Tudo que entra, fica. Malas, bilhetes, passageiros. *Clanc, clanc.*",
   "files": [
    "src/data/dialogue/cap6.ts"
+  ]
+ },
+ {
+  "pt": "*Costura no Compasso*? Agulha pra baixo, agulha pra cima, sem pular ponto.",
+  "files": [
+   "src/data/extras/cap8.ts"
   ]
  },
  {
@@ -1884,6 +1981,18 @@
   ]
  },
  {
+  "pt": "*Defesa 2* e golpes de *7*. Costura o parceiro, apaga a sua Tinta e chama agulhas. Guarde chá, defenda no instante certo e acerte as agulhas antes que se acumulem.",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
+  "pt": "*Defesa 2* e muito peso. Mas é dobradura: um *Carimbo* deixa Sua Majestade de barriga pra cima, sem defesa. A *Barrigada* acerta o grupo todo. E ele chama a guarda!",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
   "pt": "*Defesa 2* e rola forte: *4*. O Carimbo deita ele de lado.",
   "files": [
    "src/data/enemies.ts"
@@ -1893,6 +2002,12 @@
   "pt": "*Defesa 2* e se *recompõe* com neve. Bata forte e de uma vez.",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "*Defesa 2*, mas é dobradura: o *Carimbo* deixa ele de barriga pra cima, sem defesa nenhuma.",
+  "files": [
+   "src/data/extras/cap7.ts"
   ]
  },
  {
@@ -2226,6 +2341,12 @@
   ]
  },
  {
+  "pt": "^Agora existe. Eu inventei hoje de manhã. GUARDA! Formação de tobogã!^",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
   "pt": "^Agora sumam do meu porão, ou vou grampear vocês na contracapa!^",
   "files": [
    "src/data/dialogue/prologo.ts"
@@ -2241,6 +2362,12 @@
   "pt": "^Cada página fora do lugar será costurada de novo. Do jeito CERTO.^",
   "files": [
    "src/data/dialogue/prologo.ts"
+  ]
+ },
+ {
+  "pt": "^Crec. Crec. Crec. Hmmm… índice remissivo. Glossário. Uma errata inteira, que delícia.^",
+  "files": [
+   "src/data/extras/cap8.ts"
   ]
  },
  {
@@ -2346,6 +2473,12 @@
   ]
  },
  {
+  "pt": "^Quem ousa pisar na MINHA geleira sem escorregar? Ajoelhe-se! Ou melhor: deite de barriga, que é como se cumprimenta um Imperador.^",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
   "pt": "^Quem ousa pisar no MEU índice remissivo?^",
   "files": [
    "src/data/dialogue/prologo.ts"
@@ -2385,6 +2518,12 @@
   "pt": "^Tomo. Tomo. Tomo. Eu sou o Tomo. Eu desenho mapas. Eu tenho uma bússola. Tomo, Tomo.^",
   "files": [
    "src/data/dialogue/cap4.ts"
+  ]
+ },
+ {
+  "pt": "^Um cartógrafo! Cartógrafo tem gosto de mapa fresquinho. Filhotes! Hora do lanche!^",
+  "files": [
+   "src/data/extras/cap8.ts"
   ]
  },
  {
@@ -2611,6 +2750,12 @@
   "pt": "⏱ {2}s",
   "files": [
    "src/world/minigames.ts"
+  ]
+ },
+ {
+  "pt": "A *Aurora de Papel*! Faixas verdes, rosas e azuis, dobrando e desdobrando no céu…",
+  "files": [
+   "src/data/extras/cap7.ts"
   ]
  },
  {
@@ -2860,9 +3005,21 @@
   ]
  },
  {
+  "pt": "A aurora volta toda noite agora. Eu anoto as cores num caderno. Já são onze. A Rosinha disse que doze é mais bonito. Estou esperando a décima segunda.",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
   "pt": "A aventura como foi pensada. A Rosinha explica tudo pelo caminho.",
   "files": [
    "src/main.ts"
+  ]
+ },
+ {
+  "pt": "A bancada de lapidar: lixas, pinças, uma lupa enorme e uma pedra pela metade, metade bruta, metade espelho.",
+  "files": [
+   "src/data/extras/cap7.ts"
   ]
  },
  {
@@ -2881,6 +3038,12 @@
   "pt": "A barraca fica aberta até o último cartógrafo ir dormir!",
   "files": [
    "src/data/extras/cap0.ts"
+  ]
+ },
+ {
+  "pt": "A Bibliófaga",
+  "files": [
+   "src/data/extras/cap8.ts"
   ]
  },
  {
@@ -2932,9 +3095,51 @@
   ]
  },
  {
+  "pt": "A capa agora é só uma capa: dobrada, quietinha, com um rabisco de giz que diz “ESTE LADO PARA CIMA”. Do jeito que tem que ser.",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
+  "pt": "A capa de couro do Encadernador ficou para trás, pendurada num suporte… e ela *se mexe* sozinha. Fale com o *Cólofon*.",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
+  "pt": "A capa de couro que o Encadernador deixou para trás. Não tem ninguém dentro: só linha dourada, teimosia e a vontade de deixar o mundo liso.",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
+  "pt": "A capa descansa. E eu, pela primeira vez em séculos, estou rabiscando nas margens. Veja: um passarinho. Torto. Lindo.",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
+  "pt": "A capa desce do suporte sem ninguém dentro. As mangas se enchem de vento e linha dourada. Do capuz vazio, só o barulho de agulha: *tchic, tchic, tchic*.",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
   "pt": "A capa rasgou! ({0})",
   "files": [
    "src/battle/battle.ts"
+  ]
+ },
+ {
+  "pt": "A Capa Vazia",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
+  "pt": "A capa vazia se remexe no suporte. Toda vez que a gente chega perto, as costuras dela apertam. Melhor falar com o *Cólofon* antes.",
+  "files": [
+   "src/data/extras/cap8.ts"
   ]
  },
  {
@@ -3172,6 +3377,12 @@
   ]
  },
  {
+  "pt": "A gente acha as fichas *e* dá um jeito na traça. Mapa desbotado, aqui não!",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
   "pt": "A gente conseguiu! Eu dei VINTE cabeçadas. Ou duas. Mas foram fortes!",
   "files": [
    "src/data/extras/convidados.ts"
@@ -3187,6 +3398,12 @@
   "pt": "A Gruta do Tinteiro. Lá no fundo tem um poço… e um tinteiro do tamanho de uma casa, rachado. Daí vem todo o nanquim.",
   "files": [
    "src/data/dialogue/cap5.ts"
+  ]
+ },
+ {
+  "pt": "A Guarda Real do *Imperador Dobradura* tomou a mochila do Seu Castanho como “pedágio”. O trono fica depois da *Fenda do Vento Branco*, no fim da Geleira.",
+  "files": [
+   "src/data/extras/cap7.ts"
   ]
  },
  {
@@ -3274,6 +3491,12 @@
   ]
  },
  {
+  "pt": "A linha embolou! Aperte *quando a bolinha cruza o círculo*, nem antes nem depois.",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
   "pt": "A lobinha era a *Odila*. Sim, a sua Mestra. O rapaz se chamava *Cólofon*.",
   "files": [
    "src/data/dialogue/castelo.ts"
@@ -3283,6 +3506,12 @@
   "pt": "A Locomotiva! Cada *pista* que a gente achou tirou um vagão dela. Depois do *apito longo*, o Expresso vem dobrado!",
   "files": [
    "src/data/partners.ts"
+  ]
+ },
+ {
+  "pt": "A luneta do Mago Jabuti. Daqui de cima as estrelas de papel caem pertinho da geleira! Topa a *Chuva de Estrelas*? Nove estrelas, antes que derretam na neve.",
+  "files": [
+   "src/data/extras/cap7.ts"
   ]
  },
  {
@@ -3424,6 +3653,12 @@
   ]
  },
  {
+  "pt": "A mochila está atrás do trono. E… tem um baú também. Era o tesouro da coroa. Leve. Coroa pesa.",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
   "pt": "A Montanha dos Espelhos tem sombras de novo. Selos do Atlas: *7/8*. Último capítulo: *Arquivo do Mundo* — o Atlas da Praça vai abrir o caminho.",
   "files": [
    "src/main.ts"
@@ -3451,6 +3686,18 @@
   "pt": "A Odila sempre soube que mapa precisa de bússola, e bússola precisa de alguém pra seguir. Tome, isto aquece até coração de papel.",
   "files": [
    "src/data/dialogue/serra.ts"
+  ]
+ },
+ {
+  "pt": "A oficina da Dona Quartzo: pedra bruta de um lado, joia do outro.",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
+  "pt": "A oficina da Dona Quartzo! Ela disse que a gente pode olhar à vontade. “Só não lambam as pedras”, ela disse. Por que alguém lamberia as pedras?",
+  "files": [
+   "src/data/extras/cap7.ts"
   ]
  },
  {
@@ -3586,6 +3833,12 @@
   ]
  },
  {
+  "pt": "A placa diz: “*TRONO DO IMPERADOR — passagem só para quem escorrega com elegância.* Assinado: a Guarda Real.”",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
   "pt": "A placa vai continuar aqui.",
   "files": [
    "src/data/extras/cap3.ts"
@@ -3697,6 +3950,18 @@
   "pt": "A Prefeitura dos Ventos. Que eco! E aquele sino enorme lá no fundo… tem uma plaquinha embaixo.",
   "files": [
    "src/data/dialogue/casas.ts"
+  ]
+ },
+ {
+  "pt": "A prensa de livros está emperrada, com alguma coisa presa entre as tábuas. Um empurrão do *Ferrolho* resolve.",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
+  "pt": "A prensa está emperrada com alguma coisa presa no meio. E o bastidor tem uma lombada costurada só até a metade.",
+  "files": [
+   "src/data/extras/cap8.ts"
   ]
  },
  {
@@ -3856,6 +4121,12 @@
   ]
  },
  {
+  "pt": "A Torre das 50 Páginas fica à esquerda; à direita, o Corredor das Erratas leva de volta ao Arquivo.",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
   "pt": "A Torre dos Ventos fica depois das Ilhas de Varal, à *direita*.",
   "files": [
    "src/data/rooms_cidade.ts"
@@ -3901,6 +4172,12 @@
   "pt": "A última página das Crônicas está em branco. Não porque alguém a apagou: porque ninguém a escreveu ainda.",
   "files": [
    "src/data/dialogue/castelo.ts"
+  ]
+ },
+ {
+  "pt": "A velha capa do Encadernador ganhou vida própria no Ateliê atrás da *Torre das 50 Páginas* e ainda quer costurar o mundo. Feche essa capa de vez.",
+  "files": [
+   "src/data/extras/cap8.ts"
   ]
  },
  {
@@ -4253,6 +4530,12 @@
   ]
  },
  {
+  "pt": "Ai, o pé! Aperte *quando a bolinha cruza o círculo*. Valsa é um, dois, três: sem pressa.",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
   "pt": "Ai. Às vezes rir da bagunça ajuda. Às vezes só machuca mais.",
   "files": [
    "src/data/dialogue/castelo.ts"
@@ -4274,6 +4557,12 @@
   "pt": "Ainda não: avance na história para liberar.",
   "files": [
    "src/world/world.ts"
+  ]
+ },
+ {
+  "pt": "Ajeitar a Gravata",
+  "files": [
+   "src/data/extras/cap7.ts"
   ]
  },
  {
@@ -4676,7 +4965,8 @@
  {
   "pt": "Apagar Margem",
   "files": [
-   "src/data/enemies.ts"
+   "src/data/enemies.ts",
+   "src/data/extras/cap8.ts"
   ]
  },
  {
@@ -4776,6 +5066,12 @@
   ]
  },
  {
+  "pt": "Aqui os livros machucados do Arquivo vêm se recuperar: cola, linha, prensa e muita paciência.",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
   "pt": "Aqui se aprendia a desenhar mapas e a encadernar atlas. Um desenha o mundo, o outro costura as páginas. Um sem o outro não funciona.",
   "files": [
    "src/data/dialogue/castelo.ts"
@@ -4785,6 +5081,12 @@
   "pt": "Arco-Íris",
   "files": [
    "src/data/partners.ts"
+  ]
+ },
+ {
+  "pt": "Arco-Íris Ofuscante",
+  "files": [
+   "src/data/extras/cap7.ts"
   ]
  },
  {
@@ -5057,9 +5359,27 @@
   ]
  },
  {
+  "pt": "As estrelas caem toda noite. A luneta fica aqui.",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
   "pt": "As Estrelas da Rosinha",
   "files": [
    "src/data/quests.ts"
+  ]
+ },
+ {
+  "pt": "As fichas não param de chegar. O fichário espera.",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
+  "pt": "As fichas sumiram pelo Arquivo todo: uma no alto desses blocos, uma no sótão, duas no Corredor das Erratas, uma na Oficina de Restauro… e uma no meio do *Mar de Rasuras*, nas Estantes Vivas.",
+  "files": [
+   "src/data/extras/cap8.ts"
   ]
  },
  {
@@ -5207,6 +5527,12 @@
   ]
  },
  {
+  "pt": "Ateliê da Capa Vazia",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
   "pt": "Ateliê da Rabiola: papel de seda, varetas e linha pra todo lado.",
   "files": [
    "src/data/rooms_casas.ts"
@@ -5309,6 +5635,18 @@
   "pt": "Atrás do moinho, à *direita*, fica a *Eira*. Tem um barulho de mola vindo de lá…",
   "files": [
    "src/data/extras/cap0.ts"
+  ]
+ },
+ {
+  "pt": "Atrás do papelão tem uma porta, costurada com *linha dourada*. A linha do Encadernador. Não dá pra puxar.",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
+  "pt": "Atrás do papelão, uma porta costurada com linha dourada. Ela não abre enquanto o Encadernador costurar o mundo.",
+  "files": [
+   "src/data/extras/cap8.ts"
   ]
  },
  {
@@ -5499,6 +5837,12 @@
   ]
  },
  {
+  "pt": "Barrigada Real",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
   "pt": "Bastidores Lotados",
   "files": [
    "src/data/extras/cap4.ts"
@@ -5603,6 +5947,12 @@
   ]
  },
  {
+  "pt": "Bibliófaga",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
   "pt": "Bibliotecas",
   "files": [
    "src/data/credits.ts"
@@ -5612,6 +5962,12 @@
   "pt": "Bicada em Mergulho",
   "files": [
    "src/data/partners.ts"
+  ]
+ },
+ {
+  "pt": "Bicada Oficial",
+  "files": [
+   "src/data/extras/cap7.ts"
   ]
  },
  {
@@ -6540,6 +6896,12 @@
   ]
  },
  {
+  "pt": "Carimbo de Catalogação",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
   "pt": "Carimbo EXATO causa +1 de dano.",
   "files": [
    "src/data/badges.ts"
@@ -6631,6 +6993,12 @@
   ]
  },
  {
+  "pt": "Cartógrafo. Quando eu deixei de ser o Encadernador, a minha capa não quis vir junto. Ela ainda acredita no mundo liso, reto e sem rabiscos.",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
   "pt": "Carvãozinho",
   "files": [
    "src/data/enemies.ts"
@@ -6658,6 +7026,12 @@
   "pt": "Casa da Dona Biscoita",
   "files": [
    "src/data/rooms_casas.ts"
+  ]
+ },
+ {
+  "pt": "Casa de urso-polar: tudo grande, tudo quentinho, e um fogareiro que nunca apaga.",
+  "files": [
+   "src/data/extras/cap7.ts"
   ]
  },
  {
@@ -6772,6 +7146,12 @@
   "pt": "Catalogar",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Catálogo em ordem, sótão em silêncio. Se um dia quiser trabalhar numa biblioteca, a vaga é sua. O salário é em chá.",
+  "files": [
+   "src/data/extras/cap8.ts"
   ]
  },
  {
@@ -6893,6 +7273,12 @@
   "pt": "Chamado da Colmeia",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Chamar a Guarda",
+  "files": [
+   "src/data/extras/cap7.ts"
   ]
  },
  {
@@ -7103,7 +7489,14 @@
  {
   "pt": "Chuva de Aparas",
   "files": [
-   "src/data/enemies.ts"
+   "src/data/enemies.ts",
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
+  "pt": "Chuva de Estrelas",
+  "files": [
+   "src/data/extras/cap7.ts"
   ]
  },
  {
@@ -7147,6 +7540,12 @@
   "pt": "Cima",
   "files": [
    "src/ui/menus.ts"
+  ]
+ },
+ {
+  "pt": "Cinco fragmentos de aurora? A gente acha! A Prisma conhece cada canto daqui.",
+  "files": [
+   "src/data/extras/cap7.ts"
   ]
  },
  {
@@ -7316,6 +7715,12 @@
   "pt": "Cola Branca",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Cola Fervente",
+  "files": [
+   "src/data/extras/cap8.ts"
   ]
  },
  {
@@ -7658,6 +8063,12 @@
   ]
  },
  {
+  "pt": "Corredor das Erratas",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
   "pt": "Corredor dos Camarins",
   "files": [
    "src/data/rooms_teatro.ts"
@@ -7760,6 +8171,12 @@
   ]
  },
  {
+  "pt": "Costura no Compasso",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
   "pt": "Costurada! A bolsa abre na próxima rodada.",
   "files": [
    "src/battle/battle.ts"
@@ -7780,7 +8197,8 @@
  {
   "pt": "Costurar Parceiro",
   "files": [
-   "src/data/enemies.ts"
+   "src/data/enemies.ts",
+   "src/data/extras/cap8.ts"
   ]
  },
  {
@@ -7805,6 +8223,12 @@
   "pt": "Coxias Infinitas",
   "files": [
    "src/data/rooms_teatro.ts"
+  ]
+ },
+ {
+  "pt": "Crec… está bem. Eu paro com o catálogo. Mas eu preciso comer *alguma* coisa.",
+  "files": [
+   "src/data/extras/cap8.ts"
   ]
  },
  {
@@ -7933,6 +8357,12 @@
   "pt": "Cuidado, a porta do trem está lacrada. Alguém pregou papelão por dentro. E a locomotiva não para de apitar.",
   "files": [
    "src/data/dialogue/cap6.ts"
+  ]
+ },
+ {
+  "pt": "Cuidado: ela conhece todos os meus golpes, e não sente cansaço. Leve chá, leve tinta. E *defenda* no instante certo: a linha dela é afiada.",
+  "files": [
+   "src/data/extras/cap8.ts"
   ]
  },
  {
@@ -8122,6 +8552,12 @@
   ]
  },
  {
+  "pt": "Dentro do envelope, uma *Ficha de Catálogo*: “Mapa do Arquipélago de Tinta, gaveta 7, *molhada*”.",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
   "pt": "Dentro tinha um envelope sem endereço… com Folhas dentro! Sem remetente, sem dono. Ficam com a gente.",
   "files": [
    "src/data/extras/cap6.ts"
@@ -8167,6 +8603,12 @@
   "pt": "Depósito de Cenários, Fosso e Coxias",
   "files": [
    "src/data/extras/cap4.ts"
+  ]
+ },
+ {
+  "pt": "Derreteram! *Corra* e pegue as estrelas mais distantes primeiro, aí volta pelas de perto.",
+  "files": [
+   "src/data/extras/cap7.ts"
   ]
  },
  {
@@ -8362,6 +8804,12 @@
   ]
  },
  {
+  "pt": "Dez fichas, dez carimbos, nenhuma torta! Isso sim é catalogação. Tome, do meu carrinho: chá da Mestra Odila, que ela deixa sempre por perto.",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
   "pt": "Diante de uma parede de papelão, Turfa cava um túnel: abre passagens, atalhos e esconderijos.",
   "files": [
    "src/data/partners.ts"
@@ -8411,6 +8859,12 @@
   ]
  },
  {
+  "pt": "Discordar é quando um está girado e o outro não. Então… gira um, passa, e gira o outro pra eles *concordarem* de novo!",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
   "pt": "Dizem que a Duquesa reabriu a escola do castelo. O Pipoca já se matriculou. Vou ter que fazer bolo pra turma inteira!",
   "files": [
    "src/data/dialogue/casas.ts"
@@ -8435,9 +8889,21 @@
   ]
  },
  {
+  "pt": "Do lado, uma caixinha com um fragmento colorido brilhando lá no fundo, atrás das cercas. Parece um *Fragmento de Aurora*!",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
   "pt": "Do outro lado do canal, o caminho do *fundo* leva ao ninho. Salve no Marcador antes!",
   "files": [
    "src/data/extras/cap5.ts"
+  ]
+ },
+ {
+  "pt": "Do outro lado, o caminho segue para o *Trono do Imperador*.",
+  "files": [
+   "src/data/extras/cap7.ts"
   ]
  },
  {
@@ -8668,9 +9134,21 @@
   ]
  },
  {
+  "pt": "Duas cercas de gelo guardam o cofre. Cada pedestal gira só uma delas… e as duas se *vigiam*. Leia o bilhete da roda de polir.",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
   "pt": "Duas cercas de gelo, uma de cada lado. Quando uma está de pé, a outra some. *Prisma* no pedestal gira a sala.",
   "files": [
    "src/data/rooms_espelhos.ts"
+  ]
+ },
+ {
+  "pt": "Duas cercas de gelo: gire a sala com a *Prisma* nos pedestais. Os blocos à direita sobem em degraus: *pule* de um para o outro.",
+  "files": [
+   "src/data/extras/cap7.ts"
   ]
  },
  {
@@ -8717,6 +9195,12 @@
   ]
  },
  {
+  "pt": "É a *Dona Brochura*, a bibliotecária da vila! O que ela faz aqui no Arquivo?",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
   "pt": "E a gente tá costurando tudo de volta. Torto, mas firme.",
   "files": [
    "src/data/dialogue/castelo.ts"
@@ -8738,6 +9222,24 @@
   "pt": "E agora posso entregar isto. Uma senhora de compasso deixou para \"o aprendiz de óculos redondos\".",
   "files": [
    "src/data/dialogue/cap2.ts"
+  ]
+ },
+ {
+  "pt": "E aquela senhora de óculos com um carrinho de livros é… a *Dona Brochura*? Da biblioteca da vila?!",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
+  "pt": "É coisa do *Imperador Dobradura*, um pinguim enorme que se coroou sozinho num trono de gelo, depois da Fenda. Diz que a montanha é dele porque ele escorrega mais rápido.",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
+  "pt": "E cuidado com o *sótão*. Tem uma traça do tamanho de um dicionário lá em cima. A *Bibliófaga*. Ela come índice!",
+  "files": [
+   "src/data/extras/cap8.ts"
   ]
  },
  {
@@ -8825,6 +9327,12 @@
   ]
  },
  {
+  "pt": "E mais pedestais! Essa geleira foi a primeira coisa que eu aprendi a girar. Eu era pequenininho. Fiquei tonto uma semana.",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
   "pt": "E na *Praia*, ali à direita, uma caranguejinha ficou presa debaixo de uma pedra de borrão. Se alguém atravessa esses canais, é ela.",
   "files": [
    "src/data/dialogue/cap5.ts"
@@ -8864,6 +9372,12 @@
   "pt": "E se as paredes estiverem do lado errado, eu giro a sala. Simples assim.",
   "files": [
    "src/data/dialogue/cap8.ts"
+  ]
+ },
+ {
+  "pt": "E se cansar de procurar, olhe pela luneta. As estrelas daqui caem tão perto que dá pra pegar com a mão.",
+  "files": [
+   "src/data/extras/cap7.ts"
   ]
  },
  {
@@ -9041,6 +9555,12 @@
   ]
  },
  {
+  "pt": "Ela caiu dobrada… e alguém escreveu nela “ESTE LADO PARA CIMA”. Foi você, Rosinha?",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
   "pt": "Ela corta a linha das minhas irmãs pipas! Hoje não, rainha!",
   "files": [
    "src/data/dialogue/cap3.ts"
@@ -9056,6 +9576,24 @@
   "pt": "Ela deixou cair uma *luva* ali, perto do relógio, quando levaram ela.",
   "files": [
    "src/data/dialogue/cap6.ts"
+  ]
+ },
+ {
+  "pt": "Ela espera. Capas sabem esperar: passam a vida fechadas.",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
+  "pt": "Ela está comendo o catálogo! Por isso os mapas lá embaixo estão desbotando!",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
+  "pt": "Ela está… *respirando*? Tomo, capa não respira.",
+  "files": [
+   "src/data/extras/cap8.ts"
   ]
  },
  {
@@ -9086,6 +9624,12 @@
   "pt": "Ela voa e o *vidro* dá Defesa 1. Uma pincelada de *Pena* derruba e trinca o vidro: aí a defesa some.",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Ela voa, Tomo. A *Pena* derruba, e aí é carimbo! E fica de olho na tinta: ela *rói* o tinteiro.",
+  "files": [
+   "src/data/extras/cap8.ts"
   ]
  },
  {
@@ -9215,6 +9759,12 @@
   ]
  },
  {
+  "pt": "Ele é grandão e tem *Defesa 2*, mas é pinguim de dobradura: um *Carimbo* bem dado deixa ele de barriga pra cima. E cuidado: ele chama a guarda!",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
   "pt": "Ele está completamente desregulado!",
   "files": [
    "src/data/dialogue/cap2.ts"
@@ -9257,6 +9807,12 @@
   ]
  },
  {
+  "pt": "Eles não vão a lugar nenhum. Literalmente: são reflexos.",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
   "pt": "Eles são rápidos! Fique *perto do meio* do canteiro e carimbe *de frente* pro cogumelo.",
   "files": [
    "src/data/extras/cap1.ts"
@@ -9296,6 +9852,18 @@
   "pt": "Em guarda!",
   "files": [
    "src/battle/battle.ts"
+  ]
+ },
+ {
+  "pt": "Em todos eles tem a sombra de cada um, desenhada com carinho a lápis. Aqui, sombra é coisa de família.",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
+  "pt": "Embaixo, alguém riscou: “ou pra quem plana.” Gostei dessa pessoa.",
+  "files": [
+   "src/data/extras/cap7.ts"
   ]
  },
  {
@@ -9462,6 +10030,12 @@
   ]
  },
  {
+  "pt": "Então a gente fecha essa capa de vez. Com o Tomo, a turma toda e muito rabisco.",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
   "pt": "Então a gente não vai sozinho. A gente vai cavando!",
   "files": [
    "src/data/dialogue/cap6.ts"
@@ -9501,6 +10075,12 @@
   "pt": "Entre as almofadas: farelo de pipoca.",
   "files": [
    "src/data/search.ts"
+  ]
+ },
+ {
+  "pt": "Entre as estantes do *fundo* tem uma passagem estreita. Cheiro de mapa velho.",
+  "files": [
+   "src/data/extras/cap8.ts"
   ]
  },
  {
@@ -9621,6 +10201,12 @@
   "pt": "Escapou da máscara!",
   "files": [
    "src/battle/battle.ts"
+  ]
+ },
+ {
+  "pt": "Escapuliram! Fique no *meio da sala* e corra para cada reflexo assim que ele aparecer.",
+  "files": [
+   "src/data/extras/cap7.ts"
   ]
  },
  {
@@ -10168,6 +10754,12 @@
   ]
  },
  {
+  "pt": "Faltam *seis Fichas de Catálogo*. E tem mais: alguma coisa no *sótão* anda roendo as gavetas. Uma traça enorme, a *Bibliófaga*.",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
   "pt": "Fantasias de pirata, de astronauta, de ovo frito…",
   "files": [
    "src/data/search.ts"
@@ -10210,6 +10802,12 @@
   ]
  },
  {
+  "pt": "Farpas Coloridas",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
   "pt": "Fase 1, *Capa*: a capa de couro é armadura; *defesas perfeitas* rasgam. Fase 2, *Costura*: ele costura Técnicas ou Itens a cada rodada. Fase 3, *Página em Branco*: técnicas apagadas, mas a plateia enche a Margem: *Técnica de Atlas*!",
   "files": [
    "src/data/enemies.ts"
@@ -10237,6 +10835,12 @@
   "pt": "Feito ✔",
   "files": [
    "src/ui/menus.ts"
+  ]
+ },
+ {
+  "pt": "Fenda do Vento Branco",
+  "files": [
+   "src/data/extras/cap7.ts"
   ]
  },
  {
@@ -10300,6 +10904,12 @@
   ]
  },
  {
+  "pt": "Ficha de Catálogo",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
   "pt": "Ficha de catálogo amarelada. Cataloga você como \"descartável\" e dispara cartõezinhos.",
   "files": [
    "src/data/enemies.ts"
@@ -10315,6 +10925,12 @@
   "pt": "Fichas catalogadas em ordem alfabética… de trás pra frente.",
   "files": [
    "src/data/search.ts"
+  ]
+ },
+ {
+  "pt": "Fichas Perdidas",
+  "files": [
+   "src/data/extras/cap8.ts"
   ]
  },
  {
@@ -10547,6 +11163,18 @@
   ]
  },
  {
+  "pt": "Foi você que tomou a mochila do Seu Castanho? Pedágio de gelo não existe!",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
+  "pt": "Foi! Agora ela é uma capa *rabiscada*. Capa rabiscada não costura o mundo de ninguém.",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
   "pt": "Folds",
   "files": [
    "src/main.ts"
@@ -10621,6 +11249,18 @@
   ]
  },
  {
+  "pt": "Fragmento de Aurora",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
+  "pt": "Fragmentos de Aurora",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
   "pt": "Freguês! Mercadoria que atravessou três desertos e um mau humor.",
   "files": [
    "src/data/dialogue/cap2.ts",
@@ -10632,6 +11272,12 @@
   "files": [
    "src/data/dialogue/cap1.ts",
    "src/data/shops.ts"
+  ]
+ },
+ {
+  "pt": "Freguês… sem mercadoria hoje. Subi a montanha pra vender cachecol e a *Guarda Real* me cobrou um “pedágio de gelo”. Levaram a mochila inteira.",
+  "files": [
+   "src/data/extras/cap7.ts"
   ]
  },
  {
@@ -10668,6 +11314,12 @@
   "pt": "Fugir sempre dá certo.",
   "files": [
    "src/data/badges.ts"
+  ]
+ },
+ {
+  "pt": "Fugiram pras estantes! Fique no *meio* da sala e vá até cada ficha assim que ela pousar.",
+  "files": [
+   "src/data/extras/cap8.ts"
   ]
  },
  {
@@ -10793,9 +11445,27 @@
   ]
  },
  {
+  "pt": "Gaveta cheia de novo! A Dona Brochura pagou o serviço em Folhas.",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
   "pt": "Gavetas emperradas.",
   "files": [
    "src/data/search.ts"
+  ]
+ },
+ {
+  "pt": "Geleira das Facetas",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
+  "pt": "Geleira das Facetas, Fenda do Vento Branco, Lago e Salão",
+  "files": [
+   "src/data/extras/cap7.ts"
   ]
  },
  {
@@ -11005,6 +11675,12 @@
   ]
  },
  {
+  "pt": "Guarda Real da Geleira",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
   "pt": "Guarda todas as artes, músicas e sons no aparelho (cerca de 40 MB).",
   "files": [
    "src/ui/menus.ts"
@@ -11096,6 +11772,12 @@
   ]
  },
  {
+  "pt": "Hmmm. Cinco fragmentos. Segure-os contra o céu, menino. Isso. Agora solte.",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
   "pt": "Hmmm… visitas. Faz tempo. Sou o *Mago Jabuti*, astrônomo da antiga escola do castelo. Subi esta serra quando a Duquesa ainda era filhote.",
   "files": [
    "src/data/dialogue/serra.ts"
@@ -11112,6 +11794,12 @@
   "pt": "Holofote Vivo. Eu passei a vida fugindo desses. O *clarão* atrapalha sua defesa; derruba ele.",
   "files": [
    "src/data/partners.ts"
+  ]
+ },
+ {
+  "pt": "Hora do Lanche",
+  "files": [
+   "src/data/extras/cap8.ts"
   ]
  },
  {
@@ -11199,6 +11887,12 @@
   ]
  },
  {
+  "pt": "Iglu do Vovô Iglu",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
   "pt": "Ilha do Farol",
   "files": [
    "src/data/rooms_arquipelago.ts"
@@ -11220,6 +11914,18 @@
   "pt": "img[data-mp=\"{0}\"]",
   "files": [
    "src/ui/gallery.ts"
+  ]
+ },
+ {
+  "pt": "Imperador",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
+  "pt": "Imperador Dobradura",
+  "files": [
+   "src/data/extras/cap7.ts"
   ]
  },
  {
@@ -11262,6 +11968,12 @@
   "pt": "ink-{0}",
   "files": [
    "src/render/model3d.ts"
+  ]
+ },
+ {
+  "pt": "Inscrição escondida: *Fennec*. Vão sem fundo: *Pipa*. Parede de papelão: *Turfa*. Troque de parceiro no menu.",
+  "files": [
+   "src/data/extras/cap8.ts"
   ]
  },
  {
@@ -11325,9 +12037,21 @@
   ]
  },
  {
+  "pt": "Isso pede a turma toda: *Fennec* lê, *Pipa* plana, *Turfa* cava.",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
   "pt": "Isso! Lembra: *Pena* derruba quem voa, *Carimbo* acerta quem está no chão. E apertar *no instante certo* faz toda a diferença.",
   "files": [
    "src/data/dialogue/prologo.ts"
+  ]
+ },
+ {
+  "pt": "Isto é a *Mapoteca*. Cada mapa do mundo tem uma ficha no catálogo dizendo onde está guardado. O Encadernador espalhou as fichas, e agora os mapas estão *desbotando*.",
+  "files": [
+   "src/data/extras/cap8.ts"
   ]
  },
  {
@@ -11485,6 +12209,12 @@
   "pt": "Lá no topo da última pedra começa a trilha do Paredão.",
   "files": [
    "src/data/rooms_serra.ts"
+  ]
+ },
+ {
+  "pt": "Lá vamos nós, Tomo. A última costura do Arquivo!",
+  "files": [
+   "src/data/extras/cap8.ts"
   ]
  },
  {
@@ -11657,6 +12387,12 @@
   "pt": "Lasca de cristal verde com etiqueta da ferrovia. Pega qualquer chama e espalha pelo túnel. A Dona Lamparina, na Mina de Cristal, quer os cinco.",
   "files": [
    "src/data/extras/cap6.ts"
+  ]
+ },
+ {
+  "pt": "Lasca Prismática",
+  "files": [
+   "src/data/extras/cap7.ts"
   ]
  },
  {
@@ -11836,6 +12572,12 @@
   ]
  },
  {
+  "pt": "Linha e Agulha",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
   "pt": "Linha esticada, rabiola pronta. Vamos!",
   "files": [
    "src/data/extras/convidados.ts"
@@ -11891,6 +12633,12 @@
   ]
  },
  {
+  "pt": "Loja reaberta no alto da geleira! O frete é caro, mas a vista é de graça.",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
   "pt": "Lombada",
   "files": [
    "src/data/enemies.ts"
@@ -11900,6 +12648,18 @@
   "pt": "Lombada Firme",
   "files": [
    "src/data/badges.ts"
+  ]
+ },
+ {
+  "pt": "Lombada inteira, pontos retinhos… e o livro abriu sozinho, todo contente! De dentro caiu um *tinteiro de restaurador*: tinta que nunca acaba de vez.",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
+  "pt": "Lombada Oca",
+  "files": [
+   "src/data/extras/cap8.ts"
   ]
  },
  {
@@ -12015,6 +12775,12 @@
   ]
  },
  {
+  "pt": "Mais nove estrelas no bolso! O Jabuti trocou umas por Folhas.",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
   "pt": "Mais rápido que o vento! Toma umas Folhas de lembrança.",
   "files": [
    "src/data/extras/cap0.ts"
@@ -12033,6 +12799,12 @@
   ]
  },
  {
+  "pt": "Mais um livro costurado! Os pacientes da oficina juntaram umas Folhas pra você.",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
   "pt": "Mais um malote prontinho! O correio pagou umas Folhas pelo serviço.",
   "files": [
    "src/data/extras/cap6.ts"
@@ -12045,6 +12817,18 @@
   ]
  },
  {
+  "pt": "Mais uma *Ficha Perdida* pra Dona Brochura!",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
+  "pt": "Mais uma fuga de reflexos, mais uma captura. O espelho agradece com umas Folhas.",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
   "pt": "Mais uma página pro Atlas, Tomo.",
   "files": [
    "src/data/dialogue/cap2.ts"
@@ -12054,6 +12838,12 @@
   "pt": "Mais uma pista no caderno. Cada pista tira um pedaço do trem dela!",
   "files": [
    "src/data/dialogue/cap6.ts"
+  ]
+ },
+ {
+  "pt": "Mais uma valsa sem pisão! O Iéti achou umas Folhas no gelo pra você.",
+  "files": [
+   "src/data/extras/cap7.ts"
   ]
  },
  {
@@ -12138,6 +12928,12 @@
   "pt": "Mapeie as 50 páginas da Torre.",
   "files": [
    "src/core/achievements.ts"
+  ]
+ },
+ {
+  "pt": "Mapoteca Desbotada",
+  "files": [
+   "src/data/extras/cap8.ts"
   ]
  },
  {
@@ -12553,6 +13349,12 @@
   ]
  },
  {
+  "pt": "Mergulho no Índice",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
   "pt": "Mergulho Real",
   "files": [
    "src/data/enemies.ts"
@@ -12651,6 +13453,12 @@
   ]
  },
  {
+  "pt": "Mil Pontos",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
   "pt": "Mina de Cristal — Galeria",
   "files": [
    "src/data/extras/cap6.ts"
@@ -12696,6 +13504,12 @@
   "pt": "Minha mãe disse que foi o vento. Mas o vento não tem dente.",
   "files": [
    "src/data/dialogue/prologo.ts"
+  ]
+ },
+ {
+  "pt": "MINHA MOCHILA! Com a alça remendada e tudo! Freguês, você é o melhor freguês que um esquilo já teve.",
+  "files": [
+   "src/data/extras/cap7.ts"
   ]
  },
  {
@@ -12853,6 +13667,12 @@
   "pt": "Morcego feito de folhas de calendário arrancadas. Cada vez que acerta, leva um dia — e um pouco de Tinta.",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Mordida de Lombada",
+  "files": [
+   "src/data/extras/cap8.ts"
   ]
  },
  {
@@ -13176,6 +13996,12 @@
   ]
  },
  {
+  "pt": "Ninguém… pisou… em ninguém! Iéti dançou! Toma, pequeno. Calor de abraço de Iéti. Dura pra sempre.",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
   "pt": "Ninho da Madrepérola",
   "files": [
    "src/data/extras/cap5.ts"
@@ -13270,6 +14096,12 @@
   "pt": "Nova técnica: *{0}*!",
   "files": [
    "src/world/world.ts"
+  ]
+ },
+ {
+  "pt": "Nove de nove! Com essa mão você podia ser astrônomo. Leve isto, de um velho que pega estrelas há muito tempo e quase nunca alcança.",
+  "files": [
+   "src/data/extras/cap7.ts"
   ]
  },
  {
@@ -13592,6 +14424,18 @@
   ]
  },
  {
+  "pt": "O bastidor de costura tem uma lombada pela metade. *Examine* e costure no compasso.",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
+  "pt": "O bastidor de costura: a lombada de um livro do Arquivo, costurada só até a metade. Cada ponto tem que entrar *no compasso*, senão a linha embola.",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
   "pt": "O Baú do Capitão",
   "files": [
    "src/data/quests.ts"
@@ -13796,6 +14640,12 @@
   ]
  },
  {
+  "pt": "O Corredor das Erratas: onde o Arquivo guarda tudo o que foi escrito errado. Até o chão tem um *buraco* de página arrancada.",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
   "pt": "O Cuco Desregulado da torre atrás da tenda grita a noite inteira. Tique não consegue vigiar nada assim.",
   "files": [
    "src/data/quests.ts"
@@ -13875,6 +14725,18 @@
   ]
  },
  {
+  "pt": "O espelho da família anda soltando reflexos pela casa. *Examine o espelho* e carimbe os fujões!",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
+  "pt": "O espelho da família Iglu. Desde que o Regente bagunçou a montanha, ele solta *reflexos fujões*: de bule, de cachecol, de ursinho… e eles se escondem pela casa.",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
   "pt": "O espelho devolveu a Pena!",
   "files": [
    "src/battle/battle.ts"
@@ -13908,6 +14770,12 @@
   "pt": "O farol está apagado. A faroleira mora na ilha da direita: atravesse com a *Pinça*.",
   "files": [
    "src/data/rooms_arquipelago.ts"
+  ]
+ },
+ {
+  "pt": "O fichário da Mapoteca. As fichas novas chegam voando do Arquivo inteiro, e cada uma precisa de um *carimbo* antes de cair na gaveta.",
+  "files": [
+   "src/data/extras/cap8.ts"
   ]
  },
  {
@@ -13995,6 +14863,12 @@
   ]
  },
  {
+  "pt": "O livro espera. Ele já está acostumado a ficar aberto.",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
   "pt": "O Lume me ensinou a piscar! Olha! … Tá, eu não tenho cauda. Mas eu pisquei o olho.",
   "files": [
    "src/data/dialogue/cap1.ts"
@@ -14004,6 +14878,12 @@
   "pt": "O Maestro rege o palco: as plataformas *sobem e descem* no compasso. Lá em cima, só Pena, Rajada e técnicas de mira alcançam.",
   "files": [
    "src/data/partners.ts"
+  ]
+ },
+ {
+  "pt": "O Mago Jabuti subiu até aqui! E aquele esquilo de mochila vazia… é o *Seu Castanho*?",
+  "files": [
+   "src/data/extras/cap7.ts"
   ]
  },
  {
@@ -14289,6 +15169,18 @@
   ]
  },
  {
+  "pt": "O Regente apontou o cetro pro alto e a aurora rachou em *cinco fragmentos*. Caíram pela montanha como caco de vidro colorido.",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
+  "pt": "O Regente estilhaçou a *Aurora de Papel* que o Mago Jabuti subiu para ver. Ache os *5 Fragmentos de Aurora*: no alto da Geleira das Facetas, além da Fenda, no fundo da Caverna de Cristal, na margem do Lago Espelhado e na oficina da Dona Quartzo.",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
   "pt": "O Regente Prismático está trocando os moradores da montanha por reflexos. Vovô Iglu pede que alguém suba ao *Pico*.",
   "files": [
    "src/data/quests.ts"
@@ -14463,6 +15355,18 @@
   ]
  },
  {
+  "pt": "O sótão está quieto! Nada de *crec-crec-crec* em cima da minha cabeça. Você venceu a Bibliófaga, menino?",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
+  "pt": "O sótão ficou quieto. Só sobraram umas aparas de papel e o cheiro de livro velho.",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
   "pt": "O teatro desenhado no canto do livro, com cortina e lua… bonito. Bem baixinho, pra ninguém ver.",
   "files": [
    "src/data/dialogue/cap4.ts"
@@ -14553,9 +15457,27 @@
   ]
  },
  {
+  "pt": "O trinco cedeu e a fileira de estantes deslizou pro lado! Tem uma porta lá no fundo: *Oficina de Restauro*.",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
   "pt": "O tronco está bloqueando o caminho… e tem alguém pedindo socorro debaixo dele!",
   "files": [
    "src/data/dialogue/cap1.ts"
+  ]
+ },
+ {
+  "pt": "O trono do tal Imperador fica depois da Fenda do Vento Branco. Sem planar, nem tente. Eu tentei. Fiquei pendurado no rabo por uma tarde inteira.",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
+  "pt": "O trono ficou vazio. O Imperador foi aprender a escorregar sem empurrar ninguém.",
+  "files": [
+   "src/data/extras/cap7.ts"
   ]
  },
  {
@@ -14697,6 +15619,12 @@
   ]
  },
  {
+  "pt": "Obrigado, cartógrafo. Leve um pouco da força que eu gastei séculos guardando. Ela fica melhor com você.",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
   "pt": "Obteve *{0}*{1}!",
   "files": [
    "src/world/world.ts"
@@ -14727,6 +15655,18 @@
   ]
  },
  {
+  "pt": "Oficina de Lapidação",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
+  "pt": "Oficina de Restauro",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
   "pt": "Oficina do Trem",
   "files": [
    "src/data/hunts.ts"
@@ -14742,6 +15682,12 @@
   "pt": "Oi! Eu sou a *Lumi*, irmã gêmea do Lume. Ele é o que fala mais. Eu sou a que pisca mais rápido.",
   "files": [
    "src/data/extras/cap1.ts"
+  ]
+ },
+ {
+  "pt": "Oi… pequeno. Desculpa a patada de antes. Agora eu treino patinação. Lago liso, céu liso, Iéti feliz.",
+  "files": [
+   "src/data/extras/cap7.ts"
   ]
  },
  {
@@ -14811,6 +15757,12 @@
   ]
  },
  {
+  "pt": "Olha o espelho grandão da família… ele está *piscando*. Espelho não devia piscar.",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
   "pt": "Olha o mar! Azul de novo, com um restinho de nanquim nas ondas. Fica bonito, não fica? Igual desenho antigo.",
   "files": [
    "src/data/dialogue/cap5.ts"
@@ -14832,6 +15784,12 @@
   "pt": "Olha os fios! Corta, Tomo, corta!",
   "files": [
    "src/data/extras/convidados.ts"
+  ]
+ },
+ {
+  "pt": "Olha os mapas da parede! As linhas estão voltando, uma por uma, como se alguém passasse caneta por cima!",
+  "files": [
+   "src/data/extras/cap8.ts"
   ]
  },
  {
@@ -14920,6 +15878,12 @@
   ]
  },
  {
+  "pt": "Ora, o pequeno cartógrafo. Desci da Serra devagarinho para ver a *Aurora de Papel* da Montanha dos Espelhos. Levei três semanas. Cheguei a tempo de ver o céu quebrar.",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
   "pt": "Ora, ora, o aprendiz da Mestra Odila! O Pipoca não para de falar de você. Eu sou a *Biscoita*, a mãe dele.",
   "files": [
    "src/data/dialogue/casas.ts"
@@ -14959,6 +15923,12 @@
   "pt": "Os *5 Cristais de Sinal* da Dona Lamparina se espalharam pela ferrovia: na *Estação*, no *Vagão-Restaurante*, no fundo do *Pátio de Manobras* e na *Mina de Cristal* (atrás do papelão da Galeria e no alto do Trilho dos Vagonetes). Alguns só a *Turfa* alcança.",
   "files": [
    "src/data/extras/cap6.ts"
+  ]
+ },
+ {
+  "pt": "Os blocos de arquivo à esquerda sobem em degraus até um *sótão*: pule de um para o outro.",
+  "files": [
+   "src/data/extras/cap8.ts"
   ]
  },
  {
@@ -15031,6 +16001,12 @@
   "pt": "Os fios… arrebentaram. Ai, minhas juntas de papelão. Obrigado, garoto. Os fios vinham do urdimento, de onde *ela* está.",
   "files": [
    "src/data/dialogue/cap4.ts"
+  ]
+ },
+ {
+  "pt": "Os fragmentos estão espalhados pela montanha: aqui no alto da Geleira, do outro lado da Fenda, no fundo da Caverna de Cristal, na margem do Lago… e um foi parar na oficina da Dona Quartzo.",
+  "files": [
+   "src/data/extras/cap7.ts"
   ]
  },
  {
@@ -15628,6 +16604,18 @@
   ]
  },
  {
+  "pt": "Pedágio de Gelo",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
+  "pt": "Pedágio pra esquilo? Que absurdo! Tomo, vamos lá conversar com esse Imperador. Com o Carimbo.",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
   "pt": "Pedido aceito: *{0}*",
   "files": [
    "src/ui/menus.ts",
@@ -15962,9 +16950,21 @@
   ]
  },
  {
+  "pt": "Pinguim da Guarda Real",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
   "pt": "Pinguim de Dobradura",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Pinguim de dobradura que se coroou sozinho num trono de gelo. Cobra pedágio, distribui títulos e escorrega de barriga com toda a pompa.",
+  "files": [
+   "src/data/extras/cap7.ts"
   ]
  },
  {
@@ -16442,6 +17442,12 @@
   ]
  },
  {
+  "pt": "Portal do Arquivo, Mapoteca Desbotada, Corredor das Erratas e Sala de Costura",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
   "pt": "Porto da Tinta",
   "files": [
    "src/data/rooms_arquipelago.ts"
@@ -16598,6 +17604,12 @@
   "pt": "Prensa",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Prensa Vazia",
+  "files": [
+   "src/data/extras/cap8.ts"
   ]
  },
  {
@@ -16836,6 +17848,12 @@
   ]
  },
  {
+  "pt": "Quando ele parar de costurar o mundo, aposto que essa linha se solta sozinha.",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
   "pt": "Quando eu crescer vou ser cartógrafo também! Ou rainha das traças. Ainda tô decidindo.",
   "files": [
    "src/data/dialogue/prologo.ts"
@@ -16979,6 +17997,12 @@
   "pt": "Que nojo organizado. Ouvi um barulhão vindo do lado da *Biblioteca* a noite toda.",
   "files": [
    "src/data/dialogue/prologo.ts"
+  ]
+ },
+ {
+  "pt": "Que quentinho! O Vovô Iglu disse que a porta fica sempre aberta, “pra sombra de quem passar poder se esquentar”.",
+  "files": [
+   "src/data/extras/cap7.ts"
   ]
  },
  {
@@ -17150,9 +18174,27 @@
   ]
  },
  {
+  "pt": "Rascunho ela pode. Rascunho é pra isso mesmo. Leve estes marcadores; nunca mais perca a página.",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
   "pt": "Rascunho Rápido",
   "files": [
    "src/data/techniques.ts"
+  ]
+ },
+ {
+  "pt": "Rascunho! Papel amassado, folha de ensaio, conta de padaria. Tem um montão no mundo e ninguém sente falta.",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
+  "pt": "Rascunho… crocante… Tem uma ficha que eu não consegui engolir no baú. Pode levar. Estava dura.",
+  "files": [
+   "src/data/extras/cap8.ts"
   ]
  },
  {
@@ -17360,6 +18402,12 @@
   ]
  },
  {
+  "pt": "Reflexo de espelho fala cada coisa… Devolve a mochila do Seu Castanho e a gente esquece o pedágio.",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
   "pt": "Reflexo do Regente",
   "files": [
    "src/data/enemies.ts"
@@ -17372,9 +18420,21 @@
   ]
  },
  {
+  "pt": "Reflexo solto não faz mal, mas também não volta sozinho. Um *Carimbo* em cada um e eles voltam pro vidro!",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
   "pt": "Reflexo!",
   "files": [
    "src/battle/battle.ts"
+  ]
+ },
+ {
+  "pt": "Reflexos Fujões",
+  "files": [
+   "src/data/extras/cap7.ts"
   ]
  },
  {
@@ -17531,6 +18591,12 @@
   ]
  },
  {
+  "pt": "Retratos da família: o Vovô Iglu jovem, de bigode preto, ao lado de uma ursa com chapéu de flores. E um filhotinho segurando um peixe de papel maior que ele.",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
   "pt": "Retratos dos prefeitos antigos: um acordeão, uma gaita, um apito… e o Fole, com cara de quem segurou a respiração pra foto.",
   "files": [
    "src/data/dialogue/casas.ts"
@@ -17636,6 +18702,12 @@
   "pt": "Rodada do Teatro",
   "files": [
    "src/data/extras/cap0.ts"
+  ]
+ },
+ {
+  "pt": "Roer o Tinteiro",
+  "files": [
+   "src/data/extras/cap8.ts"
   ]
  },
  {
@@ -18122,6 +19194,12 @@
   ]
  },
  {
+  "pt": "Seis! As seis fichas do catálogo! Deixe eu ver… “Vila”, “Bosque”, “Deserto”, “Cidade”, “Teatro”… e “Atlas das Dobras: ver também *Tomo*”.",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
   "pt": "Seis! Todas as minhas pipinhas de volta, e nenhuma rasgada! Você tem olho de gavião, menino.",
   "files": [
    "src/data/dialogue/cap3.ts"
@@ -18225,6 +19303,12 @@
   ]
  },
  {
+  "pt": "Sem as fichas do catálogo, os mapas da Mapoteca estão desbotando. Ache as *6 Fichas de Catálogo*: no alto dos blocos da Mapoteca, no Sótão das Traças, duas no Corredor das Erratas, na Oficina de Restauro e no Mar de Rasuras das Estantes Vivas.",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
   "pt": "Sem capa",
   "files": [
    "src/battle/battle.ts"
@@ -18252,6 +19336,12 @@
   "pt": "Sem pistas suficientes ela engata *três vagões*! Vai ser uma viagem longa… Depois do apito longo, defesa perfeita!",
   "files": [
    "src/data/dialogue/cap6.ts"
+  ]
+ },
+ {
+  "pt": "Sem pressa. Uma aurora esperou milhares de anos para existir; ela espera mais umas tardes.",
+  "files": [
+   "src/data/extras/cap7.ts"
   ]
  },
  {
@@ -18672,6 +19762,12 @@
   ]
  },
  {
+  "pt": "Só que valsa… precisa de par. Ninguém quer dançar com Iéti. Dizem que eu piso no pé. Eu piso no pé.",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
   "pt": "Só tem água de chuva e uma folha boiando.",
   "files": [
    "src/data/search.ts"
@@ -18711,6 +19807,12 @@
   "pt": "Sola Grossa",
   "files": [
    "src/data/badges.ts"
+  ]
+ },
+ {
+  "pt": "Soldado de dobradura do Imperador Dobradura. Usa um chapeuzinho de papel-alumínio e cobra pedágio de quem não escorrega direito.",
+  "files": [
+   "src/data/extras/cap7.ts"
   ]
  },
  {
@@ -18771,6 +19873,12 @@
   "pt": "Sopro Firme",
   "files": [
    "src/data/badges.ts"
+  ]
+ },
+ {
+  "pt": "Sótão das Traças",
+  "files": [
+   "src/data/extras/cap8.ts"
   ]
  },
  {
@@ -19096,6 +20204,18 @@
   ]
  },
  {
+  "pt": "Tem até um pouquinho de neve dentro. Fica de brinde. Não, pera, a neve eu cobro. Brincadeira! Toma, por conta da casa.",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
+  "pt": "Tem dois pedestais aqui dentro! Eu giro a oficina inteirinha, com bancada e tudo. Prometo não derrubar nada. Quase nada.",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
   "pt": "Tem mais vindo das dunas! Segura firme!",
   "files": [
    "src/data/extras/convidados.ts"
@@ -19355,6 +20475,12 @@
   ]
  },
  {
+  "pt": "Tinta invisível numa errata! Diz: “Onde se lê *perdida*, leia-se *achada*”. E olha o que estava escondido atrás da letra…",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
   "pt": "Tinta máxima",
   "files": [
    "src/world/world.ts"
@@ -19420,6 +20546,18 @@
   "pt": "Tobogã de Barriga",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Tobogã em Formação",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
+  "pt": "Tobogã Imperial",
+  "files": [
+   "src/data/extras/cap7.ts"
   ]
  },
  {
@@ -19507,6 +20645,12 @@
   ]
  },
  {
+  "pt": "Todos de volta no vidro! O espelho parou de piscar… e, olha, ele refletiu uma gaveta que a gente nem tinha visto. Tem *Chocolate Quente* lá dentro!",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
   "pt": "Todos os golpes do Tomo causam +1 contra chefes.",
   "files": [
    "src/data/badges.ts"
@@ -19586,6 +20730,12 @@
   ]
  },
  {
+  "pt": "Tomo, ele precisa de alguém que marque o *compasso*! Se você acertar o ritmo, ele não pisa em ninguém.",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
   "pt": "Tomo, espera. Esse corredor dá direto no ninho delas. Eu sinto daqui: a *rainha* está acordando.",
   "files": [
    "src/data/dialogue/prologo.ts"
@@ -19601,6 +20751,12 @@
   "pt": "Tomo, você é um *cartógrafo de verdade*.",
   "files": [
    "src/data/dialogue/prologo.ts"
+  ]
+ },
+ {
+  "pt": "Tomo! E a Rosinha! Eu sabia. Quando as páginas da biblioteca começaram a voar pela janela, eu segui as páginas. Dei aqui.",
+  "files": [
+   "src/data/extras/cap8.ts"
   ]
  },
  {
@@ -19761,6 +20917,24 @@
   ]
  },
  {
+  "pt": "Traça criada à base de enciclopédia. Cresceu tanto comendo volumes inteiros que já não cabe em gaveta nenhuma.",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
+  "pt": "Traça de Tomo",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
+  "pt": "Traça do tamanho de um dicionário que mora no sótão da Mapoteca. Comeu o catálogo inteiro e jura que estava sem tempero.",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
   "pt": "Traça Grampeadora",
   "files": [
    "src/data/enemies.ts"
@@ -19789,6 +20963,12 @@
   "files": [
    "src/data/enemies.ts",
    "src/ui/ui.ts"
+  ]
+ },
+ {
+  "pt": "Traças de Tomo",
+  "files": [
+   "src/data/extras/cap8.ts"
   ]
  },
  {
@@ -19991,6 +21171,12 @@
   ]
  },
  {
+  "pt": "Trinta anos esperando para ver uma dessas de perto. Valeu cada passo devagar. Tome: tinta da aurora, para as suas técnicas brilharem mais tempo.",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
   "pt": "Trinta estrelas sobem do bolso do Tomo e se encaixam, ponta por ponta. A rosa-dos-ventos gira uma vez, devagar… e para, firme, apontando para o aprendiz.",
   "files": [
    "src/data/dialogue/serra.ts"
@@ -20034,6 +21220,12 @@
   ]
  },
  {
+  "pt": "Trono do Imperador",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
   "pt": "TRRRRIIIIM! Que barulho! É um escaravelho do tamanho de uma carroça, com um despertador no casco!",
   "files": [
    "src/data/extras/cap2.ts"
@@ -20043,6 +21235,12 @@
   "pt": "Tudo bem. Eu fico guardando o meu lugar na fila.",
   "files": [
    "src/data/extras/convidados.ts"
+  ]
+ },
+ {
+  "pt": "Tudo bem. Iéti treina sozinho. Com a sombra. A sombra também pisa no pé.",
+  "files": [
+   "src/data/extras/cap7.ts"
   ]
  },
  {
@@ -20185,6 +21383,12 @@
   ]
  },
  {
+  "pt": "Um *Fragmento de Aurora*! A Dona Quartzo deve ter achado no chão e guardado no cofre pra polir. Ainda está quente de céu.",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
   "pt": "Um *mascate* está de passagem com preços baixos!",
   "files": [
    "src/world/world.ts"
@@ -20206,6 +21410,12 @@
   "pt": "Um *rasgo*! Só uma *Pena de Cartógrafo* consegue redesenhar o que foi apagado.",
   "files": [
    "src/data/dialogue/prologo.ts"
+  ]
+ },
+ {
+  "pt": "Um *Retalho Raro* no tesouro do Imperador! E a mochila do Seu Castanho, amassadinha. Vamos devolver!",
+  "files": [
+   "src/data/extras/cap7.ts"
   ]
  },
  {
@@ -20275,6 +21485,12 @@
   ]
  },
  {
+  "pt": "Um ateliê escondido entre a Torre e o Arquivo… e aquilo pendurado no suporte é a *capa de couro* do Encadernador!",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
   "pt": "Um bando de tesouras está cortando as cordas das ilhas lá no *Mirante*. Me leve junto. Quando acabar, eu volto ao Deserto.",
   "files": [
    "src/data/extras/convidados.ts"
@@ -20293,6 +21509,12 @@
   ]
  },
  {
+  "pt": "Um bilhete preso na roda de polir, na letra da Dona Quartzo:",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
   "pt": "Um bloco de livros e uma placa de pressão. Isso é serviço para o *Ferrolho*.",
   "files": [
    "src/data/rooms_arquivo.ts"
@@ -20302,6 +21524,12 @@
   "pt": "Um broto de cogumelo de papel vegetal que brilha sozinho, morno como uma lanterna. É do Seu Morel, no Vale dos Cogumelos.",
   "files": [
    "src/data/extras/cap1.ts"
+  ]
+ },
+ {
+  "pt": "Um caco de céu colorido, morno e dobrável. O Mago Jabuti quer cinco para remendar a Aurora de Papel.",
+  "files": [
+   "src/data/extras/cap7.ts"
   ]
  },
  {
@@ -20329,9 +21557,21 @@
   ]
  },
  {
+  "pt": "Um caquinho da Aurora de Papel que caiu do céu e ficou mal-humorado. Brilha em sete cores e ofusca em todas.",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
   "pt": "Um carretel de linha dourada, fina e forte. Linha de pipa campeã.",
   "files": [
    "src/data/items.ts"
+  ]
+ },
+ {
+  "pt": "Um cartão amarelado do catálogo da Mapoteca, com gaveta e prateleira. A Dona Brochura precisa de seis para os mapas pararem de desbotar.",
+  "files": [
+   "src/data/extras/cap8.ts"
   ]
  },
  {
@@ -20407,6 +21647,12 @@
   ]
  },
  {
+  "pt": "Um mapa só desbota quando ninguém sabe mais onde ele está guardado. Agora todo mundo sabe. Tome, menino: é o fôlego de quem já subiu muita escada de biblioteca.",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
   "pt": "Um muro de papelão esconde um canto no fundo do pátio. *Turfa*!",
   "files": [
    "src/data/rooms_ferrovia.ts"
@@ -20422,6 +21668,12 @@
   "pt": "Um ninho de aparas de papel… e algo grande fazendo *tec-tec* lá no fundo.",
   "files": [
    "src/data/rooms_cidade.ts"
+  ]
+ },
+ {
+  "pt": "Um ninho enorme de papel picado… e um barulhinho de mastigação.",
+  "files": [
+   "src/data/extras/cap8.ts"
   ]
  },
  {
@@ -20551,6 +21803,18 @@
   ]
  },
  {
+  "pt": "Um trenó de papelão com o nome “*Relâmpago*” pintado. Tem marcas de dente no assento. Acho que o Relâmpago já perdeu uma corrida pra um pinguim.",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
+  "pt": "Um trono de gelo… e um monte de pegadas de pinguim, todas em fila.",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
   "pt": "Um vagão-correio! Mas o Fiscal está bem na frente da porta. Primeiro ele.",
   "files": [
    "src/data/extras/cap6.ts"
@@ -20581,6 +21845,18 @@
   ]
  },
  {
+  "pt": "Um vão sem fundo no meio da neve. Troque para a *Pipa* (menu, *Equipe*), fique na beirada olhando pro outro lado e chame.",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
+  "pt": "Um varal de páginas secando depois de lavadas. Cada uma com um prendedor de roupa e uma etiqueta: “Não dobrar. Ela já sofreu o bastante.”",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
   "pt": "Um, dois, três, quatro… CINCO! Meus Ponteiros Dourados! Tique… taque! Olha só: o relógio-mestre da tenda voltou a andar.",
   "files": [
    "src/data/extras/cap2.ts"
@@ -20596,6 +21872,18 @@
   "pt": "Uma *Estrela de Papel*! ({0}/{1})",
   "files": [
    "src/world/world.ts"
+  ]
+ },
+ {
+  "pt": "Uma *Ficha de Catálogo* meio mordida: “Mapa do Bosque das Lanternas, gaveta 3”. Ainda dá pra ler!",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
+  "pt": "Uma *Ficha de Catálogo*: “Mapa do Deserto dos Relógios, gaveta 5, *ao contrário*”.",
+  "files": [
+   "src/data/extras/cap8.ts"
   ]
  },
  {
@@ -20668,6 +21956,12 @@
   "pt": "Uma cama de beliche de navio, mesmo morando em terra firme. Coisa de morsa.",
   "files": [
    "src/data/dialogue/casas.ts"
+  ]
+ },
+ {
+  "pt": "Uma capa sem livro dentro é só uma ideia. E as ideias vazias são as mais teimosas. Ela vai tentar costurar o Arquivo de novo.",
+  "files": [
+   "src/data/extras/cap8.ts"
   ]
  },
  {
@@ -20755,6 +22049,12 @@
   ]
  },
  {
+  "pt": "Uma corrente de ar vem da *direita*: tem uma sala escondida atrás da Torre.",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
   "pt": "Uma desgraça, menino: uma *lagarta enorme* se mudou pra toca lá dos *Chapéus Altos* e anda comendo o brilho dos cogumelos. A *Lagartona Comilona*.",
   "files": [
    "src/data/extras/cap1.ts"
@@ -20791,6 +22091,18 @@
   ]
  },
  {
+  "pt": "Uma fenda no meio da geleira! Lá embaixo só tem vento branco. Isso é serviço pra *Pipa*: troque no menu, na aba *Equipe*.",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
+  "pt": "Uma fileira de estantes trancada por um *trinco*. Fique de frente para ele e chame o *Ferrolho*.",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
   "pt": "Uma folha da *Sinfonia das Cortinas*, do Maestro Bemol. As notas ainda tremem um pouquinho no papel.",
   "files": [
    "src/data/extras/cap4.ts"
@@ -20806,6 +22118,12 @@
   "pt": "Uma gaivota com bico de tesoura! Então era ela. A cidade dorme tranquila hoje. Pelo menos as casas que ainda flutuam.",
   "files": [
    "src/data/dialogue/cap3.ts"
+  ]
+ },
+ {
+  "pt": "Uma geleira inteira de facetas! Cada bloco reflete um pedacinho do céu. E… aquele ali com uma luneta é o *Mago Jabuti*?",
+  "files": [
+   "src/data/extras/cap7.ts"
   ]
  },
  {
@@ -20896,6 +22214,12 @@
   "pt": "Uma nuvem de maquiagem: todos os inimigos erram o próximo ataque.",
   "files": [
    "src/data/items.ts"
+  ]
+ },
+ {
+  "pt": "Uma oficina de restauro! Cola, linha, agulhas, uma prensa enorme… e livros enfaixados como se fossem pacientes.",
+  "files": [
+   "src/data/extras/cap8.ts"
   ]
  },
  {
@@ -21001,6 +22325,12 @@
   ]
  },
  {
+  "pt": "Uma sala inteira de mapas antigos… só que todos *desbotados*. As linhas estão sumindo, Tomo. Até os nomes das cidades.",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
   "pt": "Uma serra de papel-pedra dobrada em degraus. No alto, dizem, mora um mago que conversa com as estrelas.",
   "files": [
    "src/data/dialogue/serra.ts"
@@ -21025,6 +22355,12 @@
   ]
  },
  {
+  "pt": "Uma traça do tamanho de um dicionário rói o catálogo no *Sótão das Traças*, no alto dos blocos da Mapoteca. Dê um jeito nela e conte à Dona Brochura.",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
   "pt": "Uma traça dormindo lá no fundo. Melhor deixar quieta.",
   "files": [
    "src/data/search.ts"
@@ -21034,6 +22370,18 @@
   "pt": "Uma trilha desce *pela frente*, à esquerda: o *Cânion das Engrenagens*.",
   "files": [
    "src/data/extras/cap2.ts"
+  ]
+ },
+ {
+  "pt": "Uma trilha sobe pelo *fundo*, à esquerda, até uma geleira cheia de facetas.",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
+  "pt": "Uma trombada bem dada e… destravou! A prensa estava apertando um envelope esse tempo todo.",
+  "files": [
+   "src/data/extras/cap8.ts"
   ]
  },
  {
@@ -21163,6 +22511,18 @@
   ]
  },
  {
+  "pt": "Valsa do Iéti",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
+  "pt": "Valsa do Iéti? Um, dois, três… *um*, dois, três…",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
   "pt": "Vamos ensaiar? Eu rejo, você bate no tempo: aperte quando a bolinha passar no círculo. Nem antes, nem depois. *No* tempo.",
   "files": [
    "src/data/extras/cap4.ts"
@@ -21268,6 +22628,12 @@
   "pt": "Vença um desafio da Arena.",
   "files": [
    "src/core/achievements.ts"
+  ]
+ },
+ {
+  "pt": "Venceu! E ela prometeu só comer rascunho de agora em diante.",
+  "files": [
+   "src/data/extras/cap8.ts"
   ]
  },
  {
@@ -21501,6 +22867,12 @@
   ]
  },
  {
+  "pt": "Voa e *ofusca*: depois do clarão a defesa fica mais curta. Pena derruba, Carimbo termina.",
+  "files": [
+   "src/data/extras/cap7.ts"
+  ]
+ },
+ {
   "pt": "Voa e corta com força: *3 de dano*. Derruba antes de carimbar.",
   "files": [
    "src/data/enemies.ts"
@@ -21564,6 +22936,18 @@
   "pt": "Voa: *Pena* derruba. Depois do *clarão*, a defesa fica mais difícil por um turno. Paciência.",
   "files": [
    "src/data/extras/cap1.ts"
+  ]
+ },
+ {
+  "pt": "Voa: a *Pena* derruba. Ela *rói a sua Tinta*; defesa perfeita guarda o tinteiro.",
+  "files": [
+   "src/data/extras/cap8.ts"
+  ]
+ },
+ {
+  "pt": "Voa: só a *Pena* ou técnicas alcançam até ela cair. *Rói a sua Tinta* e chama filhotes. Derrube primeiro, carimbe depois.",
+  "files": [
+   "src/data/extras/cap8.ts"
   ]
  },
  {
