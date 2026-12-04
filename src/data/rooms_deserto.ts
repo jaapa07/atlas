@@ -145,7 +145,7 @@ export const ROOMS_DESERTO: Record<string, RoomDef> = {
       { kind: 'trigger', id: 'torre_cuco_t', area: { x0: -9, x1: 9, z0: 0.6, z1: 2.8 }, script: 'cuco_chefe', cond: '!cuco_vencido', once: true },
       { kind: 'chest', id: 'bau_retalho_deserto', x: 0, z: 1.2, item: 'retalho_raro', script: 'bau_retalho_cuco' },
     ],
-    exits: [{ x0: -3, x1: 3, z0: 4.4, z1: 6, to: 'oasis', spawn: [-9, -0.6], face: 1 }],
+    exits: [{ x0: -3, x1: 3, z0: 4.4, z1: 6, to: 'oasis', spawn: [-9, 0.3], face: 1 }],
     cam: [-3, 3],
     hints: [{ text: 'Escuta… tique-taque fora de compasso. Tem um relógio-cuco furioso aqui.' }],
   },

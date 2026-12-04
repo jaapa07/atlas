@@ -130,7 +130,7 @@ export const ROOMS_FERROVIA: Record<string, RoomDef> = {
       { kind: 'chest', id: 'bau_patio', x: 10.9, z: -2.2, item: 'retalho_raro', n: 1, script: 'bau_retalho_patio' },
     ],
     exits: [
-      { x0: -14, x1: -12.4, z0: -1, z1: 4.5, to: 'tunel', spawn: [11.3, 2], face: -1 },
+      { x0: -14, x1: -12.4, z0: -1, z1: 4.5, to: 'tunel', spawn: [9.3, -1.6], face: -1 },
       { x0: 12.4, x1: 14, z0: 2.6, z1: 4.5, to: 'vagao_2', spawn: [-11.3, 1.6], face: 1, cond: 'fiscal_vencido' },
     ],
     cam: [-5.2, 5.2],
