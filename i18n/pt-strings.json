@@ -74,6 +74,7 @@
    "src/data/dialogue/cap7.ts",
    "src/data/dialogue/cap8.ts",
    "src/data/extras/cap3.ts",
+   "src/data/extras/cap6.ts",
    "src/data/extras/convidados.ts"
   ]
  },
@@ -91,9 +92,39 @@
   ]
  },
  {
+  "pt": "“Até mais, Dona Lamparina.”",
+  "files": [
+   "src/data/extras/cap6.ts"
+  ]
+ },
+ {
+  "pt": "“Até mais, Dona Ostra.”",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
   "pt": "“Ateliê de Encadernação.”",
   "files": [
    "src/data/dialogue/cap8.ts"
+  ]
+ },
+ {
+  "pt": "“Brincar de Pérolas na Maré.”",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
+  "pt": "“Cantar a Cantiga da Mina.”",
+  "files": [
+   "src/data/extras/cap6.ts"
+  ]
+ },
+ {
+  "pt": "“Carimbar as cartas!”",
+  "files": [
+   "src/data/extras/cap6.ts"
   ]
  },
  {
@@ -111,7 +142,8 @@
  {
   "pt": "“Deixar quieto.”",
   "files": [
-   "src/data/extras/cap3.ts"
+   "src/data/extras/cap3.ts",
+   "src/data/extras/cap5.ts"
   ]
  },
  {
@@ -127,9 +159,27 @@
   ]
  },
  {
+  "pt": "“Diário de bordo da Vovó Luzia. Os quatro barcos da vila sempre voltam na mesma ordem:”",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
+  "pt": "“Então o *Mexilhão*, que vem de onde o *sol se põe*. E por último o *Baleia*, preguiçoso, que volta do *sul*.”",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
   "pt": "“Ficar no palco.”",
   "files": [
    "src/data/dialogue/cap4.ts"
+  ]
+ },
+ {
+  "pt": "“Mandar os sinais.”",
+  "files": [
+   "src/data/extras/cap5.ts"
   ]
  },
  {
@@ -178,6 +228,12 @@
   "pt": "“Prazer, Rosinha.”",
   "files": [
    "src/data/dialogue/prologo.ts"
+  ]
+ },
+ {
+  "pt": "“Primeiro o *Sardinha*, que pesca do lado onde o *sol nasce*. Depois o *Albatroz*, do mar gelado lá de *cima*.”",
+  "files": [
+   "src/data/extras/cap5.ts"
   ]
  },
  {
@@ -655,6 +711,7 @@
  {
   "pt": "{0}ceu_arquipelago",
   "files": [
+   "src/data/extras/cap5.ts",
    "src/data/rooms_arquipelago.ts"
   ]
  },
@@ -757,6 +814,7 @@
  {
   "pt": "{0}chao_ilhas_tinta",
   "files": [
+   "src/data/extras/cap5.ts",
    "src/data/rooms_arquipelago.ts"
   ]
  },
@@ -799,6 +857,7 @@
  {
   "pt": "{0}chao_porto",
   "files": [
+   "src/data/extras/cap5.ts",
    "src/data/rooms_arquipelago.ts"
   ]
  },
@@ -836,6 +895,7 @@
  {
   "pt": "{0}chao_tres",
   "files": [
+   "src/data/extras/cap5.ts",
    "src/data/rooms_arquipelago.ts"
   ]
  },
@@ -849,6 +909,7 @@
  {
   "pt": "{0}chao_tunel",
   "files": [
+   "src/data/extras/cap6.ts",
    "src/data/rooms_ferrovia.ts"
   ]
  },
@@ -867,6 +928,7 @@
  {
   "pt": "{0}coral_prop",
   "files": [
+   "src/data/extras/cap5.ts",
    "src/data/rooms_arquipelago.ts"
   ]
  },
@@ -879,6 +941,7 @@
  {
   "pt": "{0}cristal",
   "files": [
+   "src/data/extras/cap6.ts",
    "src/data/rooms_ferrovia.ts"
   ]
  },
@@ -970,6 +1033,7 @@
  {
   "pt": "{0}fundo_tunel",
   "files": [
+   "src/data/extras/cap6.ts",
    "src/data/rooms_ferrovia.ts"
   ]
  },
@@ -1025,6 +1089,7 @@
  {
   "pt": "{0}mala",
   "files": [
+   "src/data/extras/cap6.ts",
    "src/data/rooms_ferrovia.ts"
   ]
  },
@@ -1037,6 +1102,7 @@
  {
   "pt": "{0}mar_nanquim",
   "files": [
+   "src/data/extras/cap5.ts",
    "src/data/rooms_arquipelago.ts"
   ]
  },
@@ -1049,6 +1115,7 @@
  {
   "pt": "{0}naufragio",
   "files": [
+   "src/data/extras/cap5.ts",
    "src/data/rooms_arquipelago.ts"
   ]
  },
@@ -1079,6 +1146,7 @@
  {
   "pt": "{0}palafita",
   "files": [
+   "src/data/extras/cap5.ts",
    "src/data/rooms_arquipelago.ts"
   ]
  },
@@ -1261,6 +1329,7 @@
  {
   "pt": "{0}rocha_tinta",
   "files": [
+   "src/data/extras/cap5.ts",
    "src/data/rooms_arquipelago.ts"
   ]
  },
@@ -1309,7 +1378,8 @@
  {
   "pt": "{0}trem",
   "files": [
-   "src/data/dressing.ts"
+   "src/data/dressing.ts",
+   "src/data/extras/cap6.ts"
   ]
  },
  {
@@ -1544,6 +1614,12 @@
   ]
  },
  {
+  "pt": "*Defesa 1* e morde forte. É concha: um *Carimbo* deixa ela de barriga pra cima, sem defesa.",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
   "pt": "*Defesa 1* e voa. Depois do *clarão*, a janela de defesa fica mais curta por um turno.",
   "files": [
    "src/data/enemies.ts"
@@ -1628,6 +1704,12 @@
   ]
  },
  {
+  "pt": "*Defesa 2*. *Carimbe* para virar a casca: de barriga pra cima, sem defesa! Ela *chama Ostras Dentuças* e solta *pérolas em leque*: três defesas.",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
   "pt": "*Defesa 2*. Carimba pra virar: de barriga pra cima, a concha não tem defesa nenhuma.",
   "files": [
    "src/data/enemies.ts"
@@ -1646,6 +1728,12 @@
   ]
  },
  {
+  "pt": "*Defesa 2*. Depois de *Atiçar Brasas*, o próximo golpe vem *dobrado*: defesa perfeita! A *fuligem* pega o grupo todo, e ele *chama carvõezinhos*.",
+  "files": [
+   "src/data/extras/cap6.ts"
+  ]
+ },
+ {
   "pt": "*Defesa 2*. Ele *confere o bilhete* e depois aplica a *multa de 6*: defesa perfeita na multa!",
   "files": [
    "src/data/enemies.ts"
@@ -1655,6 +1743,18 @@
   "pt": "*Defesa 2*. O Carimbo vira ele; virado, abre as pernas e não morde.",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "*Defesa 2*. Quando ele *atiçar as brasas*, o golpe seguinte vem *dobrado*: defesa perfeita! E a fuligem pega o grupo todo.",
+  "files": [
+   "src/data/extras/cap6.ts"
+  ]
+ },
+ {
+  "pt": "*Defesa 3*! A Pena quase não arranha. *Carimbe* para deitar ele: deitado, a rosca fica sem defesa nenhuma.",
+  "files": [
+   "src/data/extras/cap6.ts"
   ]
  },
  {
@@ -1718,6 +1818,12 @@
   ]
  },
  {
+  "pt": "*Pérolas na Maré*! Eu solto as fichas douradas na minha ilhota e você pega todas antes que a maré cubra. Doze segundos!",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
   "pt": "*Priiii!* Tomo! Primeiro dia de folga em trinta e oito anos e veja só: a *Trilha de Gelo* está parada! Atrasada!",
   "files": [
    "src/data/extras/convidados.ts"
@@ -1757,6 +1863,12 @@
   "pt": "*Shhk. Shhk.* Margens largas demais. Desenhos tortos demais. Vou aparar vocês… *direitinho*.",
   "files": [
    "src/data/dialogue/cap8.ts"
+  ]
+ },
+ {
+  "pt": "*Snif.* Ah, visitas. Desculpem a casca molhada. Dona Ostra, moradora mais antiga do baixio. Quarenta marés, nenhuma rachadura.",
+  "files": [
+   "src/data/extras/cap5.ts"
   ]
  },
  {
@@ -1823,6 +1935,18 @@
   "pt": "^…blub? Eu era deste tamanho? Que alívio. Tava ficando sem lugar pra nadar.^",
   "files": [
    "src/data/dialogue/cap5.ts"
+  ]
+ },
+ {
+  "pt": "^…blurp.^ Tá bom, tá bom. Eu só queria brilhar mais que todo mundo. Fico com uma pérola só. A minha.",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
+  "pt": "^…fsss.^ Apagou. Sabe que é bom ser pequeno de novo? Eu estava com calor até nas ideias.",
+  "files": [
+   "src/data/extras/cap6.ts"
   ]
  },
  {
@@ -1922,6 +2046,12 @@
   ]
  },
  {
+  "pt": "^Fuligem é coroa! E vocês vão virar cinza de cartão.^",
+  "files": [
+   "src/data/extras/cap6.ts"
+  ]
+ },
+ {
   "pt": "^Hoje aprendi a desenhar uma nuvem. Ficou parecendo uma batata. A Odila disse que está perfeita.^",
   "files": [
    "src/data/dialogue/castelo.ts"
@@ -1964,6 +2094,12 @@
   ]
  },
  {
+  "pt": "^QUEM ACENDEU ESSA LUZINHA NO MEU VEIO? Aqui só brilha uma coisa: EU. O Brasão, rei da fornalha!^",
+  "files": [
+   "src/data/extras/cap6.ts"
+  ]
+ },
+ {
   "pt": "^Quem ousa pisar no MEU índice remissivo?^",
   "files": [
    "src/data/dialogue/prologo.ts"
@@ -1988,6 +2124,12 @@
   ]
  },
  {
+  "pt": "^Toda pérola do arquipélago é minha. Toda ostra me obedece. E o nanquim? O nanquim deixa tudo mais… brilhante.^",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
   "pt": "^Toma. Tomo. Fica com o seu. Eu… vou ficar com o \"-mo\". É bonitinho.^",
   "files": [
    "src/data/dialogue/cap4.ts"
@@ -1997,6 +2139,12 @@
   "pt": "^Tomo. Tomo. Tomo. Eu sou o Tomo. Eu desenho mapas. Eu tenho uma bússola. Tomo, Tomo.^",
   "files": [
    "src/data/dialogue/cap4.ts"
+  ]
+ },
+ {
+  "pt": "^Visitas no MEU ninho? Ninguém entra sem trazer pérola. E vocês trouxeram… nada?^",
+  "files": [
+   "src/data/extras/cap5.ts"
   ]
  },
  {
@@ -2045,6 +2193,20 @@
   "pt": "+1 de dano com a Pena.",
   "files": [
    "src/data/badges.ts"
+  ]
+ },
+ {
+  "pt": "+1 de Tinta máxima",
+  "files": [
+   "src/data/extras/cap5.ts",
+   "src/data/extras/cap6.ts"
+  ]
+ },
+ {
+  "pt": "+1 de Vigor máximo",
+  "files": [
+   "src/data/extras/cap5.ts",
+   "src/data/extras/cap6.ts"
   ]
  },
  {
@@ -2194,6 +2356,12 @@
   ]
  },
  {
+  "pt": "A *Cantiga da Mina*! Os mineiros batiam a picareta no compasso da minha luz. Eu pisco, você bate. Pronto?",
+  "files": [
+   "src/data/extras/cap6.ts"
+  ]
+ },
+ {
   "pt": "A *Capitã Coral* veio de trem visitar a Ferrovia, mas o *Vagão-Dormitório* foi tomado por bichos de carvão. Ela quer tomar o vagão de volta.",
   "files": [
    "src/data/extras/convidados.ts"
@@ -2242,6 +2410,18 @@
   ]
  },
  {
+  "pt": "A *Madrepérola* tomou o ninho no alto do Baixio das Ostras. Atravesse o *Rochedo das Gaivotas* (saída do fundo, à direita) e devolva o baixio às ostras.",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
+  "pt": "A *manivela da lente*, no meio da sala, manda sinais para os barcos. Quer tentar?",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
   "pt": "A *maré troca de lado a cada duas rodadas*. Do nosso lado: nada de Carimbo, e o nanquim fere. Do lado dele: *submerso, sem defesa*!",
   "files": [
    "src/data/dialogue/cap5.ts"
@@ -2257,6 +2437,12 @@
   "pt": "A *Mariposa-Lampião*! Foi ela que roubou o vidro do lampião da aldeia!",
   "files": [
    "src/data/dialogue/cap1.ts"
+  ]
+ },
+ {
+  "pt": "A *mesa de triagem* no meio do vagão: cartas pulando dos escaninhos, prontas para o carimbo.",
+  "files": [
+   "src/data/extras/cap6.ts"
   ]
  },
  {
@@ -2428,6 +2614,12 @@
   ]
  },
  {
+  "pt": "A casa da Capitã Coral: mapas, redes e cheiro de maresia.",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
   "pt": "A casca *abriu*! Ataque agora!",
   "files": [
    "src/battle/battle.ts"
@@ -2518,6 +2710,12 @@
   ]
  },
  {
+  "pt": "A escada em caracol sobe até a lanterna. Cento e doze degraus. A Vovó Luzia sobe todo dia. Respeito.",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
   "pt": "A estrada para o *Bosque das Lanternas* começa aqui, à *direita*.",
   "files": [
    "src/data/rooms.ts"
@@ -2527,6 +2725,12 @@
   "pt": "A estrela do Teatro dos Ecos. Com o Selo no broche, trocou de rosto tantas vezes que esqueceu o próprio.",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "A Fennec leu a areia: “*Debaixo do desenho da concha, guardei a mais redonda.* — O.”",
+  "files": [
+   "src/data/extras/cap5.ts"
   ]
  },
  {
@@ -2674,6 +2878,12 @@
   ]
  },
  {
+  "pt": "A lente está escura. Sem a lente nova, o farol não acende. Mas a manivela ainda gira.",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
   "pt": "A lente! Presa na rede! Então foi o pirata… Deixa eu encaixar. Segura aqui, menino.",
   "files": [
    "src/data/dialogue/cap5.ts"
@@ -2704,6 +2914,18 @@
   ]
  },
  {
+  "pt": "A luz piscou fora do compasso e nenhum barco entendeu. Aperte *no instante* em que a bolinha passa no círculo.",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
+  "pt": "A Madrepérola foi embora do ninho? Então o baixio é nosso de novo! As ostrinhas vão poder abrir a casca em paz.",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
   "pt": "A mamãe não me deixa subir sozinho. Você pega pra mim? Por favor por favor por favor?",
   "files": [
    "src/data/dialogue/vila_extra.ts"
@@ -2713,6 +2935,12 @@
   "pt": "A mancha escorreu colina abaixo e virou mar. O *Arquipélago de Tinta* nasceu naquela noite, sabia?",
   "files": [
    "src/data/dialogue/castelo.ts"
+  ]
+ },
+ {
+  "pt": "A manivela da lente. Girando no compasso certo, a luz pisca o *código do farol*: é assim que a Vovó chama os barcos.",
+  "files": [
+   "src/data/extras/cap5.ts"
   ]
  },
  {
@@ -2731,6 +2959,12 @@
   "pt": "A maré de nanquim troca de lado a cada duas rodadas. A *Bolha* da Pinça segura.",
   "files": [
    "src/data/rooms_arquipelago.ts"
+  ]
+ },
+ {
+  "pt": "A maré ganhou essa. Corra *segurando o botão de correr* e faça a volta da ilhota sem parar.",
+  "files": [
+   "src/data/extras/cap5.ts"
   ]
  },
  {
@@ -2764,6 +2998,12 @@
   ]
  },
  {
+  "pt": "A mesa de triagem. Tem um aviso: “*Carimbo Expresso!* Carimbe 10 cartas antes do trem partir. Recorde do Seu Apito: 10 em 20 segundos.”",
+  "files": [
+   "src/data/extras/cap6.ts"
+  ]
+ },
+ {
   "pt": "A Mestra Odila",
   "files": [
    "src/data/quests.ts"
@@ -2785,6 +3025,18 @@
   "pt": "A Mestra Odila já foi aprendiz? Ela nasceu de óculos, eu tinha certeza.",
   "files": [
    "src/data/dialogue/castelo.ts"
+  ]
+ },
+ {
+  "pt": "A Mina de Cristal! Fui eu que cavei metade dessas galerias. Mas… cadê a luz? Os cristais sempre brilharam verde aqui.",
+  "files": [
+   "src/data/extras/cap6.ts"
+  ]
+ },
+ {
+  "pt": "A mina tá brilhando de novo! Obrigada, chefe. Do fundo do meu capacete.",
+  "files": [
+   "src/data/extras/cap6.ts"
   ]
  },
  {
@@ -3055,6 +3307,12 @@
   "pt": "A próxima página das Crônicas ainda está grudada. Ela só abre quando *outro Selo* voltar ao Atlas. Capivara espera, capivara não tem pressa.",
   "files": [
    "src/data/dialogue/castelo.ts"
+  ]
+ },
+ {
+  "pt": "A Rainha do Baixio",
+  "files": [
+   "src/data/extras/cap5.ts"
   ]
  },
  {
@@ -4193,6 +4451,18 @@
   ]
  },
  {
+  "pt": "As *5 pérolas* da Dona Ostra rolaram pelo arquipélago: no *Recife*, na *Gruta do Tinteiro*, no *Baixio*, na *Palafita da Capitã Coral* e uma enterrada no *Rochedo* (a Fennec lê o aviso). Várias só a *Pinça* alcança.",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
+  "pt": "As cartas esperam. Cartas sempre esperam.",
+  "files": [
+   "src/data/extras/cap6.ts"
+  ]
+ },
+ {
   "pt": "As cordas aguentam. A Cidade não vai cair hoje.",
   "files": [
    "src/data/extras/convidados.ts"
@@ -4268,6 +4538,12 @@
   "pt": "As páginas são teimosas: só se abrem quando um *Selo* volta ao Atlas. Cada Selo que você trouxer, uma página nova. Venha me ver sempre.",
   "files": [
    "src/data/dialogue/castelo.ts"
+  ]
+ },
+ {
+  "pt": "As pedras da direita sobem até um baú. Depois delas, a mina continua.",
+  "files": [
+   "src/data/extras/cap6.ts"
   ]
  },
  {
@@ -4370,6 +4646,12 @@
   "pt": "Ateliê de Pipas da Rabiola",
   "files": [
    "src/data/rooms_casas.ts"
+  ]
+ },
+ {
+  "pt": "Atiçar Brasas",
+  "files": [
+   "src/data/extras/cap6.ts"
   ]
  },
  {
@@ -4508,6 +4790,18 @@
   ]
  },
  {
+  "pt": "Baixio das Ostras",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
+  "pt": "Baixio das Ostras, Rochedo, Ilha do Farol e Naufrágio",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
   "pt": "Baixo",
   "files": [
    "src/ui/menus.ts"
@@ -4596,6 +4890,12 @@
   "pt": "Bandeirolas de todas as cores… uma delas parece perdida no canto.",
   "files": [
    "src/data/rooms_cidade.ts"
+  ]
+ },
+ {
+  "pt": "Barcos dentro de garrafas! Um tem até velinha de papel de seda. Como será que entram aí? Dobrando bem pequenininho?",
+  "files": [
+   "src/data/extras/cap5.ts"
   ]
  },
  {
@@ -4775,6 +5075,12 @@
   ]
  },
  {
+  "pt": "Bis! A mina inteira ecoou. Umas Folhas pra você.",
+  "files": [
+   "src/data/extras/cap6.ts"
+  ]
+ },
+ {
   "pt": "Bis! Bis! A gaveta deu mais umas Folhas.",
   "files": [
    "src/data/extras/cap3.ts"
@@ -4827,6 +5133,12 @@
   "pt": "Boa ideia. Primeiro a gente se prepara.",
   "files": [
    "src/data/dialogue/casas.ts"
+  ]
+ },
+ {
+  "pt": "Boa viagem, e olho no trilho!",
+  "files": [
+   "src/data/extras/cap6.ts"
   ]
  },
  {
@@ -4995,6 +5307,18 @@
   ]
  },
  {
+  "pt": "Brasão",
+  "files": [
+   "src/data/extras/cap6.ts"
+  ]
+ },
+ {
+  "pt": "Brasão, o Carvão-Rei",
+  "files": [
+   "src/data/extras/cap6.ts"
+  ]
+ },
+ {
   "pt": "Brasas",
   "files": [
    "src/data/enemies.ts"
@@ -5017,6 +5341,12 @@
   "pt": "Brilho Falso",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Brilho Nacarado",
+  "files": [
+   "src/data/extras/cap5.ts"
   ]
  },
  {
@@ -5095,6 +5425,12 @@
   "pt": "Cabana do Seu Gaspar",
   "files": [
    "src/data/rooms_casas.ts"
+  ]
+ },
+ {
+  "pt": "Cabeçada de Rosca",
+  "files": [
+   "src/data/extras/cap6.ts"
   ]
  },
  {
@@ -5329,6 +5665,12 @@
   ]
  },
  {
+  "pt": "Cantiga da Mina",
+  "files": [
+   "src/data/extras/cap6.ts"
+  ]
+ },
+ {
   "pt": "Capa {0}",
   "files": [
    "src/battle/battle.ts"
@@ -5502,6 +5844,12 @@
   ]
  },
  {
+  "pt": "Carimbo Expresso",
+  "files": [
+   "src/data/extras/cap6.ts"
+  ]
+ },
+ {
   "pt": "Carimbo Roubado",
   "files": [
    "src/battle/battle.ts"
@@ -5605,6 +5953,12 @@
   ]
  },
  {
+  "pt": "Casa seca de novo! Bom, seca do jeito que dá pra ser uma casa em cima do mar.",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
   "pt": "Casaca sem Brilho",
   "files": [
    "src/data/quests.ts"
@@ -5632,6 +5986,12 @@
   "pt": "Casca aberta!",
   "files": [
    "src/battle/battle.ts"
+  ]
+ },
+ {
+  "pt": "Casca dura, *Defesa 2*. Mas é uma concha: um *Carimbo* bem dado deixa ela de barriga pra cima! E cuidado, ela *chama ostras*.",
+  "files": [
+   "src/data/extras/cap5.ts"
   ]
  },
  {
@@ -5816,9 +6176,21 @@
   ]
  },
  {
+  "pt": "Chamar as Ostras",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
   "pt": "Chamar Balões",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Chamar Carvõezinhos",
+  "files": [
+   "src/data/extras/cap6.ts"
   ]
  },
  {
@@ -5967,6 +6339,12 @@
   ]
  },
  {
+  "pt": "Chuva de Pérolas",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
   "pt": "Chuva de Pregos",
   "files": [
    "src/data/enemies.ts"
@@ -6007,6 +6385,12 @@
   "pt": "Cinco Selos! Próximo destino: a *Ferrovia de Cristal*. Dizem que um passageiro sumiu do trem noturno…",
   "files": [
    "src/data/dialogue/cap5.ts"
+  ]
+ },
+ {
+  "pt": "Cinco! Minhas cinco pérolas! Uma de cada maré da minha vida. Ai, que eu vou fechar de emoção.",
+  "files": [
+   "src/data/extras/cap5.ts"
   ]
  },
  {
@@ -6295,6 +6679,12 @@
   ]
  },
  {
+  "pt": "Concha-rainha do Baixio das Ostras. Juntou todas as pérolas que achou e decidiu que o nanquim combinava com o brilho dela.",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
   "pt": "Concha-Tinteiro",
   "files": [
    "src/data/enemies.ts"
@@ -6304,6 +6694,12 @@
   "pt": "Concha-Tinteiro: *Defesa 2*. Eu viro ela com a pinça e você carimba a barriga!",
   "files": [
    "src/data/partners.ts"
+  ]
+ },
+ {
+  "pt": "Conchas quebradas, pérolas espalhadas… e uma concha *enorme* lá no fundo.",
+  "files": [
+   "src/data/extras/cap5.ts"
   ]
  },
  {
@@ -6470,6 +6866,12 @@
   ]
  },
  {
+  "pt": "Correio a salvo! Agora dá pra arrumar essa bagunça.",
+  "files": [
+   "src/data/extras/cap6.ts"
+  ]
+ },
+ {
   "pt": "Correio Aéreo",
   "files": [
    "src/data/quests.ts"
@@ -6633,6 +7035,30 @@
   ]
  },
  {
+  "pt": "Cristais de Sinal",
+  "files": [
+   "src/data/extras/cap6.ts"
+  ]
+ },
+ {
+  "pt": "Cristais perdidos e um carvão metido? Chefe, essa é a minha mina. Bora!",
+  "files": [
+   "src/data/extras/cap6.ts"
+  ]
+ },
+ {
+  "pt": "Cristal de Sinal",
+  "files": [
+   "src/data/extras/cap6.ts"
+  ]
+ },
+ {
+  "pt": "Cristal de sinal brilha verde. Procure na *Estação*, no *Vagão-Restaurante*, no *Pátio*, atrás do papelão da galeria e no alto do Trilho dos Vagonetes.",
+  "files": [
+   "src/data/extras/cap6.ts"
+  ]
+ },
+ {
   "pt": "Crônica I — O Primeiro Mapa",
   "files": [
    "src/data/dialogue/castelo.ts"
@@ -6706,6 +7132,12 @@
   ]
  },
  {
+  "pt": "Cuspe de Areia",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
   "pt": "Custa 2 de *Tinta*. Mova a mira e confirme com {a} quando ela cruzar o alvo.",
   "files": [
    "src/data/tutorials.ts"
@@ -6727,6 +7159,12 @@
   "pt": "Daqui de trás o trinco abre com a mão! *Clac!* Caminho livre pros dois lados.",
   "files": [
    "src/data/dialogue/cap1.ts"
+  ]
+ },
+ {
+  "pt": "De novo, e sem molhar o pé! Umas Folhas pra você.",
+  "files": [
+   "src/data/extras/cap5.ts"
   ]
  },
  {
@@ -6841,6 +7279,12 @@
   "pt": "Deixa eu ir junto. Eu cubro vocês com as asas e nenhum holofote vê. Nem eco.",
   "files": [
    "src/data/dialogue/cap4.ts"
+  ]
+ },
+ {
+  "pt": "Dentro tinha um envelope sem endereço… com Folhas dentro! Sem remetente, sem dono. Ficam com a gente.",
+  "files": [
+   "src/data/extras/cap6.ts"
   ]
  },
  {
@@ -7024,6 +7468,12 @@
   ]
  },
  {
+  "pt": "Dez cartas carimbadas! Empatou com o recorde do Seu Apito. Na gaveta tinha um prêmio pra quem conseguisse:",
+  "files": [
+   "src/data/extras/cap6.ts"
+  ]
+ },
+ {
   "pt": "Diante de uma parede de papelão, Turfa cava um túnel: abre passagens, atalhos e esconderijos.",
   "files": [
    "src/data/partners.ts"
@@ -7088,6 +7538,12 @@
   "pt": "dmg {0}",
   "files": [
    "src/battle/battle.ts"
+  ]
+ },
+ {
+  "pt": "Do outro lado do canal, o caminho do *fundo* leva ao ninho. Salve no Marcador antes!",
+  "files": [
+   "src/data/extras/cap5.ts"
   ]
  },
  {
@@ -7239,6 +7695,18 @@
   "pt": "Dona Faísca quer plantar palmeiras de papel na Aldeia. O Seu Dromo vende *Pote de Vaga-luz*… e ela trocaria um por uma semente. Leve *1 Pote de Vaga-luz*.",
   "files": [
    "src/data/quests.ts"
+  ]
+ },
+ {
+  "pt": "Dona Lamparina",
+  "files": [
+   "src/data/extras/cap6.ts"
+  ]
+ },
+ {
+  "pt": "Dona Ostra",
+  "files": [
+   "src/data/extras/cap5.ts"
   ]
  },
  {
@@ -7433,9 +7901,21 @@
   ]
  },
  {
+  "pt": "E lá no fundo, no *Veio-Mãe*, um carvão acordou com fome de luz. Se chama *Brasão* e se acha rei. Cobre os cristais de fuligem.",
+  "files": [
+   "src/data/extras/cap6.ts"
+  ]
+ },
+ {
   "pt": "E na *Praia*, ali à direita, uma caranguejinha ficou presa debaixo de uma pedra de borrão. Se alguém atravessa esses canais, é ela.",
   "files": [
    "src/data/dialogue/cap5.ts"
+  ]
+ },
+ {
+  "pt": "E na confusão, minhas *cinco pérolas* rolaram pelo arquipélago inteiro. Umas caíram onde só se chega de jangada.",
+  "files": [
+   "src/data/extras/cap5.ts"
   ]
  },
  {
@@ -8118,6 +8598,12 @@
   ]
  },
  {
+  "pt": "Escaninhos com o nome de cada estação: Compasso, Cristal, Espelhos… e um sem nome, só um *ponto preto*. Igual ao mapa do guardanapo.",
+  "files": [
+   "src/data/extras/cap6.ts"
+  ]
+ },
+ {
   "pt": "Escapou da máscara!",
   "files": [
    "src/battle/battle.ts"
@@ -8438,6 +8924,12 @@
   ]
  },
  {
+  "pt": "Eu iluminava a mina com cinco *Cristais de Sinal*: eles pegam a minha chama e espalham pelos túneis. Quando o trem enlouqueceu, o tremor espalhou os cinco pela ferrovia toda.",
+  "files": [
+   "src/data/extras/cap6.ts"
+  ]
+ },
+ {
   "pt": "Eu levo vocês pelo vão. Na subida, é com as suas pernas!",
   "files": [
    "src/data/dialogue/cap3.ts"
@@ -8635,6 +9127,12 @@
   "pt": "Faro Aguçado",
   "files": [
    "src/data/partners.ts"
+  ]
+ },
+ {
+  "pt": "Farol da Vovó Luzia",
+  "files": [
+   "src/data/extras/cap5.ts"
   ]
  },
  {
@@ -8927,6 +9425,12 @@
   ]
  },
  {
+  "pt": "Foi ela que tomou o baixio da Dona Ostra! Olha o tamanho dessa casca!",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
   "pt": "Foi ele que me prendeu na pedra! E roubou a lente do farol!",
   "files": [
    "src/data/dialogue/cap5.ts"
@@ -9208,6 +9712,12 @@
   "pt": "Girafa · Teatro",
   "files": [
    "src/ui/gallery.ts"
+  ]
+ },
+ {
+  "pt": "Girar essa manivela pesada deixou você mais forte, Tomo. E olha: tinha uma água de coco esquecida no suporte.",
+  "files": [
+   "src/data/extras/cap5.ts"
   ]
  },
  {
@@ -9748,6 +10258,12 @@
   ]
  },
  {
+  "pt": "Jangada? Sou eu! A gente acha, Dona Ostra.",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
   "pt": "Jato de Nanquim",
   "files": [
    "src/data/enemies.ts"
@@ -9799,6 +10315,18 @@
   "pt": "Lá do telhado mais alto se chega ao *ninho* das tesouras.",
   "files": [
    "src/data/rooms_cidade.ts"
+  ]
+ },
+ {
+  "pt": "Lá longe… um barquinho piscou de volta! Ele respondeu ao nosso sinal!",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
+  "pt": "Lá no alto das pedras, à esquerda, tem um baú. *Pule* de pedra em pedra.",
+  "files": [
+   "src/data/extras/cap5.ts"
   ]
  },
  {
@@ -9962,6 +10490,12 @@
   ]
  },
  {
+  "pt": "Lasca de cristal verde com etiqueta da ferrovia. Pega qualquer chama e espalha pelo túnel. A Dona Lamparina, na Mina de Cristal, quer os cinco.",
+  "files": [
+   "src/data/extras/cap6.ts"
+  ]
+ },
+ {
   "pt": "Lascas",
   "files": [
    "src/data/enemies.ts"
@@ -10019,6 +10553,18 @@
   "pt": "Leque plissado que dança sem parar no próprio cabo. Cada vareta é uma lâmina de papel.",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Leste, Norte, Oeste, Sul! Uma tábua do assoalho saltou: o cofrinho secreto da Vovó Luzia!",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
+  "pt": "Leva esse retalho velho de vela de barco. Sua caranguejinha vai ficar ainda mais forte.",
+  "files": [
+   "src/data/extras/cap5.ts"
   ]
  },
  {
@@ -10255,6 +10801,12 @@
   ]
  },
  {
+  "pt": "Madrepérola",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
   "pt": "Maestro dos Ventos",
   "files": [
    "src/data/enemies.ts",
@@ -10284,6 +10836,18 @@
   "pt": "Mais um bando! Esse tatu tá me olhando feio!",
   "files": [
    "src/data/extras/convidados.ts"
+  ]
+ },
+ {
+  "pt": "Mais um barco respondeu! Os pescadores deixaram umas Folhas na janela.",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
+  "pt": "Mais um malote prontinho! O correio pagou umas Folhas pelo serviço.",
+  "files": [
+   "src/data/extras/cap6.ts"
   ]
  },
  {
@@ -10362,6 +10926,12 @@
   "pt": "Mãos de Encadernador",
   "files": [
    "src/data/quests.ts"
+  ]
+ },
+ {
+  "pt": "Mapas do arquipélago, um por cima do outro. Num deles, alguém circulou um *baixio* depois do Farol: “cuidado, ostras dentuças”.",
+  "files": [
+   "src/data/extras/cap5.ts"
   ]
  },
  {
@@ -10699,6 +11269,12 @@
   ]
  },
  {
+  "pt": "Melhor não cegar as gaivotas.",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
   "pt": "Memória I — O Primeiro Norte",
   "files": [
    "src/data/dialogue/serra.ts"
@@ -10878,6 +11454,24 @@
   "pt": "mg-hud {0}",
   "files": [
    "src/world/minigames.ts"
+  ]
+ },
+ {
+  "pt": "Mina de Cristal — Galeria",
+  "files": [
+   "src/data/extras/cap6.ts"
+  ]
+ },
+ {
+  "pt": "Mina de Cristal — Trilho dos Vagonetes",
+  "files": [
+   "src/data/extras/cap6.ts"
+  ]
+ },
+ {
+  "pt": "Mina de Cristal e Pátio de Manobras",
+  "files": [
+   "src/data/extras/cap6.ts"
   ]
  },
  {
@@ -11068,6 +11662,12 @@
   ]
  },
  {
+  "pt": "Mordida Nacarada",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
   "pt": "Morsa · Oficina",
   "files": [
    "src/ui/gallery.ts"
@@ -11165,6 +11765,12 @@
   ]
  },
  {
+  "pt": "Na ilha da Vovó Luzia, a borda da *direita* leva a um baixio cheio de ostras. E a porta do farol fica aberta.",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
   "pt": "Na ilha do meio, lanternas de leitura procuram intrusos. *Véu*!",
   "files": [
    "src/data/rooms_arquivo.ts"
@@ -11255,6 +11861,12 @@
   ]
  },
  {
+  "pt": "Nascente, norte, poente, sul… Aposto que é a ordem das placas da rosa dos ventos!",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
   "pt": "Naturalista",
   "files": [
    "src/core/achievements.ts"
@@ -11316,6 +11928,12 @@
   ]
  },
  {
+  "pt": "Ninho da Madrepérola",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
   "pt": "Ninho das Tesouras",
   "files": [
    "src/data/rooms_cidade.ts"
@@ -11361,6 +11979,12 @@
   "pt": "No mapa, aperte {y} de frente para um *bloco* ou um *ferrolho de mecanismo*: ele investe e empurra ou aciona — até do outro lado de um vão.",
   "files": [
    "src/data/tutorials.ts"
+  ]
+ },
+ {
+  "pt": "No meio do túnel, no *fundo*, tem mais um muro de papelão. A Turfa jura que a mina dela fica atrás.",
+  "files": [
+   "src/data/extras/cap6.ts"
   ]
  },
  {
@@ -11447,6 +12071,12 @@
   "pt": "Número de Encerramento",
   "files": [
    "src/data/guests.ts"
+  ]
+ },
+ {
+  "pt": "Nuvem de Fuligem",
+  "files": [
+   "src/data/extras/cap6.ts"
   ]
  },
  {
@@ -11624,6 +12254,12 @@
   ]
  },
  {
+  "pt": "O Baixio das Ostras! Aqui a água é rasinha… quer dizer, era. Agora é nanquim até o joelho.",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
   "pt": "O barquinho agora conhece três caminhos. E tem uma torre de páginas que a Mestra Odila não para de comentar…",
   "files": [
    "src/data/dialogue/cap8.ts"
@@ -11699,6 +12335,18 @@
   "pt": "O Bosque fica pra lá… mas antes a gente precisa resolver o que está acontecendo no *porão da biblioteca*.",
   "files": [
    "src/data/dialogue/cap1.ts"
+  ]
+ },
+ {
+  "pt": "O Brasão apagou? Então o calor vai embora, a fuligem assenta e os cristais respiram. Você é um ferroviário de verdade, menino.",
+  "files": [
+   "src/data/extras/cap6.ts"
+  ]
+ },
+ {
+  "pt": "O calor vem de trás do papelão do *fundo*, à direita. É ali o Veio-Mãe. Salve antes!",
+  "files": [
+   "src/data/extras/cap6.ts"
   ]
  },
  {
@@ -12093,9 +12741,27 @@
   ]
  },
  {
+  "pt": "O ninho da Madrepérola fica depois do *Rochedo*, subindo pelo fundo da ilhota da direita.",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
+  "pt": "O ninho está livre! A Dona Ostra vai querer saber. E tem um baú ali no canto.",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
   "pt": "O ninho está quieto agora. Só sobrou o barulho do vento.",
   "files": [
    "src/data/rooms_cidade.ts"
+  ]
+ },
+ {
+  "pt": "O ninho ficou quietinho. Só sobrou o barulho das ondas de nanquim.",
+  "files": [
+   "src/data/extras/cap5.ts"
   ]
  },
  {
@@ -12285,6 +12951,12 @@
   ]
  },
  {
+  "pt": "O Rei da Fornalha",
+  "files": [
+   "src/data/extras/cap6.ts"
+  ]
+ },
+ {
   "pt": "O relógio de bolso do Seu Gaspar parou junto com o deserto. Falta uma *Engrenagem de Cobre*, que alguém guardou num baú do Acampamento.",
   "files": [
    "src/data/quests.ts"
@@ -12294,6 +12966,12 @@
   "pt": "O Relógio do Gaspar",
   "files": [
    "src/data/quests.ts"
+  ]
+ },
+ {
+  "pt": "O Rochedo das Gaivotas. Pedra em cima de pedra… e um baú lá no topo!",
+  "files": [
+   "src/data/extras/cap5.ts"
   ]
  },
  {
@@ -12447,6 +13125,12 @@
   ]
  },
  {
+  "pt": "O trem apitou antes! As cartas *pulam e somem rápido*: chegue perto e *Carimbe* logo que aparecerem.",
+  "files": [
+   "src/data/extras/cap6.ts"
+  ]
+ },
+ {
   "pt": "O trem noturno da Ferrovia de Cristal. Com o Selo aparafusado no peito, decidiu que não para em estação nenhuma.",
   "files": [
    "src/data/enemies.ts"
@@ -12468,6 +13152,24 @@
   "pt": "O túnel continua atrás da parede de papelão do *fundo*, à direita. Chame a *Turfa* de frente para ela.",
   "files": [
    "src/data/rooms_ferrovia.ts"
+  ]
+ },
+ {
+  "pt": "O Vagão-Correio do trem noturno! Escaninhos, sacos de carta… e tudo bagunçado depois do tremor.",
+  "files": [
+   "src/data/extras/cap6.ts"
+  ]
+ },
+ {
+  "pt": "O Veio-Mãe brilha verde de novo. A mina inteira vai acordar com essa luz.",
+  "files": [
+   "src/data/extras/cap6.ts"
+  ]
+ },
+ {
+  "pt": "O Veio-Mãe fica depois do *Trilho dos Vagonetes*, atrás de mais papelão. A Turfa sabe.",
+  "files": [
+   "src/data/extras/cap6.ts"
   ]
  },
  {
@@ -12627,6 +13329,12 @@
   ]
  },
  {
+  "pt": "Olha ali na ilhota: uma concha gigante… *chorando*?",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
   "pt": "Olha as ilhazinhas no canto da página! Eu tô ali, ó. Aquele pontinho coral.",
   "files": [
    "src/data/dialogue/cap5.ts"
@@ -12747,6 +13455,12 @@
   ]
  },
  {
+  "pt": "Opa, caíram umas Folhas do bolso da rede. A Capitã guarda troco em todo canto!",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
   "pt": "Opções",
   "files": [
    "src/main.ts",
@@ -12778,6 +13492,12 @@
   ]
  },
  {
+  "pt": "Os *5 Cristais de Sinal* da Dona Lamparina se espalharam pela ferrovia: na *Estação*, no *Vagão-Restaurante*, no fundo do *Pátio de Manobras* e na *Mina de Cristal* (atrás do papelão da Galeria e no alto do Trilho dos Vagonetes). Alguns só a *Turfa* alcança.",
+  "files": [
+   "src/data/extras/cap6.ts"
+  ]
+ },
+ {
   "pt": "Os caminhos daqui têm *pedestais de prisma*. Eu giro a sala e as paredes de gelo trocam de lado. Vem comigo!",
   "files": [
    "src/data/dialogue/cap7.ts"
@@ -12787,6 +13507,18 @@
   "pt": "Os canais aqui são fundos. Poste em poste, chefe. Sem pressa.",
   "files": [
    "src/data/dialogue/cap5.ts"
+  ]
+ },
+ {
+  "pt": "Os cinco cristais de sinal! Olha como eles pegam a minha chama e jogam pelo túnel inteiro. Verde, verde, verde!",
+  "files": [
+   "src/data/extras/cap6.ts"
+  ]
+ },
+ {
+  "pt": "Os cristais do Veio-Mãe tão brilhando! Dona Lamparina precisa ver isso. E ó, um baú!",
+  "files": [
+   "src/data/extras/cap6.ts"
   ]
  },
  {
@@ -12832,6 +13564,12 @@
   ]
  },
  {
+  "pt": "Os sacos estão se mexendo… BILHETES PICOTADOS! Fizeram ninho nas cartas!",
+  "files": [
+   "src/data/extras/cap6.ts"
+  ]
+ },
+ {
   "pt": "Os telhados da cidade! Um vão de céu, e depois telhado em cima de telhado… lá no alto deve ser o ninho.",
   "files": [
    "src/data/dialogue/cap3.ts"
@@ -12856,6 +13594,24 @@
   ]
  },
  {
+  "pt": "Ostra de papelão pregueado que trocou a pérola por uma fileira de dentes de grampo. Serve à Madrepérola.",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
+  "pt": "Ostra Dentuça",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
+  "pt": "Ostras Dentuças",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
   "pt": "Ótimo. Eu marco o tempo, você marca os golpes.",
   "files": [
    "src/data/extras/convidados.ts"
@@ -12865,6 +13621,12 @@
   "pt": "Ouça! Tique-taque! O tempo voltou e meus ponteiros também. Obrigada, menino.",
   "files": [
    "src/data/dialogue/cap2.ts"
+  ]
+ },
+ {
+  "pt": "Ouro de Tolo",
+  "files": [
+   "src/data/extras/cap6.ts"
   ]
  },
  {
@@ -12883,6 +13645,12 @@
   "pt": "Ouvi barulho de cavar no túnel, atrás do muro do fundo. Alguém está lá embaixo há dias.",
   "files": [
    "src/data/dialogue/cap6.ts"
+  ]
+ },
+ {
+  "pt": "Ouviu isso? Tem *eco* atrás desse papelão. Aí atrás é a minha mina! A Mina de Cristal!",
+  "files": [
+   "src/data/extras/cap6.ts"
   ]
  },
  {
@@ -13000,6 +13768,12 @@
   ]
  },
  {
+  "pt": "Palafita da Capitã Coral",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
   "pt": "Palco Principal",
   "files": [
    "src/data/rooms_teatro.ts"
@@ -13018,9 +13792,21 @@
   ]
  },
  {
+  "pt": "Pancada Incandescente",
+  "files": [
+   "src/data/extras/cap6.ts"
+  ]
+ },
+ {
   "pt": "Papel Encerado",
   "files": [
    "src/data/badges.ts"
+  ]
+ },
+ {
+  "pt": "Papelão no fundo, à esquerda. Atrás dele, alguma coisa brilha verde. *Turfa*!",
+  "files": [
+   "src/data/extras/cap6.ts"
   ]
  },
  {
@@ -13048,9 +13834,21 @@
   ]
  },
  {
+  "pt": "Parafuso de Ouro",
+  "files": [
+   "src/data/extras/cap6.ts"
+  ]
+ },
+ {
   "pt": "Parafuso de papel-alumínio que se soltou do trilho e saiu rolando atrás de quem o perdeu.",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Parafuso pintado de dourado que se acha a peça mais importante da mina. Gira, brilha e não segura nada.",
+  "files": [
+   "src/data/extras/cap6.ts"
   ]
  },
  {
@@ -13423,6 +14221,36 @@
   ]
  },
  {
+  "pt": "Pérola da Dona Ostra",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
+  "pt": "Pérolas brilham mesmo no nanquim. Procure no *Recife*, na *Gruta*, aqui no *Baixio*… e dizem que tem uma *escrita* na areia do Rochedo que fala de uma.",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
+  "pt": "Pérolas da Dona Ostra",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
+  "pt": "Pérolas na Maré",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
+  "pt": "Pérolas pelo arquipélago e uma rainha no ninho. Anotado, Tomo: dois pedidos!",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
   "pt": "Personagens e criaturas que você já viu, montados peça por peça.",
   "files": [
    "src/ui/gallery.ts"
@@ -13474,6 +14302,12 @@
   "pt": "Peso de papel enrolado em volta de um pote de luz.",
   "files": [
    "src/data/recipes.ts"
+  ]
+ },
+ {
+  "pt": "Picareta fora do compasso dá dor nas costas. Bata *quando a bolinha passar no círculo*.",
+  "files": [
+   "src/data/extras/cap6.ts"
   ]
  },
  {
@@ -13775,6 +14609,12 @@
   ]
  },
  {
+  "pt": "Plic… ploc… GOTAS DE NANQUIM! Entraram pela janela da Capitã Coral!",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
   "pt": "Pó de Asa",
   "files": [
    "src/data/enemies.ts"
@@ -13846,6 +14686,12 @@
   "pt": "Pontos de Agulha",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Por dentro do farol! Uma escada em caracol, uma lente do tamanho de uma mesa… e uma *rosa dos ventos* no chão.",
+  "files": [
+   "src/data/extras/cap5.ts"
   ]
  },
  {
@@ -13969,6 +14815,12 @@
   "pt": "Pouca areia…",
   "files": [
    "src/battle/battle.ts"
+  ]
+ },
+ {
+  "pt": "Pra cima é com as suas pernas, chefe. Pro outro lado do canal, é comigo.",
+  "files": [
+   "src/data/extras/cap5.ts"
   ]
  },
  {
@@ -14208,6 +15060,12 @@
   ]
  },
  {
+  "pt": "Psiu! Não carimba, não carimba! Sou do bem. *Dona Lamparina*, lanterna-guia da Mina de Cristal. Quarenta anos sem mandar ninguém parar.",
+  "files": [
+   "src/data/extras/cap6.ts"
+  ]
+ },
+ {
   "pt": "Psst! Ei! Aqui embaixo. Seu Ponto, o que sopra as falas. Mas eu perdi o *roteiro* quando fugi pelo alçapão.",
   "files": [
    "src/data/dialogue/cap4.ts"
@@ -14292,6 +15150,12 @@
   ]
  },
  {
+  "pt": "Quando o nanquim subiu, a *Madrepérola*, uma concha-rainha metida, juntou as ostras dentuças e tomou o ninho lá em cima do Rochedo.",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
   "pt": "Quando o Vigor do Tomo cai a 3 ou menos, ele recebe 1 de dano a menos.",
   "files": [
    "src/data/badges.ts"
@@ -14360,6 +15224,12 @@
   ]
  },
  {
+  "pt": "Que braço firme! Nem o Seu Apito marca o tempo assim. Toma, guardei esse café quente pra quem cantasse direitinho.",
+  "files": [
+   "src/data/extras/cap6.ts"
+  ]
+ },
+ {
   "pt": "Que calor parado… olha, Tomo, a areia está *flutuando*. O tempo não anda aqui.",
   "files": [
    "src/data/dialogue/cap2.ts"
@@ -14417,6 +15287,12 @@
   "pt": "Quem puxa os fios manda trocar *tudo*: nomes, rostos, finais. Figurantes, em cena!",
   "files": [
    "src/data/dialogue/cap4.ts"
+  ]
+ },
+ {
+  "pt": "Quente aqui… muito quente. Os cristais estão todos *pretos de fuligem*.",
+  "files": [
+   "src/data/extras/cap6.ts"
   ]
  },
  {
@@ -14794,6 +15670,12 @@
   ]
  },
  {
+  "pt": "Rei nada! Você é um carvãozinho que comeu fuligem demais!",
+  "files": [
+   "src/data/extras/cap6.ts"
+  ]
+ },
+ {
   "pt": "Relâmpago",
   "files": [
    "src/data/arena.ts"
@@ -14951,6 +15833,12 @@
   ]
  },
  {
+  "pt": "Rochedo das Gaivotas",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
   "pt": "Rock_1_E",
   "files": [
    "src/render/forest.ts"
@@ -14999,9 +15887,21 @@
   ]
  },
  {
+  "pt": "Rolo de Maré",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
   "pt": "Rolos de papiro antigo que se enrolaram em forma de ossos. Guarda a pirâmide desde antes dos relógios.",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Rosca Dourada",
+  "files": [
+   "src/data/extras/cap6.ts"
   ]
  },
  {
@@ -15088,6 +15988,12 @@
   "pt": "Running_A",
   "files": [
    "src/render/model3d.ts"
+  ]
+ },
+ {
+  "pt": "Sacos de carta de lona. Um deles diz “*Extraviadas*”.",
+  "files": [
+   "src/data/extras/cap6.ts"
   ]
  },
  {
@@ -15816,6 +16722,12 @@
   ]
  },
  {
+  "pt": "Sinais do Farol",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
   "pt": "Sinal Vermelho",
   "files": [
    "src/data/enemies.ts"
@@ -15891,6 +16803,12 @@
   "pt": "Só tem água de chuva e uma folha boiando.",
   "files": [
    "src/data/search.ts"
+  ]
+ },
+ {
+  "pt": "Só tem uma luzinha piscando ali perto. Uma lanterna… *falando sozinha*?",
+  "files": [
+   "src/data/extras/cap6.ts"
   ]
  },
  {
@@ -16312,9 +17230,27 @@
   ]
  },
  {
+  "pt": "Tem papel *farfalhando* do lado direito do vagão. Bilhetes soltos?",
+  "files": [
+   "src/data/extras/cap6.ts"
+  ]
+ },
+ {
+  "pt": "Tem um *desenho apagado* gravado na areia da esquerda. Quem lê inscrições é a *Fennec*.",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
   "pt": "Tem um *Mural de Desafios* novo na Praça. Lutas com regras, e o prêmio é um emblema que não se vende em loja!",
   "files": [
    "src/data/rooms.ts"
+  ]
+ },
+ {
+  "pt": "Tem um *plic-ploc* vindo do lado direito da casa… nanquim pingando onde não devia.",
+  "files": [
+   "src/data/extras/cap5.ts"
   ]
  },
  {
@@ -16327,6 +17263,12 @@
   "pt": "Tem um bilhete preso na Pena. Lê aí, eu não alcanço. Eu sou uma bússola, não uma girafa.",
   "files": [
    "src/data/dialogue/prologo.ts"
+  ]
+ },
+ {
+  "pt": "Tem um bilhete: “Para o próximo faroleiro. Não gaste tudo em bala de goma.”",
+  "files": [
+   "src/data/extras/cap5.ts"
   ]
  },
  {
@@ -16345,6 +17287,12 @@
   "pt": "Tem uma *marca* na areia ali. Chegue perto e me chame: eu leio.",
   "files": [
    "src/data/dialogue/cap2.ts"
+  ]
+ },
+ {
+  "pt": "Tem uma lanterna velha *piscando* perto da entrada. Parece que quer conversar.",
+  "files": [
+   "src/data/extras/cap6.ts"
   ]
  },
  {
@@ -16576,6 +17524,12 @@
   "pt": "Toda noite eu subo e conto os barcos. Ontem foram três. Hoje, quatro. Amanhã, quem sabe, o seu.",
   "files": [
    "src/data/dialogue/cap5.ts"
+  ]
+ },
+ {
+  "pt": "Todas antes da maré! Nem as gaivotas são tão rápidas. Toma, uma *Âncora de Bolso* que a maré me trouxe.",
+  "files": [
+   "src/data/extras/cap5.ts"
   ]
  },
  {
@@ -16985,6 +17939,12 @@
   ]
  },
  {
+  "pt": "Três ilhotas. A *Pinça* atravessa de poste em poste. Na da direita, um caminho pelo *fundo* sobe para o Rochedo.",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
   "pt": "Três peixinhos de papel: um laranja, um amarelo e um vermelho. O Seu Gaspar deu nome pra eles: Manchete, Rodapé e Errata.",
   "files": [
    "src/data/dialogue/casas.ts"
@@ -17341,6 +18301,18 @@
   ]
  },
  {
+  "pt": "Um carvão chamado *Brasão* se coroou rei no *Veio-Mãe*, no fundo da Mina de Cristal, e cobre os cristais de fuligem. Cave até lá com a Turfa e apague a coroa dele.",
+  "files": [
+   "src/data/extras/cap6.ts"
+  ]
+ },
+ {
+  "pt": "Um carvãozinho do Veio-Mãe que comeu fuligem até virar rei da fornalha. Usa uma coroa de brasa e cobre os cristais de preto.",
+  "files": [
+   "src/data/extras/cap6.ts"
+  ]
+ },
+ {
   "pt": "Um coco dobrado, um canudinho e dois chás misturados.",
   "files": [
    "src/data/recipes.ts"
@@ -17497,6 +18469,18 @@
   ]
  },
  {
+  "pt": "Um vagão-correio! Mas o Fiscal está bem na frente da porta. Primeiro ele.",
+  "files": [
+   "src/data/extras/cap6.ts"
+  ]
+ },
+ {
+  "pt": "Um vagonete passa lá atrás de vez em quando. Pule nas pedras da esquerda para ver o que tem lá no alto.",
+  "files": [
+   "src/data/extras/cap6.ts"
+  ]
+ },
+ {
   "pt": "Um vão de céu! Fica na beirada, olhando pro outro lado, e me chama. Eu seguro o cachecol.",
   "files": [
    "src/data/dialogue/cap3.ts"
@@ -17533,9 +18517,21 @@
   ]
  },
  {
+  "pt": "Uma *rosa dos ventos* pintada no assoalho. O *diário de bordo* na escrivaninha conta a ordem em que os barcos voltam.",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
   "pt": "Uma *Traça Grampeadora*! Ela veio da Biblioteca, com certeza. E tá com fome de margem!",
   "files": [
    "src/data/dialogue/prologo.ts"
+  ]
+ },
+ {
+  "pt": "Uma âncora de verdade pendurada na parede, com um bilhete: “Do vovô. Nunca soltar em nanquim.”",
+  "files": [
+   "src/data/extras/cap5.ts"
   ]
  },
  {
@@ -17644,6 +18640,12 @@
   "pt": "Uma concha de papelão do tamanho de um chapéu. Lá dentro, alguém escreveu: *\"maré alta, tinta alta\"*.",
   "files": [
    "src/data/dialogue/cap5.ts"
+  ]
+ },
+ {
+  "pt": "Uma concha enorme está *suspirando* na ilhota da esquerda. Vamos conversar com ela.",
+  "files": [
+   "src/data/extras/cap5.ts"
   ]
  },
  {
@@ -17773,6 +18775,18 @@
   ]
  },
  {
+  "pt": "Uma pérola de papel nacarado, redondinha. Brilha até no nanquim. A Dona Ostra, no Baixio, quer as cinco de volta.",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
+  "pt": "Uma pérola enterrada! “O.”… de Ostra, claro. Ela escondeu essa antes da confusão.",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
   "pt": "Uma pipa pela metade. A vareta de bambu ainda está cheirando a cola. Sem mexer, Tomo, ela ainda vai voar!",
   "files": [
    "src/data/dialogue/casas.ts"
@@ -17800,6 +18814,12 @@
   "pt": "Uma rajada espalhou *Folhas* pelo caminho!",
   "files": [
    "src/world/world.ts"
+  ]
+ },
+ {
+  "pt": "Uma rede de dormir feita de rede de pesca. Tem até uma estrela-do-mar de travesseiro.",
+  "files": [
+   "src/data/extras/cap5.ts"
   ]
  },
  {
@@ -17887,6 +18907,12 @@
   ]
  },
  {
+  "pt": "Vá com a maré, menino.",
+  "files": [
+   "src/data/extras/cap5.ts"
+  ]
+ },
+ {
   "pt": "Vaga-lume que deixou a lanterna da cauda apagar de tanto susto. Quando acende, morde em dobro.",
   "files": [
    "src/data/enemies.ts"
@@ -17908,6 +18934,12 @@
   "pt": "Vagão-Cofre",
   "files": [
    "src/data/rooms_ferrovia.ts"
+  ]
+ },
+ {
+  "pt": "Vagão-Correio",
+  "files": [
+   "src/data/extras/cap6.ts"
   ]
  },
  {
@@ -17962,6 +18994,12 @@
   "pt": "vec3 transformed = vec3(position) + normalize(normal) * {0};",
   "files": [
    "src/render/model3d.ts"
+  ]
+ },
+ {
+  "pt": "Veio-Mãe",
+  "files": [
+   "src/data/extras/cap6.ts"
   ]
  },
  {
