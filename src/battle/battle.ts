@@ -51,6 +51,8 @@ type Action =
   | { kind: 'item'; id: string; target: Foe | null }
   | { kind: 'defender' } | { kind: 'fugir' } | { kind: 'examinar'; target: Foe } | { kind: 'relogio' };
 
+/** Enemy intent badge (next blow, damage, steals Tinta / tactic) is hidden by request. */
+const SHOW_INTENT = false;
 const TOMO_HOME = new THREE.Vector3(-3.7, 0, 0.9);
 const SLOTS = [new THREE.Vector3(1.5, 0, 0.9), new THREE.Vector3(3.4, 0, 0.2), new THREE.Vector3(5.2, 0, 1.0)];
 const BOSS_SLOTS = [new THREE.Vector3(3.2, 0, 0.3), new THREE.Vector3(0.9, 0, 1.2), new THREE.Vector3(5.6, 0, 1.2)];
@@ -1299,9 +1301,10 @@ export class Battle {
     if (f.def.flying && f.grounded === 1 && !(f.def.boss && this.furia)) return false;
     return true;
   }
+  // the foe's next blow is still planned in advance, just no longer shown above its head
   private intentHtml(f: Foe): string {
     const a = f.intent;
-    if (!a || f.flipped || !f.alive) return '';
+    if (!SHOW_INTENT || !a || f.flipped || !f.alive) return '';
     const k = a.kind;
     // separate text nodes so the attack name and the notes translate on their own
     let ic = 'alvo', extra = '';
