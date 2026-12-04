@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 220" data-atlas="border:5;grain:1;scale:1.5">
+<!-- Pá de moinho perdida: uma vela de papel creme esticada numa grade de varetas de madeira, com um remendo vermelho. -->
+<g stroke="#2a2230" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="54" y="150" width="12" height="66" fill="#8a5a34"/>
+  <path d="M20 14 L100 8 L104 152 L16 156 Z" fill="#f4ecd6"/>
+  <path d="M20 14 L100 8 L104 152 L16 156 Z" fill="none"/>
+  <path d="M60 10 V154 M18 60 L102 56 M17 108 L103 104" fill="none" stroke="#8a5a34" stroke-width="4"/>
+  <path d="M66 112 L94 110 L96 146 L68 148 Z" fill="#e2483a" stroke-width="4"/>
+  <path d="M72 120 L90 119 M74 132 L90 131" fill="none" stroke-width="2.5"/>
+</g>
+</svg>

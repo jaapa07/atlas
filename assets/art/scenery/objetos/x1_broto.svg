@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 170" data-atlas="border:5;grain:1;scale:1.5">
+<!-- Chapeuzinho-de-Luz: broto de cogumelo de papel vegetal verde-água que brilha, com halo amarelo e duas folhinhas. -->
+<g stroke="#2a2230" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <circle cx="70" cy="70" r="62" fill="#fbe27a" stroke="none" opacity="0.55"/>
+  <path d="M58 82 C54 112 54 140 60 158 L80 158 C86 140 86 112 82 82 Z" fill="#f4ecd6"/>
+  <path d="M22 86 C22 46 46 24 70 24 C94 24 118 46 118 86 C96 96 44 96 22 86 Z" fill="#6fd3c4"/>
+  <path d="M40 70 C48 54 60 46 72 44" fill="none" stroke="#fffaf0" stroke-width="5"/>
+  <path d="M60 150 C44 150 34 140 32 128 C46 128 56 136 60 146 Z M80 150 C96 150 106 140 108 128 C94 128 84 136 80 146 Z" fill="#7fa86a" stroke-width="4"/>
+</g>
+</svg>
