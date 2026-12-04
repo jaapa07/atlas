@@ -154,8 +154,17 @@ export class Puppet {
   squash(amount: number): void { this.sqV += amount * 14; }
 
   /** Play a one-shot clip and resolve when it ends. */
+  /** Plays a one-shot and resolves when it ends. Never hangs: a missing clip, or one that fell back to a looping
+   *  motion (e.g. 'unflip' → 'idle'), resolves after one pass, with a hard cap for anything else. */
   once(name: string, speed = 1): Promise<void> {
-    return new Promise((res) => this.play(name, { speed, restart: true, onEnd: res }));
+    return new Promise((res) => {
+      let done = false;
+      const fin = (): void => { if (!done) { done = true; res(); } };
+      this.play(name, { speed, restart: true, onEnd: fin });
+      const len = this.model ? this.mLen : this.clip ? this.clip.len / Math.max(0.01, speed) : 0;
+      const looping = this.model ? this.mLoop : !!this.clip?.loop;
+      void tw.wait(looping || !len ? Math.min(len || 0.4, 1.2) : len + 1.5).then(fin);
+    });
   }
 
   setExpression(e: string): void {
