@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" data-atlas="border:6;grain:1;scale:2">
-<!-- Tomo Ruma, cartógrafo aprendiz. Cut-out puppet: each p:* group is exported as its own piece. -->
+<!-- Tomo Ruma, cartógrafo aprendiz em armadura de papel samurai (dō laqueado, sode, kusazuri, hakama). Cut-out puppet: each p:* group is exported as its own piece. -->
 <defs>
   <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efdcb6"/><stop offset="1" stop-color="#dfc69a"/></linearGradient>
   <linearGradient id="vest" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9993f"/><stop offset="1" stop-color="#b9772d"/></linearGradient>
@@ -7,56 +7,86 @@
     <rect width="14" height="14" fill="#24315c"/><rect width="14" height="4" y="5" fill="#efe4c9"/>
   </pattern>
   <pattern id="mapgrid" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#f4ecd6"/><path d="M8 0H0V8" fill="none" stroke="#9fb6c9" stroke-width="0.8"/></pattern>
+  <linearGradient id="lacquer" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d23c2c"/><stop offset="1" stop-color="#9c2620"/></linearGradient>
+  <linearGradient id="iron" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a5262"/><stop offset="1" stop-color="#2f3542"/></linearGradient>
+  <linearGradient id="indigo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f3f73"/><stop offset="1" stop-color="#22305a"/></linearGradient>
+  <pattern id="wrap" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#2a2230"/><rect width="4" height="4" fill="#e9dcc0"/></pattern>
 </defs>
 
 <g id="p:arm_l" stroke="#2a2230" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-  <path d="M64 140 C54 152 52 172 55 196 L69 197 C69 178 72 160 78 148 Z" fill="#e7d7b5"/>
-  <path d="M60 170 C59 180 60 188 62 196" fill="none" stroke="#c9b68f" stroke-width="2"/>
-  <ellipse cx="62" cy="203" rx="9" ry="10" fill="url(#skin)"/>
+  <!-- wide kimono sleeve -->
+  <path d="M64 140 C52 152 48 168 50 184 L72 184 C72 168 74 156 80 148 Z" fill="url(#indigo)"/>
+  <!-- iron bracer (kote) -->
+  <path d="M54 182 L70 182 L69 198 L56 198 Z" fill="url(#iron)"/>
+  <path d="M56 188 L69 188 M56 193 L69 193" stroke="#8a93a6" stroke-width="1.6"/>
+  <ellipse cx="62" cy="203" rx="9" ry="9" fill="url(#skin)"/>
+  <!-- shoulder plate (sode): lacquered lames laced in gold -->
+  <path d="M58 136 L82 134 L80 166 L54 168 Z" fill="url(#lacquer)"/>
+  <path d="M57 147 L81 145 M56 157 L80 155" stroke="#6e1a16" stroke-width="2"/>
+  <path d="M63 138 L62 166 M70 137 L69 166 M77 136 L75 165" stroke="#f0c75a" stroke-width="1.6" stroke-dasharray="3 3"/>
 </g><!--/p:arm_l-->
 
 <g id="p:leg_l" stroke="#2a2230" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-  <path d="M80 222 L80 266 L95 266 L96 222 Z" fill="url(#skin)"/>
-  <path d="M74 262 C74 256 80 254 88 255 L97 256 C99 262 100 272 99 284 C99 290 95 292 88 292 L70 292 C64 292 62 288 64 284 C66 278 72 276 75 272 Z" fill="#6b4430"/>
-  <path d="M66 285 L98 285" stroke="#4a2c1f" stroke-width="2"/>
-  <path d="M78 262 L95 262" stroke="#8a5a3e" stroke-width="2"/>
+  <!-- hakama leg -->
+  <path d="M78 220 L98 220 L99 250 L74 252 Z" fill="url(#indigo)"/>
+  <path d="M87 222 L86 250" stroke="#1b2647" stroke-width="2"/>
+  <!-- iron shin guard (suneate) -->
+  <path d="M78 248 L96 248 L95 272 L80 272 Z" fill="url(#iron)"/>
+  <path d="M80 256 L95 256 M80 264 L95 264" stroke="#d8b04a" stroke-width="1.8"/>
+  <!-- tabi + straw sandal (waraji) -->
+  <path d="M77 270 L96 270 C98 276 99 282 98 286 L68 286 C64 286 63 282 66 279 C70 276 76 275 78 272 Z" fill="#f4ecd6"/>
+  <path d="M64 286 L99 286 L99 292 L64 292 C61 292 61 286 64 286 Z" fill="#c9a24e"/>
+  <path d="M72 278 L86 284 M88 271 L84 284" stroke="#b4893a" stroke-width="2"/>
 </g><!--/p:leg_l-->
 
 <g id="p:leg_r" stroke="#2a2230" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-  <path d="M104 222 L104 266 L120 266 L120 222 Z" fill="url(#skin)"/>
-  <path d="M102 256 L112 255 C120 254 126 256 126 262 L125 272 C128 276 134 278 136 284 C138 288 136 292 130 292 L112 292 C105 292 101 290 101 284 C100 272 100 262 102 256 Z" fill="#6b4430"/>
-  <path d="M102 285 L134 285" stroke="#4a2c1f" stroke-width="2"/>
-  <path d="M105 262 L122 262" stroke="#8a5a3e" stroke-width="2"/>
+  <path d="M102 220 L122 220 L126 252 L101 250 Z" fill="url(#indigo)"/>
+  <path d="M113 222 L114 250" stroke="#1b2647" stroke-width="2"/>
+  <path d="M104 248 L122 248 L120 272 L105 272 Z" fill="url(#iron)"/>
+  <path d="M105 256 L120 256 M105 264 L120 264" stroke="#d8b04a" stroke-width="1.8"/>
+  <path d="M104 270 L123 270 L122 272 C124 275 130 276 134 279 C137 282 136 286 132 286 L102 286 C101 282 102 276 104 270 Z" fill="#f4ecd6"/>
+  <path d="M101 286 L136 286 C139 286 139 292 136 292 L101 292 Z" fill="#c9a24e"/>
+  <path d="M128 278 L114 284 M112 271 L116 284" stroke="#b4893a" stroke-width="2"/>
 </g><!--/p:leg_r-->
 
 <g id="p:scarf_tail" stroke="#2a2230" stroke-width="3" stroke-linejoin="round">
-  <path d="M84 126 C70 132 52 136 34 132 C30 140 31 150 36 156 C54 158 72 150 90 138 Z" fill="url(#scarfStripe)"/>
+  <!-- crimson neck cord tails (agemaki) -->
+  <path d="M84 126 C70 132 52 136 34 132 C30 140 31 150 36 156 C54 158 72 150 90 138 Z" fill="#c23b2e"/>
+  <path d="M40 136 C56 140 70 138 84 132 M38 150 C54 150 70 144 86 136" fill="none" stroke="#f0c75a" stroke-width="2"/>
   <path d="M34 132 L26 128 M36 156 L27 160 M33 144 L24 145" stroke-width="2.4" stroke-linecap="round"/>
 </g><!--/p:scarf_tail-->
 
 <g id="p:body" stroke="#2a2230" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-  <!-- shorts -->
-  <path d="M74 200 L126 200 L127 226 L103 228 L100 216 L97 228 L73 226 Z" fill="#2b3a67"/>
-  <path d="M100 206 L100 216" stroke="#1b2647" stroke-width="2"/>
-  <!-- shirt + vest -->
-  <path d="M70 140 C76 132 90 130 100 130 C110 130 124 132 130 140 L131 204 L69 204 Z" fill="#f1e6cd"/>
-  <path d="M70 142 C74 136 82 133 90 132 L98 170 L96 204 L69 204 Z" fill="url(#vest)"/>
-  <path d="M130 142 C126 136 118 133 110 132 L102 170 L104 204 L131 204 Z" fill="url(#vest)"/>
-  <circle cx="92" cy="180" r="2.6" fill="#f3d98a"/><circle cx="92" cy="193" r="2.6" fill="#f3d98a"/>
-  <path d="M75 178 L86 178" stroke="#8f5a22" stroke-width="2"/>
-  <!-- belt + carimbo -->
-  <path d="M69 198 L131 198 L131 206 L69 206 Z" fill="#5a3726"/>
-  <rect x="96" y="196" width="9" height="11" rx="2" fill="#d8b04a"/>
-  <!-- strap -->
-  <path d="M124 136 L132 140 L80 206 L72 202 Z" fill="#7a4f33"/>
-  <!-- map bag on hip -->
-  <path d="M52 186 L82 186 L84 216 C84 220 80 222 76 222 L58 222 C54 222 50 220 50 216 Z" fill="#8a5a3b"/>
-  <path d="M52 186 C58 196 76 196 82 186" fill="#a36d48"/>
-  <rect x="56" y="170" width="11" height="22" rx="5" fill="url(#mapgrid)" transform="rotate(-14 61 181)"/>
-  <rect x="66" y="172" width="9" height="20" rx="4.5" fill="#f4ecd6" transform="rotate(8 70 182)"/>
-  <circle cx="67" cy="200" r="3" fill="#d8b04a"/>
-  <!-- scarf wrap -->
-  <path d="M74 124 C84 118 116 118 126 124 C130 130 128 138 124 141 C112 136 88 136 76 141 C71 137 70 130 74 124 Z" fill="url(#scarfStripe)"/>
+  <!-- hakama top under the skirt plates -->
+  <path d="M72 200 L128 200 L128 224 L72 224 Z" fill="url(#indigo)"/>
+  <!-- kimono with crossed collar -->
+  <path d="M70 140 C76 132 90 130 100 130 C110 130 124 132 130 140 L131 204 L69 204 Z" fill="url(#indigo)"/>
+  <path d="M84 132 L100 160 L116 132" fill="none" stroke="#efe4c9" stroke-width="6"/>
+  <path d="M84 132 L100 160 L116 132" fill="none" stroke="#2a2230" stroke-width="1.5"/>
+  <!-- lacquered breastplate (dō): horizontal lames with gold lacing -->
+  <path d="M72 152 C82 146 118 146 128 152 L129 196 L71 196 Z" fill="url(#lacquer)"/>
+  <path d="M72 163 C84 159 116 159 128 163 M71 174 C84 170 116 170 129 174 M71 185 C84 181 116 181 129 185" fill="none" stroke="#6e1a16" stroke-width="2"/>
+  <path d="M80 152 L80 195 M90 150 L90 195 M100 149 L100 195 M110 150 L110 195 M120 152 L120 195" stroke="#f0c75a" stroke-width="1.6" stroke-dasharray="3 3.5"/>
+  <!-- compass-rose crest (mon) -->
+  <circle cx="100" cy="166" r="8" fill="#f4ecd6"/>
+  <path d="M100 159 L102.5 166 L100 173 L97.5 166 Z M93 166 L100 163.5 L107 166 L100 168.5 Z" fill="#c23b2e" stroke-width="1.2"/>
+  <!-- obi + carimbo -->
+  <path d="M69 196 L131 196 L131 206 L69 206 Z" fill="#efe4c9"/>
+  <path d="M69 201 L131 201" stroke="#c9b68f" stroke-width="2"/>
+  <rect x="95" y="194" width="10" height="13" rx="2" fill="#d8b04a"/>
+  <!-- skirt plates (kusazuri) -->
+  <path d="M70 206 L86 206 L85 228 L69 226 Z" fill="url(#lacquer)"/>
+  <path d="M88 206 L112 206 L111 230 L89 230 Z" fill="url(#lacquer)"/>
+  <path d="M114 206 L130 206 L131 226 L115 228 Z" fill="url(#lacquer)"/>
+  <path d="M70 216 L85 216 M89 217 L111 217 M115 216 L130 216" stroke="#6e1a16" stroke-width="2"/>
+  <path d="M77 207 L77 226 M100 207 L100 229 M123 207 L123 226" stroke="#f0c75a" stroke-width="1.6" stroke-dasharray="3 3"/>
+  <!-- map scroll case on the hip (still a cartographer) -->
+  <rect x="54" y="176" width="12" height="30" rx="6" fill="#8a5a3b" transform="rotate(-12 60 191)"/>
+  <rect x="55" y="170" width="10" height="8" rx="3" fill="url(#mapgrid)" transform="rotate(-12 60 174)"/>
+  <circle cx="61" cy="196" r="2.6" fill="#d8b04a"/>
+  <!-- neck cord wrap -->
+  <path d="M76 124 C86 119 114 119 124 124 C128 129 127 135 123 138 C112 134 88 134 77 138 C72 134 72 128 76 124 Z" fill="#c23b2e"/>
+  <path d="M80 129 C92 126 108 126 120 129" fill="none" stroke="#f0c75a" stroke-width="2"/>
 </g><!--/p:body-->
 
 <g id="p:head" stroke="#2a2230" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
@@ -67,6 +97,13 @@
   <path d="M46 84 L30 70 L46 66 L28 46 L50 48 L40 24 L62 34 L64 8 L80 26 L92 0 L102 22 L118 2 L124 26 L144 10 L140 34 L164 30 L152 50 L172 56 L154 66 L170 80 L152 78 C146 62 138 58 130 56 C128 64 120 66 114 58 C108 66 96 66 90 58 C84 66 72 68 66 58 C60 64 54 72 46 84 Z" fill="#f2c230"/>
   <path d="M64 8 L74 36 M92 0 L96 30 M118 2 L114 30 M144 10 L132 38 M40 24 L60 44 M164 30 L144 48 M28 46 L50 58 M172 56 L152 62" fill="none" stroke="#d99a1c" stroke-width="2.4"/>
   <path d="M62 34 L72 44 L80 26 L86 40 L92 30" fill="none" stroke="#fbe27a" stroke-width="3"/>
+  <!-- hachimaki headband with the compass crest, knot tails flying back -->
+  <path d="M152 50 L170 40 L174 50 L158 56 Z" fill="#c23b2e"/>
+  <path d="M150 56 L172 60 L168 70 L150 62 Z" fill="#a82f24"/>
+  <path d="M48 58 C66 48 134 48 152 52 L153 62 C134 58 66 58 47 68 Z" fill="#c23b2e"/>
+  <path d="M50 63 C68 54 132 54 152 57" fill="none" stroke="#f0c75a" stroke-width="1.6"/>
+  <circle cx="100" cy="56" r="6" fill="#f4ecd6" stroke-width="2"/>
+  <path d="M100 51 L101.8 56 L100 61 L98.2 56 Z" fill="#c23b2e" stroke="none"/>
 </g><!--/p:head-->
 
 <g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round" stroke-linejoin="round">
@@ -110,19 +147,24 @@
 </g><!--/p:glasses-->
 
 <g id="p:arm_r" stroke="#2a2230" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-  <path d="M122 148 C128 160 131 178 131 196 L145 196 C147 172 144 152 136 140 Z" fill="#e7d7b5"/>
-  <path d="M138 168 C139 178 139 188 138 196" fill="none" stroke="#c9b68f" stroke-width="2"/>
-  <ellipse cx="138" cy="203" rx="9" ry="10" fill="url(#skin)"/>
+  <path d="M120 148 C126 156 128 168 128 184 L150 184 C152 168 146 152 136 140 Z" fill="url(#indigo)"/>
+  <path d="M130 182 L146 182 L144 198 L131 198 Z" fill="url(#iron)"/>
+  <path d="M131 188 L145 188 M131 193 L144 193" stroke="#8a93a6" stroke-width="1.6"/>
+  <ellipse cx="138" cy="203" rx="9" ry="9" fill="url(#skin)"/>
+  <path d="M118 134 L142 136 L146 168 L120 166 Z" fill="url(#lacquer)"/>
+  <path d="M119 145 L143 147 M120 155 L145 157" stroke="#6e1a16" stroke-width="2"/>
+  <path d="M125 136 L127 166 M132 136 L134 166 M139 137 L141 167" stroke="#f0c75a" stroke-width="1.6" stroke-dasharray="3 3"/>
 </g><!--/p:arm_r-->
 
 <g id="p:prop_pena" stroke="#2a2230" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-  <!-- giant fountain pen held in the front hand, nib down-forward -->
-  <path d="M132 120 L146 116 L150 196 L138 198 Z" fill="#24315c"/>
-  <path d="M133 136 L147 133" stroke="#d8b04a" stroke-width="4"/>
-  <path d="M136 186 L149 184" stroke="#d8b04a" stroke-width="4"/>
+  <!-- the giant fountain pen, mounted like a katana: wrapped grip, gold guard, steel nib -->
+  <path d="M132 120 L146 116 L148 178 L136 180 Z" fill="url(#wrap)"/>
+  <path d="M131 114 L146 110 L147 120 L132 124 Z" fill="#d8b04a"/>
+  <path d="M136 180 L148 178 L150 196 L138 198 Z" fill="#24315c"/>
+  <ellipse cx="143" cy="180" rx="12" ry="4" fill="#d8b04a"/>
   <path d="M138 198 L150 196 L150 214 L144 232 L138 214 Z" fill="#c9cdd3"/>
   <path d="M144 204 L144 224" stroke-width="2"/>
   <circle cx="144" cy="206" r="2" fill="#2a2230"/>
-  <path d="M140 110 L146 116 M146 116 L137 104" stroke="#d8b04a" stroke-width="3"/>
+  <path d="M136 112 L130 98 M140 111 L138 96" stroke="#c23b2e" stroke-width="3"/>
 </g><!--/p:prop_pena-->
 </svg>
