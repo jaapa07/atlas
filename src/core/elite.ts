@@ -13,8 +13,8 @@ export const ELITE_INFO: Record<EliteTrait, { name: string; desc: string }> = {
 export const ELITE_CHANCE = 0.1;
 export const ELITE_REWARD = 3;
 
-export const rollElite = (rnd = Math.random): EliteTrait | undefined =>
-  rnd() < ELITE_CHANCE ? ELITE_TRAITS[Math.floor(rnd() * ELITE_TRAITS.length)] : undefined;
+export const rollElite = (rnd = Math.random, mult = 1): EliteTrait | undefined =>
+  rnd() < ELITE_CHANCE * mult ? ELITE_TRAITS[Math.floor(rnd() * ELITE_TRAITS.length)] : undefined;
 
 /** Tints a puppet gold (materials are cloned so ordinary copies keep their colours). Safe to call again. */
 export function goldify(root: THREE.Object3D): void {

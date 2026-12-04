@@ -1,4 +1,5 @@
 /** Pause binder (fichário), options with key remapping, save slots, touch controls. */
+import { ACHIEVEMENTS } from '../core/achievements';
 import { input, BUTTONS, keyName, DEFAULT_KEYS, type Btn } from '../core/input';
 import { audio, sfx } from '../core/audio';
 import { game, saveOptions, readSlot, writeSlot, SLOTS, effectiveQuality, type GameState } from '../core/state';
@@ -53,7 +54,7 @@ const fmtTime = (s: number): string => { const h = Math.floor(s / 3600), m = Mat
 
 export function slotLabel(s: GameState | null): string {
   if (!s) return '<i>— página em branco —</i>';
-  return `${ROOMS[s.room]?.name ?? s.room} · Nível ${s.stats.nivel} · ${fmtTime(s.playTime)}`;
+  return `${ROOMS[s.room]?.name ?? s.room} · Nível ${s.stats.nivel} · ${fmtTime(s.playTime)}${s.mode === 'dificil' ? ` · ${tr('Difícil')}` : ''}${s.ngplus ? ` · NG+${s.ngplus > 1 ? s.ngplus : ''}` : ''}`;
 }
 
 /** Choose a slot to write. Resolves true if saved. */
@@ -103,6 +104,7 @@ export function pauseMenu(onTitle: () => void): Promise<void> {
       ...(game.state.badges.length ? [{ id: 'emblemas', label: 'Emblemas', ic: 'emblemas' }] : []),
       { id: 'atlas', label: 'Atlas', ic: 'atlas' },
       { id: 'diario', label: 'Diário', ic: 'diario' },
+      { id: 'conquistas', label: 'Conquistas', ic: 'selos' },
       { id: 'opcoes', label: 'Opções', ic: 'opcoes' },
     ];
     let tab = 0;
@@ -215,6 +217,11 @@ function renderTab(id: string): string {
     const best = s.bestiary.map((b) => ENEMIES[b]).filter(Boolean);
     return `<div class="bp-cols"><div class="bp-card"><h3>Objetivo</h3><p class="goal">${markup(objective())}</p><h3>Pedidos</h3>${Object.entries(s.quests).map(([q, st2]) => `<p>${st2 === 'feita' ? '✔' : '•'} <b>${QUESTS[q]?.title ?? q}</b>${st2 === 'feita' ? '' : `<br><small>${markup(QUESTS[q]?.desc ?? '')}</small>`}</p>`).join('') || '<p>Nenhum pedido aceito. Veja o Quadro de Pedidos na Praça.</p>'}${huntsHtml()}<h3>Tempo de jogo</h3><p>${fmtTime(s.playTime)}</p></div>
       <div class="bp-card"><h3>Bestiário</h3>${best.map((e) => `<p><b>${e.name}</b> <small>Vigor ${e.hp} · Ataque ${e.atk} · Defesa ${e.def}</small><br>${markup(e.card)}</p>`).join('') || '<p>Examine inimigos com a Rosinha para preencher.</p>'}</div></div>`;
+  }
+  if (id === 'conquistas') {
+    const got = ACHIEVEMENTS.filter((a) => s.flags[`conq_${a.id}`]).length;
+    return `<div class="bp-card wide"><h3>Conquistas</h3><p class="sub">Carimbos: <b>${got}/${ACHIEVEMENTS.length}</b>${s.mode === 'dificil' ? ` · <b>${tr('Difícil')}</b>` : ''}${s.ngplus ? ` · <b>${tr('Novo Jogo+')} ${s.ngplus}</b>` : ''}</p>
+      <div class="badge-grid stamps">${ACHIEVEMENTS.map((a) => { const on = !!s.flags[`conq_${a.id}`]; return `<div class="badge stamp ${on ? 'eq' : 'off'}"><span class="bdg" style="--c:${on ? a.color : '#b9ad9a'}">${icon('selos')}</span><b>${on ? a.name : '???'}</b><span>${markup(a.desc)}</span></div>`; }).join('')}</div></div>`;
   }
   return `<div class="bp-card wide"><h3>Opções</h3><p>${btnLabels('{a}')} para abrir áudio, texto, acessibilidade e controles.</p></div>`;
 }

@@ -365,3 +365,7 @@ body.in-opening .touch { display: none !important; }
 .foe-tag .intent i { font-style: normal; font-size: .9em; opacity: .8; }
 .foe-tag.elite .nm { background: linear-gradient(135deg, #ffe27a, #e9b23a); border-color: #7a4a10; }
 .foe-tag .el { background: #2a2230; color: #ffd76a; border-radius: 3px; padding: 0 6px; font-size: .9em; }
+/* Conquistas: carimbos do Diário */
+.stamps .stamp .bdg { border-radius: 50%; transform: rotate(-8deg); }
+.stamps .stamp.off { opacity: .55; filter: grayscale(.8); }
+.stamps .stamp.eq .bdg { box-shadow: 0 0 0 3px #fbf3dc, 0 0 0 5px var(--c); }

@@ -29,7 +29,9 @@ export interface GameState {
   hunts: Record<string, number>;      // Caçadas: victories counted per hunt
   visits: number;                     // rooms entered (map enemies come back after RESPAWN_ROOMS)
   beaten: Record<string, number>;
-  loadouts: string[][];               // three saved badge sets     // map enemy group → visit count when it was defeated
+  loadouts: string[][];               // three saved badge sets
+  mode: 'normal' | 'dificil';         // Difícil: enemy blows hit +1 unless the defence is EXATO; fewer tips
+  ngplus: number;                     // how many times this save went through Novo Jogo+
   playTime: number;
   savedAt: number;
 }
@@ -48,7 +50,7 @@ export function newGame(): GameState {
     chapter: 0,
     collected: [],
     bestiary: [],
-    hunts: {}, visits: 0, beaten: {}, loadouts: [[], [], []],
+    hunts: {}, visits: 0, beaten: {}, loadouts: [[], [], []], mode: 'normal', ngplus: 0,
     quests: {},
     playTime: 0,
     savedAt: 0,

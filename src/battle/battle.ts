@@ -23,6 +23,8 @@ import type { BattleReq, BattleResult } from '../world/world';
 import { ELITE_INFO, ELITE_REWARD, goldify, type EliteTrait } from '../core/elite';
 import { partner, setPartnerHp, hasBadge, techCost, techVigor, tomoPower } from '../core/party';
 import { game as G2 } from '../core/state';
+import { count, checkAchievements } from '../core/achievements';
+import { tr } from '../core/i18n';
 import { PARTNERS } from '../data/partners';
 import type { PartnerMove } from '../data/partners';
 
@@ -84,6 +86,7 @@ export class Battle {
   private partnerBonus = 0;
   private techBonus = 0;
   private roots = 0;
+  private touched = false; // Arena: Tomo took damage (breaks 'intocavel')
   private perfect = 0; // consecutive perfect defenses (counter grows, ranged gets reflected)
 
   constructor(private view: View) {
@@ -413,7 +416,7 @@ export class Battle {
     this.turn = 0; this.fled = false; this.furia = false; this.defending = false;
     this.examined = new Set(game.state.bestiary);
     this.meter = req.tutorial ? 0 : Math.max(hasBadge('primeiro_traco') ? 30 : 0, Math.min(this.meter, 40));
-    this.dazzled = 0; this.tranca = false; this.roots = 0; this.perfect = 0;
+    this.dazzled = 0; this.tranca = false; this.roots = 0; this.perfect = 0; this.touched = false;
     this.build(req);
     ui.root.appendChild(this.layer);
     this.layer.classList.add('on');
@@ -427,6 +430,8 @@ export class Battle {
     audio.play(req.music ?? 'batalha', 0.4);
     await this.openBook();
 
+    if (hasBadge('fita_azul') && !req.tutorial) this.meter = Math.max(this.meter, 50);
+    if (req.rules?.length || req.turns) await this.banner_(this.ruleText(req), 1.8);
     if (hasBadge('relogio_corda')) { const st0 = game.state.stats; st0.tinta = Math.min(st0.tintaMax, st0.tinta + 3); hud.refresh(); }
     if (hasBadge('aplauso')) this.addMeter(30 / (hasBadge('margem_larga') ? 1.5 : 1));
     if (req.boss) await this.bossIntro();
@@ -439,6 +444,7 @@ export class Battle {
     if (req.enemyFirst && !req.firstStrike && !req.tutorial) { await this.banner_('Emboscada!'); if (await this.enemyPhase()) result = 'lose'; }
     while (!result) {
       this.turn++;
+      if (req.turns && this.turn > req.turns) { await this.banner_('Tempo esgotado!'); result = 'lose'; break; }
       this.defending = false;
       this.tranca = false;
       if (hasBadge('cachecol') && this.buddyAlive()) { const pt = partner()!; if (pt.hp < pt.def.hp[pt.level - 1]) { setPartnerHp(pt.hp + 1); this.refreshBuddy(); } }
@@ -449,6 +455,7 @@ export class Battle {
       this.planIntents();
       const act = await this.playerTurn();
       if (this.fled) { result = 'flee'; break; }
+      if (await this.broken()) { result = 'lose'; break; }
       if (!this.foes.some((f) => f.alive)) { result = 'win'; break; }
       if (this.buddyAlive() && this.masked > 0) {
         this.masked--;
@@ -458,6 +465,7 @@ export class Battle {
       if (act) await this.audienceMoment();
       if (game.state.stats.vigor <= 0) { result = 'lose'; break; }
       if (await this.enemyPhase()) { result = 'lose'; break; }
+      if (await this.broken()) { result = 'lose'; break; }
       if (!this.foes.some((f) => f.alive)) { result = 'win'; break; }
       if (this.tide === 'tomo') {
         if (this.bubble > 0) { this.bubble--; this.numberAt(this.tomo.root, 'A bolha segurou a maré!', 'info'); }
@@ -549,12 +557,30 @@ export class Battle {
   }
 
   private async tip(id: string, text: string, force = false): Promise<void> {
-    if (!force && (this.tipsShown.has(id) || (!this.req.tutorial && !this.req.boss))) return;
+    if (!force && (this.tipsShown.has(id) || (!this.req.tutorial && !this.req.boss) || (G2.state.mode === 'dificil' && !this.req.tutorial))) return;
     this.tipsShown.add(id);
     await say('rosinha', 'rosinha', text, 'neutral', this.above(this.ros.root, 0.9), (on) => this.ros.talk(on));
   }
 
   // ================================================================== player turn
+
+  /** Arena challenge rules shown at the start of the fight. */
+  private ruleText(req: BattleReq): string {
+    const t: string[] = [];
+    if (req.rules?.includes('sem_tecnicas')) t.push(tr('sem técnicas'));
+    if (req.rules?.includes('sem_itens')) t.push(tr('sem itens'));
+    if (req.rules?.includes('intocavel')) t.push(tr('sem levar dano'));
+    if (req.rules?.includes('sozinho')) t.push(tr('sem parceiro'));
+    if (req.rules?.includes('fragil')) t.push(tr('com 5 de Vigor'));
+    if (req.turns) t.push(tr('em até {n} turnos').replace('{n}', String(req.turns)));
+    return `${tr('Desafio:')} *${t.join(' · ')}*`;
+  }
+  /** An arena rule was broken: the challenge is lost on the spot. */
+  private async broken(): Promise<boolean> {
+    if (!this.touched || !this.req.rules?.includes('intocavel')) return false;
+    await this.banner_('Você foi atingido!');
+    return true;
+  }
 
   private async playerTurn(): Promise<boolean> {
     for (;;) {
@@ -569,9 +595,10 @@ export class Battle {
 
   private async chooseAction(): Promise<Action | null> {
     const st = game.state.stats;
-    const techs = this.blank || this.sewn === 'tecnicas' ? [] : game.state.techniques.filter((t) => TECHNIQUES[t]);
-    const atlas = Object.values(ATLAS_TECHNIQUES).filter((t) => flag(t.flag));
-    const items = this.sewn === 'itens' ? [] : Object.entries(game.state.items).filter(([id, n]) => ITEMS[id] && n > 0);
+    const noTech = !!this.req.rules?.includes('sem_tecnicas');
+    const techs = this.blank || this.sewn === 'tecnicas' || noTech ? [] : game.state.techniques.filter((t) => TECHNIQUES[t]);
+    const atlas = noTech ? [] : Object.values(ATLAS_TECHNIQUES).filter((t) => flag(t.flag));
+    const items = this.sewn === 'itens' || this.req.rules?.includes('sem_itens') ? [] : Object.entries(game.state.items).filter(([id, n]) => ITEMS[id] && n > 0);
     const ground = this.foes.filter((f) => f.alive && !this.air(f));
     const cards: { key: string; label: string; ic: string; desc: string; off: boolean }[] = [
       { key: 'carimbo', label: 'Carimbo', ic: 'carimbo', desc: this.tide === 'tomo' ? 'A maré de nanquim cobre o seu lado: *não dá para pular* até ela baixar.' : BASIC.carimbo.desc, off: ground.length === 0 || this.tide === 'tomo' },
@@ -1144,6 +1171,9 @@ export class Battle {
       if (hasBadge('vidro_fino')) base += 1;
       if (hasBadge('ultimo_folego') && G2.state.stats.vigor <= 5) base += 2;
       if (act === 'pena' && hasBadge('pena_de_corvo')) base += 2;
+      if (act === 'carimbo' && grade === 'exato' && hasBadge('luva_campea')) base += 1;
+      if (act === 'pena' && this.turn === 1 && hasBadge('pena_relampago')) base += 2;
+      if (f.def.boss && hasBadge('cinturao')) base += 1;
       if (act === 'carimbo' && hasBadge('pena_de_corvo')) base = Math.max(0, base - 1);
       if (act === 'pena' && hasBadge('mancha_teimosa')) base = Math.max(0, base - 1);
       if (act === 'carimbo' && hasBadge('tudo_ou_nada')) base = grade === 'exato' ? base + 2 : grade === 'falha' ? 0 : base;
@@ -1240,7 +1270,7 @@ export class Battle {
 
   /** Rosinha explains a mechanic the first time it ever happens (once per save). */
   private async onceTip(id: string, text: string): Promise<void> {
-    if (flag(`dica_${id}`)) return;
+    if (flag(`dica_${id}`) || G2.state.mode === 'dificil') return;
     setFlag(`dica_${id}`);
     await this.tip(id, text, true);
   }
@@ -1275,7 +1305,7 @@ export class Battle {
     const k = a.kind;
     // separate text nodes so the attack name and the notes translate on their own
     let ic = 'alvo', extra = '';
-    const dmg = `${a.dmg * (f.charged ? 2 : 1) + (f.elite === 'furioso' && a.dmg > 0 ? 1 : 0)}${(a.hits ?? 1) > 1 ? `×${a.hits}` : ''}`;
+    const dmg = `${a.dmg * (f.charged ? 2 : 1) + (f.elite === 'furioso' && a.dmg > 0 ? 1 : 0) + (G2.state.mode === 'dificil' && a.dmg > 0 ? 1 : 0)}${(a.hits ?? 1) > 1 ? `×${a.hits}` : ''}`;
     if (k === 'invocar' || k === 'raizes') { ic = 'equipe'; extra = '<i>reforço</i>'; }
     else if (k === 'roubar') { ic = 'tinta'; extra = `<em>${dmg}</em><i>rouba Tinta</i>`; }
     else if (a.dmg <= 0) ic = 'tatica';
@@ -1740,6 +1770,7 @@ export class Battle {
     let d = rules.damageToTomo(dmg, g, defending || this.tranca);
     if (hasBadge('espinho_reverso') && g === 'ok') d = rules.damageToTomo(dmg, 'falha', defending || this.tranca);
     if (this.vic === 'tomo' && hasBadge('vidro_fino') && g !== 'exato') d += 1;
+    if (G2.state.mode === 'dificil' && g !== 'exato' && dmg > 0) d += 1; // Difícil: only a perfect defence fully saves you
     if (this.vic === 'tomo' && hasBadge('casca_grossa')) d = Math.max(0, d - 1);
     if (this.vic === 'buddy' && hasBadge('casco_firme')) d = Math.max(0, d - 1);
     if (this.vic === 'tomo' && hasBadge('sombra_fiel') && G2.state.stats.vigor <= 3) d = Math.max(0, d - 1);
@@ -1751,6 +1782,7 @@ export class Battle {
       this.vfx.spawn('escudo', at); this.vfx.spawn('trinca', at); sfx('defesa_perfeita');
       this.addMeter(rules.meterGain.defesaPerfeita);
       this.perfect++;
+      if (this.vic === 'tomo') count('perfeitas');
       this.numberAt(vr, this.perfect > 1 ? `Defesa perfeita ×${this.perfect}!` : 'Defesa perfeita!', 'info');
       if (hasBadge('gelo_fino') && f.def.flippable && !f.flipped && f.alive) { f.flipped = 2; void f.p.once('flip').then(() => f.alive && f.p.play('flipped')); this.number(f, 'Escorregou no gelo!', 'info'); this.refreshTag(f); }
       if (hasBadge('eco_amigo')) { if (this.vic === 'tomo') { const s3 = G2.state.stats; if (s3.vigor < s3.vigorMax) { s3.vigor++; hud.refresh(); this.numberAt(this.tomo.root, '+1', 'heal'); } } else { const pt = partner(); if (pt && pt.hp > 0) { setPartnerHp(pt.hp + 1); this.refreshBuddy(); } } }
@@ -2108,6 +2140,7 @@ export class Battle {
   private async hurtTomo(d: number, label?: string): Promise<void> {
     const st = game.state.stats;
     st.vigor = Math.max(0, st.vigor - d);
+    if (d > 0) this.touched = true;
     hud.refresh();
     sfx('dano');
     this.view.shake(0.22, 0.3);
@@ -2224,6 +2257,7 @@ export class Battle {
       if (f.elite && !(f.def.drops ?? []).length) drops.push('cha');
     }
     if (hasBadge('cofrinho')) marcos = 0;
+    count('vitorias'); const eliteKills = this.foes.filter((f) => f.elite).length; if (eliteKills) count('elites', eliteKills);
     st.marcos += marcos;
     st.folhas += folhas;
     const hunt = recordKills(this.foes.map((f) => f.def.id));
@@ -2247,6 +2281,7 @@ export class Battle {
     });
     box.remove();
     while (st.marcos >= 100) await this.levelUp();
+    checkAchievements();
   }
 
   private async levelUp(): Promise<void> {

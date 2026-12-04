@@ -195,6 +195,7 @@ export const CAP1: Record<string, Step[]> = {
     { cam: null },
   ],
 
+  mural_arena: [{ arena: true }],
   quadro: [
     { say: 'rosinha', text: 'O *Quadro de Pedidos*! Gente da vila pede ajuda aqui. Cada pedido vale uma recompensa.', expr: 'happy' },
     { board: true },

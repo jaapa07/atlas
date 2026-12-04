@@ -56,4 +56,10 @@ export const BADGES: Record<string, BadgeDef> = {
   espinho_reverso: { id: 'espinho_reverso', name: 'Espelho de Espinhos', desc: 'Defesas perfeitas devolvem +1 e já rebatem tiros na primeira; defesa comum não reduz dano.', cost: 2, price: 60, color: '#7d8fa0' },
   tinta_sangue: { id: 'tinta_sangue', name: 'Tinta de Sangue', desc: 'Técnicas não gastam Tinta, mas custam 2 de Vigor.', cost: 2, price: 65, color: '#8e1f2c' },
   mancha_teimosa: { id: 'mancha_teimosa', name: 'Mancha Teimosa', desc: 'Manchado dura 2 turnos a mais e Carimbo na tinta dá +3 em vez de +2; Pena causa 1 a menos.', cost: 1, price: 40, color: '#2b3f6e' },
+  // Arena dos Desafios: só se ganha vencendo um desafio
+  luva_campea: { id: 'luva_campea', name: 'Luva de Campeã', desc: 'Carimbo EXATO causa +1 de dano.', cost: 1, price: 0, color: '#d94f3d' },
+  pena_relampago: { id: 'pena_relampago', name: 'Pena-Relâmpago', desc: 'No primeiro turno da batalha, a Pena causa +2.', cost: 1, price: 0, color: '#f2d64b' },
+  fita_azul: { id: 'fita_azul', name: 'Fita Azul', desc: 'Toda batalha começa com a Margem em 50%.', cost: 2, price: 0, color: '#3b6fd1' },
+  trofeu_dourado: { id: 'trofeu_dourado', name: 'Troféu Dourado', desc: 'Inimigos de elite aparecem no mapa com o dobro de frequência.', cost: 1, price: 0, color: '#e8b931' },
+  cinturao: { id: 'cinturao', name: 'Cinturão do Atlas', desc: 'Todos os golpes do Tomo causam +1 contra chefes.', cost: 2, price: 0, color: '#7a4a9e' },
 };

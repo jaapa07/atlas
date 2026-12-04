@@ -25,6 +25,8 @@ import { tw, wait, clamp, lerp } from '../core/tween';
 import { ui, say, card, tutorial, toast, fade, el, markup, btnLabels, menu } from '../ui/ui';
 import { atelieMenu } from '../ui/menus';
 import { TOWER } from '../data/tower';
+import { CHALLENGES } from '../data/arena';
+import { count, checkAchievements } from '../core/achievements';
 import { RESPAWN_ROOMS } from '../data/hunts';
 import { Ambient, ambientFor, PaperClouds } from '../render/ambient';
 import { ForestDressing, wantsForest } from '../render/forest';
@@ -33,7 +35,7 @@ import { rollElite, goldify, type EliteTrait } from '../core/elite';
 import { marcosFor } from '../battle/rules';
 import { icon } from '../ui/icons';
 import { hud } from '../ui/hud';
-import { partner, joinPartner, levelUpPartner, healParty, hasBadge, tomoPower } from '../core/party';
+import { partner, joinPartner, levelUpPartner, healParty, hasBadge, tomoPower, setPartnerHp } from '../core/party';
 import { PARTNERS } from '../data/partners';
 import { BADGES } from '../data/badges';
 import { QUESTS } from '../data/quests';
@@ -46,7 +48,8 @@ const SEA_WAVES: [number, number, number][] = [[-9, -3.4, 1.3], [-2.5, -4.4, 1.5
 const TREE_SPRITES = /\/(arvore|arvore_b|pinheiro|arvore_musgo|palmeira|pinheiro_gelo)$/;
 
 export type BattleResult = 'win' | 'lose' | 'flee';
-export interface BattleReq { party: string[]; stage: string; elite?: EliteTrait; boss?: boolean; music?: string; tutorial?: boolean; noFlee?: boolean; firstStrike?: boolean; enemyFirst?: boolean }
+export type ArenaRule = 'sem_tecnicas' | 'sem_itens' | 'intocavel' | 'sozinho' | 'fragil';
+export interface BattleReq { rules?: ArenaRule[]; turns?: number; party: string[]; stage: string; elite?: EliteTrait; boss?: boolean; music?: string; tutorial?: boolean; noFlee?: boolean; firstStrike?: boolean; enemyFirst?: boolean }
 
 interface Actor { id: string; puppet: Puppet; rig: string; talk?: string; x: number; z: number }
 interface MapEnemy { spawn: { id: string; party: string[]; patrol?: [number, number][] }; puppet: Puppet; elite?: EliteTrait; x: number; z: number; t: number; leg: number; stun: number; chasing: boolean }
@@ -280,7 +283,7 @@ export class World {
       pup.play('walk');
       this.roomGroup.add(pup.root);
       // now and then the group is led by a golden elite (never before the first battle tutorial, never a boss)
-      const elite = flag('tutorial_batalha') && !ENEMIES[lead]?.boss && !ENEMIES[lead]?.miniboss ? rollElite() : undefined;
+      const elite = flag('tutorial_batalha') && !ENEMIES[lead]?.boss && !ENEMIES[lead]?.miniboss ? rollElite(Math.random, (hasBadge('trofeu_dourado') ? 2 : 1) * (game.state.mode === 'dificil' ? 1.5 : 1)) : undefined;
       if (elite) { pup.root.scale.setScalar(1.15); goldify(pup.root); setTimeout(() => goldify(pup.root), 1500); }
       this.enemies.push({ spawn: e, puppet: pup, x: e.x, z: e.z, t: Math.random() * 3, leg: 0, stun: 0, chasing: false, elite });
     }
@@ -327,14 +330,16 @@ export class World {
       this.roomGroup.add(this.clouds.group);
     }
     this.rollEvent(room, spawn[0]);
+    checkAchievements();
     hud.setRoom(room.name);
   }
 
   /** Random encounters on the map (outdoors, after the first battle): a travelling merchant, a gust of Folhas, a lost chest, an ink spring. */
   private rollEvent(room: RoomDef, spawnX: number): void {
-    if (!flag('tutorial_batalha') || room.dark || !/ceu/.test(room.backdrop.id) || (room.onEnter && test(room.onEnter.cond))) return;
+    if (!flag('tutorial_batalha') || room.dark || room.region === 'vila' || !/ceu/.test(room.backdrop.id) || (room.onEnter && test(room.onEnter.cond))) return;
     if (game.state.visits - this.lastEventVisit < 4 || Math.random() > 0.15) return;
     this.lastEventVisit = game.state.visits;
+    count('eventos');
     const w = room.walk[0];
     const [c0, c1] = room.cam;
     let x = 0;
@@ -1675,6 +1680,7 @@ export class World {
     const at = e.puppet.root.position.clone().setY(1);
     this.vfx.spawn('acerto', at); this.vfx.spawn('recortes', at, { scale: 1.1 }); sfx('acerto');
     this.player.squash(0.15);
+    count('vitorias');
     await tw.run(0.3, (k) => { e.puppet.root.scale.set(1 + k * 0.3, Math.max(0.02, 1 - k), 1); });
     sfx('derrota_inimigo');
     let folhas = 0;
@@ -1765,6 +1771,47 @@ export class World {
       if (next !== 'sim') break;
     }
     audio.play(this.room.music);
+  }
+
+  /** Arena dos Desafios: rule-bound fights. Nothing is lost here: Vigor, Tinta and the partner come back as they were. */
+  async arenaRun(): Promise<void> {
+    const open = CHALLENGES.filter((c) => flag(c.need));
+    const pick = await menu([
+      ...CHALLENGES.map((c) => {
+        const done = flag(`arena_${c.id}`) > 0;
+        return { label: c.name, value: c.id, icon: done ? 'emblemas' : 'atlas', right: done ? '✓' : '', disabled: !open.includes(c),
+          desc: open.includes(c) ? `${c.desc} ${done ? `Prêmio: ${c.folhas} Folhas.` : `Prêmio: emblema *${BADGES[c.badge]?.name}*.`}` : 'Ainda não: avance na história para liberar.' };
+      }),
+      { label: 'Agora não', value: '', icon: 'seta' },
+    ], { title: 'Mural de Desafios' });
+    const c = CHALLENGES.find((x) => x.id === pick);
+    if (!c) return;
+    const st = game.state.stats;
+    const keep = { vigor: st.vigor, tinta: st.tinta, partner: game.state.activePartner, php: partner()?.hp };
+    if (c.rules.includes('sozinho')) game.state.activePartner = null;
+    st.vigor = c.rules.includes('fragil') ? Math.min(5, st.vigorMax) : st.vigorMax;
+    st.tinta = st.tintaMax;
+    if (!c.rules.includes('sozinho')) healParty();
+    hud.refresh();
+    this.active = false;
+    const res = await this.onBattle({ party: c.party, stage: c.stage as BattleReq['stage'], music: c.music ?? 'batalha', noFlee: true, rules: c.rules, turns: c.turns });
+    this.active = true;
+    game.state.activePartner = keep.partner;
+    st.vigor = keep.vigor; st.tinta = keep.tinta;
+    if (keep.php !== undefined && partner()) setPartnerHp(keep.php);
+    hud.refresh();
+    if (res === 'win') {
+      setFlag(`arena_${c.id}`, flag(`arena_${c.id}`) + 1);
+      if (!game.state.badges.includes(c.badge)) {
+        game.state.badges.push(c.badge); sfx('item_raro');
+        await card(`Desafio vencido: ${c.name}!`, `Emblema exclusivo: *${BADGES[c.badge]?.name}*. ${BADGES[c.badge]?.desc ?? ''}`);
+      } else {
+        st.folhas += c.folhas; hud.refresh(); sfx('folha');
+        await card(`Desafio vencido: ${c.name}!`, `+${c.folhas} Folhas.`);
+      }
+    } else await card('Desafio perdido', 'Sem problema: na arena ninguém se machuca de verdade. Tente de novo quando quiser.');
+    audio.play(this.room.music);
+    checkAchievements();
   }
 
   async battle(o: Omit<BattleReq, 'stage'>): Promise<BattleResult> {
@@ -1997,6 +2044,7 @@ export class World {
     } else if ('shop' in s) await shopMenu(s.shop);
     else if ('atelie' in s) await atelieMenu();
     else if ('torre' in s) await this.towerRun();
+    else if ('arena' in s) await this.arenaRun();
     else if ('board' in s) await questBoard();
     else if ('quest' in s) {
       const q = QUESTS[s.quest];

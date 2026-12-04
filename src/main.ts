@@ -198,12 +198,14 @@ class Game {
       const choice = await menu([
         ...(saves.length ? [{ label: 'Continuar', value: 'continuar', icon: 'salvar' }] : []),
         { label: 'Novo jogo', value: 'novo', icon: 'pena' },
+        ...(saves.some((x) => x!.flags.cap8_fim) ? [{ label: 'Novo Jogo+', value: 'ngplus', icon: 'selos', desc: 'Recomece no Difícil levando emblemas, conjuntos, Bestiário e conquistas.' }] : []),
         { label: 'Opções', value: 'opcoes', icon: 'opcoes' },
         { label: 'Galerias', value: 'galerias', icon: 'atlas' },
         { label: 'Créditos', value: 'creditos', icon: 'diario' },
         { label: getLang() === 'en' ? 'Language: English → Português' : 'Idioma: Português → English', value: 'idioma', icon: 'opcoes', desc: 'Português · English' },
       ], { cls: 'menu-title-screen', cancel: false });
       if (choice === 'novo') { if (await this.newGame()) return; }
+      else if (choice === 'ngplus') { if (await this.newGamePlus()) return; }
       else if (choice === 'continuar') { if (await this.continueGame()) return; }
       else if (choice === 'opcoes') await optionsMenu(false);
       else if (choice === 'galerias') await galleryMenu(() => this.credits());
@@ -223,18 +225,49 @@ class Game {
     });
   }
 
-  private async newGame(): Promise<boolean> {
+  /** Picks the notebook a new run goes into (asks before overwriting). */
+  private async pickSlot(prefer?: number): Promise<number | null> {
     const free = SLOTS.find((n) => !readSlot(n));
-    let slot = free ?? 1;
-    if (!free) {
-      const n = await menu(SLOTS.map((k) => ({ label: `Caderno ${k}`, value: k, icon: 'salvar', note: slotLabel(readSlot(k)) })), { title: 'Começar em qual caderno?', cls: 'menu-slots' });
-      if (n === null) return false;
-      if (!(await confirm('Apagar este caderno e começar de novo?'))) return false;
-      slot = n;
-    }
+    if (free && prefer === undefined) return free;
+    const n = await menu(SLOTS.map((k) => ({ label: `Caderno ${k}`, value: k, icon: 'salvar', note: slotLabel(readSlot(k)) })), { title: 'Começar em qual caderno?', cls: 'menu-slots', start: (prefer ?? 1) - 1 });
+    if (n === null) return null;
+    if (readSlot(n) && !(await confirm('Apagar este caderno e começar de novo?'))) return null;
+    return n;
+  }
+
+  private async newGame(): Promise<boolean> {
+    const slot = await this.pickSlot();
+    if (slot === null) return false;
+    const mode = await menu([
+      { label: 'Normal', value: 'normal' as const, icon: 'pena', desc: 'A aventura como foi pensada. A Rosinha explica tudo pelo caminho.' },
+      { label: 'Difícil', value: 'dificil' as const, icon: 'carimbo', desc: 'Todo golpe inimigo causa +1, a menos que a defesa seja EXATO. Mais elites e menos dicas.' },
+    ], { title: 'Dificuldade' });
+    if (!mode) return false;
     game.state = newGame();
+    game.state.mode = mode;
     game.slot = slot;
     await this.openAtlas('cais', [game.state.spawn.x, game.state.spawn.z], 1);
+    return true;
+  }
+
+  /** Novo Jogo+: a finished save starts over on Difícil, keeping what was collected (not the story or the level). */
+  private async newGamePlus(): Promise<boolean> {
+    const done = SLOTS.filter((k) => readSlot(k)?.flags.cap8_fim);
+    const from = done.length === 1 ? done[0] : await menu(done.map((k) => ({ label: `Caderno ${k}`, value: k, icon: 'salvar', note: slotLabel(readSlot(k)) })), { title: 'Levar qual caderno?', cls: 'menu-slots' });
+    if (from === null || from === undefined) return false;
+    const old = readSlot(from)!;
+    const slot = await this.pickSlot(from);
+    if (slot === null) return false;
+    const s = newGame();
+    s.mode = 'dificil';
+    s.ngplus = (old.ngplus ?? 0) + 1;
+    s.badges = [...old.badges];
+    s.loadouts = old.loadouts.map((l) => [...l]);
+    s.bestiary = [...old.bestiary];
+    for (const [k, v] of Object.entries(old.flags)) if (/^(conq_|cnt_|arena_|dica_)/.test(k)) s.flags[k] = v;
+    game.state = s;
+    game.slot = slot;
+    await this.openAtlas('cais', [s.spawn.x, s.spawn.z], 1);
     return true;
   }
 

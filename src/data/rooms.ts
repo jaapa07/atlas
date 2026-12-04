@@ -142,6 +142,7 @@ export const ROOMS: Record<string, RoomDef> = {
       { sprite: `${V}quadro`, id: 'quadro', x: -2.2, z: 3.6, s: 0.9, parts: ['main'], partIf: { main: 'prologo_fim' }, block: [1.4, 0.4], blockIf: 'prologo_fim', pop: 0.45 },
       { sprite: `${V}arbusto`, x: -11.8, z: 4.6, pop: 0.5 },
       { sprite: `${V}arbusto`, x: 12, z: 4.7, pop: 0.5, flip: true },
+      { sprite: `${V}quadro`, id: 'mural', x: 4.9, z: 3.8, s: 0.8, parts: ['main'], partIf: { main: 'cap1_fim' }, block: [1.3, 0.4], blockIf: 'cap1_fim', pop: 0.5, flip: true },
     ],
     npcs: [
       { id: 'tecla', rig: 'tecla', x: -6.4, z: -0.4, talk: 'tecla' },
@@ -159,6 +160,7 @@ export const ROOMS: Record<string, RoomDef> = {
       { kind: 'door', id: 'papelaria_porta', x: -5.3, z: -1.2, w: 1.2, script: 'papelaria_porta' },
       { kind: 'door', id: 'casa_biscoita_porta', x: 7.8, z: -1.2, w: 1.2, to: 'casa_biscoita', spawn: [0, 3.4] },
       { kind: 'inspect', id: 'quadro_pedidos', x: -2.2, z: 3.0, r: 1.3, script: 'quadro', cond: 'prologo_fim' },
+      { kind: 'inspect', id: 'mural_desafios', x: 4.9, z: 3.2, r: 1.2, script: 'mural_arena', cond: 'cap1_fim' },
     ],
     exits: [
       { x0: -14, x1: -12.4, z0: -1, z1: 4.5, to: 'cais', spawn: [11.3, 2], face: -1 },
@@ -168,6 +170,7 @@ export const ROOMS: Record<string, RoomDef> = {
     hints: [
       { cond: '!pena', text: 'A *Oficina* da sua mestra fica na rua à *direita*. Vamos buscar a Pena!' },
       { cond: 'pena && !prologo_fim', text: 'A Biblioteca fica depois da Rua da Oficina. Dona Brochura deve saber das traças.' },
+      { cond: 'cap1_fim && !arena_sem_truques', text: 'Tem um *Mural de Desafios* novo na Praça. Lutas com regras, e o prêmio é um emblema que não se vende em loja!' },
       { text: 'Bater o *Carimbo* em caixotes às vezes solta Folhas. Não conta pra Tecla.' },
     ],
   },

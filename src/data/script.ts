@@ -41,6 +41,7 @@ export type Step =
   | { board: true }                                        // open the Quadro de Pedidos
   | { quest: string; op: 'start' | 'done' }
   | { atelie: true }                                      // Ateliê de Encadernação (recipes)
+  | { arena: true }                                      // Arena dos Desafios (Mural da Praça)
   | { torre: true }                                       // Torre das 50 Páginas (post-game run)
   | { take: string; n?: number }                           // remove an item
   | { selo: number; atlas?: string };                      // chapter seal obtained (+ unlocks a Técnica de Atlas)
