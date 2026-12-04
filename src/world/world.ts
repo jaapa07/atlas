@@ -1173,7 +1173,7 @@ export class World {
   private control(dt: number): void {
     const ax = input.axis();
     const run = input.held('run');
-    const speed = run ? 6.2 : 3.6;
+    const speed = run ? 6.6 : 4.4;
     const mv = Math.hypot(ax.x, ax.y);
     if (this.penaT > 0) { /* drawing: locked in place */ }
     else if (mv > 0.15) {

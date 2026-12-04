@@ -453,6 +453,12 @@ export function initTouch(root: HTMLElement): void {
   input.onDevice((d) => pad.classList.toggle('dim', d !== 'touch'));
   pad.querySelectorAll<HTMLButtonElement>('.tb[data-b]').forEach((b) => {
     const btn = b.dataset.b as Btn;
+    if (btn === 'run') {
+      // a tap locks running on (no need to hold it with the stick thumb busy); another tap turns it off
+      let lock = false;
+      b.addEventListener('pointerdown', (e) => { e.preventDefault(); lock = !lock; input.setVirtual('run', lock); b.classList.toggle('lock', lock); });
+      return;
+    }
     const on = (e: Event): void => { e.preventDefault(); input.setVirtual(btn, true); b.classList.add('down'); };
     const off = (e: Event): void => { e.preventDefault(); input.setVirtual(btn, false); b.classList.remove('down'); };
     b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); b.addEventListener('pointerleave', off);

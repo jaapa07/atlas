@@ -1,6 +1,6 @@
 /** Tutorial cards. {a} {b} {x} {y} {start} {run} are replaced with the current device's button labels. */
 export const TUTORIALS: Record<string, { title: string; lines: string[] }> = {
-  mover: { title: 'Andar pelo Atlas', lines: ['Mova-se com {dirs}. Segure {run} para correr.', '{a} pula. {x} conversa, examina e carimba.', '{y} pede uma dica para a Rosinha. {start} abre o fichário.'] },
+  mover: { title: 'Andar pelo Atlas', lines: ['Mova-se com {dirs}. Segure {run} para correr (no celular, um toque no » liga e desliga a corrida).', '{a} pula. {x} conversa, examina e carimba.', '{y} pede uma dica para a Rosinha. {start} abre o fichário.'] },
   pena: { title: 'Pena de Cartógrafo', lines: ['Perto de um *rasgo*, *segure {b}* para redesenhar o que foi apagado.', 'Cada rasgo gasta *Nanquim*. Potes azuis pelo caminho enchem a reserva.'] },
   carimbo: { title: 'Carimbo', lines: ['Aperte {x} longe de pessoas para *carimbar* o chão.', 'Carimbe placas, caixotes e inimigos: acertar um inimigo antes da luta dá o *primeiro golpe*.'] },
   salvar: { title: 'Marcador de Página', lines: ['Toque um *Marcador* com {x} para salvar.', 'Ele também restaura todo o seu *Vigor* e *Tinta*, e reabastece 1 Nanquim.'] },
