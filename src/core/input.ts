@@ -1,6 +1,9 @@
 /** Unified input: keyboard, gamepad and on-screen touch controls mapped to logical buttons. Remappable. */
 import { getLang } from './i18n';
 
+/** On-screen stick pushed this far (towards the rim) runs. */
+export const RUN_PUSH = 0.9;
+
 export const BUTTONS = ['up', 'down', 'left', 'right', 'a', 'b', 'x', 'y', 'start', 'run'] as const;
 export type Btn = (typeof BUTTONS)[number];
 
@@ -97,6 +100,9 @@ class Input {
   anyPressed(): boolean { for (const b of this.now) if (!this.prev.has(b)) return true; return false; }
 
   /** Analog movement vector, x right / y down, length ≤ 1. */
+  /** How far the on-screen stick is pushed (0..1). Pushed to the rim, Tomo runs. */
+  touchPush(): number { return Math.min(1, Math.hypot(this.touchStick.x, this.touchStick.y)); }
+
   axis(): { x: number; y: number } {
     let x = this.stick.x + this.touchStick.x, y = this.stick.y + this.touchStick.y;
     if (this.keys.left.some((k) => this.downKeys.has(k)) || this.padBtns.has('left') || this.virt.has('left')) x -= 1;

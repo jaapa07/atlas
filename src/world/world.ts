@@ -17,7 +17,7 @@ import type { Step } from '../data/script';
 import { RIGS } from '../data/rigs';
 import { ITEMS, KEY_ITEMS } from '../data/items';
 import { TECHNIQUES, ATLAS_TECHNIQUES } from '../data/techniques';
-import { input } from '../core/input';
+import { input, RUN_PUSH } from '../core/input';
 import { audio, sfx } from '../core/audio';
 import { game, flag, setFlag, effectiveQuality } from '../core/state';
 import { test } from '../core/cond';
@@ -1174,7 +1174,7 @@ export class World {
 
   private control(dt: number): void {
     const ax = input.axis();
-    const run = input.held('run');
+    const run = input.held('run') || input.touchPush() >= RUN_PUSH;
     const speed = run ? 6.6 : 4.4;
     const mv = Math.hypot(ax.x, ax.y);
     if (this.penaT > 0) { /* drawing: locked in place */ }

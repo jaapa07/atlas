@@ -1,6 +1,6 @@
 /** Pause binder (fichário), options with key remapping, save slots, touch controls. */
 import { ACHIEVEMENTS } from '../core/achievements';
-import { input, BUTTONS, keyName, DEFAULT_KEYS, type Btn } from '../core/input';
+import { input, RUN_PUSH, BUTTONS, keyName, DEFAULT_KEYS, type Btn } from '../core/input';
 import { audio, sfx } from '../core/audio';
 import { game, saveOptions, readSlot, writeSlot, SLOTS, effectiveQuality, type GameState } from '../core/state';
 import { getLang, tr } from '../core/i18n';
@@ -471,10 +471,11 @@ export function initTouch(root: HTMLElement): void {
     let dx = (e.clientX - cx) / 50, dy = (e.clientY - cy) / 50;
     const l = Math.hypot(dx, dy); if (l > 1) { dx /= l; dy /= l; }
     knob.style.transform = `translate(${dx * 34}px, ${dy * 34}px)`;
+    stick.classList.toggle('run', Math.min(1, l) >= RUN_PUSH);
     input.setTouchStick(dx, dy);
   };
   stick.addEventListener('pointermove', move);
-  const end = (e: PointerEvent): void => { if (e.pointerId !== id) return; id = -1; knob.style.transform = ''; input.setTouchStick(0, 0); };
+  const end = (e: PointerEvent): void => { if (e.pointerId !== id) return; id = -1; knob.style.transform = ''; stick.classList.remove('run'); input.setTouchStick(0, 0); };
   stick.addEventListener('pointerup', end); stick.addEventListener('pointercancel', end);
 }
 
