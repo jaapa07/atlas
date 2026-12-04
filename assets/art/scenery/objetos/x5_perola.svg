@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 160" data-atlas="border:5;grain:1;scale:1.5">
+<!-- Pérola da Dona Ostra: conchinha de papel rosado entreaberta com uma pérola de papel nacarado brilhando dentro. -->
+<g stroke="#2a2230" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M18 112 C24 150 156 150 162 112 Z" fill="#e89a8c"/>
+  <path d="M40 116 L48 140 M70 116 L74 146 M110 116 L106 146 M140 116 L132 140" stroke-width="3.5" fill="none"/>
+  <path d="M22 104 C20 40 160 40 158 104 C130 92 50 92 22 104 Z" fill="#f2b8a8"/>
+  <path d="M60 66 L52 96 M90 56 V94 M120 66 L128 96" stroke-width="3.5" fill="none"/>
+  <circle cx="90" cy="112" r="26" fill="#f4f1fb"/>
+  <path d="M76 104 C80 96 90 94 96 98" stroke="#ffffff" stroke-width="6" fill="none"/>
+  <circle cx="90" cy="112" r="26" fill="none" stroke="#9a8fc0" stroke-width="3" stroke-dasharray="6 10"/>
+</g>
+</svg>

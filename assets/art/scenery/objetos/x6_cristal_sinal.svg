@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 200" data-atlas="border:5;grain:1;scale:1.5">
+<!-- Cristal de Sinal: lasca de cristal de papel metalizado verde-sinal, amarrada num barbante com etiqueta da ferrovia. -->
+<g stroke="#2a2230" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M70 12 L108 70 L92 178 L48 178 L32 70 Z" fill="#6fd3a8"/>
+  <path d="M70 12 L70 178 M32 70 L70 96 L108 70" stroke="#2f8f73" stroke-width="3.5" fill="none"/>
+  <path d="M70 12 L108 70 L70 96 Z" fill="#a8f0d0" stroke="none"/>
+  <path d="M70 12 L108 70 L92 178 L48 178 L32 70 Z" fill="none"/>
+  <path d="M52 40 L60 30" stroke="#ffffff" stroke-width="6"/>
+  <path d="M92 150 C110 150 120 160 122 176" fill="none" stroke-width="3"/>
+  <path d="M110 170 L134 170 L134 192 L110 192 Z" fill="#f4ecd6" stroke-width="3.5"/>
+  <circle cx="116" cy="181" r="3" fill="#2a2230" stroke="none"/>
+</g>
+</svg>
