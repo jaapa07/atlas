@@ -284,7 +284,8 @@ export class World {
         e = { ...e, party: mixedParty(e, room) }; // the group that comes back is a new mix of the region's creatures
       }
       const lead = e.party[0];
-      const pup = new Puppet(lead);
+      const pup = new Puppet(ENEMIES[lead]?.rig ?? lead);
+      if (ENEMIES[lead]?.scale && ENEMIES[lead].scale !== 1) pup.root.scale.setScalar(ENEMIES[lead].scale!);
       pup.root.position.set(e.x, 0, e.z);
       pup.play('walk');
       this.roomGroup.add(pup.root);

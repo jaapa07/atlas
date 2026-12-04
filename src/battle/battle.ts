@@ -240,6 +240,7 @@ export class Battle {
   private addFoe(id: string, slot: number, entering = false): Foe {
     const def = ENEMIES[id];
     const p = new Puppet(def.rig);
+    if (def.scale && def.scale !== 1) p.root.scale.setScalar(def.scale); // variant minibosses reuse a rig at a bigger size
     const slots = this.req.boss ? BOSS_SLOTS : SLOTS;
     const home = slots[slot % slots.length].clone();
     const y = def.flying ? 0.9 : 0.05;
@@ -1698,7 +1699,7 @@ export class Battle {
         if (f.def.id === 'ieti') { p.play('rage'); sfx('armadura'); f.armor = 2; p.showProp('armor', true); this.number(f, 'O casaco de neve voltou!', 'info'); this.refreshTag(f); await wait(0.6); p.play('idle'); break; }
         p.play('windup', { restart: true });
         sfx('pena_enche');
-        await tw.run(0.5, (k) => { p.root.scale.setScalar(1 + Math.sin(k * Math.PI) * 0.25); });
+        { const s0 = p.root.scale.x; await tw.run(0.5, (k) => { p.root.scale.setScalar(s0 * (1 + Math.sin(k * Math.PI) * 0.25)); }); }
         f.hp = Math.min(f.maxHp, f.hp + 2);
         this.number(f, '+2', 'heal');
         this.refreshTag(f);
