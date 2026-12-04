@@ -635,10 +635,11 @@ export class World {
         break;
       }
       case 'pickup': {
-        if (done || !test(o.cond)) { rt.done = true; break; }
+        if (done) { rt.done = true; break; }
         const [aid, part] = o.sprite.split(':');
         const g = paperSprite(aid, part ?? 'main');
         g.scale.setScalar(0.6);
+        g.visible = test(o.cond); // re-checked every frame: a quest can reveal it while Tomo is in the room
         g.position.set(o.x, (o.y ?? 0) + 0.3, o.z);
         this.roomGroup.add(g); rt.node = g;
         this.sway.push({ node: g, kind: 'pickup', ph: Math.random() * 6, base: g.position.clone() });
@@ -1595,7 +1596,8 @@ export class World {
   private checkPickups(): void {
     for (const o of this.objs) {
       const d = o.def;
-      if (!o.done && d.kind === 'pickup' && Math.hypot(d.x - this.pos.x, d.z - this.pos.z) < 0.75 && Math.abs((d.y ?? 0) - this.pos.y) < 1) {
+      if (!o.done && d.kind === 'pickup' && o.node) o.node.visible = test(d.cond);
+      if (!o.done && d.kind === 'pickup' && o.node?.visible && Math.hypot(d.x - this.pos.x, d.z - this.pos.z) < 0.75 && Math.abs((d.y ?? 0) - this.pos.y) < 1) {
         o.done = true; game.state.collected.push(`obj:${d.id}`); o.node?.removeFromParent();
         sfx('item_raro'); this.vfx.spawn('brilho', new THREE.Vector3(d.x, (d.y ?? 0) + 0.8, d.z));
         if (d.item === 'estrela') { this.giveItem('estrela', 1, true); this.vfx.spawn('dourados', new THREE.Vector3(d.x, (d.y ?? 0) + 0.8, d.z)); toast(`Uma *Estrela de Papel*! (${game.state.items.estrela ?? 0}/${STAR_TOTAL})`, 'atlas'); }
