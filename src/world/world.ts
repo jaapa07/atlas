@@ -49,7 +49,9 @@ const TREE_SPRITES = /\/(arvore|arvore_b|pinheiro|arvore_musgo|palmeira|pinheiro
 
 export type BattleResult = 'win' | 'lose' | 'flee';
 export type ArenaRule = 'sem_tecnicas' | 'sem_itens' | 'intocavel' | 'sozinho' | 'fragil';
-export interface BattleReq { rules?: ArenaRule[]; turns?: number; party: string[]; stage: string; elite?: EliteTrait; boss?: boolean; music?: string; tutorial?: boolean; noFlee?: boolean; firstStrike?: boolean; enemyFirst?: boolean }
+export interface BattleReq { rules?: ArenaRule[]; turns?: number; party: string[]; stage: string; elite?: EliteTrait; boss?: boolean; music?: string; tutorial?: boolean; noFlee?: boolean; firstStrike?: boolean | Strike; enemyFirst?: boolean }
+/** How Tomo opened the fight on the map: Carimbo (X), jumping on the foe, or a Pena swing (B; safe on spikes). */
+export type Strike = 'carimbo' | 'pulo' | 'pena';
 
 interface Actor { id: string; puppet: Puppet; rig: string; talk?: string; x: number; z: number }
 interface MapEnemy { spawn: { id: string; party: string[]; patrol?: [number, number][] }; puppet: Puppet; elite?: EliteTrait; x: number; z: number; t: number; leg: number; stun: number; chasing: boolean }
@@ -1322,6 +1324,15 @@ export class World {
     if (!n && p && this.buddy && !label) {
       if (this.partnerTarget()) { label = `${btnLabels('{y}')} ${p.def.name}: ${p.def.verb}`; ic = 'equipe'; }
     }
+    // a foe close by: how to start the fight ahead (spiky ones only take the Pena)
+    if (!label && flag('pena')) {
+      const e = this.enemies.find((x) => x.stun <= 0 && Math.hypot(x.x - this.pos.x, x.z - this.pos.z) < 2.6);
+      if (e) {
+        const spiky = ENEMIES[e.spawn.party[0]]?.spiky && !hasBadge('sola_grossa');
+        label = spiky ? `Espinhos! ${btnLabels('{b}')} *Pena* sem se ferir` : `${btnLabels('{a}')} pule em cima · ${btnLabels('{b}')} *Pena*`;
+        ic = 'pena';
+      }
+    }
     const tear = this.nearTear();
     if (!n && tear && flag('pena')) { label = `Segure ${btnLabels('{b}')} · Pena (${tear.def.cost} Nanquim)`; ic = 'pena'; }
     if (!label) {
@@ -1362,7 +1373,7 @@ export class World {
     // enemies: first strike
     for (const e of this.enemies) {
       if (e.stun > 0) continue;
-      if (Math.hypot(e.x - front.x, e.z - front.z) < 1.2) { void this.guard(this.startEncounter(e, true)); return; }
+      if (Math.hypot(e.x - front.x, e.z - front.z) < 1.2) { void this.guard(this.startEncounter(e, 'carimbo')); return; }
     }
     // otherwise, a stamp right next to a tree hits it
     if (hit) return;
@@ -1382,6 +1393,7 @@ export class World {
 
   private penaControl(dt: number): void {
     const t = this.nearTear();
+    if (input.pressed('b') && !t && flag('pena') && this.grounded && this.stampCd <= 0 && this.penaT === 0) { this.penaSwing(); return; }
     if (input.pressed('b') && t) {
       if (!flag('pena')) { void this.guard(this.run(SCRIPTS.sem_pena)); return; }
       if (game.state.nanquim < t.def.cost) { void this.guard(this.run(SCRIPTS.pena_sem_nanquim)); return; }
@@ -1675,8 +1687,40 @@ export class World {
         if (Math.abs(ddx) > 0.1) e.puppet.face(ddx);
       }
       e.puppet.root.position.set(e.x, 0, e.z);
-      if (ctl && !NOENC && this.veilT <= 0 && dist < 0.85 && this.pos.y < 1) { void this.guard(this.startEncounter(e, false)); return; }
+      // touching it while in the air: a surprise jump (generous on purpose, thumbs on a phone are not precise)
+      if (ctl && !NOENC && !this.grounded && dist < 1.0 && this.pos.y - this.groundAt(this.pos.x, this.pos.z) > 0.12) { void this.guard(this.startEncounter(e, 'pulo')); return; }
+      // in the air Tomo sails over it (only coming down on top counts, above)
+      if (ctl && !NOENC && this.veilT <= 0 && dist < 0.85 && this.grounded) { void this.guard(this.startEncounter(e, false)); return; }
     }
+  }
+
+  /** Spikes on the map: 1 Vigor (never the last one), a bounce back and a reminder about the Pena. */
+  private async prick(e: MapEnemy): Promise<void> {
+    const st = game.state.stats;
+    st.vigor = Math.max(1, st.vigor - 1); hud.refresh();
+    sfx('dano'); this.view.shake(0.15, 0.25);
+    this.vfx.spawn('dano', this.pos.clone().setY(this.pos.y + 1.1));
+    this.player.play('hurt', { restart: true });
+    const dir = Math.sign(this.pos.x - e.x) || -this.player.facing;
+    const from = this.pos.clone(), to = from.clone().setX(from.x + dir * 0.9);
+    if (this.walkable(to.x, to.z, this.pos.y)) await tw.run(0.2, (k) => { this.pos.lerpVectors(from, to, k); this.player.root.position.copy(this.pos); });
+    toast(flag('pena') ? `Espinhos! Nesse, bata com a *Pena* (${btnLabels('{b}')})` : 'Espinhos!', 'pena');
+    await wait(0.35);
+  }
+
+  /** B away from a tear: a Pena swing. Hits the foe in front first (spikes don't matter), else just whiffs. */
+  private penaSwing(): void {
+    this.stampCd = 0.5;
+    this.player.showProp('prop_pena', true);
+    this.player.play('pena_strike', { restart: true, onEnd: () => { this.player.play('idle'); if (!this.busy) this.player.showProp('prop_pena', false); } });
+    const front = new THREE.Vector3(this.pos.x + this.player.facing * 0.8, 0, this.pos.z);
+    this.vfx.spawn('traco', front.clone().setY(this.pos.y + 0.9), { scale: 0.8 });
+    for (const e of this.enemies) {
+      if (e.stun > 0 || Math.abs(this.pos.y - this.groundAt(e.x, e.z)) > 1) continue;
+      if (Math.sign(e.x - this.pos.x) !== this.player.facing && Math.abs(e.x - this.pos.x) > 0.3) continue;
+      if (Math.hypot(e.x - front.x, (e.z - front.z) * 1.2) < 1.25) { void this.guard(this.startEncounter(e, 'pena')); return; }
+    }
+    sfx('pena_golpe', { vol: 0.5 });
   }
 
   /** A group that no longer gives Marcos (Tomo far above its tier) and has no boss. */
@@ -1710,12 +1754,20 @@ export class World {
     this.enemies = this.enemies.filter((x) => x !== e);
   }
 
-  private async startEncounter(e: MapEnemy, firstStrike: boolean): Promise<void> {
+  private async startEncounter(e: MapEnemy, strike: Strike | false): Promise<void> {
     this.busy = true;
+    let firstStrike: Strike | false = strike;
+    // jumping or stamping on spikes hurts: the fight starts normally and Tomo is a little hurt
+    if ((strike === 'pulo' || strike === 'carimbo') && ENEMIES[e.spawn.party[0]]?.spiky && !hasBadge('sola_grossa')) {
+      firstStrike = false;
+      await this.prick(e);
+    }
+    if (strike === 'pulo') { this.vy = 5; this.grounded = false; this.player.squash(0.25); }
     if (firstStrike && !e.elite && this.trivial(e.spawn.party)) { await this.quickWin(e); this.busy = false; return; }
-    if (firstStrike) { this.vfx.spawn('acerto', e.puppet.root.position.clone().setY(1)); sfx('acerto'); await wait(0.25); }
-    else { sfx('encontro'); e.puppet.play('walk'); await wait(0.15); }
-    const res = await this.battle({ party: e.spawn.party, firstStrike, enemyFirst: !firstStrike && e.chasing, elite: e.elite });
+    if (firstStrike) { this.vfx.spawn('acerto', e.puppet.root.position.clone().setY(1)); sfx(firstStrike === 'pena' ? 'pena_golpe' : 'acerto'); e.puppet.squash(0.3); await wait(0.3); }
+    else if (strike === false) { sfx('encontro'); e.puppet.play('walk'); await wait(0.15); }
+    this.player.showProp('prop_pena', false);
+    const res = await this.battle({ party: e.spawn.party, firstStrike: firstStrike || undefined, enemyFirst: strike === false && e.chasing, elite: e.elite });
     if (res === 'win') {
       if (!game.state.collected.includes(`inimigo:${e.spawn.id}`)) game.state.collected.push(`inimigo:${e.spawn.id}`);
       game.state.beaten[e.spawn.id] = game.state.visits;

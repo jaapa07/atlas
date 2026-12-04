@@ -439,7 +439,13 @@ export class Battle {
     if (req.boss) await this.bossIntro();
     if (req.tutorial) await this.tip('menu', 'Bem-vindo ao *palco do Atlas*! No seu turno, escolha uma ação nas fichas em volta de você. Cada ataque tem um *comando*: acertar o tempo deixa tudo mais forte!');
 
-    if (req.firstStrike) { await this.banner_('Primeiro golpe!'); const f = this.foes[0]; await this.damage(f, 1, 'ok', { noDef: true }); }
+    if (req.firstStrike) {
+      // opened on the map: Carimbo (1), a jump on its head (2) or a Pena swing (1, fine on spikes)
+      const how = req.firstStrike === true ? 'carimbo' : req.firstStrike;
+      await this.banner_(how === 'pulo' ? 'Pulo surpresa!' : how === 'pena' ? 'Pena surpresa!' : 'Primeiro golpe!');
+      const f = this.foes[0];
+      await this.damage(f, how === 'pulo' ? 2 : 1, 'ok', { noDef: true });
+    }
 
     let result: BattleResult | null = null;
     // enemy ambush: they act first
