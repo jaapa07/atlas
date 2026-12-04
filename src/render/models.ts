@@ -779,6 +779,12 @@ function prefeituraFole(): THREE.Group {
   const desk = table(2.2, 1.0, '#3f63a8'); desk.position.set(5.2, 0, -2.3); g.add(desk);
   const c = chair(); c.position.set(5.2, 0, -1.6); c.rotation.y = Math.PI; g.add(c);
   for (const x of [-2.6, 2.6]) { const b = banner(0.8, 2.0, '#bcd3df'); b.position.set(x, 4.6, -3.0); g.add(b); }
+  // bellows organ: a row of paper pipes over a small keyboard
+  const organ = new THREE.Group(); organ.position.set(-2.6, 0, -2.7);
+  organ.add(mesh(new THREE.BoxGeometry(1.6, 0.9, 0.6), wood, 0, 0.45, 0));
+  organ.add(mesh(new THREE.BoxGeometry(1.4, 0.08, 0.3), toon('#f4ecd6'), 0, 0.94, 0.18, 0.012));
+  for (let i = 0; i < 7; i++) { const h = 0.9 + Math.sin(i / 6 * Math.PI) * 0.9; organ.add(mesh(new THREE.CylinderGeometry(0.08, 0.08, h, 10), toon('#c9a043'), -0.6 + i * 0.2, 0.9 + h / 2, -0.15, 0.015)); }
+  g.add(organ);
   const lamp = hangingLamp(true); lamp.position.set(0, 4.2, -1.2); g.add(lamp);
   return g;
 }

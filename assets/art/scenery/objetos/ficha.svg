@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" data-atlas="border:5;grain:1;scale:1.5">
+<!-- Ficha dourada de minigame: moeda de papelão dourado com uma rosa dos ventos vermelha no meio. -->
+<g stroke="#2a2230" stroke-width="5" stroke-linejoin="round">
+  <circle cx="80" cy="80" r="70" fill="#f0c33c"/>
+  <circle cx="80" cy="80" r="54" fill="#fbe27a" stroke="#c9963a" stroke-width="4"/>
+  <path d="M80 34 L92 80 L80 126 L68 80 Z" fill="#e2483a" stroke-width="4"/>
+  <path d="M34 80 L80 70 L126 80 L80 90 Z" fill="#3f63a8" stroke-width="4"/>
+  <circle cx="80" cy="80" r="8" fill="#f4ecd6" stroke-width="3"/>
+</g>
+</svg>

@@ -32,12 +32,12 @@ export class CollectGame {
   private left: number;
   private intro = 1.2;
   private hud: HTMLElement;
-  constructor(group: THREE.Group, spots: Spot[], time: number, sprite = 'scenery/objetos/estrela', private title = 'Pegue tudo!', groundAt: (x: number, z: number) => number = () => 0) {
+  constructor(group: THREE.Group, spots: Spot[], time: number, sprite = 'scenery/objetos/ficha', private title = 'Pegue tudo!', groundAt: (x: number, z: number) => number = () => 0) {
     this.left = time;
     for (const s of spots) {
       const y = s[2] ?? groundAt(s[0], s[1]);
       const n = paperSprite(sprite, 'main');
-      n.scale.setScalar(0.5);
+      n.scale.setScalar(0.65);
       n.position.set(s[0], y + 0.45, s[1]);
       group.add(n);
       this.tokens.push({ node: n, x: s[0], z: s[1], y, got: false });

@@ -66,7 +66,8 @@
    "src/data/dialogue/cap4.ts",
    "src/data/dialogue/cap5.ts",
    "src/data/dialogue/cap7.ts",
-   "src/data/dialogue/cap8.ts"
+   "src/data/dialogue/cap8.ts",
+   "src/data/extras/cap3.ts"
   ]
  },
  {
@@ -92,6 +93,18 @@
   "pt": "\"Castelo do Compasso. Visitas de manhã, de tarde e de noite. Favor limpar os pés antes de pisar no tapete.\" Bem educado.",
   "files": [
    "src/data/dialogue/castelo.ts"
+  ]
+ },
+ {
+  "pt": "“Correr!”",
+  "files": [
+   "src/data/extras/cap3.ts"
+  ]
+ },
+ {
+  "pt": "“Deixar quieto.”",
+  "files": [
+   "src/data/extras/cap3.ts"
   ]
  },
  {
@@ -189,6 +202,12 @@
   "pt": "“Sair.”",
   "files": [
    "src/data/dialogue/cap8.ts"
+  ]
+ },
+ {
+  "pt": "“Tocar o hino.”",
+  "files": [
+   "src/data/extras/cap3.ts"
   ]
  },
  {
@@ -2762,6 +2781,12 @@
   ]
  },
  {
+  "pt": "A placa vai continuar aqui.",
+  "files": [
+   "src/data/extras/cap3.ts"
+  ]
+ },
+ {
   "pt": "A plateia aprendeu uma nova *Técnica de Atlas*: *{0}*.",
   "files": [
    "src/world/world.ts"
@@ -4339,6 +4364,12 @@
   ]
  },
  {
+  "pt": "Bateu o recorde da Bri! Ela deixou um prêmio embaixo da placa: um *Retalho Raro*!",
+  "files": [
+   "src/data/extras/cap3.ts"
+  ]
+ },
+ {
   "pt": "Batuta Cortante",
   "files": [
    "src/data/enemies.ts"
@@ -4494,6 +4525,12 @@
   "pt": "Birutas de todas as cores, cada uma com uma etiqueta: “vento bravo”, “vento preguiçoso”, “vento que cheira a bolo”.",
   "files": [
    "src/data/dialogue/casas.ts"
+  ]
+ },
+ {
+  "pt": "Bis! Bis! A gaveta deu mais umas Folhas.",
+  "files": [
+   "src/data/extras/cap3.ts"
   ]
  },
  {
@@ -6136,6 +6173,12 @@
   ]
  },
  {
+  "pt": "Corrida da Biruta",
+  "files": [
+   "src/data/extras/cap3.ts"
+  ]
+ },
+ {
   "pt": "Corrigir o mundo… apagando tudo que é torto. Tomo, a gente precisa achar sua mestra.",
   "files": [
    "src/data/dialogue/cap2.ts"
@@ -6366,6 +6409,12 @@
   ]
  },
  {
+  "pt": "De novo! Você corre mais que o vento. Toma umas Folhas de lembrança.",
+  "files": [
+   "src/data/extras/cap3.ts"
+  ]
+ },
+ {
   "pt": "De volta à Praça! Coloca a *Página do Bosque*, Tomo.",
   "files": [
    "src/data/dialogue/cap1.ts"
@@ -6519,6 +6568,12 @@
   "pt": "Derrubou! Agora ela está no chão: o *Carimbo* alcança. Na próxima, carimba!",
   "files": [
    "src/battle/battle.ts"
+  ]
+ },
+ {
+  "pt": "Desafinou um pouquinho. Aperte *no instante* em que a bolinha passa pelo círculo, nem antes nem depois.",
+  "files": [
+   "src/data/extras/cap3.ts"
   ]
  },
  {
@@ -8977,6 +9032,12 @@
   ]
  },
  {
+  "pt": "Hino dos Ventos",
+  "files": [
+   "src/data/extras/cap3.ts"
+  ]
+ },
+ {
   "pt": "Hit_A",
   "files": [
    "src/render/model3d.ts"
@@ -10171,6 +10232,12 @@
   "pt": "Meias de papel e um mapa de outra cidade.",
   "files": [
    "src/data/search.ts"
+  ]
+ },
+ {
+  "pt": "Melhor não acordar a cidade inteira.",
+  "files": [
+   "src/data/extras/cap3.ts"
   ]
  },
  {
@@ -11918,6 +11985,12 @@
   "pt": "O vento levou a pipa do Pipoca para o alto do *Paredão das Constelações*, na Serra. Escale até a última pedra.",
   "files": [
    "src/data/quests.ts"
+  ]
+ },
+ {
+  "pt": "O vento mudou antes! Corra *segurando o botão de correr* e pegue as fichas em linha reta.",
+  "files": [
+   "src/data/extras/cap3.ts"
   ]
  },
  {
@@ -13680,6 +13753,12 @@
   "pt": "Que lagoa bonita. Dá vontade de dobrar um barquinho.",
   "files": [
    "src/data/rooms_bosque.ts"
+  ]
+ },
+ {
+  "pt": "Que lindo! O órgão soltou um suspiro quentinho… e uma gaveta se abriu com dois *Tinteiros Duplos*.",
+  "files": [
+   "src/data/extras/cap3.ts"
   ]
  },
  {
@@ -16470,6 +16549,12 @@
   ]
  },
  {
+  "pt": "Um órgão de foles! Tem uma partitura em cima: “Hino dos Ventos, para quem tiver fôlego”.",
+  "files": [
+   "src/data/extras/cap3.ts"
+  ]
+ },
+ {
   "pt": "Um passageiro sumido? Tomo, isso é trabalho de cartógrafo-detetive!",
   "files": [
    "src/data/dialogue/cap6.ts"
@@ -16821,6 +16906,12 @@
   "pt": "Uma pipa pequena de papel de seda, da coleção da Dona Rabiola. O vento espalhou várias pela cidade.",
   "files": [
    "src/data/items.ts"
+  ]
+ },
+ {
+  "pt": "Uma placa da Bri: “*Corrida da Biruta!* Pegue as 8 fichas douradas antes do vento mudar. Recorde da Bri: 14 segundos.”",
+  "files": [
+   "src/data/extras/cap3.ts"
   ]
  },
  {
