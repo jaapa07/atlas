@@ -126,6 +126,8 @@ export class World {
   private ambient: Ambient | null = null;
   private clouds: PaperClouds | null = null;
   private forest: ForestDressing | null = null;
+  private event: { kind: 'mascate' | 'fonte'; x: number; z: number; node: THREE.Object3D; puppet?: Puppet; used: boolean } | null = null;
+  private lastEventVisit = -99;
   private breeze: { node: THREE.Object3D; rot: number; x: number; s: number }[] = [];
   private shaking = new Set<THREE.Object3D>();
   private treeT = new Map<string, number>(); // last shake (play time), survives room changes
@@ -175,7 +177,7 @@ export class World {
     this.ambient?.dispose(); this.ambient = null; this.clouds?.dispose(); this.clouds = null; this.forest?.dispose(); this.forest = null; this.breeze = []; this.shaking.clear();
     const amb = ambientFor(room.ground);
     if (amb) { this.ambient = new Ambient(amb, room.cam, effectiveQuality(game.options.quality) === 'leve'); this.scene.add(this.ambient.mesh); }
-    this.actors.clear(); this.enemies = []; this.objs = []; this.tears = []; this.props.clear(); this.blockers = []; this.sway = []; this.lights = []; this.drives = []; this.exitMarks = []; this.trees = []; this.animParts = []; this.searchables = []; this.searchK = 0;
+    this.actors.clear(); this.enemies = []; this.event = null; this.objs = []; this.tears = []; this.props.clear(); this.blockers = []; this.sway = []; this.lights = []; this.drives = []; this.exitMarks = []; this.trees = []; this.animParts = []; this.searchables = []; this.searchK = 0;
     this.triggerInside.clear(); this.plateSeq = []; this.idleT = 0; this.hinted = false; this.blocks.clear(); this.buddy = null; this.buddyBusy = false; if (this.veilT > 0) { this.veilT = 0; this.setVeiled(false); } setFlag('veu_ativo', 0);
 
     // light & atmosphere
@@ -324,7 +326,85 @@ export class World {
       this.clouds = new PaperClouds(room.cam, yc, zc, effectiveQuality(game.options.quality) === 'leve' ? 3 : 5, amb === 'areia' ? '#fff4dc' : '#fffaf0', sc);
       this.roomGroup.add(this.clouds.group);
     }
+    this.rollEvent(room, spawn[0]);
     hud.setRoom(room.name);
+  }
+
+  /** Random encounters on the map (outdoors, after the first battle): a travelling merchant, a gust of Folhas, a lost chest, an ink spring. */
+  private rollEvent(room: RoomDef, spawnX: number): void {
+    if (!flag('tutorial_batalha') || room.dark || !/ceu/.test(room.backdrop.id) || (room.onEnter && test(room.onEnter.cond))) return;
+    if (game.state.visits - this.lastEventVisit < 4 || Math.random() > 0.15) return;
+    this.lastEventVisit = game.state.visits;
+    const w = room.walk[0];
+    const [c0, c1] = room.cam;
+    let x = 0;
+    for (let i = 0; i < 12; i++) { x = c0 - 4 + Math.random() * (c1 - c0 + 8); if (Math.abs(x - spawnX) > 3 && x > w.x0 + 1 && x < w.x1 - 1) break; }
+    const z = w.z0 + 0.8 + Math.random() * Math.max(0.2, (w.z1 - w.z0) - 1.6);
+    const roll = Math.random();
+    const kinds = game.state.chapter >= 2 && !this.actors.has('dromo') ? ['mascate', 'rajada', 'bau', 'fonte'] : ['rajada', 'bau', 'fonte'];
+    const kind = kinds[Math.floor(roll * kinds.length)];
+    const tag = `ev${game.state.visits}`;
+    if (kind === 'rajada') {
+      // a gust blows a trail of Folhas across the floor
+      for (let i = 0; i < 5; i++) this.addObject({ kind: 'leaf', id: `${tag}_f${i}`, x: clamp(x - 2 + i, w.x0 + 0.6, w.x1 - 0.6), z: clamp(z + Math.sin(i * 1.7) * 0.8, w.z0 + 0.4, w.z1 - 0.4), n: 2 });
+      this.vfx.spawn('folha', new THREE.Vector3(x, 1.2, z), { scale: 1.6 });
+      toast('Uma rajada espalhou *Folhas* pelo caminho!', 'folhas');
+    } else if (kind === 'bau') {
+      const loot = Object.values(ITEMS).filter((it) => it.price > 0 && it.price <= 40 + game.state.chapter * 10);
+      const it = loot[Math.floor(Math.random() * loot.length)];
+      this.addObject({ kind: 'chest', id: `${tag}_bau`, x, z: Math.min(z, w.z1 - 1), item: it?.id, n: 1 });
+      toast('Um *baú perdido* apareceu por aqui!', 'atlas');
+    } else if (kind === 'fonte') {
+      const g = paperSprite('scenery/objetos/nanquim', 'main', { back: true });
+      g.scale.setScalar(1.8);
+      g.position.set(x, 0, z);
+      this.roomGroup.add(g);
+      this.event = { kind: 'fonte', x, z, node: g, used: false };
+      toast('Brotou uma *fonte de nanquim*! Toque nela.', 'nanquim');
+    } else {
+      const pup = new Puppet('dromo');
+      pup.root.position.set(x, 0, z);
+      pup.face(spawnX < x ? -1 : 1, true);
+      this.roomGroup.add(pup.root);
+      this.popIn(pup.root, 0.3);
+      this.event = { kind: 'mascate', x, z, node: pup.root, puppet: pup, used: false };
+      this.actors.set('dromo', { id: 'dromo', puppet: pup, rig: 'dromo', x, z });
+      toast('Um *mascate* está de passagem com preços baixos!', 'folhas');
+    }
+  }
+
+  private async useEvent(): Promise<void> {
+    const ev = this.event;
+    if (!ev || ev.used) return;
+    this.busy = true;
+    try {
+      if (ev.kind === 'fonte') {
+        ev.used = true;
+        const st = game.state.stats;
+        st.tinta = st.tintaMax; st.vigor = Math.min(st.vigorMax, st.vigor + 5);
+        sfx('cura'); this.vfx.spawn('brilho', new THREE.Vector3(ev.x, 1, ev.z), { scale: 1.4 });
+        toast('Tinta cheia e +5 de Vigor!', 'tinta');
+        hud.refresh();
+        await tw.run(0.5, (k) => { ev.node.scale.setScalar(1.8 * (1 - k) + 0.01); });
+        ev.node.visible = false;
+      } else {
+        // the merchant: three random wares at 30% off, once per visit each
+        const pool = Object.values(ITEMS).filter((it) => it.price > 0);
+        const ware = [...pool].sort(() => Math.random() - 0.5).slice(0, 3);
+        await say('dromo', 'dromo', 'Mascate de passagem! Três coisinhas, preço de estrada. Leva?', 'neutral', this.anchorFor('dromo'), (on) => ev.puppet?.talk(on));
+        const bought = new Set<string>();
+        for (;;) {
+          const f = game.state.stats.folhas;
+          const v = await menu(ware.map((it) => { const pr = Math.ceil(it.price * 0.7); return { label: it.name, value: it.id, icon: it.icon, right: `${pr}`, rightIcon: 'folhas', desc: `${it.desc} <i>(${tr('de')} ${it.price})</i>`, disabled: f < pr || bought.has(it.id) }; }), { title: `Mascate · [[ic:folhas]] ${f}`, cls: 'menu-shop' });
+          if (!v) break;
+          const it = ITEMS[v];
+          game.state.stats.folhas -= Math.ceil(it.price * 0.7);
+          game.state.items[v] = (game.state.items[v] ?? 0) + 1;
+          bought.add(v); sfx('folha'); hud.refresh();
+          toast(`Comprou *${it.name}*.`, it.icon);
+        }
+      }
+    } finally { this.busy = false; }
   }
 
   private addProp(p: PropDef): void {
@@ -1143,6 +1223,10 @@ export class World {
       if (d.kind === 'inspect' && test(d.cond)) consider(dist, d.r ?? 1.2, 'look', 'Examinar', () => this.run(SCRIPTS[d.script]));
       if (d.kind === 'door') consider(Math.hypot((d.x - px) / Math.max(1, (d.w ?? 1)), d.z - pz), 1.2, 'door', 'Entrar', () => this.useDoor(d));
       if (d.kind === 'gate') consider(dist, 1.6, 'door', flag(d.open) ? 'Passar' : 'Examinar', () => this.useGate(d));
+    }
+    if (this.event && !this.event.used) {
+      const ev = this.event;
+      consider(Math.hypot(ev.x - px, ev.z - pz), 1.6, ev.kind === 'mascate' ? 'talk' : 'look', ev.kind === 'mascate' ? 'Comprar' : 'Tocar', () => this.useEvent());
     }
     for (const s of this.searchables) {
       if (this.searched(s) || Math.abs((s.p.y ?? 0) - this.pos.y) > 1.2) continue;
