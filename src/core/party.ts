@@ -67,7 +67,9 @@ export function healParty(): void {
 }
 
 /** Technique cost after badges. */
-export const techCost = (c: number): number => (hasBadge('lupa_cobre') ? Math.max(1, c - 1) : c);
+export const techCost = (c: number): number => (hasBadge('tinta_sangue') ? 0 : hasBadge('lupa_cobre') ? Math.max(1, c - 1) : c);
+/** Vigor a technique costs (Tinta de Sangue). */
+export const techVigor = (): number => (hasBadge('tinta_sangue') ? 2 : 0);
 
 /** Atlas Seals sharpen Tomo's tools: Pena +1 at 2, 4 and 6 seals; Carimbo +1 per stomp at 3 and 6. */
 export function sealCount(): number { let n = 0; for (let i = 1; i <= 8; i++) if (game.state.flags[`selo_${i}`]) n++; return n; }

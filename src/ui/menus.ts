@@ -230,14 +230,36 @@ async function switchPartner(): Promise<void> {
 export let partnerChanged: (() => void) | null = null;
 export function onPartnerChanged(f: () => void): void { partnerChanged = f; }
 
+/** Loads a saved badge set: unequips everything, then equips the set in order while Selos last. */
+function loadLoadout(i: number): number {
+  for (const b of [...game.state.equipped]) toggleBadge(b);
+  let n = 0;
+  for (const b of game.state.loadouts[i] ?? []) if (game.state.badges.includes(b) && toggleBadge(b)) n++;
+  return n;
+}
+
+async function loadoutMenu(i: number): Promise<void> {
+  const set = game.state.loadouts[i] ?? [];
+  const names = set.map((b) => BADGES[b]?.name).filter(Boolean).join(', ') || tr('vazio');
+  const v = await menu([
+    { label: 'Usar este conjunto', value: 'load', icon: 'emblemas', desc: names, disabled: !set.length },
+    { label: 'Guardar os emblemas atuais aqui', value: 'save', icon: 'salvar', desc: game.state.equipped.map((b) => BADGES[b].name).join(', ') || tr('nenhum equipado') },
+  ], { title: `Conjunto ${i + 1}` });
+  if (v === 'load') { const n = loadLoadout(i); sfx('carimbo_ui'); hud.refresh(); toast(n < set.length ? `Conjunto ${i + 1}: ${n} de ${set.length} emblemas (Selos insuficientes)` : `Conjunto ${i + 1} equipado!`, 'emblemas'); }
+  else if (v === 'save') { game.state.loadouts[i] = [...game.state.equipped]; sfx('carimbo_ui'); toast(`Conjunto ${i + 1} guardado.`, 'emblemas'); }
+}
+
 async function badgeMenu(): Promise<void> {
   let start = 0;
+  game.state.loadouts ??= [[], [], []];
   for (;;) {
     const st = game.state.stats;
-    const items: MenuItem<string>[] = game.state.badges.map((b) => ({ label: BADGES[b].name, value: b, icon: 'emblemas', right: `${game.state.equipped.includes(b) ? '✔ ' : ''}${BADGES[b].cost}`, desc: BADGES[b].desc }));
+    const sets: MenuItem<string>[] = [0, 1, 2].map((i) => ({ label: `Conjunto ${i + 1}`, value: `set:${i}`, icon: 'salvar', right: `${game.state.loadouts[i]?.length ?? 0}`, desc: (game.state.loadouts[i] ?? []).map((b) => BADGES[b]?.name).join(', ') || 'Vazio: guarde aqui os emblemas que estão equipados.' }));
+    const items: MenuItem<string>[] = [...sets, ...game.state.badges.map((b) => ({ label: BADGES[b].name, value: b, icon: 'emblemas', right: `${game.state.equipped.includes(b) ? '✔ ' : ''}${BADGES[b].cost}`, desc: BADGES[b].desc }))];
     const v = await menu(items, { title: `Emblemas · Selos ${selosUsed()}/${st.selos}`, start });
     if (!v) return;
     start = items.findIndex((i) => i.value === v);
+    if (v.startsWith('set:')) { await loadoutMenu(+v.slice(4)); continue; }
     if (toggleBadge(v)) { sfx('carimbo_ui'); hud.refresh(); }
     else { sfx('erro'); toast('Selos insuficientes. Tire outro emblema ou suba de nível.'); }
   }

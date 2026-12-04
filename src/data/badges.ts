@@ -47,4 +47,13 @@ export const BADGES: Record<string, BadgeDef> = {
   marcador_seda: { id: 'marcador_seda', name: 'Marcador de Seda', desc: 'Ao vencer, recupera 3 de Vigor e 3 de Tinta.', cost: 1, price: 50, color: '#7a2f22' },
   lombada: { id: 'lombada', name: 'Lombada Firme', desc: '+10 de Vigor máximo.', cost: 3, price: 90, color: '#5a3826' },
   ex_libris: { id: 'ex_libris', name: 'Ex-Líbris', desc: 'A Margem nunca cai abaixo de 20% depois de enchida uma vez na batalha.', cost: 1, price: 45, color: '#c9a878' },
+  // Estilos de jogo: vantagem com um preço
+  vidro_fino: { id: 'vidro_fino', name: 'Vidro Fino', desc: 'Todos os golpes do Tomo causam +1, mas ele recebe +1 de dano.', cost: 1, price: 35, color: '#bfe3ec' },
+  cofrinho: { id: 'cofrinho', name: 'Cofrinho', desc: 'Vitórias rendem o dobro de Folhas, mas nenhum Marco.', cost: 1, price: 30, color: '#e88aa0' },
+  pena_de_corvo: { id: 'pena_de_corvo', name: 'Pena de Corvo', desc: 'A Pena causa +2 de dano, mas o Carimbo causa 1 a menos.', cost: 2, price: 50, color: '#1e1e2a' },
+  tudo_ou_nada: { id: 'tudo_ou_nada', name: 'Tudo ou Nada', desc: 'Carimbo EXATO causa +2; Carimbo que falha não causa dano.', cost: 2, price: 55, color: '#c23b2e' },
+  ultimo_folego: { id: 'ultimo_folego', name: 'Último Fôlego', desc: 'Com 5 de Vigor ou menos, os golpes do Tomo causam +2.', cost: 2, price: 55, color: '#6b1d1d' },
+  espinho_reverso: { id: 'espinho_reverso', name: 'Espelho de Espinhos', desc: 'Defesas perfeitas devolvem +1 e já rebatem tiros na primeira; defesa comum não reduz dano.', cost: 2, price: 60, color: '#7d8fa0' },
+  tinta_sangue: { id: 'tinta_sangue', name: 'Tinta de Sangue', desc: 'Técnicas não gastam Tinta, mas custam 2 de Vigor.', cost: 2, price: 65, color: '#8e1f2c' },
+  mancha_teimosa: { id: 'mancha_teimosa', name: 'Mancha Teimosa', desc: 'Manchado dura 2 turnos a mais e Carimbo na tinta dá +3 em vez de +2; Pena causa 1 a menos.', cost: 1, price: 40, color: '#2b3f6e' },
 };

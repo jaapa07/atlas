@@ -21,7 +21,7 @@ import * as rules from './rules';
 import { recordKills, huntCount } from '../core/hunts';
 import type { BattleReq, BattleResult } from '../world/world';
 import { ELITE_INFO, ELITE_REWARD, goldify, type EliteTrait } from '../core/elite';
-import { partner, setPartnerHp, hasBadge, techCost, tomoPower } from '../core/party';
+import { partner, setPartnerHp, hasBadge, techCost, techVigor, tomoPower } from '../core/party';
 import { game as G2 } from '../core/state';
 import { PARTNERS } from '../data/partners';
 import type { PartnerMove } from '../data/partners';
@@ -587,7 +587,7 @@ export class Battle {
     if (key === 'pena') { const t = await this.target(this.foes.filter((f) => f.alive), 'pena'); return t ? { kind: 'pena', target: t } : null; }
     if (key === 'tecnicas') {
       const list: MenuItem<string>[] = [
-        ...techs.map((id) => { const t = TECHNIQUES[id]; return { label: t.name, value: id, icon: t.icon, right: `${techCost(t.cost)}`, rightIcon: 'tinta', desc: t.desc, disabled: st.tinta < techCost(t.cost) }; }),
+        ...techs.map((id) => { const t = TECHNIQUES[id]; return { label: t.name, value: id, icon: t.icon, right: `${techVigor() || techCost(t.cost)}`, rightIcon: techVigor() ? 'vigor' : 'tinta', desc: t.desc, disabled: st.tinta < techCost(t.cost) || (techVigor() > 0 && st.vigor <= techVigor()) }; }),
         ...atlas.map((t) => ({ label: t.name, value: `atlas:${t.id}`, icon: 'selos', right: 'Margem', desc: t.desc, disabled: this.meter < 100 })),
       ];
       const id = await menu(list, { title: 'Técnicas', cls: 'menu-battle' });
@@ -718,7 +718,7 @@ export class Battle {
       case 'pena': await this.doPena(a.target); break;
       case 'tecnica': {
         const t = TECHNIQUES[a.id];
-        st.tinta -= techCost(t.cost); hud.refresh();
+        st.tinta -= techCost(t.cost); st.vigor -= techVigor(); hud.refresh();
         await this.banner_(t.name, 0.6);
         this.techBonus = hasBadge('sopro_firme') ? 1 : 0;
         if (a.id === 'rascunho') await this.doRascunho(a.target!);
@@ -1139,7 +1139,17 @@ export class Battle {
     // condition combos (only on Tomo's own blows)
     let combo = '';
     const act = this.acting ? this.curAct : '';
-    if (act === 'carimbo' && f.inked) { base += 2; f.inked = 0; combo = 'Carimbou na tinta! +2'; }
+    // play-style badges
+    if (act) {
+      if (hasBadge('vidro_fino')) base += 1;
+      if (hasBadge('ultimo_folego') && G2.state.stats.vigor <= 5) base += 2;
+      if (act === 'pena' && hasBadge('pena_de_corvo')) base += 2;
+      if (act === 'carimbo' && hasBadge('pena_de_corvo')) base = Math.max(0, base - 1);
+      if (act === 'pena' && hasBadge('mancha_teimosa')) base = Math.max(0, base - 1);
+      if (act === 'carimbo' && hasBadge('tudo_ou_nada')) base = grade === 'exato' ? base + 2 : grade === 'falha' ? 0 : base;
+    }
+    const inkBonus = hasBadge('mancha_teimosa') ? 3 : 2;
+    if (act === 'carimbo' && f.inked) { base += inkBonus; f.inked = 0; combo = `Carimbou na tinta! +${inkBonus}`; }
     else if (act === 'pena' && f.crumpled) { base += 1; o = { ...o, noDef: true }; f.crumpled = 0; combo = 'Rasgou o amassado!'; }
     if (combo) { sfx('exato'); this.vfx.spawn('dourados', at.clone().add(new THREE.Vector3(0, 0.6, 0)), { scale: 1.2 }); this.number(f, combo, 'info'); this.addMeter(6); }
     const dmg = rules.damageToFoe(base, baseDef + extraDef, f.armor, { pierce: o.noDef, flipped: !!f.flipped });
@@ -1238,7 +1248,7 @@ export class Battle {
   /** Manchado: a Carimbo fixes the ink (+2). Ink on a foe that is down glues it there one more turn. */
   private async applyInk(f: Foe): Promise<void> {
     const fresh = !f.inked;
-    f.inked = 2;
+    f.inked = hasBadge('mancha_teimosa') ? 4 : 2;
     this.vfx.spawn('respingo', f.p.root.position.clone().add(new THREE.Vector3(0, 0.8, 0.3)), { scale: 0.6 });
     if (!fresh) return;
     this.number(f, 'Manchado!', 'info');
@@ -1728,6 +1738,8 @@ export class Battle {
   private async resolveHit(f: Foe, dmg: number, g: cmd.Grade, melee: boolean, soft = false): Promise<void> {
     const defending = this.vic === 'tomo' ? this.defending : false;
     let d = rules.damageToTomo(dmg, g, defending || this.tranca);
+    if (hasBadge('espinho_reverso') && g === 'ok') d = rules.damageToTomo(dmg, 'falha', defending || this.tranca);
+    if (this.vic === 'tomo' && hasBadge('vidro_fino') && g !== 'exato') d += 1;
     if (this.vic === 'tomo' && hasBadge('casca_grossa')) d = Math.max(0, d - 1);
     if (this.vic === 'buddy' && hasBadge('casco_firme')) d = Math.max(0, d - 1);
     if (this.vic === 'tomo' && hasBadge('sombra_fiel') && G2.state.stats.vigor <= 3) d = Math.max(0, d - 1);
@@ -1752,11 +1764,11 @@ export class Battle {
         this.refreshTag(f);
       }
       else if (f.def.id === 'guardiao_casca' && !f.open) await this.barkOpen(f);
-      else if (f.alive && (melee || this.perfect >= 2)) {
+      else if (f.alive && (melee || this.perfect >= (hasBadge('espinho_reverso') ? 1 : 2))) {
         // the streak pays: counter grows to 3, and from the 2nd in a row even shots are batted back
         await wait(0.1);
         if (!melee) { sfx('flash'); this.number(f, 'Rebateu!', 'info'); }
-        await this.damage(f, Math.min(3, this.perfect), 'ok', { noDef: true, noMeter: true });
+        await this.damage(f, Math.min(3, this.perfect) + (hasBadge('espinho_reverso') ? 1 : 0), 'ok', { noDef: true, noMeter: true });
       }
     } else if (g === 'ok') {
       this.perfect = 0;
@@ -2207,10 +2219,11 @@ export class Battle {
     for (const f of this.foes) {
       const k = f.elite ? ELITE_REWARD : 1;
       marcos += rules.marcosFor(f.def.marcos * k, st.nivel, f.def.tier ?? 1);
-      folhas += Math.round(f.def.folhas * k * (hasBadge('folha_dourada') ? 1.5 : 1) * (hasBadge('bussola_mar') ? 1.2 : 1));
+      folhas += Math.round(f.def.folhas * k * (hasBadge('folha_dourada') ? 1.5 : 1) * (hasBadge('bussola_mar') ? 1.2 : 1) * (hasBadge('cofrinho') ? 2 : 1));
       for (const [it, ch] of f.def.drops ?? []) if (f.elite || Math.random() < ch) drops.push(it); // elites always drop
       if (f.elite && !(f.def.drops ?? []).length) drops.push('cha');
     }
+    if (hasBadge('cofrinho')) marcos = 0;
     st.marcos += marcos;
     st.folhas += folhas;
     const hunt = recordKills(this.foes.map((f) => f.def.id));
