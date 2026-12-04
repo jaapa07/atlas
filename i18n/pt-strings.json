@@ -66,6 +66,24 @@
   ]
  },
  {
+  "pt": "“*Vão do elevador de cena*. O elevador quebrou na estreia de 1890.” Do outro lado tem caixotes até o teto… A *Pipa* atravessa isso fácil!",
+  "files": [
+   "src/data/extras/cap4.ts"
+  ]
+ },
+ {
+  "pt": "“Abrir os alçapões!”",
+  "files": [
+   "src/data/extras/cap4.ts"
+  ]
+ },
+ {
+  "pt": "“Acordo às *nove*. Almoço ao *meio-dia*. Cochilo às *três*. Janto às *seis*.” Embaixo, desenhado a lápis: um mostrador com o *meio-dia lá em cima*.",
+  "files": [
+   "src/data/extras/cap2.ts"
+  ]
+ },
+ {
   "pt": "“Agora não.”",
   "files": [
    "src/data/dialogue/cap3.ts",
@@ -73,7 +91,9 @@
    "src/data/dialogue/cap5.ts",
    "src/data/dialogue/cap7.ts",
    "src/data/dialogue/cap8.ts",
+   "src/data/extras/cap2.ts",
    "src/data/extras/cap3.ts",
+   "src/data/extras/cap4.ts",
    "src/data/extras/cap6.ts",
    "src/data/extras/convidados.ts"
   ]
@@ -83,6 +103,12 @@
   "files": [
    "src/data/dialogue/cap8.ts",
    "src/data/dialogue/casas.ts"
+  ]
+ },
+ {
+  "pt": "\"Aqui jaz o que aponta.\" Hm. Leio *dourado* debaixo da areia… cavando…",
+  "files": [
+   "src/data/extras/cap2.ts"
   ]
  },
  {
@@ -140,6 +166,12 @@
   ]
  },
  {
+  "pt": "“Dar corda nos cucos.”",
+  "files": [
+   "src/data/extras/cap2.ts"
+  ]
+ },
+ {
   "pt": "“Deixar quieto.”",
   "files": [
    "src/data/extras/cap3.ts",
@@ -162,6 +194,12 @@
   "pt": "“Diário de bordo da Vovó Luzia. Os quatro barcos da vila sempre voltam na mesma ordem:”",
   "files": [
    "src/data/extras/cap5.ts"
+  ]
+ },
+ {
+  "pt": "“Ensaio da Abertura.”",
+  "files": [
+   "src/data/extras/cap4.ts"
   ]
  },
  {
@@ -268,6 +306,12 @@
   ]
  },
  {
+  "pt": "“Sinfonia Completa.”",
+  "files": [
+   "src/data/extras/cap4.ts"
+  ]
+ },
+ {
   "pt": "“Tocar o hino.”",
   "files": [
    "src/data/extras/cap3.ts"
@@ -344,6 +388,12 @@
   "pt": "“Vamos juntos!”",
   "files": [
    "src/data/extras/convidados.ts"
+  ]
+ },
+ {
+  "pt": "“Vira a ampulheta!”",
+  "files": [
+   "src/data/extras/cap2.ts"
   ]
  },
  {
@@ -508,6 +558,7 @@
  {
   "pt": "{0}_laje{1}",
   "files": [
+   "src/data/extras/cap2.ts",
    "src/data/rooms_deserto.ts"
   ]
  },
@@ -562,6 +613,7 @@
  {
   "pt": "{0}arara",
   "files": [
+   "src/data/extras/cap4.ts",
    "src/data/rooms_teatro.ts"
   ]
  },
@@ -574,6 +626,7 @@
  {
   "pt": "{0}areia_movedica",
   "files": [
+   "src/data/extras/cap2.ts",
    "src/data/rooms_deserto.ts"
   ]
  },
@@ -644,6 +697,7 @@
  {
   "pt": "{0}caixa_ponto",
   "files": [
+   "src/data/extras/cap4.ts",
    "src/data/rooms_teatro.ts"
   ]
  },
@@ -730,6 +784,7 @@
  {
   "pt": "{0}ceu_deserto",
   "files": [
+   "src/data/extras/cap2.ts",
    "src/data/rooms_deserto.ts"
   ]
  },
@@ -790,6 +845,7 @@
  {
   "pt": "{0}chao_dunas",
   "files": [
+   "src/data/extras/cap2.ts",
    "src/data/rooms_deserto.ts"
   ]
  },
@@ -845,6 +901,7 @@
  {
   "pt": "{0}chao_piramide",
   "files": [
+   "src/data/extras/cap2.ts",
    "src/data/rooms_deserto.ts"
   ]
  },
@@ -889,6 +946,7 @@
  {
   "pt": "{0}chao_teatro",
   "files": [
+   "src/data/extras/cap4.ts",
    "src/data/rooms_teatro.ts"
   ]
  },
@@ -922,6 +980,7 @@
  {
   "pt": "{0}coluna",
   "files": [
+   "src/data/extras/cap2.ts",
    "src/data/rooms_deserto.ts"
   ]
  },
@@ -935,6 +994,7 @@
  {
   "pt": "{0}cortina_prop",
   "files": [
+   "src/data/extras/cap4.ts",
    "src/data/rooms_teatro.ts"
   ]
  },
@@ -948,6 +1008,7 @@
  {
   "pt": "{0}duna",
   "files": [
+   "src/data/extras/cap2.ts",
    "src/data/rooms_deserto.ts"
   ]
  },
@@ -966,6 +1027,7 @@
  {
   "pt": "{0}espelho",
   "files": [
+   "src/data/extras/cap4.ts",
    "src/data/rooms_teatro.ts"
   ]
  },
@@ -1021,6 +1083,7 @@
  {
   "pt": "{0}fundo_teatro",
   "files": [
+   "src/data/extras/cap4.ts",
    "src/data/rooms_teatro.ts"
   ]
  },
@@ -1064,6 +1127,7 @@
  {
   "pt": "{0}laje",
   "files": [
+   "src/data/extras/cap2.ts",
    "src/data/rooms_deserto.ts"
   ]
  },
@@ -1083,6 +1147,7 @@
  {
   "pt": "{0}lua_cenario",
   "files": [
+   "src/data/extras/cap4.ts",
    "src/data/rooms_teatro.ts"
   ]
  },
@@ -1140,6 +1205,7 @@
  {
   "pt": "{0}painel",
   "files": [
+   "src/data/extras/cap4.ts",
    "src/data/rooms_teatro.ts"
   ]
  },
@@ -1153,6 +1219,7 @@
  {
   "pt": "{0}palmeira",
   "files": [
+   "src/data/extras/cap2.ts",
    "src/data/rooms_deserto.ts"
   ]
  },
@@ -1311,6 +1378,7 @@
  {
   "pt": "{0}refletor",
   "files": [
+   "src/data/extras/cap4.ts",
    "src/data/rooms_teatro.ts"
   ]
  },
@@ -1323,6 +1391,7 @@
  {
   "pt": "{0}relogio_sol",
   "files": [
+   "src/data/extras/cap2.ts",
    "src/data/rooms_deserto.ts"
   ]
  },
@@ -1354,6 +1423,7 @@
  {
   "pt": "{0}tenda",
   "files": [
+   "src/data/extras/cap2.ts",
    "src/data/rooms_deserto.ts"
   ]
  },
@@ -1632,6 +1702,12 @@
   ]
  },
  {
+  "pt": "*Defesa 1*, e o *Jato de Areia* pega o grupo todo. Um *Carimbo* vira ele de pernas pro ar.",
+  "files": [
+   "src/data/extras/cap2.ts"
+  ]
+ },
+ {
   "pt": "*Defesa 1*. A pirueta solta *três varetas*: três defesas seguidas.",
   "files": [
    "src/data/enemies.ts"
@@ -1656,9 +1732,21 @@
   ]
  },
  {
+  "pt": "*Defesa 1*. Ele fala *duas vezes*: duas defesas seguidas. Um *Carimbo* vira ele e o queixo emperra.",
+  "files": [
+   "src/data/extras/cap4.ts"
+  ]
+ },
+ {
   "pt": "*Defesa 1*. O *sinal* ofusca: a próxima defesa fica mais curta.",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "*Defesa 1*. O *Terceiro Sinal* pega o grupo todo e o *Badalo* tira 4. Ele chama *sinetinhas* com espinhos: Pena nelas!",
+  "files": [
+   "src/data/extras/cap4.ts"
   ]
  },
  {
@@ -1689,6 +1777,12 @@
   "pt": "*Defesa 1*. Respinga e *se espalha* (recupera vigor). Golpe forte de uma vez.",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "*Defesa 2!* Um *Carimbo* vira ele de barriga pra cima. Quando ele *dá corda*, o próximo golpe dobra: defesa no instante!",
+  "files": [
+   "src/data/extras/cap2.ts"
   ]
  },
  {
@@ -2022,6 +2116,12 @@
   ]
  },
  {
+  "pt": "^DLEM! DLEM! DLEEEM!^",
+  "files": [
+   "src/data/extras/cap4.ts"
+  ]
+ },
+ {
   "pt": "^E vocês também vão trocar. Escolham: qual de mim é o verdadeiro?^",
   "files": [
    "src/data/dialogue/cap7.ts"
@@ -2198,6 +2298,7 @@
  {
   "pt": "+1 de Tinta máxima",
   "files": [
+   "src/data/extras/cap2.ts",
    "src/data/extras/cap5.ts",
    "src/data/extras/cap6.ts"
   ]
@@ -2225,6 +2326,19 @@
   "pt": "+10 de Vigor máximo.",
   "files": [
    "src/data/badges.ts"
+  ]
+ },
+ {
+  "pt": "+2 de Tinta máxima",
+  "files": [
+   "src/data/extras/cap4.ts"
+  ]
+ },
+ {
+  "pt": "+2 de Vigor máximo",
+  "files": [
+   "src/data/extras/cap2.ts",
+   "src/data/extras/cap4.ts"
   ]
  },
  {
@@ -2350,6 +2464,12 @@
   ]
  },
  {
+  "pt": "A *badalada* pega a gente junto, e o *Badalo* bate forte, quatro de uma vez. E ele chama as sinetinhas do camarim: essas *espetam*, nada de Carimbo nelas.",
+  "files": [
+   "src/data/extras/cap4.ts"
+  ]
+ },
+ {
   "pt": "A *Bandeira de Vento*! Com ela, quando a gente pega um inimigo de surpresa no mapa, o golpe vem mais forte.",
   "files": [
    "src/data/dialogue/casas.ts"
@@ -2383,6 +2503,12 @@
   "pt": "A *Clepsidra* subiu até a Cidade Suspensa atrás de um bando que cortou as cordas das ilhas. O bando está no *Mirante das Nuvens*.",
   "files": [
    "src/data/extras/convidados.ts"
+  ]
+ },
+ {
+  "pt": "À *direita* do fosso tem uma passagem para o *Depósito de Cenários*.",
+  "files": [
+   "src/data/extras/cap4.ts"
   ]
  },
  {
@@ -2500,6 +2626,18 @@
   ]
  },
  {
+  "pt": "A *Sinfonia das Cortinas* do Maestro Bemol se espalhou: *5 folhas* na Bilheteria, na Plateia, nos Camarins, nas Coxias e no alto do *Depósito de Cenários*.",
+  "files": [
+   "src/data/extras/cap4.ts"
+  ]
+ },
+ {
+  "pt": "A agenda do cuco-mestre, presa na parede:",
+  "files": [
+   "src/data/extras/cap2.ts"
+  ]
+ },
+ {
   "pt": "A Aldeia dos Reflexos fica à direita. Repare nas *sombras* de quem você encontrar.",
   "files": [
    "src/data/rooms_espelhos.ts"
@@ -2512,9 +2650,21 @@
   ]
  },
  {
+  "pt": "A ampulheta fica aqui, esperando. Ela é ótima nisso.",
+  "files": [
+   "src/data/extras/cap2.ts"
+  ]
+ },
+ {
   "pt": "A Ampulheta no Céu",
   "files": [
    "src/data/extras/convidados.ts"
+  ]
+ },
+ {
+  "pt": "A areia acabou! Dica: *segure correr* e pegue as fichas do chão primeiro; os ressaltos ficam pro fim, subindo de um em um.",
+  "files": [
+   "src/data/extras/cap2.ts"
   ]
  },
  {
@@ -2539,6 +2689,12 @@
   "pt": "A aventura como foi pensada. A Rosinha explica tudo pelo caminho.",
   "files": [
    "src/main.ts"
+  ]
+ },
+ {
+  "pt": "A bancada do relojoeiro: lupas, pinças, molinhas… e um sanduíche pela metade. Ele parou de comer quando o tempo parou, coitado.",
+  "files": [
+   "src/data/extras/cap2.ts"
   ]
  },
  {
@@ -2665,6 +2821,12 @@
   "pt": "A Concha-Mapa",
   "files": [
    "src/data/quests.ts"
+  ]
+ },
+ {
+  "pt": "A cortina no fundo é a porta da *Sala de Ensaio*. O Seu Sarrafo testa alçapões, se você tiver um Carimbo rápido.",
+  "files": [
+   "src/data/extras/cap4.ts"
   ]
  },
  {
@@ -3130,6 +3292,12 @@
   ]
  },
  {
+  "pt": "A parede de cucos à esquerda guarda um treino de *Carimbo*. Seu Pêndulo jura que é relaxante.",
+  "files": [
+   "src/data/extras/cap2.ts"
+  ]
+ },
+ {
   "pt": "A Passageira da Cabine 6",
   "files": [
    "src/data/quests.ts"
@@ -3388,6 +3556,18 @@
   ]
  },
  {
+  "pt": "A Sinfonia Completa? Sem as *cinco folhas* da partitura? Impossível! Primeiro, ache a música.",
+  "files": [
+   "src/data/extras/cap4.ts"
+  ]
+ },
+ {
+  "pt": "A Sinfonia inteira! Sem errar o grande final! O teatro inteiro ouviu, até o eco aplaudiu.",
+  "files": [
+   "src/data/extras/cap4.ts"
+  ]
+ },
+ {
   "pt": "A Sombra da Gelinha",
   "files": [
    "src/data/quests.ts"
@@ -3409,6 +3589,12 @@
   "pt": "A Tecla está atendendo ali fora mesmo. Fala com ela pra comprar!",
   "files": [
    "src/data/dialogue/cap1.ts"
+  ]
+ },
+ {
+  "pt": "A tenda à esquerda é a *Relojoaria do Seu Pêndulo*. A Arenita tem uma ampulheta e um desafio.",
+  "files": [
+   "src/data/extras/cap2.ts"
   ]
  },
  {
@@ -3469,6 +3655,12 @@
   "pt": "A última página das Crônicas está em branco. Não porque alguém a apagou: porque ninguém a escreveu ainda.",
   "files": [
    "src/data/dialogue/castelo.ts"
+  ]
+ },
+ {
+  "pt": "Abertura das Cortinas",
+  "files": [
+   "src/data/extras/cap4.ts"
   ]
  },
  {
@@ -3646,6 +3838,12 @@
   ]
  },
  {
+  "pt": "Agora sim podemos ensaiar a *Sinfonia Completa*. É mais longa e mais rápida. Só para quem tem ouvido. E coragem.",
+  "files": [
+   "src/data/extras/cap4.ts"
+  ]
+ },
+ {
   "pt": "Água de Coco de Papel",
   "files": [
    "src/data/items.ts",
@@ -3800,6 +3998,12 @@
   "pt": "Ainda não: avance na história para liberar.",
   "files": [
    "src/world/world.ts"
+  ]
+ },
+ {
+  "pt": "Alarme Geral",
+  "files": [
+   "src/data/extras/cap2.ts"
   ]
  },
  {
@@ -4134,6 +4338,12 @@
   ]
  },
  {
+  "pt": "Antes do último grão! Você é mais rápido que vento de duna. Prêmio de estreia: dois *Chás-Mate* e um segredo de exploradora.",
+  "files": [
+   "src/data/extras/cap2.ts"
+  ]
+ },
+ {
   "pt": "Antes, um problema pontual. Ampulhetas rabugentas não gostam de visita.",
   "files": [
    "src/data/dialogue/cap2.ts"
@@ -4290,6 +4500,12 @@
   ]
  },
  {
+  "pt": "Areia Escorrendo",
+  "files": [
+   "src/data/extras/cap2.ts"
+  ]
+ },
+ {
   "pt": "Areia Fennec",
   "files": [
    "src/data/partners.ts",
@@ -4300,6 +4516,12 @@
   "pt": "Areia Fennec, leitora de rastros. A areia guarda tudo. Até o que alguém tentou apagar.",
   "files": [
    "src/data/dialogue/cap2.ts"
+  ]
+ },
+ {
+  "pt": "Areia movediça na frente da tenda. Tem uma *marca* na areia perto da entrada: *Fennec*!",
+  "files": [
+   "src/data/extras/cap2.ts"
   ]
  },
  {
@@ -4315,6 +4537,12 @@
   ]
  },
  {
+  "pt": "Areia nas Dobradiças",
+  "files": [
+   "src/data/extras/cap2.ts"
+  ]
+ },
+ {
   "pt": "Areia nas Engrenagens",
   "files": [
    "src/data/hunts.ts"
@@ -4327,10 +4555,22 @@
   ]
  },
  {
+  "pt": "Areia que engole, eu leio. Ponteiro enterrado deixa marca. Deixa comigo.",
+  "files": [
+   "src/data/extras/cap2.ts"
+  ]
+ },
+ {
   "pt": "arena_{0}",
   "files": [
    "src/core/achievements.ts",
    "src/world/world.ts"
+  ]
+ },
+ {
+  "pt": "Arenita",
+  "files": [
+   "src/data/extras/cap2.ts"
   ]
  },
  {
@@ -4460,6 +4700,12 @@
   "pt": "As cartas esperam. Cartas sempre esperam.",
   "files": [
    "src/data/extras/cap6.ts"
+  ]
+ },
+ {
+  "pt": "As cinco folhas! A *Sinfonia das Cortinas* inteira, de novo em ordem! Ah… o primeiro violino vai chorar de alegria.",
+  "files": [
+   "src/data/extras/cap4.ts"
   ]
  },
  {
@@ -4736,6 +4982,12 @@
   ]
  },
  {
+  "pt": "Atravessou o compasso! Escute a música, não só os olhos: aperte *quando a bolinha encostar* no círculo.",
+  "files": [
+   "src/data/extras/cap4.ts"
+  ]
+ },
+ {
   "pt": "Aurora de Prisma",
   "files": [
    "src/data/techniques.ts"
@@ -4757,6 +5009,12 @@
   "pt": "Badalada de Eco",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Badalo de Bronze",
+  "files": [
+   "src/data/extras/cap4.ts"
   ]
  },
  {
@@ -4899,6 +5157,12 @@
   ]
  },
  {
+  "pt": "Bastidores Lotados",
+  "files": [
+   "src/data/extras/cap4.ts"
+  ]
+ },
+ {
   "pt": "Bater na árvore",
   "files": [
    "src/world/world.ts"
@@ -4963,6 +5227,12 @@
   "pt": "Besouro Ferrolho, acendedor de lanternas aposentado. Bom, aposentado à força: as lanternas *apagaram todas*.",
   "files": [
    "src/data/dialogue/cap1.ts"
+  ]
+ },
+ {
+  "pt": "Besouro-Areião",
+  "files": [
+   "src/data/extras/cap2.ts"
   ]
  },
  {
@@ -5078,6 +5348,12 @@
   "pt": "Bis! A mina inteira ecoou. Umas Folhas pra você.",
   "files": [
    "src/data/extras/cap6.ts"
+  ]
+ },
+ {
+  "pt": "Bis! Afinadíssimo. Umas Folhas para o músico.",
+  "files": [
+   "src/data/extras/cap4.ts"
   ]
  },
  {
@@ -5228,6 +5504,18 @@
   ]
  },
  {
+  "pt": "Boneco de Ventríloquo",
+  "files": [
+   "src/data/extras/cap4.ts"
+  ]
+ },
+ {
+  "pt": "Boneco de ventríloquo esquecido no depósito. Sem o artista, decidiu falar sozinho, e fala com duas vozes ao mesmo tempo.",
+  "files": [
+   "src/data/extras/cap4.ts"
+  ]
+ },
+ {
   "pt": "Bons ventos e pouca tinta!",
   "files": [
    "src/data/shops.ts"
@@ -5322,6 +5610,12 @@
   "pt": "Brasas",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Bravo! Bravíssimo! Nem a orquestra inteira tocava tão no tempo. Tome, dois *Tinteiros Duplos* do meu estojo.",
+  "files": [
+   "src/data/extras/cap4.ts"
   ]
  },
  {
@@ -5623,6 +5917,12 @@
   ]
  },
  {
+  "pt": "Caiu um punhado de Folhas de dentro! Alguém escondeu o troco do bilhete aí.",
+  "files": [
+   "src/data/extras/cap4.ts"
+  ]
+ },
+ {
   "pt": "Caiu!",
   "files": [
    "src/battle/battle.ts"
@@ -5632,6 +5932,12 @@
   "pt": "Caiu! O ninho ficou quietinho. A Bri vai querer saber disso. E olha lá um baú no fundo!",
   "files": [
    "src/data/dialogue/cap3.ts"
+  ]
+ },
+ {
+  "pt": "Cambalhota de Duna",
+  "files": [
+   "src/data/extras/cap2.ts"
   ]
  },
  {
@@ -5662,6 +5968,18 @@
   "pt": "Caneta-tinteiro da Mestra Odila. Redesenha o que foi apagado do mundo, gastando Nanquim.",
   "files": [
    "src/data/items.ts"
+  ]
+ },
+ {
+  "pt": "Cânion das Engrenagens",
+  "files": [
+   "src/data/extras/cap2.ts"
+  ]
+ },
+ {
+  "pt": "Cânion das Engrenagens, Dunas e Acampamento",
+  "files": [
+   "src/data/extras/cap2.ts"
   ]
  },
  {
@@ -6001,6 +6319,12 @@
   ]
  },
  {
+  "pt": "Casco duro: *Defesa 2*. Mas besouro é besouro: um *Carimbo* bem dado vira ele de barriga pra cima!",
+  "files": [
+   "src/data/extras/cap2.ts"
+  ]
+ },
+ {
   "pt": "Casco Firme",
   "files": [
    "src/data/badges.ts"
@@ -6209,6 +6533,12 @@
   "pt": "Chamar o Coro",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Chamar o Elenco",
+  "files": [
+   "src/data/extras/cap4.ts"
   ]
  },
  {
@@ -7114,6 +7444,18 @@
   ]
  },
  {
+  "pt": "Cucos domados de novo! Umas Folhas pelo trabalho.",
+  "files": [
+   "src/data/extras/cap2.ts"
+  ]
+ },
+ {
+  "pt": "Cucos Fujões",
+  "files": [
+   "src/data/extras/cap2.ts"
+  ]
+ },
+ {
   "pt": "Cuidado com a beirada: daqui pra baixo é só céu de papel.",
   "files": [
    "src/data/rooms_cidade.ts"
@@ -7159,6 +7501,24 @@
   "pt": "Daqui de trás o trinco abre com a mão! *Clac!* Caminho livre pros dois lados.",
   "files": [
    "src/data/dialogue/cap1.ts"
+  ]
+ },
+ {
+  "pt": "Dar Corda",
+  "files": [
+   "src/data/extras/cap2.ts"
+  ]
+ },
+ {
+  "pt": "De novo dentro do tempo! Toma umas Folhas pelo espetáculo.",
+  "files": [
+   "src/data/extras/cap2.ts"
+  ]
+ },
+ {
+  "pt": "De novo, e com mais sentimento! Folhas para o solista.",
+  "files": [
+   "src/data/extras/cap4.ts"
   ]
  },
  {
@@ -7306,6 +7666,18 @@
   ]
  },
  {
+  "pt": "Depósito de Cenários",
+  "files": [
+   "src/data/extras/cap4.ts"
+  ]
+ },
+ {
+  "pt": "Depósito de Cenários, Fosso e Coxias",
+  "files": [
+   "src/data/extras/cap4.ts"
+  ]
+ },
+ {
   "pt": "Derrote 10 inimigos de elite.",
   "files": [
    "src/core/achievements.ts"
@@ -7408,6 +7780,12 @@
   ]
  },
  {
+  "pt": "Desligou! Ele rolou pra dentro da areia e dormiu de vez. Ouve isso? Os relógios de sol do poço voltaram a andar.",
+  "files": [
+   "src/data/extras/cap2.ts"
+  ]
+ },
+ {
   "pt": "Desmaiou!",
   "files": [
    "src/battle/battle.ts"
@@ -7471,6 +7849,12 @@
   "pt": "Dez cartas carimbadas! Empatou com o recorde do Seu Apito. Na gaveta tinha um prêmio pra quem conseguisse:",
   "files": [
    "src/data/extras/cap6.ts"
+  ]
+ },
+ {
+  "pt": "Dez cucos de volta pra casinha! Relojoeiro honorário, sim senhor. Tome: tinta de ponteiro, da boa.",
+  "files": [
+   "src/data/extras/cap2.ts"
   ]
  },
  {
@@ -7762,6 +8146,12 @@
   ]
  },
  {
+  "pt": "Doze! Os alçapões estão aprovados, e você também. Toma: pó-de-arroz do camarim e umas Folhas pelo serviço.",
+  "files": [
+   "src/data/extras/cap4.ts"
+  ]
+ },
+ {
   "pt": "Duas cercas de gelo do Espelho guardam a chave. *Prisma* nos pedestais. A saída da esquerda é um atalho para o Saguão.",
   "files": [
    "src/data/rooms_arquivo.ts"
@@ -7853,6 +8243,12 @@
   ]
  },
  {
+  "pt": "E do outro lado os caixotes de cenário formam uma escadaria! Lá no alto tem uma porta… e um *sino* badalando sem parar.",
+  "files": [
+   "src/data/extras/cap4.ts"
+  ]
+ },
+ {
   "pt": "É ela que corta as pipas!",
   "files": [
    "src/data/dialogue/cap3.ts"
@@ -7862,6 +8258,12 @@
   "pt": "E elas estão cheias de grampos que mordem! Vem comigo? Eu jogo bola de neve. Depois eu volto pra Aldeia dos Reflexos.",
   "files": [
    "src/data/extras/convidados.ts"
+  ]
+ },
+ {
+  "pt": "E enquanto isso: me ajuda a testar os *alçapões* novos? Os bonecos de treino pulam de baixo do palco. Carimba *12* antes do tempo acabar!",
+  "files": [
+   "src/data/extras/cap4.ts"
   ]
  },
  {
@@ -7967,9 +8369,21 @@
   ]
  },
  {
+  "pt": "E tem um baú no fundo do poço. A Arenita vai querer saber disso também.",
+  "files": [
+   "src/data/extras/cap2.ts"
+  ]
+ },
+ {
   "pt": "É um Holofote Vivo que segura ela ali! Derruba ele!",
   "files": [
    "src/data/dialogue/cap4.ts"
+  ]
+ },
+ {
+  "pt": "E um relógio andando dá corda em quem está por perto. Sente o coração batendo mais firme? Tique-taque, menino. Tique-taque.",
+  "files": [
+   "src/data/extras/cap2.ts"
   ]
  },
  {
@@ -8042,6 +8456,12 @@
   "pt": "Efeitos sonoros",
   "files": [
    "src/data/credits.ts"
+  ]
+ },
+ {
+  "pt": "Ei, cuidado com o vão! Seu Sarrafo, cenógrafo. Pinto lua, serro castelo, prego floresta. Tudo de papelão.",
+  "files": [
+   "src/data/extras/cap4.ts"
   ]
  },
  {
@@ -8454,6 +8874,12 @@
   ]
  },
  {
+  "pt": "Enquanto isso: topa o desafio da *Areia Escorrendo*? Eu viro a ampulheta, você pega as *8 fichas* espalhadas pelo cânion antes da areia acabar. Até lá em cima dos ressaltos!",
+  "files": [
+   "src/data/extras/cap2.ts"
+  ]
+ },
+ {
   "pt": "Então a gente não vai sozinho. A gente vai cavando!",
   "files": [
    "src/data/dialogue/cap6.ts"
@@ -8607,6 +9033,18 @@
   "pt": "Escapou da máscara!",
   "files": [
    "src/battle/battle.ts"
+  ]
+ },
+ {
+  "pt": "Escaravelho gigante com um despertador de latão no casco. Dormia no Poço da Ampulheta; desde que o tempo parou, toca o alarme sem parar.",
+  "files": [
+   "src/data/extras/cap2.ts"
+  ]
+ },
+ {
+  "pt": "Escaravelho-Despertador",
+  "files": [
+   "src/data/extras/cap2.ts"
   ]
  },
  {
@@ -9100,6 +9538,18 @@
   ]
  },
  {
+  "pt": "Falar Pelos Dois",
+  "files": [
+   "src/data/extras/cap4.ts"
+  ]
+ },
+ {
+  "pt": "Fale com o Maestro Bemol para *ensaiar*: aperte no compasso, como ele rege.",
+  "files": [
+   "src/data/extras/cap4.ts"
+  ]
+ },
+ {
   "pt": "Fantasias de pirata, de astronauta, de ovo frito…",
   "files": [
    "src/data/search.ts"
@@ -9211,6 +9661,12 @@
   "pt": "Fica com essa bolsa de carteiro… quer dizer, com o que tinha dentro. E com o meu muito obrigada.",
   "files": [
    "src/data/dialogue/vila_extra.ts"
+  ]
+ },
+ {
+  "pt": "Fica com isso: é o kit de emergência de toda exploradora. E volta pra brincar com a ampulheta quando quiser.",
+  "files": [
+   "src/data/extras/cap2.ts"
   ]
  },
  {
@@ -9458,6 +9914,12 @@
   "pt": "Fôlego",
   "files": [
    "src/battle/battle.ts"
+  ]
+ },
+ {
+  "pt": "Folha de Partitura",
+  "files": [
+   "src/data/extras/cap4.ts"
   ]
  },
  {
@@ -9987,6 +10449,12 @@
   ]
  },
  {
+  "pt": "Hu-hu! Cliente! Ou visita? Tanto faz: Seu Pêndulo, relojoeiro. Conserto qualquer hora, menos meio-dia, que essa ninguém tira do lugar.",
+  "files": [
+   "src/data/extras/cap2.ts"
+  ]
+ },
+ {
   "pt": "hud-strip {0}",
   "files": [
    "src/ui/hud.ts"
@@ -10264,6 +10732,12 @@
   ]
  },
  {
+  "pt": "Jato de Areia",
+  "files": [
+   "src/data/extras/cap2.ts"
+  ]
+ },
+ {
   "pt": "Jato de Nanquim",
   "files": [
    "src/data/enemies.ts"
@@ -10327,6 +10801,12 @@
   "pt": "Lá no alto das pedras, à esquerda, tem um baú. *Pule* de pedra em pedra.",
   "files": [
    "src/data/extras/cap5.ts"
+  ]
+ },
+ {
+  "pt": "Lá no alto dos ressaltos tem o *Poço da Ampulheta*. Um *escaravelho-despertador* gigante dorme lá dentro e toca o alarme a cada cinco minutos. TRRRIM!",
+  "files": [
+   "src/data/extras/cap2.ts"
   ]
  },
  {
@@ -10804,6 +11284,12 @@
   "pt": "Madrepérola",
   "files": [
    "src/data/extras/cap5.ts"
+  ]
+ },
+ {
+  "pt": "Maestro Bemol",
+  "files": [
+   "src/data/extras/cap4.ts"
   ]
  },
  {
@@ -11789,6 +12275,12 @@
   ]
  },
  {
+  "pt": "Na Plateia e nas Coxias tem holofote. Eu cubro vocês.",
+  "files": [
+   "src/data/extras/cap4.ts"
+  ]
+ },
+ {
   "pt": "Na Vila do Compasso, o mundo inteiro cabe num *livro*.",
   "files": [
    "src/render/opening.ts"
@@ -12019,6 +12511,12 @@
   ]
  },
  {
+  "pt": "Nove, meio-dia, três, seis! Todos os cucos cantaram juntos… e uma gavetinha secreta abriu no assoalho!",
+  "files": [
+   "src/data/extras/cap2.ts"
+  ]
+ },
+ {
   "pt": "Novo",
   "files": [
    "src/ui/menus.ts"
@@ -12041,6 +12539,12 @@
   "pt": "Novos Reflexos",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Num mostrador, o meio-dia fica no *Norte*, o três no *Leste*, o seis no *Sul*, o nove no *Oeste*… As placas do chão devem seguir o dia do cuco!",
+  "files": [
+   "src/data/extras/cap2.ts"
   ]
  },
  {
@@ -12158,6 +12662,12 @@
   ]
  },
  {
+  "pt": "O *Escaravelho-Despertador*. Leio as marcas: quando ele *dá corda*, o próximo golpe vem dobrado. E o alarme chama besouros.",
+  "files": [
+   "src/data/extras/cap2.ts"
+  ]
+ },
+ {
   "pt": "O *Guardião de Casca* se trancou no *Coração da Raiz*. Um homem de régua, pernas de compasso, passou por aqui e o deixou assim.",
   "files": [
    "src/data/dialogue/cap1.ts"
@@ -12206,9 +12716,27 @@
   ]
  },
  {
+  "pt": "O *Sinetão do Terceiro Sinal* não para de tocar no *Palco Giratório*, no alto dos caixotes do Depósito de Cenários. Cale o sino para a peça poder começar.",
+  "files": [
+   "src/data/extras/cap4.ts"
+  ]
+ },
+ {
+  "pt": "O *Sinetão do Terceiro Sinal*! O palco está girando com a badalada dele!",
+  "files": [
+   "src/data/extras/cap4.ts"
+  ]
+ },
+ {
   "pt": "O *Sino dos Ventos* no fundo da sala chama o *Desafio dos Três Ventos*: três batalhas seguidas, sem fugir.",
   "files": [
    "src/data/rooms_casas.ts"
+  ]
+ },
+ {
+  "pt": "O *vão do elevador de cena*: chame a *Pipa* na beirada. Do outro lado, os caixotes sobem até o *Palco Giratório*. Cuidado com o holofote: *Véu*!",
+  "files": [
+   "src/data/extras/cap4.ts"
   ]
  },
  {
@@ -12497,6 +13025,18 @@
   "pt": "O cume! E um observatório de verdade, com cúpula e luneta! Olha o tamanho do céu.",
   "files": [
    "src/data/dialogue/serra.ts"
+  ]
+ },
+ {
+  "pt": "O Depósito de Cenários… eu vinha aqui buscar luas e castelos de papelão. O elevador de cena despencou faz tempo, olha o buraco.",
+  "files": [
+   "src/data/extras/cap4.ts"
+  ]
+ },
+ {
+  "pt": "O Despertador do Cânion",
+  "files": [
+   "src/data/extras/cap2.ts"
   ]
  },
  {
@@ -12795,6 +13335,12 @@
   ]
  },
  {
+  "pt": "O palco parou de girar. Os refletores agora iluminam só o que devem.",
+  "files": [
+   "src/data/extras/cap4.ts"
+  ]
+ },
+ {
   "pt": "O parceiro age mesmo quando costurado ou mascarado.",
   "files": [
    "src/data/badges.ts"
@@ -12903,6 +13449,12 @@
   ]
  },
  {
+  "pt": "O quadro de avisos da orquestra: “Ensaio todo dia às sete. Quem atrasar toca triângulo.” Embaixo, em letra miúda: “Quem tocar triângulo bem vira solista.”",
+  "files": [
+   "src/data/extras/cap4.ts"
+  ]
+ },
+ {
   "pt": "O quarto Selo do Atlas. Repete baixinho o que você diz.",
   "files": [
    "src/data/items.ts"
@@ -12969,6 +13521,12 @@
   ]
  },
  {
+  "pt": "O relógio-mestre do *Seu Pêndulo* cuspiu *5 Ponteiros Dourados* pelo deserto: nas Dunas, no Acampamento, no alto da Pirâmide e dois enterrados (Ruínas e Cânion), que só a *Fennec* lê.",
+  "files": [
+   "src/data/extras/cap2.ts"
+  ]
+ },
+ {
   "pt": "O Rochedo das Gaivotas. Pedra em cima de pedra… e um baú lá no topo!",
   "files": [
    "src/data/extras/cap5.ts"
@@ -12990,6 +13548,12 @@
   "pt": "O Salão de Espelhos. Três cercas: as das pontas giram juntas e a do meio gira ao contrário. Um pedestal antes de cada uma.",
   "files": [
    "src/data/dialogue/cap7.ts"
+  ]
+ },
+ {
+  "pt": "O segredo: correr gasta menos tinta do que se preocupar. Toma, mais um pouquinho de fôlego pra Pena.",
+  "files": [
+   "src/data/extras/cap2.ts"
   ]
  },
  {
@@ -13065,6 +13629,12 @@
   ]
  },
  {
+  "pt": "O sino de bronze que avisa \"a peça vai começar\". Os grampos caíram de tanto badalar; agora ele só badala, e badala, e badala.",
+  "files": [
+   "src/data/extras/cap4.ts"
+  ]
+ },
+ {
   "pt": "O sino que chama os atores para a cena. Cheio de grampos espetados, ecoa até doer.",
   "files": [
    "src/data/enemies.ts"
@@ -13116,6 +13686,18 @@
   "pt": "O terceiro Selo! Vem com a gente, Pipa?",
   "files": [
    "src/data/dialogue/cap3.ts"
+  ]
+ },
+ {
+  "pt": "O Terceiro Sinal",
+  "files": [
+   "src/data/extras/cap4.ts"
+  ]
+ },
+ {
+  "pt": "O terceiro sinal quer dizer \"a peça vai começar\". Tocando sem parar, a peça nunca começa! Dá pra subir lá e calar ele?",
+  "files": [
+   "src/data/extras/cap4.ts"
   ]
  },
  {
@@ -13365,6 +13947,12 @@
   ]
  },
  {
+  "pt": "Olha lá um baú no canto do palco. O Seu Sarrafo vai querer saber que acabou a barulheira.",
+  "files": [
+   "src/data/extras/cap4.ts"
+  ]
+ },
+ {
   "pt": "Olha lá: portão de galhos. Ele abre quando alguém pisa naquela *placa*. Ou quando algo pesado senta nela.",
   "files": [
    "src/data/dialogue/cap1.ts"
@@ -13410,6 +13998,12 @@
   "pt": "Olha, aqui na margem: uma fala que ninguém nunca disse. \"Toda máscara tem um avesso.\" Leve isto, achei no fosso há anos.",
   "files": [
    "src/data/dialogue/cap4.ts"
+  ]
+ },
+ {
+  "pt": "Olha, Tomo: ressaltos de pedra subindo pela direita, uma tenda lá na esquerda… e uma moça com uma ampulheta enorme!",
+  "files": [
+   "src/data/extras/cap2.ts"
   ]
  },
  {
@@ -13461,6 +14055,12 @@
   ]
  },
  {
+  "pt": "Opa! Gente nova no cânion! Arenita, exploradora de mapas que ninguém desenhou. Ainda.",
+  "files": [
+   "src/data/extras/cap2.ts"
+  ]
+ },
+ {
   "pt": "Opções",
   "files": [
    "src/main.ts",
@@ -13498,6 +14098,12 @@
   ]
  },
  {
+  "pt": "Os bonecos foram mais rápidos! Dica de cenógrafo: fica *no meio*, que nenhum alçapão fica longe. E carimba *de frente* pro boneco.",
+  "files": [
+   "src/data/extras/cap4.ts"
+  ]
+ },
+ {
   "pt": "Os caminhos daqui têm *pedestais de prisma*. Eu giro a sala e as paredes de gelo trocam de lado. Vem comigo!",
   "files": [
    "src/data/dialogue/cap7.ts"
@@ -13519,6 +14125,18 @@
   "pt": "Os cristais do Veio-Mãe tão brilhando! Dona Lamparina precisa ver isso. E ó, um baú!",
   "files": [
    "src/data/extras/cap6.ts"
+  ]
+ },
+ {
+  "pt": "Os cucos agradecem o descanso.",
+  "files": [
+   "src/data/extras/cap2.ts"
+  ]
+ },
+ {
+  "pt": "Os cucos fugiram! Fica *no meio da sala*: assim nenhum cuco fica longe demais. Carimba *de frente* pra ele.",
+  "files": [
+   "src/data/extras/cap2.ts"
   ]
  },
  {
@@ -13561,6 +14179,18 @@
   "pt": "Os painéis das coxias se recolheram. A Máscara está lá em cima, no *urdimento*.",
   "files": [
    "src/data/dialogue/cap4.ts"
+  ]
+ },
+ {
+  "pt": "Os relógios de sol do poço voltaram a andar. Que silêncio gostoso.",
+  "files": [
+   "src/data/extras/cap2.ts"
+  ]
+ },
+ {
+  "pt": "Os ressaltos de pedra à direita sobem até o *Poço da Ampulheta*. *Pule* de um no outro.",
+  "files": [
+   "src/data/extras/cap2.ts"
   ]
  },
  {
@@ -13639,6 +14269,12 @@
   "pt": "Outro rasgo! Pega o *Nanquim* ali à esquerda se precisar e redesenha.",
   "files": [
    "src/data/rooms_bosque.ts"
+  ]
+ },
+ {
+  "pt": "Ouve essa badalada? É o *Sinetão do Terceiro Sinal*. Ele fica no *Palco Giratório*, lá no alto dos caixotes, e desde que a Máscara pegou o Selo ele não para de tocar.",
+  "files": [
+   "src/data/extras/cap4.ts"
   ]
  },
  {
@@ -13771,6 +14407,12 @@
   "pt": "Palafita da Capitã Coral",
   "files": [
    "src/data/extras/cap5.ts"
+  ]
+ },
+ {
+  "pt": "Palco Giratório",
+  "files": [
+   "src/data/extras/cap4.ts"
   ]
  },
  {
@@ -13972,6 +14614,18 @@
   ]
  },
  {
+  "pt": "Partituras ao Vento",
+  "files": [
+   "src/data/extras/cap4.ts"
+  ]
+ },
+ {
+  "pt": "Partituras: na *Bilheteria*, na *Plateia* (debaixo dos holofotes), nos *Camarins*, nas *Coxias* e no alto do *Depósito*.",
+  "files": [
+   "src/data/extras/cap4.ts"
+  ]
+ },
+ {
   "pt": "Passagem de trem que ficou sem passageiro. Voa batendo as bordas e morde em dois picotes.",
   "files": [
    "src/data/enemies.ts"
@@ -14017,6 +14671,12 @@
   "pt": "Pátio do Castelo",
   "files": [
    "src/data/rooms_castelo.ts"
+  ]
+ },
+ {
+  "pt": "Pausa de semínima. Volte quando quiser.",
+  "files": [
+   "src/data/extras/cap4.ts"
   ]
  },
  {
@@ -14078,6 +14738,12 @@
   "pt": "Pedra de carvão de papel crepom com brasas acesas por dentro. Solta fuligem em todo mundo.",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Pega isso aí, que eu achei atrás de uma lua velha. E volta pro teste dos alçapões quando quiser!",
+  "files": [
+   "src/data/extras/cap4.ts"
   ]
  },
  {
@@ -14634,6 +15300,12 @@
   ]
  },
  {
+  "pt": "Poço da Ampulheta",
+  "files": [
+   "src/data/extras/cap2.ts"
+  ]
+ },
+ {
   "pt": "Poço do Tinteiro",
   "files": [
    "src/data/rooms_arquipelago.ts"
@@ -14677,6 +15349,30 @@
   ]
  },
  {
+  "pt": "Ponteiro Dourado",
+  "files": [
+   "src/data/extras/cap2.ts"
+  ]
+ },
+ {
+  "pt": "Ponteiros Perdidos",
+  "files": [
+   "src/data/extras/cap2.ts"
+  ]
+ },
+ {
+  "pt": "Ponteiros, ponteiros… Dunas, Acampamento, alto da Pirâmide, e os dois enterrados: Ruínas e Cânion. Sem pressa! Quer dizer… com um pouco de pressa.",
+  "files": [
+   "src/data/extras/cap2.ts"
+  ]
+ },
+ {
+  "pt": "Ponteiros: um nas *Dunas*, um no *Acampamento*, um no alto da *Pirâmide*… e dois enterrados, que só a *Fennec* lê (Ruínas e Cânion).",
+  "files": [
+   "src/data/extras/cap2.ts"
+  ]
+ },
+ {
   "pt": "Ponto Atrás",
   "files": [
    "src/data/enemies.ts"
@@ -14716,6 +15412,12 @@
   "pt": "Por isso eu acordei na Oficina no dia em que você chegou. Ela estava me guardando pra você.",
   "files": [
    "src/data/dialogue/serra.ts"
+  ]
+ },
+ {
+  "pt": "Por isso o cânion é cheio de besouros acordados. Leio rastro de sono interrompido pra todo lado.",
+  "files": [
+   "src/data/extras/cap2.ts"
   ]
  },
  {
@@ -14987,6 +15689,12 @@
   ]
  },
  {
+  "pt": "Primo do Escaravelho-Relógio que trocou o mostrador por uma pá. Cava, rola e cospe areia em quem passa.",
+  "files": [
+   "src/data/extras/cap2.ts"
+  ]
+ },
+ {
   "pt": "Prisma",
   "files": [
    "src/ui/ui.ts"
@@ -15066,6 +15774,12 @@
   ]
  },
  {
+  "pt": "Psiu! Silêncio na sala! Ah, visitas. Maestro Bemol, regente da orquestra dos Ecos. A orquestra fugiu. Mas o maestro, nunca.",
+  "files": [
+   "src/data/extras/cap4.ts"
+  ]
+ },
+ {
   "pt": "Psst! Ei! Aqui embaixo. Seu Ponto, o que sopra as falas. Mas eu perdi o *roteiro* quando fugi pelo alçapão.",
   "files": [
    "src/data/dialogue/cap4.ts"
@@ -15120,6 +15834,12 @@
   ]
  },
  {
+  "pt": "Quando a Máscara passou correndo, a *Sinfonia das Cortinas* voou da minha estante: *cinco folhas* espalhadas pelo teatro.",
+  "files": [
+   "src/data/extras/cap4.ts"
+  ]
+ },
+ {
   "pt": "Quando arrancou os Selos, as páginas se soltaram. Cada lugar do mundo ficou à deriva, pronto para ser \"corrigido\".",
   "files": [
    "src/data/dialogue/castelo.ts"
@@ -15156,6 +15876,12 @@
   ]
  },
  {
+  "pt": "Quando o tempo parou, o susto foi tanto que o *relógio-mestre* da tenda cuspiu os *cinco Ponteiros Dourados* pra longe.",
+  "files": [
+   "src/data/extras/cap2.ts"
+  ]
+ },
+ {
   "pt": "Quando o Vigor do Tomo cai a 3 ou menos, ele recebe 1 de dano a menos.",
   "files": [
    "src/data/badges.ts"
@@ -15182,6 +15908,12 @@
   ]
  },
  {
+  "pt": "Quase! A Sinfonia é longa: respire nas pausas e não corra no final.",
+  "files": [
+   "src/data/extras/cap4.ts"
+  ]
+ },
+ {
   "pt": "Quatro páginas e um teatrinho no canto. O *Arquipélago de Tinta* se chega de barco: o do Cais, na ponta do píer.",
   "files": [
    "src/data/dialogue/cap5.ts"
@@ -15203,6 +15935,12 @@
   "pt": "Quatro placas em forma de bússola… *Norte, Leste, Sul, Oeste*. Carimbe nessa ordem!",
   "files": [
    "src/data/rooms.ts"
+  ]
+ },
+ {
+  "pt": "Quatro placas em forma de mostrador. A *agenda do cuco*, na parede da direita, diz a ordem das horas.",
+  "files": [
+   "src/data/extras/cap2.ts"
   ]
  },
  {
@@ -15269,6 +16007,12 @@
   "pt": "Que silêncio… só um barulho de agulha, lá no fundo. *Tchic. Tchic. Tchic.*",
   "files": [
    "src/data/dialogue/cap8.ts"
+  ]
+ },
+ {
+  "pt": "Queixo de Madeira",
+  "files": [
+   "src/data/extras/cap4.ts"
   ]
  },
  {
@@ -15712,6 +16456,12 @@
   ]
  },
  {
+  "pt": "Relojoaria do Seu Pêndulo",
+  "files": [
+   "src/data/extras/cap2.ts"
+  ]
+ },
+ {
   "pt": "Remada",
   "files": [
    "src/data/guests.ts"
@@ -15887,6 +16637,12 @@
   ]
  },
  {
+  "pt": "Rolo Compressor",
+  "files": [
+   "src/data/extras/cap2.ts"
+  ]
+ },
+ {
   "pt": "Rolo de Maré",
   "files": [
    "src/data/extras/cap5.ts"
@@ -16033,6 +16789,12 @@
   ]
  },
  {
+  "pt": "Sala de Ensaio",
+  "files": [
+   "src/data/extras/cap4.ts"
+  ]
+ },
+ {
   "pt": "Salão de Espelhos — Galeria",
   "files": [
    "src/data/rooms_espelhos.ts"
@@ -16157,6 +16919,12 @@
   "pt": "Se acertar o *Recorte no Tinteiro*, leva *2 de Tinta*. Os *Dois Cortes* vêm um atrás do outro: defenda os dois.",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Se alguém desligasse aquele alarme… eu agradeceria muito. Com prêmio, claro!",
+  "files": [
+   "src/data/extras/cap2.ts"
   ]
  },
  {
@@ -16582,6 +17350,12 @@
   ]
  },
  {
+  "pt": "Seu Pêndulo",
+  "files": [
+   "src/data/extras/cap2.ts"
+  ]
+ },
+ {
   "pt": "Seu Ponto",
   "files": [
    "src/ui/gallery.ts",
@@ -16592,6 +17366,12 @@
   "pt": "Seu Ponto perdeu o *roteiro* com todas as falas esquecidas quando fugiu pelo alçapão para o *Fosso da Orquestra*.",
   "files": [
    "src/data/quests.ts"
+  ]
+ },
+ {
+  "pt": "Seu Sarrafo",
+  "files": [
+   "src/data/extras/cap4.ts"
   ]
  },
  {
@@ -16698,6 +17478,12 @@
   ]
  },
  {
+  "pt": "Silêncio no poço! Você calou o *Despertador*! Agora dá pra ouvir a areia escorrendo de novo. Que música!",
+  "files": [
+   "src/data/extras/cap2.ts"
+  ]
+ },
+ {
   "pt": "Silêncio no pódio… antes da tempestade.",
   "files": [
    "src/data/rooms_cidade.ts"
@@ -16707,6 +17493,18 @@
   "pt": "Silêncio! Finalmente! Consigo vigiar as dunas de novo. Sentinela Tique, ao seu dispor!",
   "files": [
    "src/data/dialogue/cap2.ts"
+  ]
+ },
+ {
+  "pt": "Silêncio! Ouviu isso? É o som de um teatro que pode começar a peça na hora! Você calou o *Terceiro Sinal*!",
+  "files": [
+   "src/data/extras/cap4.ts"
+  ]
+ },
+ {
+  "pt": "Silêncio… O palco parou de girar e os refletores acenderam sozinhos, como se a peça fosse começar.",
+  "files": [
+   "src/data/extras/cap4.ts"
   ]
  },
  {
@@ -16743,6 +17541,18 @@
   "pt": "Sineta de Camarim. *Espinhos* de grampo e uma badalada que pega todo mundo.",
   "files": [
    "src/data/partners.ts"
+  ]
+ },
+ {
+  "pt": "Sinetão do Terceiro Sinal",
+  "files": [
+   "src/data/extras/cap4.ts"
+  ]
+ },
+ {
+  "pt": "Sinfonia das Cortinas",
+  "files": [
+   "src/data/extras/cap4.ts"
   ]
  },
  {
@@ -17350,6 +18160,12 @@
   ]
  },
  {
+  "pt": "Terceiro Sinal",
+  "files": [
+   "src/data/extras/cap4.ts"
+  ]
+ },
+ {
   "pt": "Terra fofa e uma minhoca de papel.",
   "files": [
    "src/data/search.ts"
@@ -17408,6 +18224,18 @@
   "pt": "Tesourona-Rainha",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Testado e aprovado de novo! Umas Folhas pela mão de obra.",
+  "files": [
+   "src/data/extras/cap4.ts"
+  ]
+ },
+ {
+  "pt": "Teste dos Alçapões",
+  "files": [
+   "src/data/extras/cap4.ts"
   ]
  },
  {
@@ -17488,6 +18316,18 @@
   "files": [
    "src/ui/gallery.ts",
    "src/ui/ui.ts"
+  ]
+ },
+ {
+  "pt": "Tique-taque, tique-taque… e um *TRRRIM* lá no fundo do poço. Salve antes, se der.",
+  "files": [
+   "src/data/extras/cap2.ts"
+  ]
+ },
+ {
+  "pt": "Tique, taque, tique, taque… é uma relojoaria dentro da tenda! Cada parede tem uns trinta relógios, e nenhum concorda com o vizinho.",
+  "files": [
+   "src/data/extras/cap2.ts"
   ]
  },
  {
@@ -17572,6 +18412,12 @@
   "pt": "Todos os golpes do Tomo causam +1, mas ele recebe +1 de dano.",
   "files": [
    "src/data/badges.ts"
+  ]
+ },
+ {
+  "pt": "Todos os relógios apontando, menino. Até os que mentem, mentem na hora certa. Volte sempre para o treino dos cucos!",
+  "files": [
+   "src/data/extras/cap2.ts"
   ]
  },
  {
@@ -18066,9 +18912,21 @@
   ]
  },
  {
+  "pt": "TRRRRIIIIM! Que barulho! É um escaravelho do tamanho de uma carroça, com um despertador no casco!",
+  "files": [
+   "src/data/extras/cap2.ts"
+  ]
+ },
+ {
   "pt": "Tudo bem. Eu fico guardando o meu lugar na fila.",
   "files": [
    "src/data/extras/convidados.ts"
+  ]
+ },
+ {
+  "pt": "Tudo bem. Os bonecos não vão a lugar nenhum. Literalmente, eles são pregados.",
+  "files": [
+   "src/data/extras/cap4.ts"
   ]
  },
  {
@@ -18181,9 +19039,21 @@
   ]
  },
  {
+  "pt": "Um *Escaravelho-Despertador* gigante toca o alarme no *Poço da Ampulheta*, no alto dos ressaltos do Cânion das Engrenagens. Desligue ele de vez.",
+  "files": [
+   "src/data/extras/cap2.ts"
+  ]
+ },
+ {
   "pt": "Um *mascate* está de passagem com preços baixos!",
   "files": [
    "src/world/world.ts"
+  ]
+ },
+ {
+  "pt": "Um *Ponteiro Dourado*! Ponteiro de relógio de verdade. Alguém por aqui deve estar contando os minutos sem ele.",
+  "files": [
+   "src/data/extras/cap2.ts"
   ]
  },
  {
@@ -18196,6 +19066,12 @@
   "pt": "Um *rasgo*! Só uma *Pena de Cartógrafo* consegue redesenhar o que foi apagado.",
   "files": [
    "src/data/dialogue/prologo.ts"
+  ]
+ },
+ {
+  "pt": "Um *Retalho Raro*, guardado debaixo do alarme. Na Oficina, vira força pra um de nós.",
+  "files": [
+   "src/data/extras/cap2.ts"
   ]
  },
  {
@@ -18220,6 +19096,12 @@
   "pt": "Um *Retalho Raro*! Leva pra Oficina!",
   "files": [
    "src/data/dialogue/cap3.ts"
+  ]
+ },
+ {
+  "pt": "Um *Retalho Raro*! Leva pra Oficina. Asas mais firmes, Tomo, por favor.",
+  "files": [
+   "src/data/extras/cap4.ts"
   ]
  },
  {
@@ -18277,9 +19159,21 @@
   ]
  },
  {
+  "pt": "Um caiu nas *Dunas*, outro no *Acampamento*, outro subiu na *Pirâmide*… e dois a areia engoliu: nas *Ruínas* e aqui no *Cânion*.",
+  "files": [
+   "src/data/extras/cap2.ts"
+  ]
+ },
+ {
   "pt": "Um canal de nanquim! Fique ao lado do *poste de atracação* e chame a *Pinça*.",
   "files": [
    "src/data/rooms_arquipelago.ts"
+  ]
+ },
+ {
+  "pt": "Um cânion de arenito… e as paredes têm *dentes*, como engrenagens. Isso aqui já foi a oficina de um relógio do tamanho do deserto.",
+  "files": [
+   "src/data/extras/cap2.ts"
   ]
  },
  {
@@ -18379,6 +19273,12 @@
   ]
  },
  {
+  "pt": "Um palco que gira sozinho… e um sino de bronze do tamanho de um armário pendurado no meio.",
+  "files": [
+   "src/data/extras/cap4.ts"
+  ]
+ },
+ {
   "pt": "Um passageiro sumido? Tomo, isso é trabalho de cartógrafo-detetive!",
   "files": [
    "src/data/dialogue/cap6.ts"
@@ -18391,6 +19291,12 @@
   ]
  },
  {
+  "pt": "Um piano de cauda de papelão. As teclas pretas são de cartolina e as brancas de papel-cartão. Uma delas desafina de propósito: o Maestro diz que é \"personalidade\".",
+  "files": [
+   "src/data/extras/cap4.ts"
+  ]
+ },
+ {
   "pt": "Um pingo do mar de nanquim que ganhou vontade própria. Tem sede de tinta alheia.",
   "files": [
    "src/data/enemies.ts"
@@ -18400,6 +19306,12 @@
   "pt": "Um pirata de mata-borrão anda roubando tinta dos barcos no *Naufrágio*, atrás do recife. E a serpente na gruta… uma coisa de cada vez.",
   "files": [
    "src/data/dialogue/cap5.ts"
+  ]
+ },
+ {
+  "pt": "Um ponteiro de latão dourado, do relógio-mestre do Seu Pêndulo. Ainda aponta pra algum lugar, teimoso.",
+  "files": [
+   "src/data/extras/cap2.ts"
   ]
  },
  {
@@ -18457,6 +19369,12 @@
   ]
  },
  {
+  "pt": "Um tambor enorme com a pele de papel-manteiga. Tomo, não bate! …Bateu.",
+  "files": [
+   "src/data/extras/cap4.ts"
+  ]
+ },
+ {
   "pt": "Um teatro de papel-camurça onde toda fala é repetida. Esta noite, alguém subiu ao palco com o nome do Tomo.",
   "files": [
    "src/data/dialogue/cap4.ts"
@@ -18496,6 +19414,12 @@
   "pt": "Um vão de página em branco. Só planando: *Pipa*, na beirada.",
   "files": [
    "src/data/rooms_arquivo.ts"
+  ]
+ },
+ {
+  "pt": "Um, dois, três, quatro… CINCO! Meus Ponteiros Dourados! Tique… taque! Olha só: o relógio-mestre da tenda voltou a andar.",
+  "files": [
+   "src/data/extras/cap2.ts"
   ]
  },
  {
@@ -18679,6 +19603,12 @@
   ]
  },
  {
+  "pt": "Uma folha da *Sinfonia das Cortinas*, do Maestro Bemol. As notas ainda tremem um pouquinho no papel.",
+  "files": [
+   "src/data/extras/cap4.ts"
+  ]
+ },
+ {
   "pt": "Uma folha de jornal impressa com tinta dourada. Daria um chapéu e tanto.",
   "files": [
    "src/data/items.ts"
@@ -18745,6 +19675,12 @@
   ]
  },
  {
+  "pt": "Uma na *Bilheteria*, uma na *Plateia*, uma nos *Camarins*, uma nas *Coxias*… e uma subiu nos caixotes do *Depósito*. Folha de partitura adora um lugar alto.",
+  "files": [
+   "src/data/extras/cap4.ts"
+  ]
+ },
+ {
   "pt": "Uma nuvem carregada vem chegando com mais deles. Prepare-se.",
   "files": [
    "src/data/extras/convidados.ts"
@@ -18772,6 +19708,12 @@
   "pt": "Uma página nova se soltou das Crônicas! Escute só.",
   "files": [
    "src/data/dialogue/castelo.ts"
+  ]
+ },
+ {
+  "pt": "Uma parede inteira de relógios-cuco! Tem um bilhete: “*Treino dos Cucos Fujões*. Quando o cuco pular pra fora, carimbe antes que ele volte. 10 cucos e você é um relojoeiro honorário.”",
+  "files": [
+   "src/data/extras/cap2.ts"
   ]
  },
  {
@@ -18805,6 +19747,18 @@
   ]
  },
  {
+  "pt": "Uma placa torta: “*Cânion das Engrenagens* — relojoaria, poço e sombra fresca. Cuidado com a areia que anda.”",
+  "files": [
+   "src/data/extras/cap2.ts"
+  ]
+ },
+ {
+  "pt": "Uma plaquinha pregada na coxia: “*Depósito de Cenários* → Proibido entrar sem capacete. Ou sem asas.”",
+  "files": [
+   "src/data/extras/cap4.ts"
+  ]
+ },
+ {
   "pt": "Uma porta de lombada trancada. Tem um buraco de chave no formato de um livro pequeno…",
   "files": [
    "src/data/dialogue/cap8.ts"
@@ -18826,6 +19780,12 @@
   "pt": "Uma rede de pesca enroscada com uma lente de farol no meio. Brilha mesmo sem luz.",
   "files": [
    "src/data/items.ts"
+  ]
+ },
+ {
+  "pt": "Uma sala de ensaio! Piano, tambores, estantes de partitura… e um gato regendo uma orquestra que não está aqui.",
+  "files": [
+   "src/data/extras/cap4.ts"
   ]
  },
  {
@@ -18856,6 +19816,12 @@
   "pt": "Uma traça dormindo lá no fundo. Melhor deixar quieta.",
   "files": [
    "src/data/search.ts"
+  ]
+ },
+ {
+  "pt": "Uma trilha desce *pela frente*, à esquerda: o *Cânion das Engrenagens*.",
+  "files": [
+   "src/data/extras/cap2.ts"
   ]
  },
  {
@@ -18958,6 +19924,12 @@
   "pt": "Vagões {0}",
   "files": [
    "src/battle/battle.ts"
+  ]
+ },
+ {
+  "pt": "Vamos ensaiar? Eu rejo, você bate no tempo: aperte quando a bolinha passar no círculo. Nem antes, nem depois. *No* tempo.",
+  "files": [
+   "src/data/extras/cap4.ts"
   ]
  },
  {

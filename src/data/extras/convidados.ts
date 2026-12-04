@@ -42,7 +42,7 @@ const CONVS: Conv[] = [
   },
   {
     id: 'castanho', chapter: 2, title: 'O Castanho na Areia',
-    giver: { room: 'acampamento', x: 6.2, z: 1.2, face: -1 }, fight: { room: 'dunas', x0: -3, x1: 4 },
+    giver: { room: 'acampamento', x: 1.6, z: 0.6, face: 1 }, fight: { room: 'dunas', x0: -3, x1: 4 },
     waves: [['cobra_fita', 'cobra_fita', 'escaravelho'], ['ampulheta', 'cacto', 'cobra_fita']],
     desc: 'O *Castanho* atravessou o deserto atrás das Cobras-Fita que roubaram a carga do Bosque. Ajude ele nas *Dunas do Desembarque*.',
     reward: { folhas: 55, items: { cha_mate: 2, retalho_raro: 1 } },
@@ -80,7 +80,7 @@ const CONVS: Conv[] = [
   },
   {
     id: 'rabiola', chapter: 4, title: 'Pipa na Plateia',
-    giver: { room: 'bilheteria', x: -8.4, z: 3, face: 1 }, fight: { room: 'plateia', x0: -4, x1: 5 },
+    giver: { room: 'bilheteria', x: -6.8, z: 1.0, face: 1 }, fight: { room: 'plateia', x0: -4, x1: 5 },
     waves: [['fantoche', 'fantoche', 'leque'], ['holofote', 'sineta', 'fantoche']],
     desc: 'A *Dona Rabiola* veio assistir à peça e encontrou a *Plateia* tomada por fantoches. Ela quer ajudar antes de voltar à Cidade.',
     reward: { folhas: 70, items: { bala_goma: 2, retalho_raro: 1 } },
