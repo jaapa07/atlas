@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" data-atlas="border:5;grain:1;scale:1.5">
+<!-- Partitura perdida: folha de pauta amarelada, com a ponta dobrada, notas pretas e um laço vermelho. -->
+<g stroke="#2a2230" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M24 14 H112 L138 40 V188 H24 Z" fill="#f7efd8"/>
+  <path d="M112 14 V40 H138" fill="#e3d6b2"/>
+  <g fill="none" stroke-width="2.5"><path d="M38 62 H124 M38 72 H124 M38 82 H124 M38 92 H124"/><path d="M38 122 H124 M38 132 H124 M38 142 H124 M38 152 H124"/></g>
+  <g fill="#2a2230" stroke-width="3"><ellipse cx="56" cy="88" rx="8" ry="6"/><ellipse cx="84" cy="78" rx="8" ry="6"/><ellipse cx="108" cy="68" rx="8" ry="6"/><ellipse cx="66" cy="148" rx="8" ry="6"/><ellipse cx="98" cy="138" rx="8" ry="6"/></g>
+  <path d="M64 88 V54 M92 78 V44 M116 68 V36 M74 148 V114 M106 138 V104" fill="none" stroke-width="3"/>
+  <path d="M30 176 L52 166 L52 186 Z M74 176 L52 166 L52 186 Z" fill="#e2483a" stroke-width="3.5"/>
+</g>
+</svg>

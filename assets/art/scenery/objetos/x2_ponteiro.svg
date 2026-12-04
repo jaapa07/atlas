@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" data-atlas="border:5;grain:1;scale:1.5">
+<!-- Ponteiro dourado perdido: ponteiro de relógio de latão com ponta de flecha e argola, preso num pedaço de mostrador. -->
+<g stroke="#2a2230" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M30 150 A62 62 0 0 1 130 150 Z" fill="#f4ecd6"/>
+  <path d="M48 128 L54 134 M80 112 V122 M112 128 L106 134" fill="none" stroke-width="4"/>
+  <path d="M80 10 L104 52 L88 48 L90 150 L70 150 L72 48 L56 52 Z" fill="#f0c33c"/>
+  <path d="M80 22 L92 44 L80 40 Z" fill="#fbe27a" stroke-width="3"/>
+  <circle cx="80" cy="150" r="16" fill="#c9963a"/>
+  <circle cx="80" cy="150" r="6" fill="#2a2230" stroke="none"/>
+</g>
+</svg>
