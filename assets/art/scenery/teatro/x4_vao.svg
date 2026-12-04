@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 960" data-atlas="border:0;grain:1;scale:1">
+<!-- Vão do elevador de cena (deita no chão): poço escuro no assoalho, com beiradas de tábua, roldanas e cordas sumindo lá embaixo. -->
+<rect x="20" y="10" width="760" height="940" rx="14" fill="#1c1420" stroke="#2a2230" stroke-width="8"/>
+<rect x="70" y="60" width="660" height="840" fill="#120c16"/>
+<g fill="#7a4a2c" stroke="#2a2230" stroke-width="6"><rect x="20" y="10" width="760" height="50"/><rect x="20" y="900" width="760" height="50"/><rect x="20" y="10" width="50" height="940"/><rect x="730" y="10" width="50" height="940"/></g>
+<g stroke="#a8753f" stroke-width="5" fill="none"><path d="M40 20 V950 M760 20 V950 M30 35 H770 M30 925 H770"/></g>
+<g fill="none" stroke="#c9a878" stroke-width="6" stroke-linecap="round" opacity="0.8"><path d="M180 60 V880"/><path d="M220 60 V700"/><path d="M590 60 V820"/><path d="M630 60 V600"/></g>
+<g fill="#c9a043" stroke="#2a2230" stroke-width="5"><circle cx="200" cy="80" r="26"/><circle cx="610" cy="80" r="26"/></g>
+<g fill="#3a2a3c"><rect x="300" y="300" width="200" height="40"/><rect x="330" y="520" width="140" height="30"/><rect x="360" y="700" width="80" height="22"/></g>
+</svg>
