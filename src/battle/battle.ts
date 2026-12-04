@@ -32,6 +32,7 @@ interface Foe {
   tag: HTMLElement; alive: boolean; slot: number;
   charged: boolean; measured: boolean; open: number; cracked: boolean;
   blind: number; defDown: number; clocks: number; high: boolean;
+  intent?: AttackDef; // what it will do on its next turn (shown on its tag)
   face?: string;      // persistent expression (Máscara Dupla: 'riso' | 'pranto')
   phases?: number;    // Locomotiva Viva: carriages left (fewer with more clues)
 }
@@ -79,6 +80,7 @@ export class Battle {
   private partnerBonus = 0;
   private techBonus = 0;
   private roots = 0;
+  private perfect = 0; // consecutive perfect defenses (counter grows, ranged gets reflected)
 
   constructor(private view: View) {
     this.vfx = new Vfx(this.scene, view.camera);
@@ -246,7 +248,7 @@ export class Battle {
     const known = game.state.bestiary.includes(f.def.id) || this.examined.has(f.def.id);
     const pips = known ? `<span class="hp">${f.hp}/${f.maxHp}</span><span class="hpbar"><i style="width:${(f.hp / f.maxHp) * 100}%"></i></span>` : '<span class="hp">?</span>';
     const st = [f.flipped ? 'Virado' : '', f.grounded && f.def.flying ? 'No chão' : '', f.armor ? `Armadura ${f.armor}` : '', f.def.id === 'guardiao_casca' ? (f.open ? 'Casca aberta!' : 'Casca 3') : '', f.charged ? 'Aceso' : '', f.measured ? 'Medindo' : '', f.cracked ? 'Vidro trincado' : '', f.blind ? 'Cego' : '', f.defDown ? `Defesa −${f.defDown}` : '', f.def.clocks ? (f.open ? 'Sem defesa!' : `Relógios ${f.clocks}/3`) : '', f.def.beat ? (f.high ? 'Plataforma alta' : 'Plataforma baixa') : '', f.face === 'riso' ? 'Riso: espinhos' : f.face === 'pranto' ? 'Pranto: lágrimas' : '', f.def.id === 'leviata' ? (this.tide === 'boss' ? 'Submerso: sem defesa' : 'Fora d\'água') : '', f.def.id === 'mata_borrao' ? 'Bebe tinta' : '', f.def.id === 'cofre' ? (f.armor ? `Trancado ${3 - f.armor}/3` : 'Porta aberta!') : '', f.phases ? `Vagões ${f.phases}` : '', f.def.id === 'ieti' ? (f.armor ? 'Casaco de neve 2' : 'Sem casaco!') : '', f.def.id === 'espelho_falante' ? 'Devolve a Pena' : '', f.def.id === 'encadernador' ? ['', f.armor ? `Capa ${f.armor}` : 'Sem capa', 'Costura', 'Página em branco'][this.binderPhase] : ''].filter(Boolean).join(' · ');
-    f.tag.innerHTML = `<span class="nm">${f.def.name}</span>${pips}${st ? `<span class="st">${st}</span>` : ''}`;
+    f.tag.innerHTML = `${this.intentHtml(f)}<span class="nm">${f.def.name}</span>${pips}${st ? `<span class="st">${st}</span>` : ''}`;
   }
 
   private refreshBuddy(): void {
@@ -404,7 +406,7 @@ export class Battle {
     this.turn = 0; this.fled = false; this.furia = false; this.defending = false;
     this.examined = new Set(game.state.bestiary);
     this.meter = req.tutorial ? 0 : Math.max(hasBadge('primeiro_traco') ? 30 : 0, Math.min(this.meter, 40));
-    this.dazzled = 0; this.tranca = false; this.roots = 0;
+    this.dazzled = 0; this.tranca = false; this.roots = 0; this.perfect = 0;
     this.build(req);
     ui.root.appendChild(this.layer);
     this.layer.classList.add('on');
@@ -437,6 +439,7 @@ export class Battle {
       await this.tideTurn();
       await this.mirrorShuffle();
       await this.binderTurn();
+      this.planIntents();
       const act = await this.playerTurn();
       if (this.fled) { result = 'flee'; break; }
       if (!this.foes.some((f) => f.alive)) { result = 'win'; break; }
@@ -1191,10 +1194,36 @@ export class Battle {
   // ================================================================== enemy phase
 
   /** Returns true if Tomo was defeated. */
+  /** Decide each foe's next move now and show it on its tag, so the player can plan around it. */
+  private planIntents(): void {
+    for (const f of this.foes) {
+      f.intent = f.alive && this.willAct(f) ? this.pickAttack(f) : undefined;
+      this.refreshTag(f);
+    }
+  }
+  private willAct(f: Foe): boolean {
+    if (f.flipped) return false;
+    if (f.def.flying && f.grounded === 1 && !(f.def.boss && this.furia)) return false;
+    return true;
+  }
+  private intentHtml(f: Foe): string {
+    const a = f.intent;
+    if (!a || f.flipped || !f.alive) return '';
+    const k = a.kind;
+    // separate text nodes so the attack name and the notes translate on their own
+    let ic = 'alvo', extra = '';
+    const dmg = `${a.dmg * (f.charged ? 2 : 1)}${(a.hits ?? 1) > 1 ? `×${a.hits}` : ''}`;
+    if (k === 'invocar' || k === 'raizes') { ic = 'equipe'; extra = '<i>reforço</i>'; }
+    else if (k === 'roubar') { ic = 'tinta'; extra = `<em>${dmg}</em><i>rouba Tinta</i>`; }
+    else if (a.dmg <= 0) ic = 'tatica';
+    else extra = `<em>${dmg}</em>`;
+    return `<span class="intent">${icon(ic)}<b>${a.name}</b>${extra}</span>`;
+  }
+
   private async enemyPhase(): Promise<boolean> {
     for (const f of this.foes.filter((x) => x.alive)) {
       if (!f.alive) continue;
-      if (f.flipped) {
+      if (f.flipped) { f.intent = undefined;
         f.flipped--;
         if (!f.flipped) { await f.p.once('unflip'); f.p.play('idle'); this.number(f, 'Desvirou', 'info'); this.refreshTag(f); }
         else this.number(f, 'Esperneando…', 'info');
@@ -1211,7 +1240,8 @@ export class Battle {
           continue;
         }
       }
-      const atk = this.pickAttack(f);
+      const atk = f.intent && f.def.attacks.includes(f.intent) ? f.intent : this.pickAttack(f);
+      f.intent = undefined; this.refreshTag(f);
       if (this.req.tutorial) await this.tip('defesa', 'Lá vem ela! Quando o golpe for *encostar* em você, aperte {a}. No tempo exato, você não sofre dano e ainda devolve!', true);
       await this.attack(f, atk);
       if (game.state.stats.vigor <= 0) return true;
@@ -1651,7 +1681,8 @@ export class Battle {
     if (g === 'exato') {
       this.vfx.spawn('escudo', at); this.vfx.spawn('trinca', at); sfx('defesa_perfeita');
       this.addMeter(rules.meterGain.defesaPerfeita);
-      this.numberAt(vr, 'Defesa perfeita!', 'info');
+      this.perfect++;
+      this.numberAt(vr, this.perfect > 1 ? `Defesa perfeita ×${this.perfect}!` : 'Defesa perfeita!', 'info');
       if (hasBadge('gelo_fino') && f.def.flippable && !f.flipped && f.alive) { f.flipped = 2; void f.p.once('flip').then(() => f.alive && f.p.play('flipped')); this.number(f, 'Escorregou no gelo!', 'info'); this.refreshTag(f); }
       if (hasBadge('eco_amigo')) { if (this.vic === 'tomo') { const s3 = G2.state.stats; if (s3.vigor < s3.vigorMax) { s3.vigor++; hud.refresh(); this.numberAt(this.tomo.root, '+1', 'heal'); } } else { const pt = partner(); if (pt && pt.hp > 0) { setPartnerHp(pt.hp + 1); this.refreshBuddy(); } } }
       if (hasBadge('relogio_parado')) { const s2 = G2.state.stats; if (s2.tinta < s2.tintaMax) { s2.tinta++; hud.refresh(); this.numberAt(this.tomo.root, '+1 Tinta', 'ink'); } }
@@ -1664,11 +1695,18 @@ export class Battle {
         this.refreshTag(f);
       }
       else if (f.def.id === 'guardiao_casca' && !f.open) await this.barkOpen(f);
-      else if (melee && f.alive) { await wait(0.1); await this.damage(f, 1, 'ok', { noDef: true, noMeter: true }); }
+      else if (f.alive && (melee || this.perfect >= 2)) {
+        // the streak pays: counter grows to 3, and from the 2nd in a row even shots are batted back
+        await wait(0.1);
+        if (!melee) { sfx('flash'); this.number(f, 'Rebateu!', 'info'); }
+        await this.damage(f, Math.min(3, this.perfect), 'ok', { noDef: true, noMeter: true });
+      }
     } else if (g === 'ok') {
+      this.perfect = 0;
       this.vfx.spawn('escudo', at); sfx('defesa');
       this.addMeter(rules.meterGain.defesaOk);
     }
+    if (g === 'falha') this.perfect = 0;
     if (d > 0) { if (this.vic === 'buddy') await this.hurtBuddy(d); else await this.hurtTomo(d); }
     else if (g !== 'exato') { this.numberAt(vr, '0', 'miss'); if (this.vic === 'tomo') { this.tomo.play('defend'); await wait(0.3); this.tomo.play('ready'); } }
   }

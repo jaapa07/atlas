@@ -28,7 +28,8 @@ import { TOWER } from '../data/tower';
 import { RESPAWN_ROOMS } from '../data/hunts';
 import { Ambient, ambientFor, PaperClouds } from '../render/ambient';
 import { ForestDressing, wantsForest } from '../render/forest';
-import { newHunts } from '../core/hunts';
+import { newHunts, recordKills } from '../core/hunts';
+import { marcosFor } from '../battle/rules';
 import { icon } from '../ui/icons';
 import { hud } from '../ui/hud';
 import { partner, joinPartner, levelUpPartner, healParty, hasBadge, tomoPower } from '../core/party';
@@ -1575,8 +1576,39 @@ export class World {
     }
   }
 
+  /** A group that no longer gives Marcos (Tomo far above its tier) and has no boss. */
+  private trivial(party: string[]): boolean {
+    const lv = game.state.stats.nivel;
+    return party.every((id) => { const d = ENEMIES[id]; return d && !d.boss && !d.miniboss && marcosFor(d.marcos, lv, d.tier ?? 1) === 0; });
+  }
+
+  /** Hitting a trivial group on the map wins on the spot: no battle screen, Folhas, drops and hunt progress. */
+  private async quickWin(e: MapEnemy): Promise<void> {
+    const at = e.puppet.root.position.clone().setY(1);
+    this.vfx.spawn('acerto', at); this.vfx.spawn('recortes', at, { scale: 1.1 }); sfx('acerto');
+    this.player.squash(0.15);
+    await tw.run(0.3, (k) => { e.puppet.root.scale.set(1 + k * 0.3, Math.max(0.02, 1 - k), 1); });
+    sfx('derrota_inimigo');
+    let folhas = 0;
+    for (const id of e.spawn.party) {
+      const d = ENEMIES[id];
+      folhas += Math.round(d.folhas * (hasBadge('folha_dourada') ? 1.5 : 1));
+      for (const [it, ch] of d.drops ?? []) if (Math.random() < ch) { game.state.items[it] = (game.state.items[it] ?? 0) + 1; toast(`${ITEMS[it].name}!`, ITEMS[it].icon); }
+    }
+    game.state.stats.folhas += folhas;
+    const hunt = recordKills(e.spawn.party);
+    for (const h of hunt.done) toast(`Caçada concluída: *${h.title}*`, 'diario');
+    toast(`Vitória rápida! +${folhas} Folhas`, 'folhas');
+    hud.refresh();
+    if (!game.state.collected.includes(`inimigo:${e.spawn.id}`)) game.state.collected.push(`inimigo:${e.spawn.id}`);
+    game.state.beaten[e.spawn.id] = game.state.visits;
+    e.puppet.dispose();
+    this.enemies = this.enemies.filter((x) => x !== e);
+  }
+
   private async startEncounter(e: MapEnemy, firstStrike: boolean): Promise<void> {
     this.busy = true;
+    if (firstStrike && this.trivial(e.spawn.party)) { await this.quickWin(e); this.busy = false; return; }
     if (firstStrike) { this.vfx.spawn('acerto', e.puppet.root.position.clone().setY(1)); sfx('acerto'); await wait(0.25); }
     else { sfx('encontro'); e.puppet.play('walk'); await wait(0.15); }
     const res = await this.battle({ party: e.spawn.party, firstStrike, enemyFirst: !firstStrike && e.chasing });

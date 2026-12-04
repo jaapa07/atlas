@@ -356,3 +356,10 @@ body.in-opening .touch { display: none !important; }
 .hunt-n { float: right; color: var(--stamp); }
 .vc-hunt { font-size: .9em; }
 .vc-hunt.done { color: #2e7d32; font-weight: 800; }
+/* enemy intent: what each foe will do next turn */
+.foe-tag .intent { display: flex; align-items: center; gap: 3px; background: #fff3c0; border: 2px solid var(--ink); border-radius: 10px; padding: 0 7px 0 4px; color: var(--ink); transform: rotate(1.5deg); box-shadow: 1px 2px 0 var(--shadow); animation: intent-pop .25s ease-out; }
+.foe-tag .intent svg, .foe-tag .intent img { width: 16px; height: 16px; }
+@keyframes intent-pop { from { transform: scale(.6) rotate(1.5deg); opacity: 0; } }
+.foe-tag .intent b { font-weight: 800; }
+.foe-tag .intent em { font-style: normal; color: #fff; background: var(--stamp); border-radius: 8px; padding: 0 5px; }
+.foe-tag .intent i { font-style: normal; font-size: .9em; opacity: .8; }
