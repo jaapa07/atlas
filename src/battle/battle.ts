@@ -20,6 +20,7 @@ import * as cmd from './commands';
 import * as rules from './rules';
 import { recordKills, huntCount } from '../core/hunts';
 import type { BattleReq, BattleResult } from '../world/world';
+import { ELITE_INFO, ELITE_REWARD, goldify, type EliteTrait } from '../core/elite';
 import { partner, setPartnerHp, hasBadge, techCost, tomoPower } from '../core/party';
 import { game as G2 } from '../core/state';
 import { PARTNERS } from '../data/partners';
@@ -33,6 +34,7 @@ interface Foe {
   charged: boolean; measured: boolean; open: number; cracked: boolean;
   blind: number; defDown: number; clocks: number; high: boolean;
   intent?: AttackDef;
+  elite?: EliteTrait; // golden variant: extra rule, triple reward
   inked?: number;     // Manchado: turns left (Pena / ondas de nanquim)
   crumpled?: number;  // Amassado: turns left (Carimbo EXATO) // what it will do on its next turn (shown on its tag)
   face?: string;      // persistent expression (Máscara Dupla: 'riso' | 'pranto')
@@ -221,6 +223,7 @@ export class Battle {
     for (const t of this.foes) t.tag.remove();
     this.foes = [];
     req.party.forEach((id, i) => this.addFoe(id, i));
+    if (req.elite && this.foes[0]) this.makeElite(this.foes[0], req.elite);
   }
 
   private addFoe(id: string, slot: number, entering = false): Foe {
@@ -250,7 +253,8 @@ export class Battle {
     const known = game.state.bestiary.includes(f.def.id) || this.examined.has(f.def.id);
     const pips = known ? `<span class="hp">${f.hp}/${f.maxHp}</span><span class="hpbar"><i style="width:${(f.hp / f.maxHp) * 100}%"></i></span>` : '<span class="hp">?</span>';
     const st = [f.inked ? 'Manchado' : '', f.crumpled ? 'Amassado' : '', f.flipped ? 'Virado' : '', f.grounded && f.def.flying ? 'No chão' : '', f.armor ? `Armadura ${f.armor}` : '', f.def.id === 'guardiao_casca' ? (f.open ? 'Casca aberta!' : 'Casca 3') : '', f.charged ? 'Aceso' : '', f.measured ? 'Medindo' : '', f.cracked ? 'Vidro trincado' : '', f.blind ? 'Cego' : '', f.defDown ? `Defesa −${f.defDown}` : '', f.def.clocks ? (f.open ? 'Sem defesa!' : `Relógios ${f.clocks}/3`) : '', f.def.beat ? (f.high ? 'Plataforma alta' : 'Plataforma baixa') : '', f.face === 'riso' ? 'Riso: espinhos' : f.face === 'pranto' ? 'Pranto: lágrimas' : '', f.def.id === 'leviata' ? (this.tide === 'boss' ? 'Submerso: sem defesa' : 'Fora d\'água') : '', f.def.id === 'mata_borrao' ? 'Bebe tinta' : '', f.def.id === 'cofre' ? (f.armor ? `Trancado ${3 - f.armor}/3` : 'Porta aberta!') : '', f.phases ? `Vagões ${f.phases}` : '', f.def.id === 'ieti' ? (f.armor ? 'Casaco de neve 2' : 'Sem casaco!') : '', f.def.id === 'espelho_falante' ? 'Devolve a Pena' : '', f.def.id === 'encadernador' ? ['', f.armor ? `Capa ${f.armor}` : 'Sem capa', 'Costura', 'Página em branco'][this.binderPhase] : ''].filter(Boolean).join(' · ');
-    f.tag.innerHTML = `${this.intentHtml(f)}<span class="nm">${f.def.name}</span>${pips}${st ? `<span class="st">${st}</span>` : ''}`;
+    const elite = f.elite ? `<span class="el"><b>Dourado</b> · <b>${ELITE_INFO[f.elite].name}</b> · <i>${ELITE_INFO[f.elite].desc}</i></span>` : '';
+    f.tag.innerHTML = `${this.intentHtml(f)}<span class="nm">${f.def.name}</span>${elite}${pips}${st ? `<span class="st">${st}</span>` : ''}`;
   }
 
   private refreshBuddy(): void {
@@ -1214,6 +1218,16 @@ export class Battle {
   // ================================================================== enemy phase
 
   /** Returns true if Tomo was defeated. */
+  private makeElite(f: Foe, t: EliteTrait): void {
+    f.elite = t;
+    f.maxHp = f.hp = Math.ceil(f.def.hp * 1.5);
+    if (t === 'blindado') f.armor = Math.max(f.armor, 1);
+    f.p.root.scale.multiplyScalar(1.15);
+    goldify(f.p.root); setTimeout(() => goldify(f.p.root), 1200);
+    f.tag.classList.add('elite');
+    this.refreshTag(f);
+  }
+
   /** Rosinha explains a mechanic the first time it ever happens (once per save). */
   private async onceTip(id: string, text: string): Promise<void> {
     if (flag(`dica_${id}`)) return;
@@ -1251,7 +1265,7 @@ export class Battle {
     const k = a.kind;
     // separate text nodes so the attack name and the notes translate on their own
     let ic = 'alvo', extra = '';
-    const dmg = `${a.dmg * (f.charged ? 2 : 1)}${(a.hits ?? 1) > 1 ? `×${a.hits}` : ''}`;
+    const dmg = `${a.dmg * (f.charged ? 2 : 1) + (f.elite === 'furioso' && a.dmg > 0 ? 1 : 0)}${(a.hits ?? 1) > 1 ? `×${a.hits}` : ''}`;
     if (k === 'invocar' || k === 'raizes') { ic = 'equipe'; extra = '<i>reforço</i>'; }
     else if (k === 'roubar') { ic = 'tinta'; extra = `<em>${dmg}</em><i>rouba Tinta</i>`; }
     else if (a.dmg <= 0) ic = 'tatica';
@@ -1285,9 +1299,11 @@ export class Battle {
       await this.attack(f, atk);
       if (game.state.stats.vigor <= 0) return true;
       const enraged = (f.def.id === 'traca_rainha' && this.furia) || (f.def.id === 'guardiao_casca' && f.hp <= 6) || (f.def.id === 'colosso' && f.hp <= 8) || (f.def.id === 'maestro' && f.hp <= 10);
+      if (f.elite === 'veloz' && f.alive && !f.flipped) { await wait(0.3); await this.attack(f, this.pickAttack(f)); if (game.state.stats.vigor <= 0) return true; }
       if (enraged && f.alive) { await wait(0.3); await this.attack(f, this.pickAttack(f)); if (game.state.stats.vigor <= 0) return true; }
     }
     if (this.dazzled > 0) this.dazzled--;
+    for (const f of this.foes.filter((x) => x.alive && x.elite === 'regenera' && x.hp < x.maxHp)) { f.hp++; this.number(f, '+1', 'heal'); }
     for (const f of this.foes) { if (f.inked) f.inked--; if (f.crumpled) f.crumpled--; if (f.alive) this.refreshTag(f); }
     for (const f of this.foes.filter((x) => x.alive && x.def.beat)) {
       f.high = !f.high;
@@ -1421,6 +1437,7 @@ export class Battle {
     const vAt = this.vicRoot().position.clone();
     if (f.def.boss || f.def.miniboss) { this.vfx.spawn('brilho', p.root.position.clone().add(new THREE.Vector3(0, 2, 0.4)), { scale: 1.4 }); sfx('flash'); }
     let dmgBase = a.dmg;
+    if (f.elite === 'furioso' && a.dmg > 0) dmgBase += 1;
     if (f.charged && a.dmg > 0) { dmgBase *= 2; f.charged = false; p.showProp('glow', false); }
     if (f.blind > 0 && a.dmg > 0) {
       f.blind--;
@@ -2188,9 +2205,11 @@ export class Battle {
     let marcos = 0, folhas = 0;
     const drops: string[] = [];
     for (const f of this.foes) {
-      marcos += rules.marcosFor(f.def.marcos, st.nivel, f.def.tier ?? 1);
-      folhas += Math.round(f.def.folhas * (hasBadge('folha_dourada') ? 1.5 : 1) * (hasBadge('bussola_mar') ? 1.2 : 1));
-      for (const [it, ch] of f.def.drops ?? []) if (Math.random() < ch) drops.push(it);
+      const k = f.elite ? ELITE_REWARD : 1;
+      marcos += rules.marcosFor(f.def.marcos * k, st.nivel, f.def.tier ?? 1);
+      folhas += Math.round(f.def.folhas * k * (hasBadge('folha_dourada') ? 1.5 : 1) * (hasBadge('bussola_mar') ? 1.2 : 1));
+      for (const [it, ch] of f.def.drops ?? []) if (f.elite || Math.random() < ch) drops.push(it); // elites always drop
+      if (f.elite && !(f.def.drops ?? []).length) drops.push('cha');
     }
     st.marcos += marcos;
     st.folhas += folhas;

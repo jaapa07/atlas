@@ -29,6 +29,7 @@ import { RESPAWN_ROOMS } from '../data/hunts';
 import { Ambient, ambientFor, PaperClouds } from '../render/ambient';
 import { ForestDressing, wantsForest } from '../render/forest';
 import { newHunts, recordKills } from '../core/hunts';
+import { rollElite, goldify, type EliteTrait } from '../core/elite';
 import { marcosFor } from '../battle/rules';
 import { icon } from '../ui/icons';
 import { hud } from '../ui/hud';
@@ -45,10 +46,10 @@ const SEA_WAVES: [number, number, number][] = [[-9, -3.4, 1.3], [-2.5, -4.4, 1.5
 const TREE_SPRITES = /\/(arvore|arvore_b|pinheiro|arvore_musgo|palmeira|pinheiro_gelo)$/;
 
 export type BattleResult = 'win' | 'lose' | 'flee';
-export interface BattleReq { party: string[]; stage: string; boss?: boolean; music?: string; tutorial?: boolean; noFlee?: boolean; firstStrike?: boolean; enemyFirst?: boolean }
+export interface BattleReq { party: string[]; stage: string; elite?: EliteTrait; boss?: boolean; music?: string; tutorial?: boolean; noFlee?: boolean; firstStrike?: boolean; enemyFirst?: boolean }
 
 interface Actor { id: string; puppet: Puppet; rig: string; talk?: string; x: number; z: number }
-interface MapEnemy { spawn: { id: string; party: string[]; patrol?: [number, number][] }; puppet: Puppet; x: number; z: number; t: number; leg: number; stun: number; chasing: boolean }
+interface MapEnemy { spawn: { id: string; party: string[]; patrol?: [number, number][] }; puppet: Puppet; elite?: EliteTrait; x: number; z: number; t: number; leg: number; stun: number; chasing: boolean }
 interface TearRt { def: Extract<ObjDef, { kind: 'tear' }>; hole: THREE.Object3D; fixMesh: THREE.Object3D | null; fixed: boolean }
 interface ObjRt { def: ObjDef; node: THREE.Object3D | null; done: boolean; extra?: Record<string, unknown> }
 
@@ -276,7 +277,10 @@ export class World {
       pup.root.position.set(e.x, 0, e.z);
       pup.play('walk');
       this.roomGroup.add(pup.root);
-      this.enemies.push({ spawn: e, puppet: pup, x: e.x, z: e.z, t: Math.random() * 3, leg: 0, stun: 0, chasing: false });
+      // now and then the group is led by a golden elite (never before the first battle tutorial, never a boss)
+      const elite = flag('tutorial_batalha') && !ENEMIES[lead]?.boss && !ENEMIES[lead]?.miniboss ? rollElite() : undefined;
+      if (elite) { pup.root.scale.setScalar(1.15); goldify(pup.root); setTimeout(() => goldify(pup.root), 1500); }
+      this.enemies.push({ spawn: e, puppet: pup, x: e.x, z: e.z, t: Math.random() * 3, leg: 0, stun: 0, chasing: false, elite });
     }
     // Caçadas: announce the ones this chapter opened (after the tutorial battle, never during the intro)
     if (flag('tutorial_batalha')) {
@@ -1608,10 +1612,10 @@ export class World {
 
   private async startEncounter(e: MapEnemy, firstStrike: boolean): Promise<void> {
     this.busy = true;
-    if (firstStrike && this.trivial(e.spawn.party)) { await this.quickWin(e); this.busy = false; return; }
+    if (firstStrike && !e.elite && this.trivial(e.spawn.party)) { await this.quickWin(e); this.busy = false; return; }
     if (firstStrike) { this.vfx.spawn('acerto', e.puppet.root.position.clone().setY(1)); sfx('acerto'); await wait(0.25); }
     else { sfx('encontro'); e.puppet.play('walk'); await wait(0.15); }
-    const res = await this.battle({ party: e.spawn.party, firstStrike, enemyFirst: !firstStrike && e.chasing });
+    const res = await this.battle({ party: e.spawn.party, firstStrike, enemyFirst: !firstStrike && e.chasing, elite: e.elite });
     if (res === 'win') {
       if (!game.state.collected.includes(`inimigo:${e.spawn.id}`)) game.state.collected.push(`inimigo:${e.spawn.id}`);
       game.state.beaten[e.spawn.id] = game.state.visits;
@@ -1706,6 +1710,7 @@ export class World {
     this.ambient?.update(dt);
     this.clouds?.update(dt);
     this.forest?.update(ts);
+    for (const e of this.enemies) if (e.elite && Math.random() < dt * 1.6) this.vfx.spawn('dourados', e.puppet.root.position.clone().add(new THREE.Vector3((Math.random() - 0.5) * 0.6, 0.6 + Math.random() * 0.8, 0.3)), { scale: 0.35 });
     for (const b of this.breeze) {
       if (this.shaking.has(b.node)) continue;
       // a gust rolls across the room from left to right; big trees lean a little less
