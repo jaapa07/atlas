@@ -1867,7 +1867,7 @@ export class Battle {
     const ground = this.foes.filter((f) => f.alive && !this.air(f));
     for (;;) {
       b.play('ready');
-      const others = G2.state.partners.filter((id) => id !== pt.def.id);
+      const others = G2.state.guest ? [] : G2.state.partners.filter((id) => id !== pt.def.id);
       const cards: { label: string; ic: string; desc: string; tail?: string; off: boolean }[] = moves.map((m) => ({ label: m.name, ic: m.kind === 'ataque' ? 'carimbo' : m.kind === 'suporte' ? 'vigor' : 'tecnica', desc: m.desc, tail: m.cost ? `· *${m.cost} Tinta*` : undefined, off: st.tinta < m.cost || (m.target === 'enemy' && !m.hitsFlying && ground.length === 0) }));
       cards.push({ label: 'Fôlego', ic: 'tinta', desc: `${pt.def.name.split(' ').pop()} respira fundo e passa a vez: *+${hasBadge('cortina_rapida') ? 2 : 1} Tinta* para a equipe.`, off: false });
       if (others.length) cards.push({ label: 'Trocar', ic: 'equipe', desc: 'Chama outro parceiro para o palco. *Gasta o turno do parceiro.*', off: false });

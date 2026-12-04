@@ -1,5 +1,6 @@
 /** Partners: field verb, battle moves, level-ups via Retalhos Raros, examine lines per enemy. */
 import type { CommandKind } from './techniques';
+import { GUESTS } from './guests';
 
 export interface PartnerMove { id: string; name: string; desc: string; cost: number; command: CommandKind; kind: 'ataque' | 'tecnica' | 'suporte'; target: 'enemy' | 'todos' | 'tomo'; minLevel: number; hitsFlying: boolean }
 export interface PartnerDef {
@@ -9,6 +10,7 @@ export interface PartnerDef {
   moves: PartnerMove[];
   examine: Record<string, string>;
   levelPart?: Record<number, string>; // sprite accessory shown from that level
+  guest?: boolean;              // mission guest: fights along for one mission, then leaves
 }
 
 export const PARTNERS: Record<string, PartnerDef> = {
@@ -172,3 +174,6 @@ export const PARTNERS: Record<string, PartnerDef> = {
 
 /** Partner state saved per partner. */
 export interface PartnerState { id: string; level: number; hp: number }
+
+// mission guests (src/data/guests.ts) live in the same table but never join `game.state.partners`
+Object.assign(PARTNERS, GUESTS);

@@ -18,6 +18,8 @@ export interface GameState {
   items: Record<string, number>;
   badges: string[]; equipped: string[];
   partners: string[]; activePartner: string | null;
+  guest: string | null;               // a guest partner helping on one mission (not in `partners`, can't be swapped)
+  guestPrev: string | null;           // who was active before the guest arrived
   partnerData: Record<string, { level: number; hp: number }>;
   quests: Record<string, 'ativa' | 'feita'>;
   techniques: string[];
@@ -44,7 +46,7 @@ export function newGame(): GameState {
     nanquim: 0, nanquimMax: 3,
     items: { cha: 1 },
     badges: [], equipped: [],
-    partners: [], activePartner: null, partnerData: {},
+    partners: [], activePartner: null, partnerData: {}, guest: null, guestPrev: null,
     techniques: ['rascunho'],
     flags: {},
     room: 'cais', spawn: { x: -9, z: 2 },

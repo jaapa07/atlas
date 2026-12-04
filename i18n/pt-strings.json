@@ -6,6 +6,12 @@
   ]
  },
  {
+  "pt": "!{0}_aceito",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
   "pt": "?url",
   "files": [
    "src/core/audio.ts"
@@ -67,7 +73,8 @@
    "src/data/dialogue/cap5.ts",
    "src/data/dialogue/cap7.ts",
    "src/data/dialogue/cap8.ts",
-   "src/data/extras/cap3.ts"
+   "src/data/extras/cap3.ts",
+   "src/data/extras/convidados.ts"
   ]
  },
  {
@@ -278,6 +285,12 @@
   ]
  },
  {
+  "pt": "“Vamos juntos!”",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
   "pt": "“Você caiu do céu?”",
   "files": [
    "src/data/dialogue/prologo.ts"
@@ -407,6 +420,24 @@
   ]
  },
  {
+  "pt": "{0}_aceito",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
+  "pt": "{0}_aceito && !{1}_ok",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
+  "pt": "{0}_area",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
   "pt": "{0}_bau",
   "files": [
    "src/world/world.ts"
@@ -422,6 +453,24 @@
   "pt": "{0}_laje{1}",
   "files": [
    "src/data/rooms_deserto.ts"
+  ]
+ },
+ {
+  "pt": "{0}_luta",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
+  "pt": "{0}_ok",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
+  "pt": "{0}_pede",
+  "files": [
+   "src/data/extras/convidados.ts"
   ]
  },
  {
@@ -1429,7 +1478,25 @@
   ]
  },
  {
+  "pt": "*{0}* é só um convidado. Termine a missão primeiro.",
+  "files": [
+   "src/world/world.ts"
+  ]
+ },
+ {
   "pt": "*{0}* entrou para o grupo!",
+  "files": [
+   "src/world/world.ts"
+  ]
+ },
+ {
+  "pt": "*{0}* está acompanhando você nesta missão. Termine a missão para trocar.",
+  "files": [
+   "src/ui/menus.ts"
+  ]
+ },
+ {
+  "pt": "*{0}* está aqui só para ajudar nas batalhas desta missão.",
   "files": [
    "src/world/world.ts"
   ]
@@ -1442,6 +1509,18 @@
  },
  {
   "pt": "*{0}* subiu para o nível {1}!",
+  "files": [
+   "src/world/world.ts"
+  ]
+ },
+ {
+  "pt": "*{0}* vai ajudar você nesta missão!",
+  "files": [
+   "src/world/world.ts"
+  ]
+ },
+ {
+  "pt": "*{0}* voltou pra casa. Obrigado pela ajuda!",
   "files": [
    "src/world/world.ts"
   ]
@@ -1636,6 +1715,12 @@
   "pt": "*Nhéc, nhéc.* Mudança de cenário! Mudança de cenário! Vocês estão no cenário errado!",
   "files": [
    "src/data/dialogue/cap4.ts"
+  ]
+ },
+ {
+  "pt": "*Priiii!* Tomo! Primeiro dia de folga em trinta e oito anos e veja só: a *Trilha de Gelo* está parada! Atrasada!",
+  "files": [
+   "src/data/extras/convidados.ts"
   ]
  },
  {
@@ -2109,6 +2194,12 @@
   ]
  },
  {
+  "pt": "A *Capitã Coral* veio de trem visitar a Ferrovia, mas o *Vagão-Dormitório* foi tomado por bichos de carvão. Ela quer tomar o vagão de volta.",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
   "pt": "A *casca* dá Defesa 3! Só abre depois de uma *defesa perfeita*: aí, ataca com tudo enquanto está aberta.",
   "files": [
    "src/data/enemies.ts"
@@ -2121,9 +2212,33 @@
   ]
  },
  {
+  "pt": "A *Clepsidra* subiu até a Cidade Suspensa atrás de um bando que cortou as cordas das ilhas. O bando está no *Mirante das Nuvens*.",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
+  "pt": "A *Dona Rabiola* veio assistir à peça e encontrou a *Plateia* tomada por fantoches. Ela quer ajudar antes de voltar à Cidade.",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
   "pt": "À *esquerda* ficam os *Telhados*. É de lá que vêm as tesourinhas.",
   "files": [
    "src/data/rooms_cidade.ts"
+  ]
+ },
+ {
+  "pt": "A *Gelinha* veio ao Arquivo procurar um livro de histórias de neve, mas as *Estantes Vivas* estão cheias de bichos de papelaria.",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
+  "pt": "A *Lantejoula* saiu em turnê pelo Arquipélago, mas o *Recife de Coral* está cheio de bichos de tinta. Ela quer abrir caminho para o show.",
+  "files": [
+   "src/data/extras/convidados.ts"
   ]
  },
  {
@@ -2211,6 +2326,12 @@
   ]
  },
  {
+  "pt": "A Ampulheta no Céu",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
   "pt": "A armadura *trincou*!",
   "files": [
    "src/battle/battle.ts"
@@ -2292,6 +2413,12 @@
   "pt": "A Capitã Coral perdeu a *concha com o mapa do avô* no Recife de Coral.",
   "files": [
    "src/data/quests.ts"
+  ]
+ },
+ {
+  "pt": "A Capitã Coral veio de trem visitar a Ferrovia. Ajuda só nesta missão.",
+  "files": [
+   "src/data/guests.ts"
   ]
  },
  {
@@ -2403,6 +2530,12 @@
   ]
  },
  {
+  "pt": "A Folga do Seu Apito",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
   "pt": "A folha arrancada do Atlas com o mapa da Vila do Compasso.",
   "files": [
    "src/data/items.ts"
@@ -2463,9 +2596,21 @@
   ]
  },
  {
+  "pt": "A Gelinha fugiu do frio e foi parar no Arquivo. Ajuda só nesta missão.",
+  "files": [
+   "src/data/guests.ts"
+  ]
+ },
+ {
   "pt": "A Gelinha não tem sombra… quem está aqui é o reflexo dela. A *Caverna de Cristal*, no fundo à esquerda, guarda sombras perdidas.",
   "files": [
    "src/data/rooms_espelhos.ts"
+  ]
+ },
+ {
+  "pt": "A gente conseguiu! Eu dei VINTE cabeçadas. Ou duas. Mas foram fortes!",
+  "files": [
+   "src/data/extras/convidados.ts"
   ]
  },
  {
@@ -2502,6 +2647,12 @@
   "pt": "A Lagoa Acesa",
   "files": [
    "src/data/quests.ts"
+  ]
+ },
+ {
+  "pt": "A Lantejoula saiu em turnê pelo Arquipélago. Brilha ao seu lado só nesta missão.",
+  "files": [
+   "src/data/guests.ts"
   ]
  },
  {
@@ -3045,6 +3196,12 @@
   ]
  },
  {
+  "pt": "A turnê continua, querido. Muito obrigada por dividir o palco comigo. Nunca vou esquecer!",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
   "pt": "A última folha do Atlas: o mapa do próprio Atlas. Tem um Tomo desenhado num canto.",
   "files": [
    "src/data/items.ts"
@@ -3054,6 +3211,12 @@
   "pt": "A última página das Crônicas está em branco. Não porque alguém a apagou: porque ninguém a escreveu ainda.",
   "files": [
    "src/data/dialogue/castelo.ts"
+  ]
+ },
+ {
+  "pt": "Abordagem! Remos em riste!",
+  "files": [
+   "src/data/extras/convidados.ts"
   ]
  },
  {
@@ -3141,6 +3304,12 @@
   ]
  },
  {
+  "pt": "Acenderam os holofotes! Mais um ato vindo aí!",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
   "pt": "Acendeu!",
   "files": [
    "src/battle/battle.ts"
@@ -3162,6 +3331,12 @@
   "pt": "Aceso! Agora os barcos acham o caminho de volta, mesmo com o mar preto. Tome, é um emblema do tempo em que eu navegava.",
   "files": [
    "src/data/dialogue/cap5.ts"
+  ]
+ },
+ {
+  "pt": "Achei o livro! Tem até figura de iglu!",
+  "files": [
+   "src/data/extras/convidados.ts"
   ]
  },
  {
@@ -3198,6 +3373,12 @@
   "pt": "Agora a Mestra Odila!",
   "files": [
    "src/data/dialogue/cap8.ts"
+  ]
+ },
+ {
+  "pt": "Agora eu tenho que voltar pra Vila antes que a minha mãe perceba. Obrigado, Tomo! Você é o melhor cartógrafo do mundo!",
+  "files": [
+   "src/data/extras/convidados.ts"
   ]
  },
  {
@@ -3310,6 +3491,18 @@
   ]
  },
  {
+  "pt": "Ahoy, Tomo! Resolvi conhecer esse tal de trem. Navio que anda em terra, quem diria!",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
+  "pt": "Aí estão eles! Bola de neve neles!",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
   "pt": "Ai, ai, ai… Norte? Sul? Quem foi que desenhou esse chão tão *duro*?",
   "files": [
    "src/data/dialogue/prologo.ts"
@@ -3406,9 +3599,21 @@
   ]
  },
  {
+  "pt": "Ali estão. Não deixe cortarem mais nenhuma corda!",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
   "pt": "Ali no fundo tinha uma escada de livros… sobrou só o *rasgo*. A Pena resolve!",
   "files": [
    "src/data/rooms.ts"
+  ]
+ },
+ {
+  "pt": "Ali! Tão enroladas na minha carga! Pra cima delas!",
+  "files": [
+   "src/data/extras/convidados.ts"
   ]
  },
  {
@@ -3466,6 +3671,12 @@
   ]
  },
  {
+  "pt": "Alterne ← → para dividir o lanche: devolve até 3 de Vigor ao Tomo.",
+  "files": [
+   "src/data/guests.ts"
+  ]
+ },
+ {
   "pt": "Alterne ← → para dobrar o papel. Atinge todos os inimigos no chão: até 3 de dano.",
   "files": [
    "src/data/techniques.ts"
@@ -3514,15 +3725,33 @@
   ]
  },
  {
+  "pt": "Alterne ← → para soprar neve: todos os inimigos ficam cegos no próximo ataque.",
+  "files": [
+   "src/data/guests.ts"
+  ]
+ },
+ {
   "pt": "Alterne ← → para soprar: até 3 de Vigor para o Tomo e o Medidor de Margem sobe.",
   "files": [
    "src/data/partners.ts"
   ]
  },
  {
+  "pt": "Alterne ← → para soprar: devolve até 3 de Vigor ao Tomo.",
+  "files": [
+   "src/data/guests.ts"
+  ]
+ },
+ {
   "pt": "Alterne ← → para soprar!",
   "files": [
    "src/battle/battle.ts"
+  ]
+ },
+ {
+  "pt": "Alterne ← → para torcer: devolve até 3 de Vigor ao Tomo.",
+  "files": [
+   "src/data/guests.ts"
   ]
  },
  {
@@ -3797,6 +4026,12 @@
   ]
  },
  {
+  "pt": "Areia do Tempo",
+  "files": [
+   "src/data/guests.ts"
+  ]
+ },
+ {
   "pt": "Areia Fennec",
   "files": [
    "src/data/partners.ts",
@@ -3955,6 +4190,12 @@
   "pt": "Árvores que balançam soltam *Folhas*. Chegue perto e aperte *interagir* pra sacudir!",
   "files": [
    "src/data/rooms_castelo.ts"
+  ]
+ },
+ {
+  "pt": "As cordas aguentam. A Cidade não vai cair hoje.",
+  "files": [
+   "src/data/extras/convidados.ts"
   ]
  },
  {
@@ -4340,6 +4581,12 @@
   ]
  },
  {
+  "pt": "Bandeirada",
+  "files": [
+   "src/data/guests.ts"
+  ]
+ },
+ {
   "pt": "Bandeirola Perdida",
   "files": [
    "src/data/items.ts"
@@ -4534,6 +4781,12 @@
   ]
  },
  {
+  "pt": "Bis? Eles querem bis! Mais uma leva vindo do fundo!",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
   "pt": "Biscoito de Mel",
   "files": [
    "src/data/items.ts"
@@ -4565,6 +4818,12 @@
   ]
  },
  {
+  "pt": "Bloqueio na linha! Liberar a via!",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
   "pt": "Boa ideia. Primeiro a gente se prepara.",
   "files": [
    "src/data/dialogue/casas.ts"
@@ -4591,6 +4850,7 @@
  {
   "pt": "Bola de Neve",
   "files": [
+   "src/data/guests.ts",
    "src/data/items.ts"
   ]
  },
@@ -4659,6 +4919,12 @@
   "pt": "Bons ventos e pouca tinta!",
   "files": [
    "src/data/shops.ts"
+  ]
+ },
+ {
+  "pt": "Bora! Eu dou os coices, você carimba.",
+  "files": [
+   "src/data/extras/convidados.ts"
   ]
  },
  {
@@ -4732,6 +4998,12 @@
   "pt": "Brasas",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Bravo! Bravíssimo! Nem precisava de peça, o espetáculo foi nosso.",
+  "files": [
+   "src/data/extras/convidados.ts"
   ]
  },
  {
@@ -4829,6 +5101,12 @@
   "pt": "Cabeçada Desajeitada",
   "files": [
    "src/battle/battle.ts"
+  ]
+ },
+ {
+  "pt": "Cabeçada Saltitante",
+  "files": [
+   "src/data/guests.ts"
   ]
  },
  {
@@ -5063,6 +5341,12 @@
   ]
  },
  {
+  "pt": "Capa de Cetim",
+  "files": [
+   "src/data/guests.ts"
+  ]
+ },
+ {
   "pt": "Capa, costura, página em branco. Na última fase, a plateia enche a Margem: *Atlas das Dobras*!",
   "files": [
    "src/data/rooms_arquivo.ts"
@@ -5087,8 +5371,15 @@
   ]
  },
  {
+  "pt": "Capitã a Bordo do Trem",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
   "pt": "Capitã Coral",
   "files": [
+   "src/data/guests.ts",
    "src/ui/gallery.ts",
    "src/ui/ui.ts"
   ]
@@ -5359,6 +5650,18 @@
   "pt": "Casco Giratório",
   "files": [
    "src/data/partners.ts"
+  ]
+ },
+ {
+  "pt": "Castanha Assada",
+  "files": [
+   "src/data/guests.ts"
+  ]
+ },
+ {
+  "pt": "Castanhas recuperadas! Nem uma rachada. Você luta bem, garoto.",
+  "files": [
+   "src/data/extras/convidados.ts"
   ]
  },
  {
@@ -5822,6 +6125,12 @@
   ]
  },
  {
+  "pt": "Coice de Castanho",
+  "files": [
+   "src/data/guests.ts"
+  ]
+ },
+ {
   "pt": "Coice Duplo",
   "files": [
    "src/data/enemies.ts"
@@ -6095,9 +6404,21 @@
   ]
  },
  {
+  "pt": "conv_{0}",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
   "pt": "Conversar",
   "files": [
    "src/world/world.ts"
+  ]
+ },
+ {
+  "pt": "Convidado",
+  "files": [
+   "src/data/guests.ts"
   ]
  },
  {
@@ -6871,6 +7192,7 @@
  {
   "pt": "Dona Clepsidra",
   "files": [
+   "src/data/guests.ts",
    "src/ui/gallery.ts",
    "src/ui/ui.ts"
   ]
@@ -6879,6 +7201,12 @@
   "pt": "Dona Clepsidra guarda uma *carta da Mestra Odila*… mas só entrega quando o tempo voltar a andar no oásis.",
   "files": [
    "src/data/quests.ts"
+  ]
+ },
+ {
+  "pt": "Dona Clepsidra subiu até a Cidade Suspensa atrás de um bando de tesouras. Só nesta missão.",
+  "files": [
+   "src/data/guests.ts"
   ]
  },
  {
@@ -6942,6 +7270,7 @@
  {
   "pt": "Dona Rabiola",
   "files": [
+   "src/data/guests.ts",
    "src/ui/gallery.ts",
    "src/ui/ui.ts"
   ]
@@ -6950,6 +7279,12 @@
   "pt": "Dona Rabiola perdeu o carretel de *Linha de Ouro* quando a Gaivota-Tesoura atacou o *Mirante das Nuvens*.",
   "files": [
    "src/data/quests.ts"
+  ]
+ },
+ {
+  "pt": "Dona Rabiola veio ver a peça e acabou no meio da confusão. Ajuda só nesta missão.",
+  "files": [
+   "src/data/guests.ts"
   ]
  },
  {
@@ -7053,6 +7388,12 @@
   "pt": "É ela que corta as pipas!",
   "files": [
    "src/data/dialogue/cap3.ts"
+  ]
+ },
+ {
+  "pt": "E elas estão cheias de grampos que mordem! Vem comigo? Eu jogo bola de neve. Depois eu volto pra Aldeia dos Reflexos.",
+  "files": [
+   "src/data/extras/convidados.ts"
   ]
  },
  {
@@ -7167,6 +7508,12 @@
   "pt": "E… umas luzinhas douradas piscando aqui e ali pelo mundo. Estrelas de Papel. Ainda faltam algumas.",
   "files": [
    "src/data/dialogue/serra.ts"
+  ]
+ },
+ {
+  "pt": "Ebaaa! Eu vou na frente! … Não, vai você na frente. Eu vou do lado.",
+  "files": [
+   "src/data/extras/convidados.ts"
   ]
  },
  {
@@ -7311,6 +7658,12 @@
   "pt": "Elas estão roendo os *mapas*? Então é por isso que a vila está rasgando!",
   "files": [
    "src/data/dialogue/prologo.ts"
+  ]
+ },
+ {
+  "pt": "Elas se enrolaram nas *Dunas do Desembarque*. Sozinho eu não dou conta. Vamos juntos? Depois eu volto pra casa, prometo.",
+  "files": [
+   "src/data/extras/convidados.ts"
   ]
  },
  {
@@ -7636,6 +7989,12 @@
   "pt": "Então vamos encher de rabisco. Do jeito que a Mestra gosta.",
   "files": [
    "src/data/dialogue/castelo.ts"
+  ]
+ },
+ {
+  "pt": "Entendo. Vou esperar a areia esfriar um pouco.",
+  "files": [
+   "src/data/extras/convidados.ts"
   ]
  },
  {
@@ -8550,6 +8909,12 @@
   ]
  },
  {
+  "pt": "Foi a melhor folga da minha vida, rapaz. Obrigado. Agora, de volta à Estação: os trens não se apitam sozinhos!",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
   "pt": "Foi assim que eu me parti. Trinta pedacinhos espalhados pelo mundo. E eu esqueci quem eu era.",
   "files": [
    "src/data/dialogue/serra.ts"
@@ -8810,8 +9175,15 @@
  {
   "pt": "Gelinha",
   "files": [
+   "src/data/guests.ts",
    "src/ui/gallery.ts",
    "src/ui/ui.ts"
+  ]
+ },
+ {
+  "pt": "Gelinha no Arquivo",
+  "files": [
+   "src/data/extras/convidados.ts"
   ]
  },
  {
@@ -8851,6 +9223,12 @@
   ]
  },
  {
+  "pt": "Golpe de bandeira de sinal. Aperte no impacto para dar 2 de dano.",
+  "files": [
+   "src/data/guests.ts"
+  ]
+ },
+ {
   "pt": "Golpe de Régua-Espada",
   "files": [
    "src/data/enemies.ts"
@@ -8866,6 +9244,12 @@
   "pt": "Golpes de tinta. Você tem *{0} Tinta*.",
   "files": [
    "src/battle/battle.ts"
+  ]
+ },
+ {
+  "pt": "Gota Certeira",
+  "files": [
+   "src/data/guests.ts"
   ]
  },
  {
@@ -9044,6 +9428,18 @@
   ]
  },
  {
+  "pt": "Hm. Vou anotar o atraso no meu caderninho.",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
+  "pt": "Hm. Vou ficar olhando os trilhos. Parecem ondas paradas.",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
   "pt": "Hmm, voltaram pro lugar. Ordem errada! Lembra da gravura: o vento segue o relógio.",
   "files": [
    "src/data/dialogue/prologo.ts"
@@ -9153,6 +9549,12 @@
   ]
  },
  {
+  "pt": "Iglu de Bolso",
+  "files": [
+   "src/data/guests.ts"
+  ]
+ },
+ {
   "pt": "Ilha do Farol",
   "files": [
    "src/data/rooms_arquipelago.ts"
@@ -9249,6 +9651,12 @@
   ]
  },
  {
+  "pt": "Investida pesada. Aperte no impacto para dar 2 de dano.",
+  "files": [
+   "src/data/guests.ts"
+  ]
+ },
+ {
   "pt": "Investigue tudo: cada *pista* sobre o passageiro sumido ajuda contra a Locomotiva.",
   "files": [
    "src/data/rooms_ferrovia.ts"
@@ -9264,6 +9672,12 @@
   "pt": "Invisível!",
   "files": [
    "src/battle/battle.ts"
+  ]
+ },
+ {
+  "pt": "Isso eu não admito. Me leve junto e a gente põe essa trilha no horário. Depois eu volto pra Estação, claro.",
+  "files": [
+   "src/data/extras/convidados.ts"
   ]
  },
  {
@@ -9492,6 +9906,7 @@
  {
   "pt": "Lantejoula",
   "files": [
+   "src/data/guests.ts",
    "src/ui/gallery.ts",
    "src/ui/ui.ts"
   ]
@@ -9500,6 +9915,12 @@
   "pt": "Lantejoula Dourada",
   "files": [
    "src/data/items.ts"
+  ]
+ },
+ {
+  "pt": "Lantejoulada",
+  "files": [
+   "src/data/guests.ts"
   ]
  },
  {
@@ -9512,6 +9933,7 @@
   "pt": "Lanterna de Sinal",
   "files": [
    "src/data/enemies.ts",
+   "src/data/guests.ts",
    "src/ui/ui.ts"
   ]
  },
@@ -9680,6 +10102,12 @@
   ]
  },
  {
+  "pt": "Linha Cortante",
+  "files": [
+   "src/data/guests.ts"
+  ]
+ },
+ {
   "pt": "Linha de Ouro",
   "files": [
    "src/data/items.ts"
@@ -9689,6 +10117,12 @@
   "pt": "Linha Dourada",
   "files": [
    "src/data/badges.ts"
+  ]
+ },
+ {
+  "pt": "Linha esticada, rabiola pronta. Vamos!",
+  "files": [
+   "src/data/extras/convidados.ts"
   ]
  },
  {
@@ -9809,6 +10243,12 @@
   ]
  },
  {
+  "pt": "Luzes, Tomo! Ação!",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
   "pt": "Machadinha de Papelão",
   "files": [
    "src/data/enemies.ts"
@@ -9838,6 +10278,18 @@
   "pt": "Mais areia movediça. Procura a marca!",
   "files": [
    "src/data/rooms_deserto.ts"
+  ]
+ },
+ {
+  "pt": "Mais um bando! Esse tatu tá me olhando feio!",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
+  "pt": "Mais um vagão de encrenca! Firme no convés, marujo!",
+  "files": [
+   "src/data/extras/convidados.ts"
   ]
  },
  {
@@ -10056,6 +10508,12 @@
   "pt": "Mas ainda faltam páginas… muitas. A rainha falou de um tal *Encadernador*.",
   "files": [
    "src/data/dialogue/prologo.ts"
+  ]
+ },
+ {
+  "pt": "Mas o *Vagão-Dormitório* está tomado por pirata de carvão! Me leve até lá. Quando o vagão estiver limpo, eu volto pro meu porto.",
+  "files": [
+   "src/data/extras/convidados.ts"
   ]
  },
  {
@@ -10471,6 +10929,12 @@
   ]
  },
  {
+  "pt": "Minhas pipas cortam qualquer fio de marionete. Vamos limpar aquilo juntos? Depois eu volto pra Cidade, que as pipas não se soltam sozinhas.",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
   "pt": "Minichefe",
   "files": [
    "src/ui/gallery.ts"
@@ -10498,6 +10962,24 @@
   "pt": "Mire e solte: 6 de dano em um inimigo no chão. Pesada, mas cabe na bolsa.",
   "files": [
    "src/data/items.ts"
+  ]
+ },
+ {
+  "pt": "Mire no alvo: a pipa corta o ar. Até 3 de dano em voadores.",
+  "files": [
+   "src/data/guests.ts"
+  ]
+ },
+ {
+  "pt": "Mire no alvo: o apito estoura nos ouvidos. Até 3 de dano em voadores.",
+  "files": [
+   "src/data/guests.ts"
+  ]
+ },
+ {
+  "pt": "Mire no alvo: um jato de areia do tempo. 3 de dano que atravessa a defesa.",
+  "files": [
+   "src/data/guests.ts"
   ]
  },
  {
@@ -10811,7 +11293,8 @@
  {
   "pt": "Nevasca",
   "files": [
-   "src/data/enemies.ts"
+   "src/data/enemies.ts",
+   "src/data/guests.ts"
   ]
  },
  {
@@ -10961,6 +11444,12 @@
   ]
  },
  {
+  "pt": "Número de Encerramento",
+  "files": [
+   "src/data/guests.ts"
+  ]
+ },
+ {
   "pt": "Nuvem de papel vegetal amassado cheia de faíscas de papel-alumínio. Pisar nela dá choque.",
   "files": [
    "src/data/enemies.ts"
@@ -11006,6 +11495,12 @@
   "pt": "O *casaco de neve* é uma armadura de 2. Só um *Carimbo perfeito* racha o casaco. A cada três rodadas ele veste outro.",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "O *Castanho* atravessou o deserto atrás das Cobras-Fita que roubaram a carga do Bosque. Ajude ele nas *Dunas do Desembarque*.",
+  "files": [
+   "src/data/extras/convidados.ts"
   ]
  },
  {
@@ -11057,9 +11552,21 @@
   ]
  },
  {
+  "pt": "O *Pipoca* veio escondido da Vila e quer espantar os bichos da *Lagoa das Vitórias-Régias*. Leve ele junto e proteja o pequeno.",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
   "pt": "O *Quadro de Pedidos*! Gente da vila pede ajuda aqui. Cada pedido vale uma recompensa.",
   "files": [
    "src/data/dialogue/cap1.ts"
+  ]
+ },
+ {
+  "pt": "O *Seu Apito* tirou a primeira folga em 38 anos para ver a neve, mas a *Trilha das Paredes de Gelo* está bloqueada por bichos. Ajude ele a abrir caminho.",
+  "files": [
+   "src/data/extras/convidados.ts"
   ]
  },
  {
@@ -11264,6 +11771,12 @@
   "pt": "O casco emperrou…",
   "files": [
    "src/battle/battle.ts"
+  ]
+ },
+ {
+  "pt": "O Castanho na Areia",
+  "files": [
+   "src/data/extras/convidados.ts"
   ]
  },
  {
@@ -11892,6 +12405,12 @@
   ]
  },
  {
+  "pt": "O tempo espera. Um pouco.",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
   "pt": "O tempo parou de novo",
   "files": [
    "src/battle/battle.ts"
@@ -12018,6 +12537,12 @@
   ]
  },
  {
+  "pt": "Oba! Minha sombra também vai, olha!",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
   "pt": "obj:{0}",
   "files": [
    "src/world/world.ts"
@@ -12033,6 +12558,12 @@
   "pt": "Objetos importantes",
   "files": [
    "src/ui/menus.ts"
+  ]
+ },
+ {
+  "pt": "Obrigada, Tomo. Voltarei ao Deserto antes que a minha areia acabe. Até a próxima virada de ampulheta.",
+  "files": [
+   "src/data/extras/convidados.ts"
   ]
  },
  {
@@ -12102,6 +12633,12 @@
   ]
  },
  {
+  "pt": "Olha eles ali! Tomo, segura minha mão… quer dizer, minha pata… vai!",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
   "pt": "Olha essas árvores… Será que caem *Folhas* se a gente sacudir?",
   "files": [
    "src/data/dialogue/castelo.ts"
@@ -12150,6 +12687,12 @@
   ]
  },
  {
+  "pt": "Olha os fios! Corta, Tomo, corta!",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
   "pt": "Olha só, o Bosque desenhado no livro. Até a minha lanterna tem um pontinho amarelo!",
   "files": [
    "src/data/dialogue/cap1.ts"
@@ -12165,6 +12708,12 @@
   "pt": "Olho de Coruja",
   "files": [
    "src/data/badges.ts"
+  ]
+ },
+ {
+  "pt": "Onda de Proa",
+  "files": [
+   "src/data/guests.ts"
   ]
  },
  {
@@ -12295,9 +12844,21 @@
   ]
  },
  {
+  "pt": "Os vaga-lumes disseram que tem bicho apagado assustando a *Lagoa*. Deixa eu ir junto? Eu sei dar cabeçada!",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
   "pt": "Ossos de Papiro",
   "files": [
    "src/data/hunts.ts"
+  ]
+ },
+ {
+  "pt": "Ótimo. Eu marco o tempo, você marca os golpes.",
+  "files": [
+   "src/data/extras/convidados.ts"
   ]
  },
  {
@@ -12607,6 +13168,12 @@
   ]
  },
  {
+  "pt": "Partida autorizada! *Priii!*",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
   "pt": "Passagem de trem que ficou sem passageiro. Voa batendo as bordas e morde em dois picotes.",
   "files": [
    "src/data/enemies.ts"
@@ -12652,6 +13219,12 @@
   "pt": "Pátio do Castelo",
   "files": [
    "src/data/rooms_castelo.ts"
+  ]
+ },
+ {
+  "pt": "Pausa na Ampulheta",
+  "files": [
+   "src/data/guests.ts"
   ]
  },
  {
@@ -12978,9 +13551,21 @@
   ]
  },
  {
+  "pt": "Pipa de Ponta",
+  "files": [
+   "src/data/guests.ts"
+  ]
+ },
+ {
   "pt": "Pipa do Pipoca",
   "files": [
    "src/data/items.ts"
+  ]
+ },
+ {
+  "pt": "Pipa na Plateia",
+  "files": [
+   "src/data/extras/convidados.ts"
   ]
  },
  {
@@ -13034,8 +13619,33 @@
  {
   "pt": "Pipoca",
   "files": [
+   "src/data/guests.ts",
    "src/ui/gallery.ts",
    "src/ui/ui.ts"
+  ]
+ },
+ {
+  "pt": "Pipoca Estourando",
+  "files": [
+   "src/data/guests.ts"
+  ]
+ },
+ {
+  "pt": "Pipoca no Bosque",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
+  "pt": "Pipoca pula de cabeça. Aperte no impacto para dar 2 de dano. Alcança voadores.",
+  "files": [
+   "src/data/guests.ts"
+  ]
+ },
+ {
+  "pt": "Pipoca veio da Vila escondida na mochila. Só por esta missão!",
+  "files": [
+   "src/data/guests.ts"
   ]
  },
  {
@@ -13150,6 +13760,12 @@
   "pt": "Plataforma e Vagões",
   "files": [
    "src/data/hunts.ts"
+  ]
+ },
+ {
+  "pt": "Plateia difícil essa. Vamos dar um show!",
+  "files": [
+   "src/data/extras/convidados.ts"
   ]
  },
  {
@@ -13477,6 +14093,12 @@
   ]
  },
  {
+  "pt": "Priiiii!",
+  "files": [
+   "src/data/guests.ts"
+  ]
+ },
+ {
   "pt": "Primeira Página",
   "files": [
    "src/core/achievements.ts"
@@ -13750,6 +14372,12 @@
   ]
  },
  {
+  "pt": "Que estreia! O recife até brilhou de volta pra mim.",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
   "pt": "Que lagoa bonita. Dá vontade de dobrar um barquinho.",
   "files": [
    "src/data/rooms_bosque.ts"
@@ -13837,6 +14465,12 @@
   "pt": "Rabiola Dupla",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Ração de Bordo",
+  "files": [
+   "src/data/guests.ts"
   ]
  },
  {
@@ -14196,6 +14830,12 @@
   ]
  },
  {
+  "pt": "Remada",
+  "files": [
+   "src/data/guests.ts"
+  ]
+ },
+ {
   "pt": "Remapear teclado",
   "files": [
    "src/ui/menus.ts"
@@ -14338,6 +14978,12 @@
   "pt": "Rolar de Cabo",
   "files": [
    "src/data/enemies.ts"
+  ]
+ },
+ {
+  "pt": "Rolar na Areia",
+  "files": [
+   "src/data/guests.ts"
   ]
  },
  {
@@ -14638,6 +15284,12 @@
   ]
  },
  {
+  "pt": "Segunda composição chegando! Atenção na plataforma!",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
   "pt": "Segunda Edição",
   "files": [
    "src/core/achievements.ts"
@@ -14668,9 +15320,21 @@
   ]
  },
  {
+  "pt": "Segure e solte na faixa: a capa protege o Tomo do próximo golpe.",
+  "files": [
+   "src/data/guests.ts"
+  ]
+ },
+ {
   "pt": "Segure e solte na faixa: a lanterna das costas devolve até 4 de Vigor ao Tomo.",
   "files": [
    "src/data/partners.ts"
+  ]
+ },
+ {
+  "pt": "Segure e solte na faixa: a lanterna verde devolve até 4 de Vigor ao Tomo.",
+  "files": [
+   "src/data/guests.ts"
   ]
  },
  {
@@ -14683,6 +15347,12 @@
   "pt": "Segure e solte na faixa: o inimigo perde 1 de Defesa até o fim da luta.",
   "files": [
    "src/data/partners.ts"
+  ]
+ },
+ {
+  "pt": "Segure e solte na faixa: o tempo para e os inimigos perdem o Tomo de vista.",
+  "files": [
+   "src/data/guests.ts"
   ]
  },
  {
@@ -14701,6 +15371,18 @@
   "pt": "Segure e solte na faixa: Turfa some no chão e sobe debaixo do inimigo. 3 de dano que *ignora Defesa e armadura*; vira quem pode ser virado.",
   "files": [
    "src/data/partners.ts"
+  ]
+ },
+ {
+  "pt": "Segure e solte na faixa: um iglu esconde o Tomo dos próximos ataques.",
+  "files": [
+   "src/data/guests.ts"
+  ]
+ },
+ {
+  "pt": "Segure e solte na faixa: um lanche quentinho devolve até 4 de Vigor ao Tomo.",
+  "files": [
+   "src/data/guests.ts"
   ]
  },
  {
@@ -14935,8 +15617,15 @@
  {
   "pt": "Seu Apito",
   "files": [
+   "src/data/guests.ts",
    "src/ui/gallery.ts",
    "src/ui/ui.ts"
+  ]
+ },
+ {
+  "pt": "Seu Apito tirou o primeiro dia de folga em trinta e oito anos. Ajuda só nesta missão.",
+  "files": [
+   "src/data/guests.ts"
   ]
  },
  {
@@ -14954,8 +15643,15 @@
  {
   "pt": "Seu Castanho",
   "files": [
+   "src/data/guests.ts",
    "src/ui/gallery.ts",
    "src/ui/ui.ts"
+  ]
+ },
+ {
+  "pt": "Seu Castanho atravessou o deserto atrás das Cobras-Fita. Vai embora assim que elas sumirem.",
+  "files": [
+   "src/data/guests.ts"
   ]
  },
  {
@@ -15012,6 +15708,12 @@
   ]
  },
  {
+  "pt": "Siga os carimbos: a linha passa raspando por todos.",
+  "files": [
+   "src/data/guests.ts"
+  ]
+ },
+ {
   "pt": "Siga os carimbos: atinge todos os voadores com até 3 de dano.",
   "files": [
    "src/data/partners.ts"
@@ -15042,15 +15744,39 @@
   ]
  },
  {
+  "pt": "Siga os carimbos: Pipoca quica em todos no chão. Até 3 de dano.",
+  "files": [
+   "src/data/guests.ts"
+  ]
+ },
+ {
+  "pt": "Siga os carimbos: rola por cima de todos no chão. Até 3 de dano.",
+  "files": [
+   "src/data/guests.ts"
+  ]
+ },
+ {
   "pt": "Siga os carimbos: todos os inimigos erram o próximo ataque (dois, se for perfeito).",
   "files": [
    "src/data/partners.ts"
   ]
  },
  {
+  "pt": "Siga os carimbos: um clarão de palco atinge todos, sem defesa.",
+  "files": [
+   "src/data/guests.ts"
+  ]
+ },
+ {
   "pt": "Siga os carimbos: uma onda de nanquim atinge todos no chão, até 3 de dano.",
   "files": [
    "src/data/partners.ts"
+  ]
+ },
+ {
+  "pt": "Siga os carimbos: uma onda varre todos no chão.",
+  "files": [
+   "src/data/guests.ts"
   ]
  },
  {
@@ -15141,6 +15867,24 @@
   "pt": "Só papel de embrulho amassado.",
   "files": [
    "src/data/search.ts"
+  ]
+ },
+ {
+  "pt": "Só por esta missão, viu? Depois ela volta pra casa.",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
+  "pt": "Só por esta missão, viu? Depois ele volta pra casa.",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
+  "pt": "Só que o palco seria no *Recife*, e ele está infestado de águas-vivas. Me acompanha? Depois do show eu sigo viagem.",
+  "files": [
+   "src/data/extras/convidados.ts"
   ]
  },
  {
@@ -15303,6 +16047,18 @@
   "pt": "Switch to Português? The screen reloads (progress since the last Bookmark is lost).",
   "files": [
    "src/ui/menus.ts"
+  ]
+ },
+ {
+  "pt": "Tá bom… eu fico aqui contando vaga-lume. Mas me chama, hein!",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
+  "pt": "Tá… eu espero aqui. Tá quentinho.",
+  "files": [
+   "src/data/extras/convidados.ts"
   ]
  },
  {
@@ -15529,6 +16285,18 @@
   "pt": "Tem alguém lendo rastros ali na frente… vamos falar com ela primeiro.",
   "files": [
    "src/data/dialogue/cap2.ts"
+  ]
+ },
+ {
+  "pt": "Tem mais vindo das dunas! Segura firme!",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
+  "pt": "Tem mais! Saindo das prateleiras!",
+  "files": [
+   "src/data/extras/convidados.ts"
   ]
  },
  {
@@ -15835,6 +16603,12 @@
   ]
  },
  {
+  "pt": "Todos a bordo! Ninguém fica pra trás!",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
   "pt": "Todos os golpes do Tomo causam +1 contra chefes.",
   "files": [
    "src/data/badges.ts"
@@ -15908,6 +16682,12 @@
   ]
  },
  {
+  "pt": "Tomo, querido! Comprei ingresso para a estreia e olha só: a *Plateia* virou um ninho de fantoches!",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
   "pt": "Tomo, você é um *cartógrafo de verdade*.",
   "files": [
    "src/data/dialogue/prologo.ts"
@@ -15920,9 +16700,33 @@
   ]
  },
  {
+  "pt": "Tomo! Eu queria ler o *livro das nevascas*, mas ele está lá nas *Estantes Vivas*…",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
+  "pt": "Tomo! Meu cartógrafo favorito! Estou em *turnê* pelo Arquipélago!",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
   "pt": "Tomo! Preciso de um favor de cartógrafo: a Papelaria virou agência do *Correio do Compasso*, e eu não posso largar o balcão.",
   "files": [
    "src/data/dialogue/vila_extra.ts"
+  ]
+ },
+ {
+  "pt": "Tomo! Que calor, hein? Eu vim do Bosque seguindo umas *Cobras-Fita* que levaram nossas castanhas.",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
+  "pt": "Tomo! Surpresa! Eu vim escondido na tua mochila desde a Vila!",
+  "files": [
+   "src/data/extras/convidados.ts"
   ]
  },
  {
@@ -15935,6 +16739,12 @@
   "pt": "Tomo. O Atlas tem *oito selos*. Se o Encadernador quer reencadernar o mundo, a gente vai redesenhar ele primeiro. Começando pelo *Bosque das Lanternas*.",
   "files": [
    "src/data/dialogue/prologo.ts"
+  ]
+ },
+ {
+  "pt": "Tomo. Que bom. Cada grão de areia conta, e eu já gastei muitos procurando você.",
+  "files": [
+   "src/data/extras/convidados.ts"
   ]
  },
  {
@@ -15983,6 +16793,12 @@
   "pt": "Toque um *Marcador* com {x} para salvar.",
   "files": [
    "src/data/tutorials.ts"
+  ]
+ },
+ {
+  "pt": "Torcida Animada",
+  "files": [
+   "src/data/guests.ts"
   ]
  },
  {
@@ -16223,6 +17039,12 @@
   ]
  },
  {
+  "pt": "Trilha liberada. No horário. Nenhum segundo de atraso!",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
   "pt": "Trilha, Musgo, Lagoa e Raiz Oca",
   "files": [
    "src/data/hunts.ts"
@@ -16284,6 +17106,18 @@
   ]
  },
  {
+  "pt": "Tudo bem. Eu fico guardando o meu lugar na fila.",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
+  "pt": "Tudo bem. Vou ensaiar mais um pouquinho aqui no porto.",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
   "pt": "Tudo fresquinho, direto do papo! Bom, quase tudo. Não pergunte do que está no fundo.",
   "files": [
    "src/data/shops.ts"
@@ -16330,6 +17164,12 @@
   "files": [
    "src/data/partners.ts",
    "src/ui/gallery.ts"
+  ]
+ },
+ {
+  "pt": "Turnê no Arquipélago",
+  "files": [
+   "src/data/extras/convidados.ts"
   ]
  },
  {
@@ -16447,6 +17287,12 @@
   ]
  },
  {
+  "pt": "Um bando de tesouras está cortando as cordas das ilhas lá no *Mirante*. Me leve junto. Quando acabar, eu volto ao Deserto.",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
   "pt": "Um baú de capitão trancado, com uma *âncora desenhada na fechadura*. A chave deve estar perdida por aí.",
   "files": [
    "src/data/dialogue/casas.ts"
@@ -16504,6 +17350,12 @@
   "pt": "Um dos envelopes que as traças levaram da Papelaria da Tecla.",
   "files": [
    "src/data/items.ts"
+  ]
+ },
+ {
+  "pt": "Um golpe de remo. Aperte no impacto para dar 2 de dano.",
+  "files": [
+   "src/data/guests.ts"
   ]
  },
  {
@@ -16705,6 +17557,12 @@
   ]
  },
  {
+  "pt": "Uma bola de neve certeira. Aperte no impacto: 2 de dano, alcança voadores.",
+  "files": [
+   "src/data/guests.ts"
+  ]
+ },
+ {
   "pt": "Uma bolha de cola escolar com a tampinha laranja. Gruda página em página até o mundo virar um bloco só.",
   "files": [
    "src/data/enemies.ts"
@@ -16831,6 +17689,12 @@
   ]
  },
  {
+  "pt": "Uma gota pesada cai do alto. Aperte no impacto: 2 de dano, alcança voadores.",
+  "files": [
+   "src/data/guests.ts"
+  ]
+ },
+ {
   "pt": "Uma gravura de bússola na parede. Embaixo está escrito: \"*Quem segue o vento, segue o relógio*\".",
   "files": [
    "src/data/dialogue/prologo.ts"
@@ -16855,6 +17719,12 @@
   ]
  },
  {
+  "pt": "Uma lantejoula voa girando. Aperte no impacto: 2 de dano, alcança voadores.",
+  "files": [
+   "src/data/guests.ts"
+  ]
+ },
+ {
   "pt": "Uma lente triangular que espalha arco-íris. A Dona Quartzo a procura há anos.",
   "files": [
    "src/data/items.ts"
@@ -16870,6 +17740,12 @@
   "pt": "Uma montanha de papel espelhado onde cada morador tinha um reflexo. Agora os reflexos andam sozinhos… e os moradores somem.",
   "files": [
    "src/data/dialogue/cap7.ts"
+  ]
+ },
+ {
+  "pt": "Uma nuvem carregada vem chegando com mais deles. Prepare-se.",
+  "files": [
+   "src/data/extras/convidados.ts"
   ]
  },
  {
@@ -17023,6 +17899,12 @@
   ]
  },
  {
+  "pt": "Vagão limpo, beliches arrumados! Nem no meu barco eu vi tanta ordem.",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
   "pt": "Vagão-Cofre",
   "files": [
    "src/data/rooms_ferrovia.ts"
@@ -17146,6 +18028,12 @@
   "pt": "Ventania",
   "files": [
    "src/data/techniques.ts"
+  ]
+ },
+ {
+  "pt": "Vento a Favor",
+  "files": [
+   "src/data/guests.ts"
   ]
  },
  {
@@ -17586,6 +18474,24 @@
   ]
  },
  {
+  "pt": "Vou ler ele inteirinho lá na Aldeia. Obrigada, Tomo! Você e a Rosinha são os melhores!",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
+  "pt": "Vou levar isso de volta pro Bosque. Muito obrigado, Tomo. A Aldeia vai saber o que você fez!",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
+  "pt": "Vou pegar o próximo trem pro Arquipélago. Obrigada, marujo. O porto é seu sempre que quiser!",
+  "files": [
+   "src/data/extras/convidados.ts"
+  ]
+ },
+ {
   "pt": "Vou reacender as lanternas do Bosque. Ferrolho… vá com eles. Lanterna boa é a que anda.",
   "files": [
    "src/data/dialogue/cap1.ts"
@@ -17595,6 +18501,12 @@
   "pt": "Vou te ensinar a lutar como gente de papel: no *Atlas*. Segura firme!",
   "files": [
    "src/data/dialogue/prologo.ts"
+  ]
+ },
+ {
+  "pt": "Vou voltar pra Cidade Suspensa contar pra todo mundo. Obrigada, Tomo! Qualquer vento me traz de volta.",
+  "files": [
+   "src/data/extras/convidados.ts"
   ]
  },
  {

@@ -221,6 +221,7 @@ function renderTab(id: string): string {
 }
 
 async function switchPartner(): Promise<void> {
+  if (game.state.guest) { toast(`*${PARTNERS[game.state.guest].name}* está acompanhando você nesta missão. Termine a missão para trocar.`, 'equipe'); sfx('erro'); return; }
   const id = await menu(game.state.partners.map((p) => ({ label: PARTNERS[p].name, value: p, icon: 'equipe', right: p === game.state.activePartner ? 'Ativo' : '', desc: PARTNERS[p].verbDesc })), { title: 'Parceiro ativo' });
   if (!id || id === game.state.activePartner) return;
   game.state.activePartner = id;

@@ -35,6 +35,8 @@ export type Step =
   | { hideRosinha: boolean }
   | { toast: string }
   | { partner: string }                                    // a partner joins and becomes active
+  | { guest: string }                                    // a guest partner joins for this mission (replaces the active one)
+  | { guestLeave: true }                                 // the guest says goodbye; the previous partner comes back
   | { partnerUp: true }                                    // spend a Retalho Raro on the active partner
   | { badge: string }                                      // receive a badge
   | { shop: string }

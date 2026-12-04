@@ -161,10 +161,12 @@ export class World {
     this.penaBar = el('div', 'pena-bar', '<div class="pena-fill"></div>');
     ui.root.appendChild(this.prompt);
     ui.root.appendChild(this.penaBar);
-    onPartnerChanged(() => {
-      if (this.buddy) { const old = [...this.actors.entries()].find(([, a]) => a.puppet === this.buddy); if (old) this.actors.delete(old[0]); this.buddy.dispose(); this.buddy = null; }
-      this.spawnBuddy();
-    });
+    onPartnerChanged(() => this.respawnBuddy());
+  }
+
+  private respawnBuddy(): void {
+    if (this.buddy) { const old = [...this.actors.entries()].find(([, a]) => a.puppet === this.buddy); if (old) this.actors.delete(old[0]); this.buddy.dispose(); this.buddy = null; }
+    this.spawnBuddy();
   }
 
   // =============================================================== room building
@@ -262,7 +264,7 @@ export class World {
 
     // npcs
     for (const n of room.npcs) {
-      if (!test(n.cond)) continue;
+      if (!test(n.cond) || n.id === game.state.guest) continue; // a guest walks with Tomo, not in their usual spot
       const pup = new Puppet(n.rig);
       pup.root.position.set(n.x, 0, n.z);
       if (n.face) pup.face(n.face);
@@ -956,6 +958,7 @@ export class World {
 
   private async partnerAction(): Promise<boolean> {
     const p = partner();
+    if (p?.def.guest) { toast(`*${p.def.name}* está aqui só para ajudar nas batalhas desta missão.`, 'equipe'); return true; }
     if (p?.def.id === 'andorinha') return this.glide();
     if (p?.def.id === 'fennec') return this.fennecRead();
     if (p?.def.id === 'veu') return this.veil();
@@ -2138,9 +2141,31 @@ export class World {
       this.spawnBuddy();
       toast(`*${PARTNERS[s.partner].name}* entrou para o grupo!`, 'equipe');
       sfx('item_raro');
+    } else if ('guest' in s) {
+      const st = game.state;
+      if (!st.guest) st.guestPrev = st.activePartner;
+      st.guest = s.guest; st.activePartner = s.guest;
+      const def = PARTNERS[s.guest];
+      const here = this.actors.get(s.guest); // the giver standing in the room becomes the buddy
+      if (here && here.puppet !== this.buddy) { here.puppet.dispose(); this.actors.delete(s.guest); }
+      st.partnerData[s.guest] = { level: 2, hp: def.hp[1] ?? def.hp[0] };
+      this.respawnBuddy();
+      sfx('margem_cheia');
+      toast(`*${def.name}* vai ajudar você nesta missão!`, 'equipe');
+    } else if ('guestLeave' in s) {
+      const st = game.state;
+      if (st.guest) {
+        const gone = PARTNERS[st.guest];
+        if (this.buddy) this.vfx.spawn('brilho', this.buddy.root.position.clone().setY(this.buddy.root.position.y + 1), { scale: 1.4 });
+        st.activePartner = st.guestPrev && st.partners.includes(st.guestPrev) ? st.guestPrev : st.partners[0] ?? null;
+        st.guest = null; st.guestPrev = null;
+        this.respawnBuddy();
+        toast(`*${gone.name}* voltou pra casa. Obrigado pela ajuda!`, 'equipe');
+      }
     } else if ('partnerUp' in s) {
       const p = partner();
-      if (p && (game.state.items.retalho_raro ?? 0) > 0 && levelUpPartner(p.def.id)) {
+      if (p?.def.guest) { toast(`*${p.def.name}* é só um convidado. Termine a missão primeiro.`, 'equipe'); sfx('erro'); }
+      else if (p && (game.state.items.retalho_raro ?? 0) > 0 && levelUpPartner(p.def.id)) {
         game.state.items.retalho_raro--;
         toast(`*${p.def.name}* subiu para o nível ${p.level + 1}!`, 'equipe');
         sfx('margem_cheia');
