@@ -1133,7 +1133,11 @@ export class World {
 
   private walkable(x: number, z: number, y: number): boolean {
     const onRamp = this.tears.some((t) => { const r = t.def.ramp; return t.fixed && r && x >= r.x0 && x <= r.x1 + RADIUS && z >= r.z0 + RADIUS * 0.5 && z <= r.z1 + 0.4; }); // ramps reach forward into the main floor
-    if (!onRamp && !this.room.walk.some((r) => this.inRect(r, x, z, -RADIUS * 0.5))) return false;
+    // keep a margin from the floor's edge, measured against the union of the walk rects so joints
+    // (a back path meeting the main floor) stay passable
+    const m = RADIUS * 0.5;
+    const onFloor = (px: number, pz: number): boolean => this.room.walk.some((r) => this.inRect(r, px, pz));
+    if (!onRamp && !(onFloor(x, z) && onFloor(x - m, z) && onFloor(x + m, z) && onFloor(x, z - m) && onFloor(x, z + m))) return false;
     for (const b of this.blockers) if (this.inRect(b, x, z, RADIUS) && (!(b as Rect & { while?: string }).while || test((b as Rect & { while?: string }).while))) return false;
     for (const t of this.tears) {
       if (t.fixed || t.def.fix !== 'ponte') continue;
