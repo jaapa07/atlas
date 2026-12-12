@@ -3725,6 +3725,12 @@
   ]
  },
  {
+  "pt": "A página da *Montanha dos Espelhos* brilha no *Atlas* do pedestal. Chegue perto e *interaja* pra ir.",
+  "files": [
+   "src/data/rooms.ts"
+  ]
+ },
+ {
   "pt": "A página da *Montanha dos Espelhos* brilha… e mostra o nosso reflexo. Encosta?",
   "files": [
    "src/data/dialogue/cap7.ts"
@@ -3746,6 +3752,12 @@
   "pt": "A página do *Teatro dos Ecos* está batendo como um coração. Daqui dá pra ir pra Cidade Suspensa também.",
   "files": [
    "src/data/dialogue/cap4.ts"
+  ]
+ },
+ {
+  "pt": "A página do *Teatro dos Ecos* está batendo no *Atlas*, ali no pedestal da Praça. Chegue perto do livro e *interaja* pra viajar!",
+  "files": [
+   "src/data/rooms.ts"
   ]
  },
  {
@@ -4232,6 +4244,12 @@
   "pt": "Abrir opções",
   "files": [
    "src/ui/menus.ts"
+  ]
+ },
+ {
+  "pt": "Abriu um *beco* atrás da *Rua da Oficina* (à direita da Praça). É o caminho da *Ferrovia de Cristal*! O *Atlas* do pedestal explica.",
+  "files": [
+   "src/data/rooms.ts"
   ]
  },
  {
@@ -14226,6 +14244,12 @@
   ]
  },
  {
+  "pt": "O *Atlas* no pedestal da Praça ganhou página nova! Chegue perto do livro e *interaja* para voar até a *Cidade Suspensa*.",
+  "files": [
+   "src/data/rooms.ts"
+  ]
+ },
+ {
   "pt": "O *Caderno de Dobras* da Mestra Odila! Tem uma técnica anotada aqui: *Dobra Sanfona*. Acerta todo mundo que estiver no chão!",
   "files": [
    "src/data/dialogue/prologo.ts"
@@ -17910,6 +17934,12 @@
   ]
  },
  {
+  "pt": "Quatro páginas! Toque no *Atlas* do pedestal: ele mostra o caminho pro *Arquipélago de Tinta*.",
+  "files": [
+   "src/data/rooms.ts"
+  ]
+ },
+ {
   "pt": "Quatro pistas! Agora eu sei quem era o passageiro… e a Locomotiva vai ter *um vagão só*.",
   "files": [
    "src/data/dialogue/cap6.ts"
@@ -19402,6 +19432,12 @@
   "pt": "Sete parceiros, uma bússola e um cartógrafo. O Encadernador não sabe com quem se meteu.",
   "files": [
    "src/data/dialogue/cap8.ts"
+  ]
+ },
+ {
+  "pt": "Sete Selos! A lombada do *Atlas*, no pedestal da Praça, abriu um caminho pro *Arquivo do Mundo*. Interaja com o livro.",
+  "files": [
+   "src/data/rooms.ts"
   ]
  },
  {

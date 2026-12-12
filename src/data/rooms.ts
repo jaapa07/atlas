@@ -171,6 +171,12 @@ export const ROOMS: Record<string, RoomDef> = {
     hints: [
       { cond: '!pena', text: 'A *Oficina* da sua mestra fica na rua à *direita*. Vamos buscar a Pena!' },
       { cond: 'pena && !prologo_fim', text: 'A Biblioteca fica depois da Rua da Oficina. Dona Brochura deve saber das traças.' },
+      { cond: 'cap2_fim && !praca_ceu_chegou', text: 'O *Atlas* no pedestal da Praça ganhou página nova! Chegue perto do livro e *interaja* para voar até a *Cidade Suspensa*.' },
+      { cond: 'cap3_fim && !teatro_chegou', text: 'A página do *Teatro dos Ecos* está batendo no *Atlas*, ali no pedestal da Praça. Chegue perto do livro e *interaja* pra viajar!' },
+      { cond: 'cap4_fim && !porto_chegou', text: 'Quatro páginas! Toque no *Atlas* do pedestal: ele mostra o caminho pro *Arquipélago de Tinta*.' },
+      { cond: 'cap5_fim && !estacao_chegou', text: 'Abriu um *beco* atrás da *Rua da Oficina* (à direita da Praça). É o caminho da *Ferrovia de Cristal*! O *Atlas* do pedestal explica.' },
+      { cond: 'cap6_fim && !aldeia_gelo_chegou', text: 'A página da *Montanha dos Espelhos* brilha no *Atlas* do pedestal. Chegue perto e *interaja* pra ir.' },
+      { cond: 'cap7_fim && !arquivo_chegou', text: 'Sete Selos! A lombada do *Atlas*, no pedestal da Praça, abriu um caminho pro *Arquivo do Mundo*. Interaja com o livro.' },
       { cond: 'cap1_fim && !arena_sem_truques', text: 'Tem um *Mural de Desafios* novo na Praça. Lutas com regras, e o prêmio é um emblema que não se vende em loja!' },
       { text: 'Bater o *Carimbo* em caixotes às vezes solta Folhas. Não conta pra Tecla.' },
     ],
