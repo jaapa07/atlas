@@ -2,6 +2,8 @@
 
 RPG de aventura em **diorama de papel 3D**: personagens recortados, combate por turnos com **comandos de precisão** encenado num **Atlas pop-up**, parceiros, plateia de marginália e um hub que muda com o progresso. Arte, animação, música e efeitos autorais.
 
+> **Documentação completa do jogo** (sistemas, parceiros, capítulos, missões, minigames, inimigos, itens): [`docs/DOCUMENTACAO.md`](docs/DOCUMENTACAO.md).
+>
 > Estado atual e o que falta: veja [`PROGRESS.md`](PROGRESS.md). Especificação completa: [`PROMPT_MESTRE.md`](PROMPT_MESTRE.md).
 
 ## Conteúdo
