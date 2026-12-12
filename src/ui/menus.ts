@@ -160,7 +160,12 @@ export function pauseMenu(onTitle: () => void): Promise<void> {
         else if (input.pressed('b') || input.pressed('start')) { sfx('ui_back'); close(); }
       },
     };
-    page.addEventListener('click', () => { if (!busy) void open(); });
+    page.addEventListener('click', (e) => {
+      if (busy) return;
+      // Itens: only the Bolsa page (left) opens the use menu; the key items page (right) is just for reading
+      if (tabs[tab].id === 'itens') { const card = (e.target as HTMLElement).closest('.bp-card'); if (!card || card !== page.querySelector('.bp-card')) return; }
+      void open();
+    });
     actBtn.addEventListener('click', (e) => { e.stopPropagation(); if (!busy) { sfx('ui_ok'); void open(); } });
     const tapClose = (e: Event): void => { e.stopPropagation(); if (!busy) { sfx('ui_back'); close(); } };
     closeBtn.addEventListener('click', tapClose); xBtn.addEventListener('click', tapClose);
