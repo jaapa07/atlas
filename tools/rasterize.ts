@@ -22,13 +22,13 @@ const ROOT = join(import.meta.dirname, '..');
 const SRC = join(ROOT, 'assets/art');
 const OUT = join(ROOT, 'public/gen');
 const MANIFEST = join(OUT, 'manifest.json');
-const VERSION = 5; // bump to force a full rebuild when the pipeline changes
+const VERSION = 7; // bump to force a full rebuild when the pipeline changes
 
 export interface PartEntry { file: string; x: number; y: number; w: number; h: number }
 export interface AssetEntry { w: number; h: number; hash: string; parts: Record<string, PartEntry> }
 export interface Manifest { version: number; assets: Record<string, AssetEntry> }
 
-interface Opts { border: number; grain: number; scale: number; pad: number; tile: number }
+interface Opts { border: number; grain: number; scale: number; pad: number; tile: number; polish: number }
 
 function walk(dir: string): string[] {
   const out: string[] = [];
@@ -41,7 +41,7 @@ function walk(dir: string): string[] {
 }
 
 function parseOpts(svg: string): Opts {
-  const o: Opts = { border: 6, grain: 1, scale: 2, pad: 0, tile: 0 };
+  const o: Opts = { border: 6, grain: 1, scale: 2, pad: 0, tile: 0, polish: 1 };
   const m = svg.match(/data-atlas="([^"]*)"/);
   if (m) for (const kv of m[1].split(';')) {
     const [k, v] = kv.split(':').map((s) => s.trim());
@@ -132,7 +132,42 @@ function boxBlur(a: Uint8Array, w: number, h: number): Uint8Array {
   return out;
 }
 
+const INK = [42, 34, 48];
+
+function polish(src: Buffer, alpha: Uint8Array, w: number, h: number, o: Opts): void {
+  const d = Math.max(3, Math.round(4 * o.scale));
+  const at = (x: number, y: number): number => (x < 0 || y < 0 || x >= w || y >= h ? 0 : alpha[y * w + x] / 255);
+  let lit = new Uint8Array(w * h), shade = new Uint8Array(w * h);
+  let top = h, bot = 0;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const a = alpha[y * w + x] / 255;
+    if (a <= 0) continue;
+    if (y < top) top = y; if (y > bot) bot = y;
+    lit[y * w + x] = Math.round(255 * a * (1 - at(x - d, y - d)));
+    shade[y * w + x] = Math.round(255 * a * (1 - at(x + d, y + d)));
+  }
+  for (let k = 0; k < 3; k++) { lit = boxBlur(lit, w, h); shade = boxBlur(shade, w, h); }
+  const span = Math.max(1, bot - top);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = y * w + x;
+    if (!alpha[i]) continue;
+    let r = src[i * 4], g = src[i * 4 + 1], b = src[i * 4 + 2];
+    const L = 0.299 * r + 0.587 * g + 0.114 * b;
+    const dark = L < 70; // ink lines stay ink
+    const sat = dark ? 1 : 1.24;
+    r = L + (r - L) * sat; g = L + (g - L) * sat; b = L + (b - L) * sat;
+    const t = (y - top) / span, tone = dark ? 1 : 1.08 - 0.2 * t;
+    r *= tone; g *= tone; b *= tone;
+    if (!dark) {
+      const l = (lit[i] / 255) * 0.55, s = (shade[i] / 255) * 0.28;
+      r = (r + (255 - r) * l) * (1 - s); g = (g + (255 - g) * l) * (1 - s); b = (b + (255 - b) * l) * (1 - s);
+    }
+    src[i * 4] = Math.max(0, Math.min(255, r)); src[i * 4 + 1] = Math.max(0, Math.min(255, g)); src[i * 4 + 2] = Math.max(0, Math.min(255, b));
+  }
+}
+
 async function renderPart(svg: string, o: Opts, outFile: string): Promise<{ x: number; y: number; w: number; h: number; pw: number; ph: number } | null> {
+  if (o.polish > 0 && !o.tile) svg = svg.replace(/stroke-width(="|:\s*)([\d.]+)/g, (_m, q: string, v: string) => `stroke-width${q}${(Number(v) * 1.3).toFixed(2)}`);
   const r = new Resvg(svg, { fitTo: { mode: 'zoom', value: o.scale }, shapeRendering: 2, textRendering: 1 }).render();
   const W = r.width, H = r.height;
   const px = Buffer.from(r.pixels);
@@ -158,6 +193,10 @@ async function renderPart(svg: string, o: Opts, outFile: string): Promise<{ x: n
   }
   const alpha = new Uint8Array(cw * ch);
   for (let i = 0; i < cw * ch; i++) alpha[i] = src[i * 4 + 3];
+  // "polished" look: bold ink contour round the silhouette, livelier colour, a glossy rim light up-left,
+  // a soft shade down-right and a top-to-bottom tone so every cut-out reads as a rounded, glossy sticker
+  if (o.polish > 0 && !o.tile) polish(src, alpha, cw, ch, o);
+  const ink = o.polish > 0 && !o.tile && o.border > 0 ? boxBlur(dilate(alpha, cw, ch, Math.max(3, Math.round(2.6 * o.scale))), cw, ch) : null;
   const mask = dilate(alpha, cw, ch, o.border);
   // soften the cut edge a touch
   const soft = o.border > 0 ? boxBlur(mask, cw, ch) : mask;
@@ -168,9 +207,11 @@ async function renderPart(svg: string, o: Opts, outFile: string): Promise<{ x: n
     const i = y * cw + x;
     const a = src[i * 4 + 3] / 255;
     const ma = Math.max(soft[i] / 255, a);
-    let r0 = paper[0] * (1 - a) + src[i * 4] * a;
-    let g0 = paper[1] * (1 - a) + src[i * 4 + 1] * a;
-    let b0 = paper[2] * (1 - a) + src[i * 4 + 2] * a;
+    const ia = ink ? ink[i] / 255 : 0;
+    const bg0 = paper[0] * (1 - ia) + INK[0] * ia, bg1 = paper[1] * (1 - ia) + INK[1] * ia, bg2 = paper[2] * (1 - ia) + INK[2] * ia;
+    let r0 = bg0 * (1 - a) + src[i * 4] * a;
+    let g0 = bg1 * (1 - a) + src[i * 4 + 1] * a;
+    let b0 = bg2 * (1 - a) + src[i * 4 + 2] * a;
     if (o.border <= 0) { r0 = src[i * 4]; g0 = src[i * 4 + 1]; b0 = src[i * 4 + 2]; }
     if (g) {
       const gi = (((y + cy0 + 37) % g.h) * g.w + ((x + cx0 + 11) % g.w)) * 4;
@@ -204,6 +245,7 @@ async function main(): Promise<void> {
       continue;
     }
     const o = parseOpts(text);
+    if (/(^|\/)(chao_[\w]*|ceu[\w]*|mar|fundo[\w]*)$|^textures\/|^paper\//.test(id)) o.polish = 0;
     const vb = viewBox(text);
     const entry: AssetEntry = { w: vb.w, h: vb.h, hash, parts: {} };
     for (const part of splitParts(text)) {
