@@ -31,7 +31,7 @@ export interface PropDef {
   drive?: { x0: number; x1: number; speed: number; stop?: number; wait?: number }; // loops from x0 to x1 (trains), pausing `wait` s at `stop`
 }
 
-export interface NpcDef { id: string; rig: string; x: number; z: number; talk: string; face?: number; cond?: Cond; props?: Record<string, Cond> }
+export interface NpcDef { id: string; rig: string; x: number; z: number; talk: string; face?: number; cond?: Cond; props?: Record<string, Cond>; wander?: Vec2[] }  // wander: spots they stroll between
 export interface EnemySpawn { id: string; party: string[]; x: number; z: number; patrol?: Vec2[]; cond?: Cond; first?: string }
 
 export type ObjDef =
@@ -147,10 +147,10 @@ export const ROOMS: Record<string, RoomDef> = {
     ],
     npcs: [
       { id: 'tecla', rig: 'tecla', x: -6.4, z: -0.4, talk: 'tecla' },
-      { id: 'pipoca', rig: 'pipoca', x: 6.6, z: 2.4, talk: 'pipoca' },
-      { id: 'lume', rig: 'lume', x: 3.2, z: 0.4, talk: 'lume', cond: 'cap1_fim' },
+      { id: 'pipoca', rig: 'pipoca', x: 6.6, z: 2.4, talk: 'pipoca', wander: [[3.4, 3.2], [8.8, 1.4]] },
+      { id: 'lume', rig: 'lume', x: 3.2, z: 0.4, talk: 'lume', cond: 'cap1_fim', wander: [[0.6, 1.4], [-1.2, 0.6]] },
       { id: 'tique', rig: 'tique', x: 9.6, z: 3.2, talk: 'tique', cond: 'cap2_fim' },
-      { id: 'bri', rig: 'bri', x: -9.4, z: 2.8, talk: 'bri', cond: 'cap3_fim' },
+      { id: 'bri', rig: 'bri', x: -9.4, z: 2.8, talk: 'bri', cond: 'cap3_fim', wander: [[-6.8, 3.6], [-8.6, 1.2]] },
     ],
     enemies: [],
     objects: [

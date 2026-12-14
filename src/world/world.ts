@@ -29,6 +29,7 @@ import { CHALLENGES } from '../data/arena';
 import { count, checkAchievements } from '../core/achievements';
 import { RESPAWN_ROOMS } from '../data/hunts';
 import { Ambient, ambientFor, PaperClouds } from '../render/ambient';
+import { LIFE, VillageLife } from '../render/village_life';
 import { ForestDressing, wantsForest } from '../render/forest';
 import { newHunts, recordKills } from '../core/hunts';
 import { rollElite, goldify, type EliteTrait } from '../core/elite';
@@ -54,7 +55,7 @@ export interface BattleReq { rules?: ArenaRule[]; turns?: number; party: string[
 /** How Tomo opened the fight on the map: Carimbo (X), jumping on the foe, or a Pena swing (B; safe on spikes). */
 export type Strike = 'carimbo' | 'pulo' | 'pena';
 
-interface Actor { id: string; puppet: Puppet; rig: string; talk?: string; x: number; z: number }
+interface Actor { id: string; puppet: Puppet; rig: string; talk?: string; x: number; z: number; wander?: { pts: [number, number][]; i: number; wait: number }; greet?: number }
 interface MapEnemy { spawn: { id: string; party: string[]; patrol?: [number, number][] }; puppet: Puppet; elite?: EliteTrait; x: number; z: number; t: number; leg: number; stun: number; chasing: boolean }
 interface TearRt { def: Extract<ObjDef, { kind: 'tear' }>; hole: THREE.Object3D; fixMesh: THREE.Object3D | null; fixed: boolean }
 interface ObjRt { def: ObjDef; node: THREE.Object3D | null; done: boolean; extra?: Record<string, unknown> }
@@ -130,6 +131,7 @@ export class World {
   private searchables: { p: PropDef; node: THREE.Group; key: string; k: number; kind: string }[] = [];
   private searchK = 0;
   private ambient: Ambient | null = null;
+  private life: VillageLife | null = null;
   private clouds: PaperClouds | null = null;
   private forest: ForestDressing | null = null;
   private event: { kind: 'mascate' | 'fonte'; x: number; z: number; node: THREE.Object3D; puppet?: Puppet; used: boolean } | null = null;
@@ -183,7 +185,7 @@ export class World {
     this.scene.clear();
     this.scene.add(this.roomGroup);
     this.vfx.setScene(this.scene, this.view.camera);
-    this.ambient?.dispose(); this.ambient = null; this.clouds?.dispose(); this.clouds = null; this.forest?.dispose(); this.forest = null; this.breeze = []; this.shaking.clear();
+    this.ambient?.dispose(); this.ambient = null; this.life?.dispose(); this.life = null; this.clouds?.dispose(); this.clouds = null; this.forest?.dispose(); this.forest = null; this.breeze = []; this.shaking.clear();
     const amb = ambientFor(room.ground);
     if (amb) { this.ambient = new Ambient(amb, room.cam, effectiveQuality(game.options.quality) === 'leve'); this.scene.add(this.ambient.mesh); }
     this.actors.clear(); this.enemies = []; this.event = null; this.objs = []; this.tears = []; this.props.clear(); this.blockers = []; this.sway = []; this.lights = []; this.drives = []; this.exitMarks = []; this.trees = []; this.animParts = []; this.searchables = []; this.searchK = 0;
@@ -271,7 +273,7 @@ export class World {
       for (const [part, cond] of Object.entries(n.props ?? {})) pup.showProp(part, test(cond));
       this.roomGroup.add(pup.root);
       this.popIn(pup.root, 0.35);
-      this.actors.set(n.id, { id: n.id, puppet: pup, rig: n.rig, talk: n.talk, x: n.x, z: n.z });
+      this.actors.set(n.id, { id: n.id, puppet: pup, rig: n.rig, talk: n.talk, x: n.x, z: n.z, ...(n.wander ? { wander: { pts: [[n.x, n.z], ...n.wander], i: 1, wait: 1 + Math.random() * 2 } } : {}) });
     }
 
     // enemies on the map
@@ -325,6 +327,7 @@ export class World {
     if (wantsForest(room)) { this.forest = new ForestDressing(room, effectiveQuality(game.options.quality) === 'leve'); this.roomGroup.add(this.forest.group); }
     this.snapCamera();
     // open-air rooms get paper clouds drifting in front of the sky, placed where the camera sees the top band
+    let skyAt: { y: number; z: number; s: number } | null = null;
     if (!room.dark && OPEN_AIR.has(amb ?? '')) {
       const zc = room.backdrop.z + 0.5;
       const ray = new THREE.Raycaster();
@@ -335,7 +338,13 @@ export class World {
       const sc = Math.max(0.6, (this.view.camera.position.z - zc) / 26); // far skies get bigger clouds
       this.clouds = new PaperClouds(room.cam, yc, zc, effectiveQuality(game.options.quality) === 'leve' ? 3 : 5, amb === 'areia' ? '#fff4dc' : '#fffaf0', sc);
       this.roomGroup.add(this.clouds.group);
+      if (LIFE[room.id]) {
+        ray.setFromCamera(new THREE.Vector2(0, 0.86), this.view.camera); // birds fly in the strip of open sky at the very top
+        skyAt = { y: ray.ray.origin.y + ray.ray.direction.y * ((zc - ray.ray.origin.z) / ray.ray.direction.z), z: zc, s: sc };
+      }
     }
+    // the Vila is lived in: pigeons, butterflies, birds in the sky, chimney smoke
+    if (LIFE[room.id]) { this.life = new VillageLife(LIFE[room.id], room.cam, skyAt, effectiveQuality(game.options.quality) === 'leve'); this.roomGroup.add(this.life.group); }
     this.rollEvent(room, spawn[0]);
     checkAchievements();
     hud.setRoom(room.name);
@@ -1169,8 +1178,10 @@ export class World {
     this.updateSpots(dt, ctl);
     this.updateRosinha(dt);
     this.updateBuddy(dt);
+    this.updateTownsfolk(dt);
     for (const a of this.actors.values()) a.puppet.update(dt);
     for (const e of this.enemies) e.puppet.update(dt);
+    if (this.life) this.life.update(dt, [{ x: this.pos.x, z: this.pos.z }, ...[...this.actors.values()].filter((a) => a.wander || a.puppet === this.buddy).map((a) => ({ x: a.puppet.root.position.x, z: a.puppet.root.position.z }))]);
     this.player.update(dt);
     this.animateSway(dt);
     this.updateDrives(dt);
@@ -1372,6 +1383,7 @@ export class World {
     sfx('carimbo');
     const front = new THREE.Vector3(this.pos.x + this.player.facing * 0.55, this.pos.y + 0.05, this.pos.z + 0.1);
     this.vfx.spawn('poeira', front, { scale: 0.8 });
+    this.life?.scare(front.x, front.z, 3);
     // plates and crates
     let hit = false;
     for (const o of this.objs) {
@@ -1895,6 +1907,27 @@ export class World {
   }
 
   // ------------------------------------------------------------- follow & sway & camera
+
+  /** Townsfolk with a route stroll between their spots, stop to face Tomo when he comes close, and wave hello once per visit. */
+  private updateTownsfolk(dt: number): void {
+    if (this.busy) return;
+    for (const a of this.actors.values()) {
+      if (!a.talk || a.puppet.root.userData.scripted) continue;
+      const p = a.puppet.root.position, d = Math.hypot(this.pos.x - p.x, this.pos.z - p.z);
+      if (a.greet === undefined && d < 2.6) { a.greet = 1.1; a.puppet.face(Math.sign(this.pos.x - p.x) || 1); a.puppet.play('victory'); }
+      if (a.greet !== undefined && a.greet > 0) { a.greet -= dt; if (a.greet <= 0) a.puppet.play('idle'); continue; }
+      const w = a.wander;
+      if (!w) continue;
+      if (d < 2.2) { if (a.puppet.name === 'walk') a.puppet.play('idle'); a.puppet.face(Math.sign(this.pos.x - p.x) || 1); continue; }
+      if (w.wait > 0) { w.wait -= dt; if (a.puppet.name === 'walk') a.puppet.play('idle'); continue; }
+      const [tx, tz] = w.pts[w.i], dx = tx - p.x, dz = tz - p.z, dist = Math.hypot(dx, dz);
+      if (dist < 0.06) { w.i = (w.i + 1) % w.pts.length; w.wait = 2 + Math.random() * 3.5; continue; }
+      const v = Math.min(dist, 0.8 * dt);
+      p.x += (dx / dist) * v; p.z += (dz / dist) * v; a.x = p.x; a.z = p.z;
+      if (Math.abs(dx) > 0.02) a.puppet.face(Math.sign(dx));
+      if (a.puppet.name !== 'walk') a.puppet.play('walk');
+    }
+  }
 
   private updateRosinha(dt: number): void {
     if (!this.rosinha || this.rosinha.root.userData.scripted) return;
