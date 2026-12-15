@@ -1,16 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480" data-atlas="border:7;grain:1;scale:2">
 <!-- O Encadernador: figura alta feita de capas de couro costuradas, rosto de página em branco com olhos de buraco de agulha, mãos de agulha e carretel; uma linha dourada sai das costas. Partes: capa (armadura de couro, fase 1). -->
+<defs><linearGradient id="fold0" x1="0" x2=".42" y1="0" y2="1"><stop offset="0" stop-color="#765842"/><stop offset="0.55" stop-color="#5a3826"/><stop offset="0.56" stop-color="#4c291a"/><stop offset="1" stop-color="#3c180c"/></linearGradient>
+<linearGradient id="fold1" x1="0" x2=".42" y1="0" y2="1"><stop offset="0" stop-color="#f4e5c2"/><stop offset="0.55" stop-color="#f2e2c0"/><stop offset="0.56" stop-color="#edddbd"/><stop offset="1" stop-color="#e8d8ba"/></linearGradient>
+<linearGradient id="fold2" x1="0" x2=".42" y1="0" y2="1"><stop offset="0" stop-color="#f9f4e5"/><stop offset="0.55" stop-color="#f8f4ea"/><stop offset="0.56" stop-color="#f4f0ea"/><stop offset="1" stop-color="#eeecea"/></linearGradient>
+<linearGradient id="fold3" x1="0" x2=".42" y1="0" y2="1"><stop offset="0" stop-color="#91503f"/><stop offset="0.55" stop-color="#7a2f22"/><stop offset="0.56" stop-color="#6e2016"/><stop offset="1" stop-color="#600d08"/></linearGradient>
+<linearGradient id="fold4" x1="0" x2=".42" y1="0" y2="1"><stop offset="0" stop-color="#e5c874"/><stop offset="0.55" stop-color="#e0bf62"/><stop offset="0.56" stop-color="#dab85a"/><stop offset="1" stop-color="#d3b050"/></linearGradient>
+<linearGradient id="fold5" x1="0" x2=".42" y1="0" y2="1"><stop offset="0" stop-color="#f6cc6c"/><stop offset="0.55" stop-color="#f4c458"/><stop offset="0.56" stop-color="#efbd4f"/><stop offset="1" stop-color="#eab645"/></linearGradient>
+<linearGradient id="fold6" x1="0" x2=".42" y1="0" y2="1"><stop offset="0" stop-color="#e3644c"/><stop offset="0.55" stop-color="#dd4732"/><stop offset="0.56" stop-color="#d73927"/><stop offset="1" stop-color="#d0291a"/></linearGradient>
+<linearGradient id="fold7" x1="0" x2=".42" y1="0" y2="1"><stop offset="0" stop-color="#d0a96f"/><stop offset="0.55" stop-color="#c69a5c"/><stop offset="0.56" stop-color="#bf9153"/><stop offset="1" stop-color="#b68649"/></linearGradient>
+</defs>
 <g id="p:arm_l" stroke="#2a2230" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"><path d="M130 200 C96 230 80 280 86 330 L114 330 C110 288 120 250 146 224 Z" fill="#4a2e22"/><path d="M90 330 L60 440" stroke="#c7ccd4" stroke-width="10"/><path d="M90 330 L60 440" stroke-width="3"/><ellipse cx="86" cy="342" rx="8" ry="14" fill="none" stroke="#2a2230" stroke-width="3"/><path d="M86 342 C40 360 30 300 10 280" fill="none" stroke="#e0bf62" stroke-width="3"/></g><!--/p:arm_l-->
 <g id="p:body" stroke="#2a2230" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
   <path d="M150 460 L140 400 L176 400 L182 460 Z M218 460 L224 400 L260 400 L250 460 Z" fill="#2a1e18"/>
-  <path d="M130 190 C150 170 250 170 270 190 L300 410 L100 410 Z" fill="#5a3826"/>
+  <path d="M130 190 C150 170 250 170 270 190 L300 410 L100 410 Z" fill="url(#fold0)"/>
   <path d="M200 180 V410" stroke="#e0bf62" stroke-width="4" stroke-dasharray="12 8"/>
   <path d="M130 250 H270 M120 330 H280" stroke="#3a2418" stroke-width="5"/>
-  <g fill="#f2e2c0" stroke-width="2"><rect x="150" y="270" width="30" height="40" transform="rotate(-6 165 290)"/><rect x="220" y="350" width="34" height="44" transform="rotate(5 237 372)"/></g>
+  <g fill="url(#fold1)" stroke-width="2"><rect x="150" y="270" width="30" height="40" transform="rotate(-6 165 290)"/><rect x="220" y="350" width="34" height="44" transform="rotate(5 237 372)"/></g>
   <path d="M200 410 C240 430 300 440 340 470" fill="none" stroke="#e0bf62" stroke-width="4"/>
 </g><!--/p:body-->
 <g id="p:head" stroke="#2a2230" stroke-width="3.6" stroke-linejoin="round">
-  <path d="M150 40 L250 40 L262 170 L138 170 Z" fill="#f8f4ea"/>
+  <path d="M150 40 L250 40 L262 170 L138 170 Z" fill="url(#fold2)"/>
   <path d="M138 170 L150 40 M262 170 L250 40" stroke="#c9a878" stroke-width="3"/>
   <path d="M140 40 C140 10 260 10 260 40 Z" fill="#4a2e22"/><path d="M132 40 H268 L262 54 H138 Z" fill="#3a2418"/>
   <path d="M170 150 H230" stroke="#c9a878" stroke-width="3" stroke-dasharray="8 6"/>
@@ -18,6 +27,6 @@
 <g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round"><ellipse cx="178" cy="100" rx="4" ry="12" fill="#2a2230" stroke="none"/><ellipse cx="222" cy="100" rx="4" ry="12" fill="#2a2230" stroke="none"/></g><!--/p:face_neutral-->
 <g id="p:face_angry" data-border="0" stroke="#2a2230" stroke-linecap="round"><ellipse cx="178" cy="104" rx="4" ry="10" fill="#c23b2e" stroke="none"/><ellipse cx="222" cy="104" rx="4" ry="10" fill="#c23b2e" stroke="none"/><path d="M160 80 L190 92 M240 80 L210 92" stroke-width="5"/><path d="M180 140 L190 132 L200 140 L210 132 L220 140" fill="none" stroke-width="3"/></g><!--/p:face_angry-->
 <g id="p:face_hurt" data-border="0" stroke="#2a2230" stroke-linecap="round" stroke-width="4"><path d="M168 90 L188 110 M188 90 L168 110 M212 90 L232 110 M232 90 L212 110"/><path d="M200 40 L190 90 L206 130 L196 170" fill="none" stroke-width="3"/></g><!--/p:face_hurt-->
-<g id="p:armor" stroke="#2a2230" stroke-width="3.6" stroke-linejoin="round"><path d="M110 180 L200 150 L290 180 L310 400 L200 430 L90 400 Z" fill="#7a2f22"/><path d="M110 180 L200 150 L290 180" fill="none" stroke="#e0bf62" stroke-width="8"/><path d="M200 150 V430" stroke="#4a1e16" stroke-width="10"/><g fill="#e0bf62" stroke-width="2.4"><circle cx="120" cy="200" r="8"/><circle cx="280" cy="200" r="8"/><circle cx="106" cy="384" r="8"/><circle cx="294" cy="384" r="8"/></g><path d="M160 270 L200 240 L240 270 L200 300 Z" fill="#e0bf62"/></g><!--/p:armor-->
-<g id="p:arm_r" stroke="#2a2230" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"><path d="M270 200 C304 230 320 280 314 330 L286 330 C290 288 280 250 254 224 Z" fill="#4a2e22"/><circle cx="300" cy="344" r="22" fill="#c69a5c"/><circle cx="300" cy="344" r="8" fill="#5a3826"/><path d="M280 334 H320 M280 354 H320" stroke="#e0bf62" stroke-width="4"/></g><!--/p:arm_r-->
+<g id="p:armor" stroke="#2a2230" stroke-width="3.6" stroke-linejoin="round"><path d="M110 180 L200 150 L290 180 L310 400 L200 430 L90 400 Z" fill="url(#fold3)"/><path d="M110 180 L200 150 L290 180" fill="none" stroke="#e0bf62" stroke-width="8"/><path d="M200 150 V430" stroke="#4a1e16" stroke-width="10"/><g fill="url(#fold4)" stroke-width="2.4"><circle cx="120" cy="200" r="8"/><circle cx="280" cy="200" r="8"/><circle cx="106" cy="384" r="8"/><circle cx="294" cy="384" r="8"/></g><path d="M160 270 L200 240 L240 270 L200 300 Z" fill="url(#fold4)"/><path d="M125 205L200 181L275 205L291 378L200 405L109 378Z" fill="none" stroke="#f4c96b" stroke-dasharray="8 5" stroke-width="3"/><g transform="translate(200 291) scale(4.1)"><circle r="10" fill="#212e50" stroke="#f4c458" stroke-width="1.6"/><path d="M0 -10L2 -2 8 0 2 2 0 10 -2 2 -8 0 -2 -2Z" stroke="none" fill="url(#fold5)"/><circle r="2.3" fill="url(#fold6)" stroke="#fff3cf" stroke-width=".8"/></g></g><!--/p:armor-->
+<g id="p:arm_r" stroke="#2a2230" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"><path d="M270 200 C304 230 320 280 314 330 L286 330 C290 288 280 250 254 224 Z" fill="#4a2e22"/><circle cx="300" cy="344" r="22" fill="url(#fold7)"/><circle cx="300" cy="344" r="8" fill="url(#fold0)"/><path d="M280 334 H320 M280 354 H320" stroke="#e0bf62" stroke-width="4"/></g><!--/p:arm_r-->
 </svg>

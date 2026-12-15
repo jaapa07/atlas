@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 220" data-atlas="border:6;grain:1;scale:2">
 <!-- Gota de Nanquim: pingo de tinta preto-azulado com reflexo de papel brilhante; respinga em quem chega perto. -->
+<defs></defs>
 <g id="p:body" stroke="#2a2230" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
   <path d="M90 10 C110 50 160 100 160 148 C160 190 128 214 90 214 C52 214 20 190 20 148 C20 100 70 50 90 10 Z" fill="#22324e"/>
   <path d="M52 120 C54 96 66 76 80 60" fill="none" stroke="#9fc2e0" stroke-width="9"/>

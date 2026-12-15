@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 150" data-atlas="border:5;grain:1;scale:0.75">
-<!-- Fileira de ondas recortadas que balança na frente do mar. -->
-<path d="M0 150 L0 70 C50 20 100 20 150 70 C200 20 250 20 300 70 C350 20 400 20 450 70 C500 20 550 20 600 70 C650 20 700 20 750 70 C800 20 850 20 900 70 C950 20 1000 20 1050 70 C1100 20 1150 20 1200 70 L1200 150 Z" fill="#5b7fc4" stroke="#2a2230" stroke-width="7"/>
-<path d="M40 56 C70 40 100 40 120 56 M340 56 C370 40 400 40 420 56 M640 56 C670 40 700 40 720 56 M940 56 C970 40 1000 40 1020 56" fill="none" stroke="#f6f1e2" stroke-width="8" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 150" data-atlas="border:0;grain:1;scale:0.85">
+<defs><linearGradient id="wave" x2="0" y2="1"><stop stop-color="#9feadc"/><stop offset="1" stop-color="#3185b0"/></linearGradient></defs>
+<path d="M15 117Q90 119 144 92T260 94Q313 128 402 102Q492 72 550 83T706 103Q783 74 850 101Q926 124 1010 94T1187 111Q1120 110 1050 127T865 130Q800 107 702 128T505 124Q459 114 319 133T15 117Z" fill="url(#wave)" stroke="#235784" stroke-width="4"/>
+<path d="M54 115Q97 115 144 92T256 93M371 110Q488 72 550 83T706 103M947 108Q983 105 1010 94T1136 96M193 109l28 -3M740 83l51 -6M59 80l36 -5M571 128l76 5" fill="none" stroke="#ecfff6" stroke-width="7" stroke-linecap="round"/>
+<path d="M315 65l5 16 16 5-16 5-5 16-5-16-16-5 16-5ZM885 41l5 19 20 5-20 5-5 19-5-19-20-5 20-5Z" fill="#fff9c9"/>
 </svg>

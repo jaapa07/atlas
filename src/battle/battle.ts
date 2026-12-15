@@ -69,6 +69,7 @@ export class Battle {
   private root = new THREE.Group();
   private tomo!: Puppet;
   private ros!: Puppet;
+  private halos=new Map<Puppet,THREE.Mesh<THREE.PlaneGeometry,THREE.MeshBasicMaterial>>();
   private foes: Foe[] = [];
   private doodles: { g: THREE.Group; shown: boolean; base: THREE.Vector3 }[] = [];
   meter = 0;
@@ -108,6 +109,8 @@ export class Battle {
   // ================================================================== stage
 
   private build(req: BattleReq): void {
+    for(const m of this.halos.values()){m.geometry.dispose();m.material.dispose()}
+    this.halos.clear();
     this.scene.clear();
     this.root = new THREE.Group();
     this.scene.add(this.root);
@@ -403,6 +406,10 @@ export class Battle {
     this.buddy?.update(dt);
     for (const f of this.foes) f.p.update(dt);
     this.vfx.update(dt);
+    for(const m of this.halos.values()){
+      m.rotation.z+=dt*.48;
+      m.material.opacity=.52+.13*Math.cos(tw.time*4);
+    }
     const c = this.view.camera;
     c.position.lerp(this.camGoal.pos, Math.min(1, dt * 3));
     c.lookAt(this.lookCur.lerp(this.camGoal.look, Math.min(1, dt * 3)));
@@ -1210,7 +1217,19 @@ export class Battle {
       const rp = f.p.root.position, rx = rp.x;
       void tw.run(0.28, (k) => { rp.x = rx + Math.sin(k * Math.PI) * 0.18 * (1 - k * 0.5); }, 'outQuad').then(() => { rp.x = rx; });
     }
+    const beforeHit=f.hp;
     f.hp = Math.max(0, f.hp - dmg);
+    if((f.def.boss || f.def.miniboss) && beforeHit>f.maxHp/2 && f.hp<=f.maxHp/2 && f.hp>0 && !this.halos.has(f.p)){
+      this.vfx.spawn('selo',f.p.root.position.clone().add(new THREE.Vector3(0,1.2,.55)));
+      f.tag.classList.add('awakened');
+      const size=1.42*f.p.rig.height;
+      const halo=new THREE.Mesh(new THREE.PlaneGeometry(size,size),new THREE.MeshBasicMaterial({
+        map:part('vfx/gravura','selo').tex,transparent:true,depthWrite:false,opacity:.55
+      }));
+      halo.position.set(0,size*.36,-.19);
+      f.p.root.add(halo);
+      this.halos.set(f.p,halo);
+    }
     this.number(f, dmg > 0 ? String(dmg) : (f.armor ? 'Armadura!' : 'Defesa!'), dmg > 0 ? '' : 'miss');
     if (o.flip && f.def.flippable && !f.flipped && grade !== 'falha') {
       f.flipped = 2; sfx('mola'); await f.p.once('flip'); f.p.play('flipped');
@@ -1252,6 +1271,8 @@ export class Battle {
 
   private async kill(f: Foe): Promise<void> {
     f.alive = false;
+    this.halos.get(f.p)?.removeFromParent();
+    this.vfx.spawn('estilha',f.p.root.position.clone().add(new THREE.Vector3(0,1,.45)),{scale:f.def.boss?1.55:.85});
     if (f.def.id === 'regente') for (const r of this.foes.filter((x) => x.alive && x.def.id === 'regente_reflexo')) { r.alive = false; this.vfx.spawn('recortes', r.p.root.position.clone().setY(1.4), { scale: 1.4 }); r.p.root.visible = false; r.tag.remove(); }
     if (f.def.id === 'regente_reflexo') { sfx('armadura_quebra'); this.number(f, 'Era só um reflexo!', 'info'); }
     sfx(f.def.boss ? 'chefe_cai' : 'derrota_inimigo');
@@ -1492,7 +1513,7 @@ export class Battle {
     const home = p.root.position.clone();
     this.vic = this.pickVictim();
     const vAt = this.vicRoot().position.clone();
-    if (f.def.boss || f.def.miniboss) { this.vfx.spawn('brilho', p.root.position.clone().add(new THREE.Vector3(0, 2, 0.4)), { scale: 1.4 }); sfx('flash'); }
+    if (f.def.boss || f.def.miniboss) { this.vfx.spawn('aviso',p.root.position.clone().add(new THREE.Vector3(0,2.55,.6))); this.vfx.spawn('brilho', p.root.position.clone().add(new THREE.Vector3(0, 2, 0.4)), { scale: 1.4 }); sfx('flash'); }
     let dmgBase = a.dmg;
     if (f.elite === 'furioso' && a.dmg > 0) dmgBase += 1;
     if (f.charged && a.dmg > 0) { dmgBase *= 2; f.charged = false; p.showProp('glow', false); }
@@ -2315,6 +2336,7 @@ export class Battle {
     ], { title: `Marco alcançado! *Nível ${st.nivel + 1}*`, cls: 'menu-levelup', cancel: false });
     rules.levelUp(st, (choice ?? 'vigor') as 'vigor' | 'tinta' | 'selos');
     hud.refresh();
+    this.vfx.spawn('selo',this.tomo.root.position.clone().add(new THREE.Vector3(0,1,.4)));
     sfx('item_raro');
   }
 

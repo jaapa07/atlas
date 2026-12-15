@@ -19,6 +19,9 @@ export interface VfxDef {
 const scraps = ['vfx/efeitos:recorte_a', 'vfx/efeitos:recorte_b', 'vfx/efeitos:recorte_c', 'vfx/efeitos:recorte_d'];
 
 export const VFX: Record<string, VfxDef> = {
+  selo: {sprites:['vfx/gravura:selo'],count:1,size:1.6,sizeEnd:2.3,life:.8,spin:2,fadeAt:.3},
+  aviso: {sprites:['vfx/gravura:alerta'],count:1,size:.85,life:.54,rise:.9,pop:true,fadeAt:.65},
+  estilha: {sprites:['vfx/gravura:lasca','vfx/gravura:pagina','vfx/gravura:gota'],count:18,size:.31,life:1.05,speed:[2,6],gravity:-9,spread:4,spin:8,fadeAt:.55},
   acerto: { sprites: ['vfx/efeitos:estrela'], count: 1, life: 0.45, size: 0.9, sizeEnd: 1.3, pop: true, spin: 3, fadeAt: 0.5 },
   pof: { sprites: ['vfx/efeitos:pof'], count: 1, life: 0.7, size: 1.3, pop: true, rise: 0.8, fadeAt: 0.6 },
   exato: { sprites: ['vfx/efeitos:exato'], count: 1, life: 0.9, size: 1.5, pop: true, spin: 1.5, fadeAt: 0.7, rise: 0.4 },

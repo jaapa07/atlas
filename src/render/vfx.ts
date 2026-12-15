@@ -1,4 +1,5 @@
 /** Spawns authored effect sprites as camera-facing paper particles. */
+import { game,effectiveQuality } from '../core/state';
 import * as THREE from 'three';
 import { VFX } from '../data/vfx';
 import { PPU, part } from './paper';
@@ -19,7 +20,9 @@ export class Vfx {
     if (!d) { console.warn('vfx ausente', id); return; }
     if (d.sound) sfx(d.sound);
     const k = opts.scale ?? 1;
-    for (let i = 0; i < d.count; i++) {
+    const lite=effectiveQuality(game.options.quality)==='leve';
+    const count=d.count===1?1:Math.min((lite?60:180)-this.ps.length,Math.ceil(d.count*(lite?.5:1)));
+    for (let i = 0; i < count; i++) {
       const [assetId, partName] = d.sprites[i % d.sprites.length].split(':');
       const pt = part(assetId, partName);
       const mat = new THREE.MeshBasicMaterial({ map: pt.tex, transparent: true, depthWrite: false, alphaTest: 0.02 });

@@ -1,11 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 260" data-atlas="border:6;grain:1;scale:2">
 <!-- Lanterna de Sinal: lampião de ferroviário de lata prateada com vidro ciano; pisca forte para ofuscar. -->
+<defs><linearGradient id="fold0" x1="0" x2=".42" y1="0" y2="1"><stop offset="0" stop-color="#b8bdbf"/><stop offset="0.55" stop-color="#aab2bc"/><stop offset="0.56" stop-color="#a1aab9"/><stop offset="1" stop-color="#96a1b6"/></linearGradient>
+<linearGradient id="fold1" x1="0" x2=".42" y1="0" y2="1"><stop offset="0" stop-color="#afdcdc"/><stop offset="0.55" stop-color="#9fd8e0"/><stop offset="0.56" stop-color="#95d3df"/><stop offset="1" stop-color="#8accdf"/></linearGradient>
+<linearGradient id="fold2" x1="0" x2=".42" y1="0" y2="1"><stop offset="0" stop-color="#ecf7f2"/><stop offset="0.55" stop-color="#e8f8fa"/><stop offset="0.56" stop-color="#e3f5fb"/><stop offset="1" stop-color="#dcf1fc"/></linearGradient>
+</defs>
 <g id="p:body" stroke="#2a2230" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
   <path d="M60 40 C60 10 120 10 120 40" fill="none" stroke-width="6"/>
-  <path d="M40 40 H140 L130 70 H50 Z" fill="#aab2bc"/>
-  <rect x="50" y="70" width="80" height="110" fill="#9fd8e0"/><rect x="64" y="84" width="52" height="82" fill="#e8f8fa" stroke="none"/>
+  <path d="M40 40 H140 L130 70 H50 Z" fill="url(#fold0)"/>
+  <rect x="50" y="70" width="80" height="110" fill="url(#fold1)"/><rect x="64" y="84" width="52" height="82" fill="url(#fold2)" stroke="none"/>
   <path d="M50 70 V180 M130 70 V180 M90 70 V180" stroke-width="3"/>
-  <path d="M40 180 H140 L150 210 H30 Z" fill="#aab2bc"/>
+  <path d="M40 180 H140 L150 210 H30 Z" fill="url(#fold0)"/>
   <path d="M60 210 L50 252 M120 210 L130 252" stroke="#33393f" stroke-width="6"/>
 </g><!--/p:body-->
 <g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round"><ellipse cx="76" cy="120" rx="5" ry="7" fill="#2a2230" stroke="none"/><ellipse cx="104" cy="120" rx="5" ry="7" fill="#2a2230" stroke="none"/><path d="M80 146 C86 142 94 142 100 146" fill="none" stroke-width="2.6"/></g><!--/p:face_neutral-->

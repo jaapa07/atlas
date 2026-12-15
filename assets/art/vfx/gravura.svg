@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" data-atlas="border:0;grain:0;scale:1;polish:0">
+<g id="p:selo" fill="none" stroke="#ffcf56" stroke-width="4"><circle cx="100" cy="100" r="94"/><circle cx="100" cy="100" r="85" stroke-dasharray="3 8"/><circle cx="100" cy="100" r="57" stroke="#fff9d2"/><path d="M100 4L111 79L155 45L121 89L196 100L121 111L155 155L111 121L100 196L89 121L45 155L79 111L4 100L79 89L45 45L89 79Z" fill="#ffe9a0" fill-opacity=".35"/></g><!--/p:selo-->
+<g id="p:alerta" fill="none" stroke="#ff4d31" stroke-width="8"><circle cx="100" cy="100" r="94" stroke-dasharray="27 10"/><path d="M20 100L60 90V110Z M180 100L140 90V110Z M100 20L110 60H90Z M100 180L110 140H90Z" fill="#ffdf80" stroke-width="3"/></g><!--/p:alerta-->
+<g id="p:gota" fill="#64dac6" stroke="#15485a" stroke-width="5"><path d="M100 15C110 40 160 108 160 130A60 60 0 1 1 40 130C40 100 88 47 100 15Z"/><path d="M62 126Q65 101 82 88" stroke="white" stroke-width="12" fill="none" stroke-linecap="round"/></g><!--/p:gota-->
+<g id="p:lasca" stroke="#28234b" stroke-width="4"><path d="M15 39L191 10L136 182L74 144Z" fill="#a5eff8"/><path d="M191 10L74 144L136 182Z" fill="#6693cf"/><path d="M15 39L74 144L61 44Z" fill="#ffffff"/></g><!--/p:lasca-->
+<g id="p:pagina" stroke="#733633" stroke-width="6"><path d="M24 19H137L176 61V181H24Z" fill="#ffedb9"/><path d="M137 19V61H176" fill="#cf7549"/><path d="M48 84H144M48 109H144M48 134H94" stroke="#3e4465"/></g><!--/p:pagina-->
+</svg>

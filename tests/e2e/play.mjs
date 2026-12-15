@@ -13,19 +13,19 @@ const TS = process.env.E2E_TS ?? '3';
 const SHOTS = new URL('./shots/', import.meta.url).pathname;
 mkdirSync(SHOTS, { recursive: true });
 
-const server = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort'], { stdio: 'ignore' });
+const server = process.env.ATLAS_HTML ? null : spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview','--host','127.0.0.1', '--port', String(PORT), '--strictPort'], { stdio: 'inherit' });
 const fail = (msg) => { console.error(`✗ ${msg}`); process.exitCode = 1; };
 const ok = (msg) => console.log(`✓ ${msg}`);
 
 try {
   await new Promise((r) => setTimeout(r, 2500));
-  const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] });
-  const p = await browser.newPage({ viewport: { width: 960, height: 540 } });
+  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined, args: ['--no-sandbox','--disable-accelerated-2d-canvas','--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--autoplay-policy=no-user-gesture-required'] });
+  const p = await browser.newPage({ locale: 'pt-BR', viewport: { width: 960, height: 540 } });
   const errors = [];
   p.on('pageerror', (e) => errors.push(e.message));
   // start from a clean slate once; the reload later must keep the save
   await p.addInitScript(() => { try { if (!sessionStorage.getItem('e2e')) { localStorage.clear(); sessionStorage.setItem('e2e', '1'); } } catch { /* ignore */ } });
-  await p.goto(`http://localhost:${PORT}/?ts=${TS}&noenc`); // sem encontros no mapa: a batalha verificada é a do tutorial, que é roteirizada
+  await p.goto(process.env.ATLAS_HTML ? process.env.ATLAS_HTML + '?ts=' + TS + '&noenc' : `http://127.0.0.1:${PORT}/?ts=${TS}&noenc`); // sem encontros no mapa: a batalha verificada é a do tutorial, que é roteirizada
 
   const state = () => p.evaluate(() => { const a = window.atlas; return a && a.world ? { mode: a.mode, room: a.world.room?.id, x: a.world.pos.x, z: a.world.pos.z, busy: a.world.busy } : { mode: a?.mode }; });
   const ui = () => p.evaluate(() => !!document.querySelector('.balloon, .card-screen, .tutorial, .victory-card, .menu'));
@@ -148,5 +148,5 @@ try {
 } catch (e) {
   fail(String(e?.stack ?? e));
 } finally {
-  server.kill();
+  server?.kill();
 }

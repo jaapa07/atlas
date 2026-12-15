@@ -48,6 +48,11 @@ class Hud {
       if (this.last[k] !== undefined) { cell.parentElement!.classList.remove('bump'); void cell.offsetWidth; cell.parentElement!.classList.add('bump'); }
       this.last[k] = vals[k];
     }
+    for(const [key,n] of Object.entries({vigor:s.vigor/s.vigorMax,tinta:s.tinta/s.tintaMax,marcos:s.marcos/LEVEL_MARCOS})){
+      const tag=this.cells[key].parentElement!;
+      tag.classList.add('meter');
+      tag.style.setProperty('--filled',Math.min(100,100*n)+'%');
+    }
     this.cells.vigor.parentElement!.classList.toggle('low', s.vigor <= Math.max(2, s.vigorMax / 4));
   }
 

@@ -1,20 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 300" data-atlas="border:6;grain:1;scale:2">
 <!-- Seu Saveiro: pelicano de papel creme, mercador do mercado flutuante; o papo do bico é a sacola das mercadorias, avental listrado. -->
+<defs><linearGradient id="fold0" x1="0" x2=".42" y1="0" y2="1"><stop offset="0" stop-color="#f5edd5"/><stop offset="0.47" stop-color="#f4ecd6"/><stop offset="0.54" stop-color="#eee6d4"/><stop offset="1" stop-color="#e8e2d3"/></linearGradient>
+<linearGradient id="fold1" x1="0" x2=".42" y1="0" y2="1"><stop offset="0" stop-color="#7293ac"/><stop offset="0.47" stop-color="#6187a8"/><stop offset="0.54" stop-color="#4d78a3"/><stop offset="1" stop-color="#3d6c9e"/></linearGradient>
+<linearGradient id="fold2" x1="0" x2=".42" y1="0" y2="1"><stop offset="0" stop-color="#ebdfc1"/><stop offset="0.47" stop-color="#e8dcc0"/><stop offset="0.54" stop-color="#e1d5bd"/><stop offset="1" stop-color="#dacfba"/></linearGradient>
+<linearGradient id="fold3" x1="0" x2=".42" y1="0" y2="1"><stop offset="0" stop-color="#f2c94d"/><stop offset="0.47" stop-color="#f0c33d"/><stop offset="0.54" stop-color="#e9ba2e"/><stop offset="1" stop-color="#e4b222"/></linearGradient>
+<linearGradient id="fold4" x1="0" x2=".42" y1="0" y2="1"><stop offset="0" stop-color="#ecb859"/><stop offset="0.47" stop-color="#e9b14b"/><stop offset="0.54" stop-color="#e2a63d"/><stop offset="1" stop-color="#dc9d32"/></linearGradient>
+<linearGradient id="fold5" x1="0" x2=".42" y1="0" y2="1"><stop offset="0" stop-color="#e58168"/><stop offset="0.47" stop-color="#e2735c"/><stop offset="0.54" stop-color="#da634f"/><stop offset="1" stop-color="#d45545"/></linearGradient>
+<linearGradient id="fold6" x1="0" x2=".42" y1="0" y2="1"><stop offset="0" stop-color="#8eb192"/><stop offset="0.47" stop-color="#80a98b"/><stop offset="0.54" stop-color="#6f9d82"/><stop offset="1" stop-color="#62937b"/></linearGradient>
+</defs>
 <g id="p:body" stroke="#2a2230" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
   <path d="M84 262 L80 292 M116 262 L120 292" stroke="#e2725b" stroke-width="6"/><path d="M70 292 H92 M108 292 H130" stroke-width="5"/>
-  <path d="M56 200 C52 150 74 134 100 134 C126 134 148 150 144 200 C142 246 124 266 100 266 C76 266 58 246 56 200 Z" fill="#f4ecd6"/>
-  <path d="M70 170 L130 170 L136 262 L64 262 Z" fill="#5f86a8"/><path d="M76 170 V262 M90 170 V262 M104 170 V262 M118 170 V262" stroke="#f4ecd6" stroke-width="5"/>
-  <path d="M56 170 C36 190 30 214 40 232 C52 230 60 214 64 196 Z" fill="#e8dcc0"/>
-  <path d="M144 170 C164 190 170 214 160 232 C148 230 140 214 136 196 Z" fill="#e8dcc0"/>
+  <path d="M56 200 C52 150 74 134 100 134 C126 134 148 150 144 200 C142 246 124 266 100 266 C76 266 58 246 56 200 Z" fill="url(#fold0)"/>
+  <path d="M70 170 L130 170 L136 262 L64 262 Z" fill="url(#fold1)"/><path d="M76 170 V262 M90 170 V262 M104 170 V262 M118 170 V262" stroke="#f4ecd6" stroke-width="5"/>
+  <path d="M56 170 C36 190 30 214 40 232 C52 230 60 214 64 196 Z" fill="url(#fold2)"/>
+  <path d="M144 170 C164 190 170 214 160 232 C148 230 140 214 136 196 Z" fill="url(#fold2)"/>
 </g><!--/p:body-->
 <g id="p:head" stroke="#2a2230" stroke-width="3" stroke-linejoin="round">
-  <path d="M110 60 C134 60 146 76 144 96 C142 112 128 122 110 122 C92 122 80 110 80 94 C80 74 90 60 110 60 Z" fill="#f4ecd6"/>
-  <path d="M84 92 L12 108 C18 116 34 118 50 118 C64 140 92 150 104 132 Z" fill="#f0c33c"/>
-  <path d="M30 118 C40 144 70 150 92 138" fill="#e9b04a"/>
-  <rect x="44" y="120" width="16" height="12" rx="2" fill="#e2725b" transform="rotate(10 52 126)"/><circle cx="72" cy="132" r="7" fill="#7fa88a"/>
-  <path d="M112 60 C116 44 132 40 140 46 C130 50 124 56 122 64 Z" fill="#f4ecd6"/>
+  <path d="M110 60 C134 60 146 76 144 96 C142 112 128 122 110 122 C92 122 80 110 80 94 C80 74 90 60 110 60 Z" fill="url(#fold0)"/>
+  <path d="M84 92 L12 108 C18 116 34 118 50 118 C64 140 92 150 104 132 Z" fill="url(#fold3)"/>
+  <path d="M30 118 C40 144 70 150 92 138" fill="url(#fold4)"/>
+  <rect x="44" y="120" width="16" height="12" rx="2" fill="url(#fold5)" transform="rotate(10 52 126)"/><circle cx="72" cy="132" r="7" fill="url(#fold6)"/>
+  <path d="M112 60 C116 44 132 40 140 46 C130 50 124 56 122 64 Z" fill="url(#fold0)"/>
 </g><!--/p:head-->
 <g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round"><ellipse cx="114" cy="86" rx="4.5" ry="6" fill="#2a2230" stroke="none"/><path d="M106 76 L122 78" stroke-width="2.6"/></g><!--/p:face_neutral-->
 <g id="p:face_happy" data-border="0" stroke="#2a2230" stroke-linecap="round"><path d="M108 88 C111 81 117 81 120 88" fill="none" stroke-width="3"/><path d="M106 74 L122 74" stroke-width="2.6"/></g><!--/p:face_happy-->
 <g id="p:mouth_talk" data-border="0" stroke="#2a2230" stroke-width="2.4"><path d="M84 96 L16 112 L84 104 Z" fill="#e9b04a"/></g><!--/p:mouth_talk-->
+<g id="p:face_blink" data-border="0" stroke="#2b2236" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M106 76 L122 78" stroke-width="2.6"/><path transform="translate(114.0 86.0) scale(1.0 1.0)" d="M-6 0Q0 4 6 0" fill="none" stroke="#281f33" stroke-width="2.7" stroke-linecap="round"/></g><!--/p:face_blink-->
+<g id="p:face_focus" data-border="0" stroke="#2b2236" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="114" cy="86" rx="4.5" ry="6" fill="#2a2230" stroke="none"/><path d="M106 76 L122 78" stroke-width="2.6"/><path transform="translate(114.0 86.0) scale(1.0 1.0)" d="M-7 -10L5 -7" fill="none" stroke="#281f33" stroke-width="2.7" stroke-linecap="round"/></g><!--/p:face_focus-->
+<g id="p:face_shock" data-border="0" stroke="#2b2236" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="114" cy="86" rx="4.5" ry="6" fill="#2a2230" stroke="none"/><path d="M106 76 L122 78" stroke-width="2.6"/><path transform="translate(114.0 86.0) scale(1.0 1.0)" d="M-7 -10Q0 -17 7 -10" fill="none" stroke="#281f33" stroke-width="2.7" stroke-linecap="round"/></g><!--/p:face_shock-->
+<g id="p:face_hurt" data-border="0" stroke="#2b2236" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M106 76 L122 78" stroke-width="2.6"/><path transform="translate(114.0 86.0) scale(1.0 1.0)" d="M-5 -5L4 0L-5 5" fill="none" stroke="#281f33" stroke-width="2.7" stroke-linecap="round"/></g><!--/p:face_hurt-->
+<g id="p:face_tired" data-border="0" stroke="#2b2236" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M106 76 L122 78" stroke-width="2.6"/><path transform="translate(114.0 86.0) scale(1.0 1.0)" d="M-6 1L6 1M-3 5L3 5" fill="none" stroke="#281f33" stroke-width="2.7" stroke-linecap="round"/></g><!--/p:face_tired-->
+<g id="p:face_proud" data-border="0" stroke="#2b2236" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M106 76 L122 78" stroke-width="2.6"/><path transform="translate(114.0 86.0) scale(1.0 1.0)" d="M-5 1Q0 -6 5 1" fill="none" stroke="#281f33" stroke-width="2.7" stroke-linecap="round"/></g><!--/p:face_proud-->
+<g id="p:face_sad" data-border="0" stroke="#2b2236" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="114" cy="86" rx="4.5" ry="6" fill="#2a2230" stroke="none"/><path d="M106 76 L122 78" stroke-width="2.6"/><path transform="translate(114.0 86.0) scale(1.0 1.0)" d="M-7 -7L5 -12M-3 7l-1 5" fill="none" stroke="#281f33" stroke-width="2.7" stroke-linecap="round"/></g><!--/p:face_sad-->
+<g id="p:face_angry" data-border="0" stroke="#2b2236" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="114" cy="86" rx="4.5" ry="6" fill="#2a2230" stroke="none"/><path d="M106 76 L122 78" stroke-width="2.6"/><path transform="translate(114.0 86.0) scale(1.0 1.0)" d="M-8 -12L6 -5" fill="none" stroke="#281f33" stroke-width="2.7" stroke-linecap="round"/></g><!--/p:face_angry-->
+<g id="p:face_confused" data-border="0" stroke="#2b2236" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="114" cy="86" rx="4.5" ry="6" fill="#2a2230" stroke="none"/><path d="M106 76 L122 78" stroke-width="2.6"/><path transform="translate(114.0 86.0) scale(1.0 1.0)" d="M-6 -14L5 -10" fill="none" stroke="#281f33" stroke-width="2.7" stroke-linecap="round"/></g><!--/p:face_confused-->
 </svg>

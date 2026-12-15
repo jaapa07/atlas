@@ -1,4 +1,5 @@
 /** Music with crossfades and authored SFX files (Howler). Volumes follow the options. */
+import { localFile } from '../core/files';
 import { Howl, Howler } from 'howler';
 import { unlockMusic } from './gallery';
 import { game } from './state';
@@ -37,7 +38,7 @@ class Audio {
     const url = MUSIC.get(id);
     if (!url) return null;
     let h = this.music.get(id);
-    if (!h) { h = new Howl({ src: [url], loop: !NON_LOOPING.has(id), volume: 0, html5: false }); this.music.set(id, h); }
+    if (!h) { h = new Howl({ src: [localFile(url)], format:['ogg'], loop: !NON_LOOPING.has(id), volume: 0, html5: false }); this.music.set(id, h); }
     return h;
   }
 
@@ -77,7 +78,7 @@ class Audio {
     const url = SFX.get(id);
     if (!url) { console.warn('sfx ausente', id); return; }
     let h = this.sfx.get(id);
-    if (!h) { h = new Howl({ src: [url] }); this.sfx.set(id, h); }
+    if (!h) { h = new Howl({ src: [localFile(url)],format:['ogg'] }); this.sfx.set(id, h); }
     const isVoice = id.startsWith('voz_');
     const vol = (isVoice ? game.options.voice : game.options.sfx) * (opts.vol ?? 1);
     const pid = h.play();

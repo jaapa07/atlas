@@ -1,7 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" data-atlas="border:6;grain:1;scale:2">
 <!-- Grampo Vivo: grampo de encadernação de aço prateado dobrado em U, que anda de pernas abertas e prende o que morde (Defesa 2). -->
+<defs><linearGradient id="fold0" x1="0" x2=".42" y1="0" y2="1"><stop offset="0" stop-color="#d1d3d2"/><stop offset="0.32" stop-color="#c1c7d3"/><stop offset="0.39" stop-color="#e2dfd0"/><stop offset="0.52" stop-color="#c9ced4"/><stop offset="0.76" stop-color="#b5bdd1"/><stop offset="1" stop-color="#cbcfd3"/></linearGradient>
+</defs>
 <g id="p:body" stroke="#2a2230" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
-  <path d="M40 210 V60 C40 30 160 30 160 60 V210 H130 V70 C130 60 70 60 70 70 V210 Z" fill="#c7ccd4"/>
+  <path d="M40 210 V60 C40 30 160 30 160 60 V210 H130 V70 C130 60 70 60 70 70 V210 Z" fill="url(#fold0)"/>
   <path d="M52 200 V70 C52 46 148 46 148 70 V200" fill="none" stroke="#ffffff" stroke-width="5"/>
   <path d="M40 210 L30 218 M70 210 L80 218 M130 210 L120 218 M160 210 L170 218" stroke-width="5"/>
 </g><!--/p:body-->

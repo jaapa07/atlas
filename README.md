@@ -1,4 +1,6 @@
 # Atlas das Dobras
+ 
+Consulte [REVISAO.md](REVISAO.md) para gerar o jogo portátil, editar esta versão e testar o caminho inicial.
 
 RPG de aventura em **diorama de papel 3D**: personagens recortados, combate por turnos com **comandos de precisão** encenado num **Atlas pop-up**, parceiros, plateia de marginália e um hub que muda com o progresso. Arte, animação, música e efeitos autorais.
 

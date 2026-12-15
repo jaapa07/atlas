@@ -1,4 +1,5 @@
 /** HTML/CSS interface layer: input-driven layers, menus, speech balloons, cards, toasts. No canvas. */
+import { localFile } from '../core/files';
 import { input } from '../core/input';
 import { audio, sfx } from '../core/audio';
 import { game } from '../core/state';
@@ -137,7 +138,7 @@ export function portrait(rigId: string, expr = 'neutral'): HTMLElement {
   inner.style.width = `${(x1 - x0) * k}px`; inner.style.height = `${(y1 - y0) * k}px`;
   for (const { p } of pieces) {
     const img = el('img');
-    img.src = `./gen/${p.file}`; img.alt = '';
+    img.src = localFile(`./gen/${p.file}`); img.alt = '';
     Object.assign(img.style, { left: `${(p.x - x0) * k}px`, top: `${(p.y - y0) * k}px`, width: `${p.w * k}px`, height: `${p.h * k}px` });
     inner.appendChild(img);
   }

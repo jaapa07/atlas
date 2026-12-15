@@ -1,4 +1,6 @@
 /** Cut-out puppets: paper parts on pivots, animated by authored keyframe clips (src/data/anims.ts). */
+import { game } from '../core/state';
+import { costume, wearing } from '../core/costume';
 import * as THREE from 'three';
 import { unlockArt } from '../core/gallery';
 import { PPU, asset, paperSprite } from './paper';
@@ -46,6 +48,10 @@ export class Puppet {
   private speed = 1;
   private onEnd: (() => void) | null = null;
   facing = 1;
+  private age = Math.random()*3.8;
+  private dress():void {
+    if(this.id==='tomo') for(const name of costume) this.showProp(name,wearing(name,game.state.stats.nivel));
+  }
   private talking = false;
   private talkT = 0;
   expression = 'neutral';
@@ -99,6 +105,7 @@ export class Puppet {
       if (p.name === 'mouth_talk') this.mouth = g;
       if (p.name.startsWith('prop_') || p.hidden) { this.props.set(p.name, g); g.visible = false; }
     }
+    this.dress();
     void a;
     this.turn.scale.x = rig.flip ?? 1;
     this.setExpression('neutral');
@@ -264,6 +271,17 @@ export class Puppet {
     this.sqV += (-170 * this.sq - 13 * this.sqV) * Math.min(dt, 0.05);
     this.sq = THREE.MathUtils.clamp(this.sq + this.sqV * Math.min(dt, 0.05), -0.25, 0.3);
     this.lean.scale.set(1 + this.sq * 0.55, 1 - this.sq, 1);
+    this.age+=dt;
+    this.dress();
+    if(this.faces.has('blink')) {
+      const tired=this.id==='tomo' && game.state.stats.vigor<=game.state.stats.vigorMax/4;
+      const pose=({hurt:'hurt',ko:'sad',victory:'proud',ready:tired?'tired':'focus',
+        stamp:'angry',pena_strike:'angry',jump:'shock',shake:'confused',sleep:'blink'} as Record<string,string>)[this.clipName];
+      const mood=this.talking ? this.expression : pose ?? (this.age%3.8<.13?'blink':tired && this.expression==='neutral'?'tired':this.expression);
+      for(const [key,obj] of this.faces) obj.visible=key===mood;
+      const cape=this.props.get('prop_manto');
+      if(cape) cape.rotation.z=Math.sin(this.age*4)*.045-Math.min(.28,Math.abs(vx)*.036);
+    }
     if (this.talking) {
       this.headT += dt;
       const h = this.joints.get('head')?.group;

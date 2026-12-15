@@ -1,4 +1,5 @@
 /** Pause binder (fichário), options with key remapping, save slots, touch controls. */
+import { rigPortrait } from './gallery';
 import { LEVEL_MARCOS } from '../battle/rules';
 import { ACHIEVEMENTS } from '../core/achievements';
 import { input, RUN_PUSH, BUTTONS, keyName, DEFAULT_KEYS, type Btn } from '../core/input';
@@ -15,9 +16,9 @@ function cacheAll(): void {
   const sw = navigator.serviceWorker;
   if (!sw?.controller) return;
   const onMsg = (e: MessageEvent): void => {
-    const d = e.data as { type?: string; done?: number; total?: number };
+    const d = e.data as { type?: string; done?: number; total?: number; failed?: number };
     if (d?.type !== 'cache-progress') return;
-    if (d.done === d.total) { toast('Pronto: o Atlas funciona offline.'); sw.removeEventListener('message', onMsg); }
+    if (d.done === d.total) { toast(d.failed?'Download incompleto. Confira a conexão e tente novamente.':'Atlas disponível offline.'); sw.removeEventListener('message', onMsg); }
     else if ((d.done ?? 0) % 250 === 0) toast(`Baixando… ${Math.round(((d.done ?? 0) / (d.total ?? 1)) * 100)}%`);
   };
   sw.addEventListener('message', onMsg);
@@ -181,7 +182,7 @@ function partnerCard(): string {
   const p = partner();
   if (!p) return '';
   const moves = p.def.moves.filter((m) => m.minLevel <= p.level);
-  return `<div class="bp-card"><h3>${p.def.name}</h3><p class="sub">Parceiro · Nível ${p.level}/3 · ${icon('vigor')} ${p.hp}/${p.max}</p>
+  return `<div class="bp-card"><div class="hero-stamp">${rigPortrait(p.def.rig,93,false,p.level)}</div><h3>${p.def.name}</h3><p class="sub">Parceiro · Nível ${p.level}/3 · ${icon('vigor')} ${p.hp}/${p.max}</p>
     <p><b>${p.def.verb}</b> (${btnLabels('{y}')}): ${markup(p.def.verbDesc)}</p>
     ${moves.map((m) => `<p><b>${m.name}</b> <small>${m.cost ? `${m.cost} Tinta` : 'grátis'}</small><br>${markup(m.desc)}</p>`).join('')}
     <p class="hint">${tr('Retalhos Raros')}: ${game.state.items.retalho_raro ?? 0}. ${tr('Use na Oficina para subir de nível.')}${game.state.partners.length > 1 ? ` ${btnLabels('{a}')} ${tr('trocar parceiro.')}` : ''}</p></div>`;
@@ -192,7 +193,7 @@ function renderTab(id: string): string {
   if (id === 'equipe') {
     const techs = s.techniques.map((t) => TECHNIQUES[t]).filter(Boolean);
     const atlas = Object.values(ATLAS_TECHNIQUES).filter((t) => s.flags[t.flag]);
-    return `<div class="bp-cols"><div class="bp-card"><h3>Tomo Ruma</h3><p class="sub">Cartógrafo aprendiz · Nível ${st.nivel}</p>
+    return `<div class="bp-cols"><div class="bp-card"><div class="hero-stamp">${rigPortrait('tomo',98,false,st.nivel)}<div>${[1,2,3,4,5].map(v=>v<=st.nivel?'◆':'◇').join('')}</div></div><h3>Tomo Ruma</h3><p class="sub">Cartógrafo aprendiz · Nível ${st.nivel}</p>
       <ul class="stats"><li>${icon('vigor')} Vigor <b>${st.vigor}/${st.vigorMax}</b></li><li>${icon('tinta')} Tinta <b>${st.tinta}/${st.tintaMax}</b></li>
       <li>${icon('selos')} Selos <b>${st.selos}</b></li><li>${icon('marcos')} Marcos <b>${st.marcos}/${LEVEL_MARCOS}</b></li><li>${icon('folhas')} Folhas <b>${st.folhas}</b></li><li>${icon('nanquim')} Nanquim <b>${s.nanquim}/${s.nanquimMax}</b></li></ul></div>
       <div class="bp-card"><h3>Técnicas</h3>${techs.map((t) => `<p><b>${t.name}</b> <small>${t.cost} Tinta</small><br>${markup(t.desc)}</p>`).join('') || '<p>Nenhuma ainda.</p>'}
@@ -203,7 +204,8 @@ function renderTab(id: string): string {
   if (id === 'itens') {
     const its = Object.entries(s.items).filter(([k, n]) => ITEMS[k] && n > 0);
     const keys = Object.entries(s.items).filter(([k, n]) => KEY_ITEMS[k] && n > 0);
-    return `<div class="bp-cols"><div class="bp-card"><h3>Bolsa</h3>${its.map(([k, n]) => `<p>${icon(ITEMS[k].icon)} <b>${ITEMS[k].name}</b> ×${n}<br><small>${markup(ITEMS[k].desc)}</small></p>`).join('') || '<p>Vazia.</p>'}<p class="hint">${btnLabels('{a}')} usar um item de cura</p></div>
+    its.sort(([a],[b])=>Number(ITEMS[b].field)-Number(ITEMS[a].field) || ITEMS[a].name.localeCompare(ITEMS[b].name));
+    return `<div class="bp-cols bag"><div class="bp-card"><h3>Bolsa <small>×${its.reduce((sum,[,n])=>sum+n,0)}</small></h3>${its.map(([k, n]) => `<p class="supply ${ITEMS[k].kind}"><span class="qty">×${n}</span>${icon(ITEMS[k].icon)} <b>${ITEMS[k].name}</b><br><small>${markup(ITEMS[k].desc)}</small></p>`).join('') || '<p>Vazia.</p>'}<p class="hint">${btnLabels('{a}')} usar um item de cura</p></div>
       <div class="bp-card"><h3>Objetos importantes</h3>${keys.map(([k]) => `<p>${icon(KEY_ITEMS[k].icon)} <b>${KEY_ITEMS[k].name}</b><br><small>${markup(KEY_ITEMS[k].desc)}</small></p>`).join('') || '<p>Nenhum.</p>'}</div></div>`;
   }
   if (id === 'emblemas') {

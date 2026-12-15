@@ -1,9 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 240" data-atlas="border:6;grain:1;scale:2">
 <!-- Parafuso Solto: parafuso de papel-alumínio que gira e rola pelos trilhos; cabeça sextavada dura (Defesa 2). -->
+<defs><linearGradient id="fold0" x1="0" x2=".42" y1="0" y2="1"><stop offset="0" stop-color="#b9bebf"/><stop offset="0.32" stop-color="#a2acba"/><stop offset="0.39" stop-color="#d4d1c3"/><stop offset="0.52" stop-color="#adb5bd"/><stop offset="0.76" stop-color="#939fb5"/><stop offset="1" stop-color="#b0b6bd"/></linearGradient>
+<linearGradient id="fold1" x1="0" x2=".42" y1="0" y2="1"><stop offset="0" stop-color="#d1d3d2"/><stop offset="0.32" stop-color="#c1c7d3"/><stop offset="0.39" stop-color="#e2dfd0"/><stop offset="0.52" stop-color="#c9ced4"/><stop offset="0.76" stop-color="#b5bdd1"/><stop offset="1" stop-color="#cbcfd3"/></linearGradient>
+</defs>
 <g id="p:body" stroke="#2a2230" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
-  <path d="M62 110 H118 V200 L90 236 L62 200 Z" fill="#aab2bc"/>
+  <path d="M62 110 H118 V200 L90 236 L62 200 Z" fill="url(#fold0)"/>
   <path d="M62 124 L118 136 M62 144 L118 156 M62 164 L118 176 M62 184 L118 196" stroke="#6a7480" stroke-width="4"/>
-  <path d="M30 70 L60 40 H120 L150 70 L150 110 H30 Z" fill="#c7ccd4"/>
+  <path d="M30 70 L60 40 H120 L150 70 L150 110 H30 Z" fill="url(#fold1)"/>
   <path d="M60 40 L66 70 L114 70 L120 40 M30 70 H150" fill="none" stroke="#8a929c" stroke-width="3"/>
   <path d="M74 56 H106" stroke="#33393f" stroke-width="8"/>
 </g><!--/p:body-->

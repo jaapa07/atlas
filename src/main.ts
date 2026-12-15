@@ -1,4 +1,6 @@
 /** Atlas das Dobras — boot, title, main loop and mode orchestration (exploration ↔ battle). */
+import { localFile } from './core/files';
+import { rigPortrait } from './ui/gallery';
 import '@fontsource/kalam/400.css';
 import '@fontsource/kalam/700.css';
 import '@fontsource/nunito/400.css';
@@ -44,7 +46,7 @@ class Game {
   private fpsAcc = 0; private fpsN = 0; fps = 0;
 
   constructor() {
-    document.documentElement.style.setProperty('--grain', `url(${grainUrl})`);
+    document.documentElement.style.setProperty('--grain', `url(${localFile(grainUrl)})`);
     const canvas = document.getElementById('scene') as HTMLCanvasElement;
     this.view = new View(canvas);
     display.setQuality = (q) => this.view.setQuality(q);
@@ -192,6 +194,8 @@ class Game {
     this.logo.classList.remove('out');
     const sw = this.langSwitch();
     document.body.appendChild(sw);
+    const cover=el('div','cover-art',rigPortrait('tomo',310,false,5));
+    ui.root.appendChild(cover);
     try {
     for (;;) {
       const saves = SLOTS.map((n) => readSlot(n)).filter(Boolean);
@@ -212,7 +216,7 @@ class Game {
       else if (choice === 'creditos') await this.credits();
       else if (choice === 'idioma') { game.options.lang = getLang() === 'en' ? 'pt' : 'en'; saveOptions(game.options); location.reload(); return; }
     }
-    } finally { sw.remove(); }
+    } finally { cover.remove(); sw.remove(); }
   }
 
   private async credits(): Promise<void> {

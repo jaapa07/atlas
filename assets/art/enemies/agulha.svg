@@ -1,8 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200" data-atlas="border:6;grain:1;scale:2">
 <!-- Agulha de Costura: agulha prateada voadora com linha dourada como rabo; mergulha e costura quem estiver embaixo. -->
+<defs><linearGradient id="fold0" x1="0" x2=".42" y1="0" y2="1"><stop offset="0" stop-color="#d1d3d2"/><stop offset="0.32" stop-color="#c1c7d3"/><stop offset="0.39" stop-color="#e2dfd0"/><stop offset="0.52" stop-color="#c9ced4"/><stop offset="0.76" stop-color="#b5bdd1"/><stop offset="1" stop-color="#cbcfd3"/></linearGradient>
+</defs>
 <g id="p:wing_back" stroke="#2a2230" stroke-width="3" stroke-linejoin="round"><path d="M150 90 C170 60 200 60 214 40 C206 80 180 96 160 100 Z" fill="none" stroke="#e0bf62" stroke-width="4"/></g><!--/p:wing_back-->
 <g id="p:body" stroke="#2a2230" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
-  <path d="M10 120 L150 90 C164 88 170 104 158 110 Z" fill="#c7ccd4"/>
+  <path d="M10 120 L150 90 C164 88 170 104 158 110 Z" fill="url(#fold0)"/>
   <ellipse cx="148" cy="99" rx="8" ry="4" fill="#2a2230" transform="rotate(-12 148 99)"/>
   <path d="M30 116 L130 96" stroke="#ffffff" stroke-width="3"/>
 </g><!--/p:body-->

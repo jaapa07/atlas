@@ -1,3 +1,4 @@
+import { Landscape } from '../render/landscape';
 /** Exploration: builds rooms from data, moves Tomo through the diorama, runs interactions and scripts. */
 import * as THREE from 'three';
 import { View } from '../render/view';
@@ -130,6 +131,7 @@ export class World {
   private animParts: THREE.Object3D[] = [];
   private searchables: { p: PropDef; node: THREE.Group; key: string; k: number; kind: string }[] = [];
   private searchK = 0;
+  private landscape?: Landscape;
   private ambient: Ambient | null = null;
   private life: VillageLife | null = null;
   private clouds: PaperClouds | null = null;
@@ -180,6 +182,8 @@ export class World {
     this.room = room;
     game.state.room = roomId;
     game.state.visits++;
+    // Release geometry buffers from the previous scene. Shared textures stay cached.
+    this.roomGroup.traverse(o => { if(o instanceof THREE.Mesh && !(o instanceof THREE.SkinnedMesh)) o.geometry.dispose(); });
     this.roomGroup.removeFromParent();
     this.roomGroup = new THREE.Group();
     this.scene.clear();
@@ -208,6 +212,9 @@ export class World {
     const bd = paperBackdrop(room.backdrop.id, room.backdrop.w);
     bd.position.set(0, room.backdrop.y + (bd.userData.height as number) / 2, room.backdrop.z);
     this.roomGroup.add(bd);
+    this.landscape?.dispose();
+    this.landscape=new Landscape(room,effectiveQuality(game.options.quality)==="leve",!room.dark && OPEN_AIR.has(amb ?? ""));
+    this.roomGroup.add(this.landscape.group);
     // the ink sea of the Archipelago gets the same cut-out waves as the village quay
     if (typeof room.sea === 'string') for (const [x, z, s] of SEA_WAVES) this.addProp({ sprite: 'scenery/vila/onda', x, z, s, sway: 'onda' } as PropDef);
     if (typeof room.sea === 'string') {
@@ -1184,6 +1191,7 @@ export class World {
     if (this.life) this.life.update(dt, [{ x: this.pos.x, z: this.pos.z }, ...[...this.actors.values()].filter((a) => a.wander || a.puppet === this.buddy).map((a) => ({ x: a.puppet.root.position.x, z: a.puppet.root.position.z }))]);
     this.player.update(dt);
     this.animateSway(dt);
+    this.landscape?.update(dt,this.view.camera.position.x,this.pos,this.groundAt(this.pos.x,this.pos.z));
     this.updateDrives(dt);
     this.updateCamera(dt);
     this.vfx.update(dt);

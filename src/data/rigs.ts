@@ -107,7 +107,7 @@ export const RIGS: Record<string, RigDef> = {
       ...face('head', [66, 90], 4, ['face_neutral', 'face_happy', 'face_worried']),
       { name: 'mouth_talk', parent: 'head', pivot: [66, 90], z: 5, back: false, shadow: false },
       { name: 'acc_lv2', parent: 'head', pivot: [66, 90], z: 5.5, hidden: true },
-      { name: 'wing_front', pivot: [104, 100], z: 6 },
+      { name: 'wing_front', pivot: [104, 100], z: 2.7 },
     ],
   },
   rabiola: npc('characters/rabiola', 200, [100, 240], [100, 130], 'rabiola'),
@@ -587,3 +587,18 @@ export const RIGS: Record<string, RigDef> = {
   esqueleto_escriba: { asset: 'modelo/esqueleto_escriba', anchor: [0, 0], parts: [], clips: 'humano', height: 1.85, model: { file: 'skeleton_mage', tint: '#fffaf2', weapons: [{ file: 'arma_staff', bone: 'handslotr' }] } },
   esqueleto_ladino: { asset: 'modelo/esqueleto_ladino', anchor: [0, 0], parts: [], clips: 'humano', height: 1.75, model: { file: 'skeleton_rogue', tint: '#f8f1e6', weapons: [{ file: 'arma_blade', bone: 'handslotr' }] } },
 };
+
+// The alternate faces share the original eye line and puppet pivots.
+for (const rig of Object.values(RIGS)) {
+  const base = rig.parts.find(p => p.name === 'face_neutral');
+  if (!base || !rig.asset.startsWith('characters/')) continue;
+  for (const pose of ['blink','focus','shock','hurt','tired','proud','sad','angry','confused']) {
+    rig.parts.push({ ...base, name: 'face_' + pose });
+  }
+}
+RIGS.tomo.parts.push(
+  { name: 'prop_bolsa', parent: 'body', pivot: [128,175], z: 6.5 },
+  { name: 'prop_manto', parent: 'body', pivot: [91,132], z: -2 },
+  { name: 'prop_rosa', parent: 'body', pivot: [100,165], z: 7 },
+  { name: 'prop_diadem', parent: 'head', pivot: [100,48], z: 9 },
+);

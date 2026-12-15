@@ -4,9 +4,17 @@
   <pattern id="bark" width="40" height="60" patternUnits="userSpaceOnUse"><rect width="40" height="60" fill="#7a5434"/><path d="M8 0 C14 20 6 40 12 60 M28 0 C22 18 32 40 26 60" fill="none" stroke="#5a3b22" stroke-width="5"/></pattern>
   <radialGradient id="lamp" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fff2b0"/><stop offset="1" stop-color="#f0a92a"/></radialGradient>
 </defs>
+<defs><linearGradient id="fold0" x1="0" x2=".42" y1="0" y2="1"><stop offset="0" stop-color="#836747"/><stop offset="0.55" stop-color="#6a4a2c"/><stop offset="0.56" stop-color="#5d3c21"/><stop offset="1" stop-color="#4e2c13"/></linearGradient>
+<linearGradient id="fold1" x1="0" x2=".42" y1="0" y2="1"><stop offset="0" stop-color="#87a069"/><stop offset="0.55" stop-color="#6f8f55"/><stop offset="0.56" stop-color="#62854c"/><stop offset="1" stop-color="#547a42"/></linearGradient>
+<linearGradient id="fold2" x1="0" x2=".42" y1="0" y2="1"><stop offset="0" stop-color="#f6edd4"/><stop offset="0.55" stop-color="#f4ecd6"/><stop offset="0.56" stop-color="#efe8d5"/><stop offset="1" stop-color="#eae3d3"/></linearGradient>
+<linearGradient id="fold3" x1="0" x2=".42" y1="0" y2="1"><stop offset="0" stop-color="#765a3f"/><stop offset="0.55" stop-color="#5a3b22"/><stop offset="0.56" stop-color="#4c2c16"/><stop offset="1" stop-color="#3c1b08"/></linearGradient>
+<linearGradient id="fold4" x1="0" x2=".42" y1="0" y2="1"><stop offset="0" stop-color="#9e7c58"/><stop offset="0.55" stop-color="#8a6440"/><stop offset="0.56" stop-color="#7f5836"/><stop offset="1" stop-color="#72492a"/></linearGradient>
+<linearGradient id="fold5" x1="0" x2=".42" y1="0" y2="1"><stop offset="0" stop-color="#dfc395"/><stop offset="0.55" stop-color="#d9b98a"/><stop offset="0.56" stop-color="#d3b284"/><stop offset="1" stop-color="#cba97d"/></linearGradient>
+<linearGradient id="fold6" x1="0" x2=".42" y1="0" y2="1"><stop offset="0" stop-color="#97b176"/><stop offset="0.55" stop-color="#82a464"/><stop offset="0.56" stop-color="#769c5c"/><stop offset="1" stop-color="#699252"/></linearGradient>
+</defs>
 <g id="p:arm_l" stroke="#2a2230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-  <path d="M110 190 C76 210 56 250 52 300 L80 304 C86 262 102 232 126 214 Z" fill="#6a4a2c"/>
-  <path d="M52 300 C36 312 34 334 46 346 C64 352 82 340 84 318 Z" fill="#6f8f55"/>
+  <path d="M110 190 C76 210 56 250 52 300 L80 304 C86 262 102 232 126 214 Z" fill="url(#fold0)"/>
+  <path d="M52 300 C36 312 34 334 46 346 C64 352 82 340 84 318 Z" fill="url(#fold1)"/>
 </g><!--/p:arm_l-->
 <g id="p:body" stroke="#2a2230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
   <path d="M110 150 C110 120 150 104 200 104 C250 104 290 120 290 150 L300 360 C300 384 270 400 200 400 C130 400 100 384 100 360 Z" fill="url(#bark)"/>
@@ -14,25 +22,25 @@
   <path d="M120 390 C100 402 76 404 62 412 M160 398 C152 410 140 416 126 418 M240 398 C248 410 260 416 274 418 M280 390 C300 402 324 404 338 412" fill="none" stroke="#5a3b22" stroke-width="10"/>
   <path d="M120 390 C100 402 76 404 62 412 M160 398 C152 410 140 416 126 418 M240 398 C248 410 260 416 274 418 M280 390 C300 402 324 404 338 412" fill="none" stroke-width="2"/>
   <!-- the stapled Selo on the chest -->
-  <circle cx="200" cy="240" r="34" fill="#f4ecd6"/><circle cx="200" cy="240" r="24" fill="none" stroke="#c23b2e" stroke-width="6"/>
-  <path d="M200 220 L206 240 L200 260 L194 240 Z" fill="#6f8f55" stroke-width="2"/>
+  <circle cx="200" cy="240" r="34" fill="url(#fold2)"/><circle cx="200" cy="240" r="24" fill="none" stroke="#c23b2e" stroke-width="6"/>
+  <path d="M200 220 L206 240 L200 260 L194 240 Z" fill="url(#fold1)" stroke-width="2"/>
   <path d="M170 220 L170 206 L230 206 L230 220 M170 274 L170 260 L230 260" fill="none" stroke="#b4bbc6" stroke-width="8"/>
   <path d="M120 300 C150 290 250 290 280 300" fill="none" stroke="#5a3b22" stroke-width="6"/>
 </g><!--/p:body-->
 <g id="p:armor" stroke="#2a2230" stroke-width="4" stroke-linejoin="round">
   <!-- thick bark plates that close over the chest; they split open after a perfect counter -->
-  <path d="M120 170 C140 160 190 158 198 162 L198 330 C170 334 140 330 116 322 Z" fill="#5a3b22"/>
-  <path d="M280 170 C260 160 210 158 202 162 L202 330 C230 334 260 330 284 322 Z" fill="#5a3b22"/>
+  <path d="M120 170 C140 160 190 158 198 162 L198 330 C170 334 140 330 116 322 Z" fill="url(#fold3)"/>
+  <path d="M280 170 C260 160 210 158 202 162 L202 330 C230 334 260 330 284 322 Z" fill="url(#fold3)"/>
   <path d="M140 190 C150 230 146 280 140 310 M178 180 C184 230 182 280 178 320 M222 180 C216 230 218 280 222 320 M260 190 C250 230 254 280 260 310" fill="none" stroke="#3f2818" stroke-width="5"/>
-  <circle cx="150" cy="210" r="9" fill="#6f8f55"/><circle cx="256" cy="286" r="11" fill="#6f8f55"/>
+  <circle cx="150" cy="210" r="9" fill="url(#fold1)"/><circle cx="256" cy="286" r="11" fill="url(#fold1)"/>
 </g><!--/p:armor-->
 <g id="p:head" stroke="#2a2230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-  <ellipse cx="200" cy="118" rx="96" ry="30" fill="#8a6440"/>
-  <ellipse cx="200" cy="112" rx="82" ry="22" fill="#d9b98a"/>
+  <ellipse cx="200" cy="118" rx="96" ry="30" fill="url(#fold4)"/>
+  <ellipse cx="200" cy="112" rx="82" ry="22" fill="url(#fold5)"/>
   <path d="M140 112 C170 100 230 100 260 112 M160 112 C180 106 220 106 240 112" fill="none" stroke="#a88a5e" stroke-width="3"/>
   <!-- moss crown with ferns -->
-  <path d="M120 104 C130 70 170 56 200 56 C230 56 270 70 280 104 C250 92 150 92 120 104 Z" fill="#6f8f55"/>
-  <path d="M150 64 C140 40 150 22 162 16 C162 34 166 50 172 60 M236 66 C246 44 240 24 228 18 C228 36 222 52 214 60" fill="#82a464"/>
+  <path d="M120 104 C130 70 170 56 200 56 C230 56 270 70 280 104 C250 92 150 92 120 104 Z" fill="url(#fold1)"/>
+  <path d="M150 64 C140 40 150 22 162 16 C162 34 166 50 172 60 M236 66 C246 44 240 24 228 18 C228 36 222 52 214 60" fill="url(#fold6)"/>
 </g><!--/p:head-->
 <g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round">
   <circle cx="166" cy="170" r="17" fill="url(#lamp)" stroke-width="3"/><circle cx="234" cy="170" r="17" fill="url(#lamp)" stroke-width="3"/>
@@ -48,9 +56,9 @@
 </g><!--/p:face_angry-->
 <g id="p:face_hurt" data-border="0" stroke="#2a2230" stroke-linecap="round" stroke-width="5"><path d="M154 158 L178 182 M178 158 L154 182 M222 158 L246 182 M246 158 L222 182"/><ellipse cx="200" cy="208" rx="12" ry="8" fill="#3f2818" stroke-width="4"/></g><!--/p:face_hurt-->
 <g id="p:arm_r" stroke="#2a2230" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
-  <path d="M290 190 C324 210 344 250 348 300 L320 304 C314 262 298 232 274 214 Z" fill="#6a4a2c"/>
+  <path d="M290 190 C324 210 344 250 348 300 L320 304 C314 262 298 232 274 214 Z" fill="url(#fold0)"/>
   <!-- root club -->
-  <path d="M320 300 C312 330 326 366 352 372 C376 372 388 348 378 320 C370 300 340 292 320 300 Z" fill="#5a3b22"/>
+  <path d="M320 300 C312 330 326 366 352 372 C376 372 388 348 378 320 C370 300 340 292 320 300 Z" fill="url(#fold3)"/>
   <path d="M332 316 L344 328 M356 340 L366 352 M340 350 L348 360" stroke="#3f2818" stroke-width="4"/>
 </g><!--/p:arm_r-->
 </svg>

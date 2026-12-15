@@ -1,4 +1,5 @@
 /** Paper pieces: loads the rasterized manifest and builds cut-out sprites and extruded cardboard grounds. */
+import { localFile } from '../core/files';
 import * as THREE from 'three';
 import { SVGLoader } from 'three/examples/jsm/loaders/SVGLoader.js';
 
@@ -15,21 +16,33 @@ const loader = new THREE.TextureLoader();
 const rawGrounds = import.meta.glob('/assets/art/**/chao_*.svg', { eager: true, query: '?raw', import: 'default' }) as Record<string, string>;
 
 export async function loadManifest(onProgress?: (k: number) => void): Promise<void> {
-  const r = await fetch('./gen/manifest.json', { cache: 'no-cache' });
+  THREE.DefaultLoadingManager.setURLModifier(localFile);
+  const r = await fetch(localFile('./gen/manifest.json'), { cache: 'no-cache' });
   manifest = await r.json();
-  const files: string[] = [];
-  for (const a of Object.values(manifest.assets)) for (const p of Object.values(a.parts)) files.push(p.file);
-  let done = 0;
-  await Promise.all(files.map(async (f) => {
-    const t = await loader.loadAsync(`./gen/${f}`);
-    t.colorSpace = THREE.SRGBColorSpace;
-    t.anisotropy = 4;
-    t.generateMipmaps = true;
-    t.minFilter = THREE.LinearMipmapLinearFilter;
-    textures.set(f, t);
-    done++;
-    onProgress?.(done / files.length);
+  const files=new Set<string>();
+  for(const [id,a] of Object.entries(manifest.assets)){
+    // Preload cloned maps, title, HUD and first room. Other rigs hydrate on first use.
+    if(/^(textures|batalha|vfx|scenery\/vila|characters\/(tomo|rosinha))|\/chao_/.test(id))
+      for(const p of Object.values(a.parts))files.add(p.file);
+  }
+  let done=0;
+  const queue=files.values();
+  await Promise.all(Array.from({length:10},async()=>{
+    for(const f of queue){
+      const t=await loader.loadAsync(`./gen/${f}`);
+      configure(f,t);
+      onProgress?.(++done/files.size);
+    }
   }));
+}
+
+function configure(file:string,t:THREE.Texture):THREE.Texture {
+  t.colorSpace=THREE.SRGBColorSpace;
+  t.anisotropy=4;
+  t.generateMipmaps=true;
+  t.minFilter=THREE.LinearMipmapLinearFilter;
+  textures.set(file,t);
+  return t;
 }
 
 export function hasAsset(id: string, part = 'main'): boolean { return !!manifest.assets[id]?.parts[part]; }
@@ -42,9 +55,9 @@ export function part(id: string, name = 'main'): PartEntry & { tex: THREE.Textur
   const a = asset(id);
   const p = a.parts[name];
   if (!p) throw new Error(`parte ausente: ${id}:${name}`);
-  return { ...p, tex: textures.get(p.file)! };
+  return { ...p, tex: textures.get(p.file) ?? configure(p.file,loader.load(`./gen/${p.file}`)) };
 }
-export function texUrl(id: string, name = 'main'): string { return `./gen/${part(id, name).file}`; }
+export function texUrl(id: string, name = 'main'): string { return localFile(`./gen/${asset(id).parts[name].file}`); }
 
 // ------------------------------------------------------------------ materials
 

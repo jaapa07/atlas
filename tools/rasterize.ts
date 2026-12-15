@@ -137,7 +137,7 @@ const INK = [42, 34, 48];
 function polish(src: Buffer, alpha: Uint8Array, w: number, h: number, o: Opts): void {
   const d = Math.max(3, Math.round(4 * o.scale));
   const at = (x: number, y: number): number => (x < 0 || y < 0 || x >= w || y >= h ? 0 : alpha[y * w + x] / 255);
-  let lit = new Uint8Array(w * h), shade = new Uint8Array(w * h);
+  let lit: Uint8Array = new Uint8Array(w * h), shade: Uint8Array = new Uint8Array(w * h);
   let top = h, bot = 0;
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     const a = alpha[y * w + x] / 255;

@@ -1,4 +1,5 @@
 /** Galerias: Arte (personagens e criaturas vistos), Som (faixas ouvidas), Bestiário completo e Créditos. Desbloqueios valem para todos os cadernos. */
+import { wearing } from '../core/costume';
 import { menu } from './ui';
 import { audio, sfx } from '../core/audio';
 import { unlocked } from '../core/gallery';
@@ -9,7 +10,7 @@ import { asset, texUrl } from '../render/paper';
 import { modelPortrait } from '../render/model3d';
 
 /** Composes a rig's default look in HTML from its rasterized parts (same layout as in game). */
-export function rigPortrait(rigId: string, px = 150, silhouette = false): string {
+export function rigPortrait(rigId: string, px = 150, silhouette = false, level = 1): string {
   const rig = RIGS[rigId];
   if (!rig) return '';
   if (rig.model) {
@@ -20,7 +21,7 @@ export function rigPortrait(rigId: string, px = 150, silhouette = false): string
   let a;
   try { a = asset(rig.asset); } catch { return ''; }
   const firstFace = rig.parts.find((p) => p.name.startsWith('face_'))?.name;
-  const names = rig.parts.filter((p) => !p.hidden && !p.name.startsWith('prop_') && p.name !== 'mouth_talk' && (!p.name.startsWith('face_') || p.name === firstFace)).sort((x, y) => x.z - y.z).map((p) => p.name);
+  const names = rig.parts.filter((p) => (!p.hidden || (p.name.startsWith("acc_lv") && level>=Number(p.name.slice(6)))) && (!p.name.startsWith('prop_') || (rigId==='tomo' && wearing(p.name,level))) && p.name !== 'mouth_talk' && (!p.name.startsWith('face_') || p.name === firstFace)).sort((x, y) => x.z - y.z).map((p) => p.name);
   const k = px / Math.max(a.w, a.h);
   const imgs = names.filter((n) => a.parts[n]).map((n) => { const p = a.parts[n]; return `<img src="${texUrl(rig.asset, n)}" alt="" style="left:${p.x * k}px;top:${p.y * k}px;width:${p.w * k}px;height:${p.h * k}px">`; }).join('');
   return `<div class="portrait${silhouette ? ' locked' : ''}" style="width:${a.w * k}px;height:${a.h * k}px">${imgs}</div>`;

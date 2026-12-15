@@ -1,14 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 180" data-atlas="border:6;grain:1;scale:2">
 <!-- Tesourinha Voadora: tesoura de pontas redondas que bate as lâminas como asas. -->
 <defs><linearGradient id="st" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6f9"/><stop offset="1" stop-color="#9aa1ad"/></linearGradient></defs>
+<defs><linearGradient id="fold0" x1="0" x2=".42" y1="0" y2="1"><stop offset="0" stop-color="#cd5c4a"/><stop offset="0.32" stop-color="#bc2f25"/><stop offset="0.39" stop-color="#e0957b"/><stop offset="0.52" stop-color="#c44234"/><stop offset="0.76" stop-color="#af1612"/><stop offset="1" stop-color="#c64839"/></linearGradient>
+<linearGradient id="fold1" x1="0" x2=".42" y1="0" y2="1"><stop offset="0" stop-color="#f3cb56"/><stop offset="0.32" stop-color="#ecbe33"/><stop offset="0.39" stop-color="#f7da82"/><stop offset="0.52" stop-color="#f1c542"/><stop offset="0.76" stop-color="#e4b222"/><stop offset="1" stop-color="#f1c646"/></linearGradient>
+<linearGradient id="fold2" x1="0" x2=".42" y1="0" y2="1"><stop offset="0" stop-color="#f6edd4"/><stop offset="0.32" stop-color="#f0e9d5"/><stop offset="0.39" stop-color="#f9efd1"/><stop offset="0.52" stop-color="#f4ecd6"/><stop offset="0.76" stop-color="#e8e2d3"/><stop offset="1" stop-color="#f5ecd5"/></linearGradient>
+</defs>
 <g id="p:wing_back" stroke="#2a2230" stroke-width="3.2" stroke-linejoin="round"><path d="M110 90 L200 40 C210 36 214 46 206 52 L120 104 Z" fill="url(#st)"/></g><!--/p:wing_back-->
 <g id="p:body" stroke="#2a2230" stroke-width="3.2" stroke-linejoin="round">
-  <circle cx="110" cy="98" r="8" fill="#c23b2e"/>
-  <path d="M100 104 C80 120 70 140 76 156 C84 168 100 164 104 150 C108 136 104 120 110 108 Z" fill="#f0c33c"/><circle cx="88" cy="146" r="9" fill="#f4ecd6"/>
-  <path d="M120 104 C140 120 150 140 144 156 C136 168 120 164 116 150 C112 136 116 120 110 108 Z" fill="#f0c33c"/><circle cx="132" cy="146" r="9" fill="#f4ecd6"/>
+  <circle cx="110" cy="98" r="8" fill="url(#fold0)"/>
+  <path d="M100 104 C80 120 70 140 76 156 C84 168 100 164 104 150 C108 136 104 120 110 108 Z" fill="url(#fold1)"/><circle cx="88" cy="146" r="9" fill="url(#fold2)"/>
+  <path d="M120 104 C140 120 150 140 144 156 C136 168 120 164 116 150 C112 136 116 120 110 108 Z" fill="url(#fold1)"/><circle cx="132" cy="146" r="9" fill="url(#fold2)"/>
 </g><!--/p:body-->
 <g id="p:wing_front" stroke="#2a2230" stroke-width="3.2" stroke-linejoin="round"><path d="M110 90 L20 40 C10 36 6 46 14 52 L100 104 Z" fill="url(#st)"/><path d="M40 52 L90 82" stroke="#ffffff" stroke-width="3"/></g><!--/p:wing_front-->
-<g id="p:head" stroke="#2a2230" stroke-width="3" stroke-linejoin="round"><circle cx="110" cy="76" r="18" fill="#f0c33c"/></g><!--/p:head-->
+<g id="p:head" stroke="#2a2230" stroke-width="3" stroke-linejoin="round"><circle cx="110" cy="76" r="18" fill="url(#fold1)"/></g><!--/p:head-->
 <g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round"><ellipse cx="104" cy="74" rx="4" ry="5" fill="#2a2230" stroke="none"/><ellipse cx="116" cy="74" rx="4" ry="5" fill="#2a2230" stroke="none"/><path d="M98 66 L108 70 M122 66 L112 70" stroke-width="2.6"/><path d="M104 84 L107 81 L110 84 L113 81 L116 84" fill="none" stroke-width="2"/></g><!--/p:face_neutral-->
 <g id="p:face_hurt" data-border="0" stroke="#2a2230" stroke-linecap="round" stroke-width="2.6"><path d="M99 69 L107 77 M107 69 L99 77 M113 69 L121 77 M121 69 L113 77"/></g><!--/p:face_hurt-->
 </svg>

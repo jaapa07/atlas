@@ -1,9 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 200" data-atlas="border:6;grain:1;scale:2">
 <!-- Concha-Tinteiro: concha de papelão pregueado que guarda um poço de nanquim; fecha e vira pedra (Defesa 2). -->
+<defs><linearGradient id="fold0" x1="0" x2=".42" y1="0" y2="1"><stop offset="0" stop-color="#f4e8c9"/><stop offset="0.55" stop-color="#f2e6c8"/><stop offset="0.56" stop-color="#ede2c6"/><stop offset="1" stop-color="#e8dcc3"/></linearGradient>
+<linearGradient id="fold1" x1="0" x2=".42" y1="0" y2="1"><stop offset="0" stop-color="#e7886e"/><stop offset="0.55" stop-color="#e2725b"/><stop offset="0.56" stop-color="#dc6752"/><stop offset="1" stop-color="#d65948"/></linearGradient>
+</defs>
 <g id="p:body" stroke="#2a2230" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
-  <path d="M20 160 C20 80 60 30 110 30 C160 30 200 80 200 160 Z" fill="#f2e6c8"/>
+  <path d="M20 160 C20 80 60 30 110 30 C160 30 200 80 200 160 Z" fill="url(#fold0)"/>
   <path d="M110 160 L110 30 M110 160 L60 44 M110 160 L32 92 M110 160 L160 44 M110 160 L188 92" stroke="#c9a88a" stroke-width="3" fill="none"/>
-  <path d="M14 160 H206 L196 184 C150 196 70 196 24 184 Z" fill="#e2725b"/>
+  <path d="M14 160 H206 L196 184 C150 196 70 196 24 184 Z" fill="url(#fold1)"/>
   <ellipse cx="110" cy="170" rx="50" ry="10" fill="#22324e"/>
 </g><!--/p:body-->
 <g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round"><ellipse cx="88" cy="120" rx="6" ry="8" fill="#2a2230" stroke="none"/><ellipse cx="132" cy="120" rx="6" ry="8" fill="#2a2230" stroke="none"/><path d="M76 104 L96 110 M144 104 L124 110" stroke-width="3"/><path d="M98 142 C106 138 114 138 122 142" fill="none" stroke-width="2.6"/></g><!--/p:face_neutral-->

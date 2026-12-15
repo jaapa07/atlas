@@ -1,18 +1,25 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 170" data-atlas="border:6;grain:1;scale:2">
 <!-- Vagalume Apagado: vaga-lume de papel de seda com a lanterna da cauda apagada (acende para atacar). -->
-<g id="p:wing_back" stroke="#2a2230" stroke-width="3" stroke-linejoin="round"><path d="M96 70 C110 30 150 18 168 34 C164 60 132 76 104 80 Z" fill="#cfe0c4" fill-opacity="0.9"/></g><!--/p:wing_back-->
+<defs><linearGradient id="fold0" x1="0" x2=".42" y1="0" y2="1"><stop offset="0" stop-color="#d7e3c5"/><stop offset="0.55" stop-color="#cfe0c4"/><stop offset="0.56" stop-color="#c8dbc2"/><stop offset="1" stop-color="#c0d5bf"/></linearGradient>
+<linearGradient id="fold1" x1="0" x2=".42" y1="0" y2="1"><stop offset="0" stop-color="#7a8253"/><stop offset="0.55" stop-color="#5f6b3a"/><stop offset="0.56" stop-color="#515f2f"/><stop offset="1" stop-color="#415123"/></linearGradient>
+<linearGradient id="fold2" x1="0" x2=".42" y1="0" y2="1"><stop offset="0" stop-color="#eae2bb"/><stop offset="0.55" stop-color="#e6dfb8"/><stop offset="0.56" stop-color="#e0dab5"/><stop offset="1" stop-color="#dad4b1"/></linearGradient>
+<linearGradient id="fold3" x1="0" x2=".42" y1="0" y2="1"><stop offset="0" stop-color="#ffe588"/><stop offset="0.55" stop-color="#ffe27a"/><stop offset="0.56" stop-color="#fbdd73"/><stop offset="1" stop-color="#f6d86b"/></linearGradient>
+<linearGradient id="fold4" x1="0" x2=".42" y1="0" y2="1"><stop offset="0" stop-color="#ffd757"/><stop offset="0.55" stop-color="#ffd23f"/><stop offset="0.56" stop-color="#fbcc35"/><stop offset="1" stop-color="#f6c629"/></linearGradient>
+<linearGradient id="fold5" x1="0" x2=".42" y1="0" y2="1"><stop offset="0" stop-color="#e8efd8"/><stop offset="0.55" stop-color="#e3eedb"/><stop offset="0.56" stop-color="#ddeada"/><stop offset="1" stop-color="#d7e5d9"/></linearGradient>
+</defs>
+<g id="p:wing_back" stroke="#2a2230" stroke-width="3" stroke-linejoin="round"><path d="M96 70 C110 30 150 18 168 34 C164 60 132 76 104 80 Z" fill="url(#fold0)" fill-opacity="0.9"/></g><!--/p:wing_back-->
 <g id="p:body" stroke="#2a2230" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-  <path d="M80 84 C96 76 120 80 132 96 C140 108 136 124 122 128 C104 132 86 120 80 104 Z" fill="#5f6b3a"/>
+  <path d="M80 84 C96 76 120 80 132 96 C140 108 136 124 122 128 C104 132 86 120 80 104 Z" fill="url(#fold1)"/>
   <path d="M96 90 L102 122 M112 88 L118 124" stroke="#4a5530" stroke-width="2"/>
-  <path d="M116 124 C126 138 146 146 160 138 C170 128 164 112 150 108 C140 106 130 112 124 120 Z" fill="#e6dfb8"/>
+  <path d="M116 124 C126 138 146 146 160 138 C170 128 164 112 150 108 C140 106 130 112 124 120 Z" fill="url(#fold2)"/>
   <path d="M136 120 L150 132 M144 114 L156 124" stroke="#b9b08a" stroke-width="2"/>
   <path d="M86 122 L80 140 M100 128 L98 146 M114 130 L118 148" stroke-width="2.6"/>
 </g><!--/p:body-->
-<g id="p:glow" data-border="0"><circle cx="146" cy="126" r="26" fill="#ffe27a" opacity="0.55"/><path d="M116 124 C126 138 146 146 160 138 C170 128 164 112 150 108 C140 106 130 112 124 120 Z" fill="#ffd23f" stroke="#2a2230" stroke-width="3"/></g><!--/p:glow-->
-<g id="p:wing_front" stroke="#2a2230" stroke-width="3" stroke-linejoin="round"><path d="M92 74 C84 32 48 14 26 26 C24 54 54 76 86 84 Z" fill="#e3eedb" fill-opacity="0.95"/><path d="M84 76 C70 56 52 40 36 32" fill="none" stroke="#a9bf9c" stroke-width="2"/></g><!--/p:wing_front-->
+<g id="p:glow" data-border="0"><circle cx="146" cy="126" r="26" fill="url(#fold3)" opacity="0.55"/><path d="M116 124 C126 138 146 146 160 138 C170 128 164 112 150 108 C140 106 130 112 124 120 Z" fill="url(#fold4)" stroke="#2a2230" stroke-width="3"/></g><!--/p:glow-->
+<g id="p:wing_front" stroke="#2a2230" stroke-width="3" stroke-linejoin="round"><path d="M92 74 C84 32 48 14 26 26 C24 54 54 76 86 84 Z" fill="url(#fold5)" fill-opacity="0.95"/><path d="M84 76 C70 56 52 40 36 32" fill="none" stroke="#a9bf9c" stroke-width="2"/></g><!--/p:wing_front-->
 <g id="p:head" stroke="#2a2230" stroke-width="3" stroke-linecap="round">
   <path d="M64 70 C58 56 60 44 70 38 M78 68 C80 54 88 46 98 46" fill="none" stroke-width="2.4"/>
-  <circle cx="70" cy="38" r="4" fill="#ffd23f"/><circle cx="98" cy="46" r="4" fill="#ffd23f"/>
+  <circle cx="70" cy="38" r="4" fill="url(#fold4)"/><circle cx="98" cy="46" r="4" fill="url(#fold4)"/>
   <circle cx="70" cy="94" r="24" fill="#3f4a28"/>
 </g><!--/p:head-->
 <g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round">

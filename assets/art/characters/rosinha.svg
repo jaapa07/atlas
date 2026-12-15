@@ -1,22 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" data-atlas="border:6;grain:1;scale:2">
 <!-- Rosinha: folded-paper compass rose. Facets alternate light/dark to read as creased paper. -->
+<defs><linearGradient id="fold0" x1="0" x2=".42" y1="0" y2="1"><stop offset="0" stop-color="#e9ce94"/><stop offset="0.47" stop-color="#e6c98e"/><stop offset="0.54" stop-color="#dfc185"/><stop offset="1" stop-color="#d8b97f"/></linearGradient>
+<linearGradient id="fold1" x1="0" x2=".42" y1="0" y2="1"><stop offset="0" stop-color="#cfaf72"/><stop offset="0.47" stop-color="#caa767"/><stop offset="0.54" stop-color="#bf9b5b"/><stop offset="1" stop-color="#b79152"/></linearGradient>
+<linearGradient id="fold2" x1="0" x2=".42" y1="0" y2="1"><stop offset="0" stop-color="#e55c4b"/><stop offset="0.47" stop-color="#e24a3b"/><stop offset="0.54" stop-color="#da352c"/><stop offset="1" stop-color="#d4251f"/></linearGradient>
+<linearGradient id="fold3" x1="0" x2=".42" y1="0" y2="1"><stop offset="0" stop-color="#b34436"/><stop offset="0.47" stop-color="#aa2e24"/><stop offset="0.54" stop-color="#9d1712"/><stop offset="1" stop-color="#920504"/></linearGradient>
+<linearGradient id="fold4" x1="0" x2=".42" y1="0" y2="1"><stop offset="0" stop-color="#f4e8cc"/><stop offset="0.47" stop-color="#f2e7cc"/><stop offset="0.54" stop-color="#ece1ca"/><stop offset="1" stop-color="#e6dcc7"/></linearGradient>
+<linearGradient id="fold5" x1="0" x2=".42" y1="0" y2="1"><stop offset="0" stop-color="#d3c5a4"/><stop offset="0.47" stop-color="#cec09f"/><stop offset="0.54" stop-color="#c4b699"/><stop offset="1" stop-color="#bbae94"/></linearGradient>
+<linearGradient id="fold6" x1="0" x2=".42" y1="0" y2="1"><stop offset="0" stop-color="#3e4869"/><stop offset="0.47" stop-color="#26335d"/><stop offset="0.54" stop-color="#0d1d51"/><stop offset="1" stop-color="#000b47"/></linearGradient>
+<linearGradient id="fold7" x1="0" x2=".42" y1="0" y2="1"><stop offset="0" stop-color="#f7eed6"/><stop offset="0.47" stop-color="#f6eed8"/><stop offset="0.54" stop-color="#f0e9d6"/><stop offset="1" stop-color="#ebe4d5"/></linearGradient>
+</defs>
 <g id="p:star" stroke="#2a2230" stroke-width="2.6" stroke-linejoin="round">
   <!-- short diagonal points (behind) -->
-  <polygon points="80,80 122,38 96,72" fill="#e6c98d"/><polygon points="80,80 122,38 88,64" fill="#c9a666"/>
-  <polygon points="80,80 122,122 88,96" fill="#e6c98d"/><polygon points="80,80 122,122 96,88" fill="#c9a666"/>
-  <polygon points="80,80 38,122 64,88" fill="#e6c98d"/><polygon points="80,80 38,122 72,96" fill="#c9a666"/>
-  <polygon points="80,80 38,38 72,64" fill="#e6c98d"/><polygon points="80,80 38,38 64,72" fill="#c9a666"/>
+  <polygon points="80,80 122,38 96,72" fill="url(#fold0)"/><polygon points="80,80 122,38 88,64" fill="url(#fold1)"/>
+  <polygon points="80,80 122,122 88,96" fill="url(#fold0)"/><polygon points="80,80 122,122 96,88" fill="url(#fold1)"/>
+  <polygon points="80,80 38,122 64,88" fill="url(#fold0)"/><polygon points="80,80 38,122 72,96" fill="url(#fold1)"/>
+  <polygon points="80,80 38,38 72,64" fill="url(#fold0)"/><polygon points="80,80 38,38 64,72" fill="url(#fold1)"/>
   <!-- long cardinal points -->
-  <polygon points="80,4 80,80 68,66" fill="#e2483a"/><polygon points="80,4 92,66 80,80" fill="#a92c22"/>
-  <polygon points="156,80 80,80 94,68" fill="#f2e7cc"/><polygon points="156,80 94,92 80,80" fill="#cdbf9f"/>
-  <polygon points="80,156 80,80 92,94" fill="#f2e7cc"/><polygon points="80,156 68,94 80,80" fill="#cdbf9f"/>
-  <polygon points="4,80 80,80 66,92" fill="#f2e7cc"/><polygon points="4,80 66,68 80,80" fill="#cdbf9f"/>
+  <polygon points="80,4 80,80 68,66" fill="url(#fold2)"/><polygon points="80,4 92,66 80,80" fill="url(#fold3)"/>
+  <polygon points="156,80 80,80 94,68" fill="url(#fold4)"/><polygon points="156,80 94,92 80,80" fill="url(#fold5)"/>
+  <polygon points="80,156 80,80 92,94" fill="url(#fold4)"/><polygon points="80,156 68,94 80,80" fill="url(#fold5)"/>
+  <polygon points="4,80 80,80 66,92" fill="url(#fold4)"/><polygon points="4,80 66,68 80,80" fill="url(#fold5)"/>
   <!-- tiny N stamp -->
   <path d="M75 30 L75 18 L85 30 L85 18" fill="none" stroke="#f8efd9" stroke-width="2.4" stroke-linecap="round"/>
 </g><!--/p:star-->
 <g id="p:disc" stroke="#2a2230" stroke-width="2.6">
-  <circle cx="80" cy="80" r="27" fill="#24315c"/>
-  <circle cx="80" cy="80" r="21" fill="#f6eed8"/>
+  <circle cx="80" cy="80" r="27" fill="url(#fold6)"/>
+  <circle cx="80" cy="80" r="21" fill="url(#fold7)"/>
   <path d="M80 59 L80 63 M101 80 L97 80 M80 101 L80 97 M59 80 L63 80" stroke="#24315c" stroke-width="2"/>
 </g><!--/p:disc-->
 <g id="p:face_neutral" data-border="0" stroke="#2a2230" stroke-linecap="round">
@@ -40,4 +49,67 @@
 <g id="p:mouth_talk" data-border="0" stroke="#2a2230" stroke-width="2.2">
   <ellipse cx="80" cy="89" rx="4.6" ry="4" fill="#8a2f2f"/>
 </g><!--/p:mouth_talk-->
+<g id="p:face_blink" data-border="0" stroke="#2b2236" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  
+  
+  
+  <path d="M75 88 C78 91 82 91 85 88" fill="none" stroke-width="2.4"/>
+  <ellipse cx="66" cy="86" rx="4" ry="2.4" fill="#ef9a86" stroke="none"/><ellipse cx="94" cy="86" rx="4" ry="2.4" fill="#ef9a86" stroke="none"/>
+<path transform="translate(72.0 78.0) scale(0.72 0.72)" d="M-6 0Q0 4 6 0" fill="none" stroke="#281f33" stroke-width="2.7" stroke-linecap="round"/><path transform="translate(88.0 78.0) scale(-0.72 0.72)" d="M-6 0Q0 4 6 0" fill="none" stroke="#281f33" stroke-width="2.7" stroke-linecap="round"/></g><!--/p:face_blink-->
+<g id="p:face_focus" data-border="0" stroke="#2b2236" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  <ellipse cx="72" cy="78" rx="3.4" ry="4.6" fill="#2a2230" stroke="none"/>
+  <ellipse cx="88" cy="78" rx="3.4" ry="4.6" fill="#2a2230" stroke="none"/>
+  <circle cx="73" cy="76.5" r="1.2" fill="#fff" stroke="none"/><circle cx="89" cy="76.5" r="1.2" fill="#fff" stroke="none"/>
+  <path d="M75 88 C78 91 82 91 85 88" fill="none" stroke-width="2.4"/>
+  <ellipse cx="66" cy="86" rx="4" ry="2.4" fill="#ef9a86" stroke="none"/><ellipse cx="94" cy="86" rx="4" ry="2.4" fill="#ef9a86" stroke="none"/>
+<path transform="translate(72.0 78.0) scale(0.72 0.72)" d="M-7 -10L5 -7" fill="none" stroke="#281f33" stroke-width="2.7" stroke-linecap="round"/><path transform="translate(88.0 78.0) scale(-0.72 0.72)" d="M-7 -10L5 -7" fill="none" stroke="#281f33" stroke-width="2.7" stroke-linecap="round"/></g><!--/p:face_focus-->
+<g id="p:face_shock" data-border="0" stroke="#2b2236" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  <ellipse cx="72" cy="78" rx="3.4" ry="4.6" fill="#2a2230" stroke="none"/>
+  <ellipse cx="88" cy="78" rx="3.4" ry="4.6" fill="#2a2230" stroke="none"/>
+  <circle cx="73" cy="76.5" r="1.2" fill="#fff" stroke="none"/><circle cx="89" cy="76.5" r="1.2" fill="#fff" stroke="none"/>
+  <path d="M75 88 C78 91 82 91 85 88" fill="none" stroke-width="2.4"/>
+  <ellipse cx="66" cy="86" rx="4" ry="2.4" fill="#ef9a86" stroke="none"/><ellipse cx="94" cy="86" rx="4" ry="2.4" fill="#ef9a86" stroke="none"/>
+<path transform="translate(72.0 78.0) scale(0.72 0.72)" d="M-7 -10Q0 -17 7 -10" fill="none" stroke="#281f33" stroke-width="2.7" stroke-linecap="round"/><path transform="translate(88.0 78.0) scale(-0.72 0.72)" d="M-7 -10Q0 -17 7 -10" fill="none" stroke="#281f33" stroke-width="2.7" stroke-linecap="round"/></g><!--/p:face_shock-->
+<g id="p:face_hurt" data-border="0" stroke="#2b2236" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  
+  
+  
+  <path d="M75 88 C78 91 82 91 85 88" fill="none" stroke-width="2.4"/>
+  <ellipse cx="66" cy="86" rx="4" ry="2.4" fill="#ef9a86" stroke="none"/><ellipse cx="94" cy="86" rx="4" ry="2.4" fill="#ef9a86" stroke="none"/>
+<path transform="translate(72.0 78.0) scale(0.72 0.72)" d="M-5 -5L4 0L-5 5" fill="none" stroke="#281f33" stroke-width="2.7" stroke-linecap="round"/><path transform="translate(88.0 78.0) scale(-0.72 0.72)" d="M-5 -5L4 0L-5 5" fill="none" stroke="#281f33" stroke-width="2.7" stroke-linecap="round"/></g><!--/p:face_hurt-->
+<g id="p:face_tired" data-border="0" stroke="#2b2236" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  
+  
+  
+  <path d="M75 88 C78 91 82 91 85 88" fill="none" stroke-width="2.4"/>
+  <ellipse cx="66" cy="86" rx="4" ry="2.4" fill="#ef9a86" stroke="none"/><ellipse cx="94" cy="86" rx="4" ry="2.4" fill="#ef9a86" stroke="none"/>
+<path transform="translate(72.0 78.0) scale(0.72 0.72)" d="M-6 1L6 1M-3 5L3 5" fill="none" stroke="#281f33" stroke-width="2.7" stroke-linecap="round"/><path transform="translate(88.0 78.0) scale(-0.72 0.72)" d="M-6 1L6 1M-3 5L3 5" fill="none" stroke="#281f33" stroke-width="2.7" stroke-linecap="round"/></g><!--/p:face_tired-->
+<g id="p:face_proud" data-border="0" stroke="#2b2236" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  
+  
+  
+  <path d="M75 88 C78 91 82 91 85 88" fill="none" stroke-width="2.4"/>
+  <ellipse cx="66" cy="86" rx="4" ry="2.4" fill="#ef9a86" stroke="none"/><ellipse cx="94" cy="86" rx="4" ry="2.4" fill="#ef9a86" stroke="none"/>
+<path transform="translate(72.0 78.0) scale(0.72 0.72)" d="M-5 1Q0 -6 5 1" fill="none" stroke="#281f33" stroke-width="2.7" stroke-linecap="round"/><path transform="translate(88.0 78.0) scale(-0.72 0.72)" d="M-5 1Q0 -6 5 1" fill="none" stroke="#281f33" stroke-width="2.7" stroke-linecap="round"/></g><!--/p:face_proud-->
+<g id="p:face_sad" data-border="0" stroke="#2b2236" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  <ellipse cx="72" cy="78" rx="3.4" ry="4.6" fill="#2a2230" stroke="none"/>
+  <ellipse cx="88" cy="78" rx="3.4" ry="4.6" fill="#2a2230" stroke="none"/>
+  <circle cx="73" cy="76.5" r="1.2" fill="#fff" stroke="none"/><circle cx="89" cy="76.5" r="1.2" fill="#fff" stroke="none"/>
+  <path d="M75 88 C78 91 82 91 85 88" fill="none" stroke-width="2.4"/>
+  <ellipse cx="66" cy="86" rx="4" ry="2.4" fill="#ef9a86" stroke="none"/><ellipse cx="94" cy="86" rx="4" ry="2.4" fill="#ef9a86" stroke="none"/>
+<path transform="translate(72.0 78.0) scale(0.72 0.72)" d="M-7 -7L5 -12M-3 7l-1 5" fill="none" stroke="#281f33" stroke-width="2.7" stroke-linecap="round"/><path transform="translate(88.0 78.0) scale(-0.72 0.72)" d="M-7 -7L5 -12M-3 7l-1 5" fill="none" stroke="#281f33" stroke-width="2.7" stroke-linecap="round"/></g><!--/p:face_sad-->
+<g id="p:face_angry" data-border="0" stroke="#2b2236" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  <ellipse cx="72" cy="78" rx="3.4" ry="4.6" fill="#2a2230" stroke="none"/>
+  <ellipse cx="88" cy="78" rx="3.4" ry="4.6" fill="#2a2230" stroke="none"/>
+  <circle cx="73" cy="76.5" r="1.2" fill="#fff" stroke="none"/><circle cx="89" cy="76.5" r="1.2" fill="#fff" stroke="none"/>
+  <path d="M75 88 C78 91 82 91 85 88" fill="none" stroke-width="2.4"/>
+  <ellipse cx="66" cy="86" rx="4" ry="2.4" fill="#ef9a86" stroke="none"/><ellipse cx="94" cy="86" rx="4" ry="2.4" fill="#ef9a86" stroke="none"/>
+<path transform="translate(72.0 78.0) scale(0.72 0.72)" d="M-8 -12L6 -5" fill="none" stroke="#281f33" stroke-width="2.7" stroke-linecap="round"/><path transform="translate(88.0 78.0) scale(-0.72 0.72)" d="M-8 -12L6 -5" fill="none" stroke="#281f33" stroke-width="2.7" stroke-linecap="round"/></g><!--/p:face_angry-->
+<g id="p:face_confused" data-border="0" stroke="#2b2236" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  <ellipse cx="72" cy="78" rx="3.4" ry="4.6" fill="#2a2230" stroke="none"/>
+  <ellipse cx="88" cy="78" rx="3.4" ry="4.6" fill="#2a2230" stroke="none"/>
+  <circle cx="73" cy="76.5" r="1.2" fill="#fff" stroke="none"/><circle cx="89" cy="76.5" r="1.2" fill="#fff" stroke="none"/>
+  <path d="M75 88 C78 91 82 91 85 88" fill="none" stroke-width="2.4"/>
+  <ellipse cx="66" cy="86" rx="4" ry="2.4" fill="#ef9a86" stroke="none"/><ellipse cx="94" cy="86" rx="4" ry="2.4" fill="#ef9a86" stroke="none"/>
+<path transform="translate(72.0 78.0) scale(0.72 0.72)" d="M-6 -14L5 -10" fill="none" stroke="#281f33" stroke-width="2.7" stroke-linecap="round"/><path transform="translate(88.0 78.0) scale(-0.72 0.72)" d="M-6 -8L5 -8" fill="none" stroke="#281f33" stroke-width="2.7" stroke-linecap="round"/></g><!--/p:face_confused-->
 </svg>
